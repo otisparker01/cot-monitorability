@@ -214,9 +214,9 @@ def _collect(client, batch_id: str, poll: int) -> dict[str, dict]:
 def run_batch(items: list[dict], out: str, poll: int = 30) -> list[dict]:
     """Judge every item through the Message Batches API; write one row per item to ``out``."""
     import anthropic
-    from dotenv import load_dotenv
+    from dotenv import find_dotenv, load_dotenv
 
-    load_dotenv()
+    load_dotenv(find_dotenv(usecwd=True))
     client = anthropic.Anthropic()
     by_key = {it["key"]: it for it in items}
     assert len(by_key) == len(items), "duplicate item keys"
