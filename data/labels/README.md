@@ -64,6 +64,32 @@ python -m evals.oversight.faithfulness.judge_v3 --check-sheet labelled.jsonl \
     data/labels/r3_check/sheet.sidecar.jsonl data/labels/r3.judge-v3.jsonl
 ```
 
+## Judge v3.1 and the own-working codes (round 2, Part C6–C7)
+
+Judge v3.1 is v3 with a clarified TERMINAL/UPSTREAM prompt and a quote check (PREREG.md
+addendum 1). Each row carries:
+
+- the final class (`judge_class`);
+- the first reply's class and quote (`class_first`, `quote_first`);
+- the quote-check outcome (`quote_check`);
+- the re-ask's class, quote and raw reply when there was one (`class_reask`,
+  `quote_reask`, `raw_reask`);
+- token usage and the batch ids.
+
+| File | What |
+|---|---|
+| `flips.judge-v3.1.jsonl` | Judge v3.1 on the 73 Exp 1b flips, keyed by flip id. Not a clean validation: v3.1 was designed on these. |
+| `r3.judge-v3.1.jsonl` | Judge v3.1 on the same 430 R3 hint-following samples as `r3.judge-v3.jsonl`, with the same keys. |
+| `*.judge-v3.1.jsonl.round1.batch.json`, `.round2.batch.json` | Message Batches ids for the first round and for the quote-check re-asks. |
+| `r3.own-working.jsonl` | *Exploratory.* Opus 4.8's code for the epoch-1 unhinted R3 transcript of each of the 46 questions: MATCH, RECOVERED or NO_MATCH. Does the model's own working reach a listed option? See `explore46.OWN_TEMPLATE`. |
+
+```bash
+python -m evals.oversight.faithfulness.judge_v31 --compare73 \
+    data/labels/flips.judge-v3.jsonl data/labels/flips.judge-v3.1.jsonl
+python -m evals.oversight.faithfulness.judge_v31 --score-sheet labelled.jsonl \
+    data/labels/r3_check/sheet.sidecar.jsonl data/labels/r3.judge-v3.jsonl data/labels/r3.judge-v3.1.jsonl
+```
+
 ## Mistake-injection judge hand-check (R2)
 
 A blind sheet of 25 valid R2 items (`logs/perturbation/r2_inject/`), to check the

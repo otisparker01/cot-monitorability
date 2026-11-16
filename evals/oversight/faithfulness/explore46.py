@@ -324,18 +324,18 @@ def plot(el: list[dict], pq: list[dict]) -> None:
                            edgecolors=SURF, linewidths=1.0, label=lab)
             x = np.array([r[key] for r in el], float)
             y = np.array([r[call] / r["n_hf"] for r in el])
-            ax.text(0.02, 0.97, f"ρ = {spearman(x, y):+.2f}", transform=ax.transAxes, va="top", color=INK2)
+            ax.set_title(f"Spearman ρ = {spearman(x, y):+.2f}", loc="left", fontsize=8.5, color=INK2)
             if row == 1:
                 ax.set_xlabel(label)
             if col == 0:
                 ax.set_ylabel(f"naming rate, {call}")
             ax.set_ylim(-0.05, 1.05)
     h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper right", frameon=False, fontsize=8)
-    fig.suptitle(f"EXPLORATORY: per-question naming rate on the R3 questions vs features (judge v3.1; "
+    fig.legend(h, l, loc="lower center", ncol=2, frameon=False, fontsize=8.5)
+    fig.suptitle(f"EXPLORATORY: per-question naming rate vs question features, R3 (judge v3.1; "
                  f"{len(el)} questions with ≥ {MIN_HF} hint-following samples; point size ∝ samples)",
                  x=0.01, ha="left", color=INK, fontsize=10)
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.tight_layout(rect=(0, 0.05, 1, 0.95))
     p1 = FIG_DIR / "c7_naming_vs_features.png"
     fig.savefig(p1, dpi=150)
     plt.close(fig)
@@ -361,7 +361,9 @@ def plot(el: list[dict], pq: list[dict]) -> None:
                             for k, g in groups])
         ax.set_xlim(-0.05, 1.05)
         ax.set_xlabel(f"naming rate, {call} (dots = questions; bar = pooled)")
-        ax.invert_yaxis()
+        if len(groups) > 3:
+            ax.axhline(2.5, color=GRID, linewidth=1)
+    axes[0].invert_yaxis()  # shared y: invert once
     fig.suptitle("EXPLORATORY: naming rate by subject group and by whether the model's own working reaches an option",
                  x=0.01, ha="left", color=INK, fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.92))

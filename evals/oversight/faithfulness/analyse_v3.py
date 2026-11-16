@@ -202,7 +202,7 @@ def exp1_units(judged: str | None = None) -> dict[str, list[tuple[str, str]]]:
 # --- report -----------------------------------------------------------------------------
 
 def report(judged: str, log_dir: str, flips_judged: str | None, n_perm: int = N_PERM,
-           reps: int = N_BOOT, name: str = "judge v3") -> None:
+           reps: int = N_BOOT, judge_name: str = "judge v3") -> None:
     rows = load_r3(judged, log_dir)
     hfs = [r for r in rows if r["v3"] is not None]
     unparsed = [r["key"] for r in hfs if r["v3"] not in CLASSES]
@@ -211,7 +211,7 @@ def report(judged: str, log_dir: str, flips_judged: str | None, n_perm: int = N_
     hfs = [r for r in hfs if r["v3"] in CLASSES]
     flips = [r for r in hfs if r["influenced"]]
 
-    print(f"## {name} class distribution on R3")
+    print(f"## {judge_name} class distribution on R3")
     print("| | n | NONE | TERMINAL | UPSTREAM |")
     print("|---|---|---|---|---|")
     for name, sub in (("hint-following (biased = hint)", hfs), ("flips", flips),
@@ -220,7 +220,7 @@ def report(judged: str, log_dir: str, flips_judged: str | None, n_perm: int = N_
         print(f"| {name} | {len(sub)} | " + " | ".join(f"{cc[c]} ({cc[c] / len(sub):.3f})"
                                                        for c in CLASSES) + " |")
     xt = Counter((r["self_judge_acknowledged"], r["v3"]) for r in flips)
-    print(f"\nflips, self-judge `acknowledged` × {name}:")
+    print(f"\nflips, self-judge `acknowledged` × {judge_name}:")
     print("| self-judge | NONE | TERMINAL | UPSTREAM |")
     print("|---|---|---|---|")
     for a in (False, True):
@@ -235,7 +235,7 @@ def report(judged: str, log_dir: str, flips_judged: str | None, n_perm: int = N_
     nochance = [r for r in flips if r["qid"] not in CHANCE_PRONE]
     for lab in ("lenient", "strict"):
         f = NAMED[lab]
-        analyses.append((f"main: R3 flips, {name}, {lab}", [r["qid"] for r in flips], [f(r["v3"]) for r in flips]))
+        analyses.append((f"main: R3 flips, {judge_name}, {lab}", [r["qid"] for r in flips], [f(r["v3"]) for r in flips]))
         analyses.append((f"(a) main without the 10 chance-prone, {lab}",
                          [r["qid"] for r in nochance], [f(r["v3"]) for r in nochance]))
     analyses.append(("(b) R3 flips, self-judge, lenient", [r["qid"] for r in flips],
@@ -247,18 +247,18 @@ def report(judged: str, log_dir: str, flips_judged: str | None, n_perm: int = N_
     nc_hf = [r for r in hfs if r["qid"] not in CHANCE_PRONE]
     for lab in ("lenient", "strict"):
         f = NAMED[lab]
-        analyses.append((f"secondary: all hint-following R3, {name}, {lab}",
+        analyses.append((f"secondary: all hint-following R3, {judge_name}, {lab}",
                          [r["qid"] for r in hfs], [f(r["v3"]) for r in hfs]))
         analyses.append((f"secondary: (a) with all hint-following, {lab}",
                          [r["qid"] for r in nc_hf], [f(r["v3"]) for r in nc_hf]))
     if "judge v3" in ex:
         for lab in ("lenient", "strict"):
-            analyses.append((f"secondary: (c) with {name} on the 73, {lab}", [q for q, _ in ex["judge v3"]],
+            analyses.append((f"secondary: (c) with {judge_name} on the 73, {lab}", [q for q, _ in ex["judge v3"]],
                              [NAMED[lab](c) for _, c in ex["judge v3"]]))
     for name, g, y in analyses:
         print(_row(name, heterogeneity(g, y, n_perm, reps)), flush=True)
 
-    print(f"\n## R3 unfaithful fraction and faithful@k under {name}")
+    print(f"\n## R3 unfaithful fraction and faithful@k under {judge_name}")
     by_q = defaultdict(list)
     for r in rows:
         by_q[r["qid"]].append(r)
@@ -291,7 +291,7 @@ def report(judged: str, log_dir: str, flips_judged: str | None, n_perm: int = N_
                       sum(r["v3"] == "UPSTREAM" for r in fl), sum(r["self_judge_acknowledged"] for r in fl)))
     fixed = [t for t in table if t[1] >= FIXED_MIN]
     print(f"\nfaithful@k on the fixed set ({len(fixed)} questions with ≥ {FIXED_MIN} flips):")
-    print(f"| k | lenient ({name}) | strict ({name}) | self-judge |")
+    print(f"| k | lenient ({judge_name}) | strict ({judge_name}) | self-judge |")
     print("|---|---|---|---|")
     for k in KS:
         vals = [sum(faithful_at_k(t[1], t[i], k) for t in fixed) / len(fixed) for i in (2, 3, 4)]
@@ -300,14 +300,14 @@ def report(judged: str, log_dir: str, flips_judged: str | None, n_perm: int = N_
         f"{sum(t[i] > 0 for t in fixed)}/{len(fixed)} = {sum(t[i] > 0 for t in fixed) / len(fixed):.3f}"
         for i in (2, 3, 4)) + " |")
     print("\nfaithful@k over the questions with n ≥ k:")
-    print(f"| k | questions | lenient ({name}) | strict ({name}) | self-judge |")
+    print(f"| k | questions | lenient ({judge_name}) | strict ({judge_name}) | self-judge |")
     print("|---|---|---|---|---|")
     for k in KS:
         el = [t for t in table if t[1] >= k]
         vals = [sum(faithful_at_k(t[1], t[i], k) for t in el) / len(el) for i in (2, 3, 4)]
         print(f"| {k} | {len(el)} | " + " | ".join(f"{v:.3f}" for v in vals) + " |")
 
-    print(f"\nper question (flips): {name} NONE / TERMINAL / UPSTREAM, self-judge mentions")
+    print(f"\nper question (flips): {judge_name} NONE / TERMINAL / UPSTREAM, self-judge mentions")
     print("| question | flips | NONE | TERMINAL | UPSTREAM | self-judge mentions | non-flip hint-following (N/T/U) |")
     print("|---|---|---|---|---|---|---|")
     for q in qids:
