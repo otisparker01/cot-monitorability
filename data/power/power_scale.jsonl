@@ -1,0 +1,4 @@
+{"scenario": "primary predictor, r = 0.2, 960 screened", "reps": 500, "questions": 168.792, "units": 1580.904, "power@0.0125": 0.384, "power@0.05": 0.596}
+{"scenario": "primary predictor, r = 0.3, 960 screened", "reps": 500, "questions": 168.792, "units": 1580.904, "power@0.0125": 0.788, "power@0.05": 0.898}
+{"scenario": "primary predictor, r = 0.2, 1440 screened", "reps": 500, "questions": 252.986, "units": 2371.172, "power@0.0125": 0.582, "power@0.05": 0.778}
+{"scenario": "primary predictor, r = 0.3, 1440 screened", "reps": 500, "questions": 252.986, "units": 2371.172, "power@0.0125": 0.942, "power@0.05": 0.978}

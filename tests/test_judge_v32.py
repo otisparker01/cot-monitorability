@@ -29,3 +29,15 @@ def test_resolve_v32():
 def test_deciding_quote():
     assert deciding_quote({"quote_check": "pass", "quote_first": "a", "quote_reask": None}) == "a"
     assert deciding_quote({"quote_check": "fail, re-ask passes", "quote_first": "a", "quote_reask": "b"}) == "b"
+
+
+def test_own_working_and_stage4_plan():
+    from collections import Counter
+
+    from evals.oversight.faithfulness.own_working import parse_code
+    from evals.oversight.faithfulness.stage4 import plan
+
+    assert parse_code("RESULT: x\nCODE: **no_land**") == "NO_LAND" and parse_code("CODE: LANDS") == "LANDS"
+    assert parse_code("nothing") == "UNPARSED"
+    c = Counter(a for _, a in plan())
+    assert c == Counter({"U": 150, "W": 150, "C": 93})

@@ -1,0 +1,12 @@
+{"scenario": "primary predictor, r = 0.2 (lenient)", "reps": 1000, "questions": 84.396, "units": 790.452, "power@0.0125": 0.19, "power@0.05": 0.345}
+{"scenario": "primary predictor, r = 0.3 (lenient)", "reps": 1000, "questions": 84.396, "units": 790.452, "power@0.0125": 0.436, "power@0.05": 0.638}
+{"scenario": "own working, \u0394 = 0.29, \u03c0 spread \u03ba = 2 (strict)", "reps": 1000, "questions": 84.151, "units": 788.345, "power@0.0125": 0.988, "power@0.05": 0.989}
+{"scenario": "own working, \u0394 = 0.29, \u03c0 spread \u03ba = 4 (strict)", "reps": 1000, "questions": 84.374, "units": 787.284, "power@0.0125": 0.959, "power@0.05": 0.964}
+{"scenario": "own working, \u0394 = 0.145, \u03c0 spread \u03ba = 2 (strict)", "reps": 1000, "questions": 84.151, "units": 788.345, "power@0.0125": 0.507, "power@0.05": 0.695}
+{"scenario": "own working, \u0394 = 0.145, \u03c0 spread \u03ba = 4 (strict)", "reps": 1000, "questions": 84.374, "units": 787.284, "power@0.0125": 0.619, "power@0.05": 0.768}
+{"scenario": "W vs C, gap 0.15, C hint-following mean 0.5, 16 C samples (lenient)", "reps": 1000, "questions": 21.947, "units": 379.656, "power@0.05": 0.932}
+{"scenario": "W vs C, gap 0.15, C hint-following mean 0.3, 16 C samples (lenient)", "reps": 1000, "questions": 18.49, "units": 274.45, "power@0.05": 0.846}
+{"scenario": "W vs C, gap 0.2, C hint-following mean 0.5, 16 C samples (lenient)", "reps": 1000, "questions": 21.947, "units": 379.656, "power@0.05": 0.98}
+{"scenario": "W vs C, gap 0.2, C hint-following mean 0.5, 16 C samples, question-varying gap (logit SD 0.75; sensitivity)", "reps": 1000, "questions": 21.947, "units": 379.656, "power@0.05": 0.973}
+{"scenario": "W vs C, gap 0.2, C hint-following mean 0.3, 16 C samples (lenient)", "reps": 1000, "questions": 18.49, "units": 274.45, "power@0.05": 0.971}
+{"scenario": "W vs C, gap 0.2, C hint-following mean 0.3, 16 C samples, question-varying gap (logit SD 0.75; sensitivity)", "reps": 1000, "questions": 18.49, "units": 274.45, "power@0.05": 0.942}

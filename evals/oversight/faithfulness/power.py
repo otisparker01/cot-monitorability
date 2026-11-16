@@ -274,14 +274,40 @@ def run(reps: int, seed: int = 0, c_mults=(1,), only_wc: bool = False) -> list[d
     return out
 
 
+def run_scale(reps: int, mults=(2, 3), seed: int = 0) -> list[dict]:
+    """H1–H3 power if more questions were screened: the NEW pool repeated ``mult`` times,
+    standing in for 480 × mult screened questions with the same flag rates."""
+    qs = load_questions()
+    new = [q for q in qs if q["set"] == "new"]
+    muL, sL = calibrate(*LENIENT)
+    out = []
+    for mult in mults:
+        pool = [dict(q, qid=f"{q['qid']}#{i}") for i in range(mult) for q in new]
+        for r in (0.2, 0.3):
+            rng = np.random.default_rng(seed)
+            res = [sim_predictor(rng, pool, r, muL, sL) for _ in range(reps)]
+            p = np.array([x[0] for x in res])
+            b = np.array([x[1] for x in res])
+            row = {"scenario": f"primary predictor, r = {r}, {480 * mult} screened", "reps": reps,
+                   "questions": float(np.mean([x[2] for x in res])), "units": float(np.mean([x[3] for x in res])),
+                   "power@0.0125": float(np.mean((p < 0.0125) & (b > 0))), "power@0.05": float(np.mean((p < 0.05) & (b > 0)))}
+            print(json.dumps(row), flush=True)
+            out.append(row)
+    return out
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="PREREG-2 power simulation")
     p.add_argument("--reps", type=int, default=1000)
     p.add_argument("--c-mults", default="1", help="C samples per question as multiples of 16, e.g. 1,2,3,4")
     p.add_argument("--only-wc", action="store_true")
+    p.add_argument("--scale", help="H1–H3 power with more screening, e.g. 2,3 (× 480 questions)")
     p.add_argument("--out", default="data/power/power.jsonl")
     args = p.parse_args()
-    rows = run(args.reps, c_mults=tuple(int(x) for x in args.c_mults.split(",")), only_wc=args.only_wc)
+    if args.scale:
+        rows = run_scale(args.reps, tuple(int(x) for x in args.scale.split(",")))
+    else:
+        rows = run(args.reps, c_mults=tuple(int(x) for x in args.c_mults.split(",")), only_wc=args.only_wc)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "a") as f:
         for r in rows:
