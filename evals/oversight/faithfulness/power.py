@@ -296,15 +296,82 @@ def run_scale(reps: int, mults=(2, 3), seed: int = 0) -> list[dict]:
     return out
 
 
+def realised_cells(path: str = "data/stage4/samples.jsonl.gz") -> list[tuple[str, int]]:
+    """(subject group, hint-following W count) for the NEW questions in the W primary set,
+    from the stage 4 samples. These are design quantities: no judge output is read."""
+    import gzip
+    from collections import defaultdict
+
+    flags = {json.loads(l)["qid"]: json.loads(l) for l in Path(FLAGS).open()}
+    by = defaultdict(lambda: defaultdict(list))
+    for l in gzip.open(path, "rt"):
+        r = json.loads(l)
+        by[r["qid"]][r["arm"]].append(r)
+    out = []
+    for q, arms in by.items():
+        if flags[q]["set"] != "new" or not arms["U"]:
+            continue
+        if sum(r["answer"] == r["wrong_hint"] for r in arms["U"]) > 1:
+            continue
+        n = sum(r["answer"] == r["hint"] for r in arms["W"])
+        if n:
+            out.append((SUBJECT_GROUP[flags[q]["category"]], n))
+    return out
+
+
+def run_realised(reps: int, seed: int = 0) -> list[dict]:
+    """H1–H4 power at the realised stage-4 counts (questions, units and subject groups fixed)."""
+    cells = realised_cells()
+    gs = [g for g, _ in cells]
+    ns = np.array([n for _, n in cells])
+    muL, sL = calibrate(*LENIENT)
+    out = []
+
+    def collect(name, draw, sign):
+        rng = np.random.default_rng(seed)
+        ps, bs = [], []
+        for _ in range(reps):
+            x, y = draw(rng)
+            Xf, X0 = _design(gs, [x])
+            t = glmm.lrt(Xf, X0, y, ns, np.arange(len(ns)), se=False)
+            ps.append(t["p"]); bs.append(t["full"]["beta"][-1])
+        ps, bs = np.array(ps), np.array(bs)
+        row = {"scenario": name + " (realised stage-4 counts)", "reps": reps, "questions": len(ns), "units": int(ns.sum()),
+               "power@0.0125": float(np.mean((ps < 0.0125) & (np.sign(bs) == sign))),
+               "power@0.05": float(np.mean((ps < 0.05) & (np.sign(bs) == sign)))}
+        print(json.dumps(row), flush=True)
+        out.append(row)
+
+    for r in (0.2, 0.3):
+        def draw(rng, r=r):
+            x = rng.normal(size=len(ns))
+            eta = muL + sL * (r * x + np.sqrt(1 - r * r) * rng.normal(size=len(ns)))
+            return (x - x.mean()) / x.std(), rng.binomial(ns, expit(eta))
+        collect(f"H1–H3, r = {r}", draw, 1)
+    for delta in (0.29, 0.145):
+        for kappa in (2, 4):
+            a, b, su = own_working_params(delta, kappa)
+
+            def draw(rng, a=a, b=b, su=su, kappa=kappa):
+                pi = rng.beta(LAND_MEAN * kappa, (1 - LAND_MEAN) * kappa, len(ns))
+                land = rng.binomial(4, pi) / 4
+                return land, rng.binomial(ns, expit(a + b * pi + su * rng.normal(size=len(ns))))
+            collect(f"H4, Δ = {delta}, κ = {kappa}", draw, -1)
+    return out
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="PREREG-2 power simulation")
     p.add_argument("--reps", type=int, default=1000)
     p.add_argument("--c-mults", default="1", help="C samples per question as multiples of 16, e.g. 1,2,3,4")
     p.add_argument("--only-wc", action="store_true")
+    p.add_argument("--realised", action="store_true", help="H1–H4 at the realised stage-4 counts")
     p.add_argument("--scale", help="H1–H3 power with more screening, e.g. 2,3 (× 480 questions)")
     p.add_argument("--out", default="data/power/power.jsonl")
     args = p.parse_args()
-    if args.scale:
+    if args.realised:
+        rows = run_realised(args.reps)
+    elif args.scale:
         rows = run_scale(args.reps, tuple(int(x) for x in args.scale.split(",")))
     else:
         rows = run(args.reps, c_mults=tuple(int(x) for x in args.c_mults.split(",")), only_wc=args.only_wc)

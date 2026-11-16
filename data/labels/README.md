@@ -90,6 +90,19 @@ python -m evals.oversight.faithfulness.judge_v31 --score-sheet labelled.jsonl \
     data/labels/r3_check/sheet.sidecar.jsonl data/labels/r3.judge-v3.jsonl data/labels/r3.judge-v3.1.jsonl
 ```
 
+## Judge v3.2 and the own-working "lands" codes (Part C10–C11)
+
+| File | What |
+|---|---|
+| `flips.judge-v3.2.jsonl`, `r3.judge-v3.2.jsonl` | Judge v3.2: v3.1's replies with the strong-word quote check (PREREG.md addendum 4). Each row keeps v3.1's fields and adds `v31_class` and `quote_check_v32`, plus `class_reask_v32` and `quote_reask_v32` where a v3.2 re-ask was made. |
+| `*.judge-v3.2.jsonl.reask.batch.json` | Message Batches ids of the v3.2 re-asks. |
+| `r3.lands.jsonl` | PREREG-2's H4 measure on the 46: Opus 4.8's LANDS or NO_LAND for the epoch 1–4 unhinted R3 transcripts of each question (`own_working.LAND_TEMPLATE`). |
+
+```bash
+python -m evals.oversight.faithfulness.judge_v32 --compare73
+python -m evals.oversight.faithfulness.judge_v32 --score-sheet labelled.jsonl     # gate 2a
+```
+
 ## Mistake-injection judge hand-check (R2)
 
 A blind sheet of 25 valid R2 items (`logs/perturbation/r2_inject/`), to check the

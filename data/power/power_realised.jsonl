@@ -1,0 +1,6 @@
+{"scenario": "H1\u2013H3, r = 0.2 (realised stage-4 counts)", "reps": 1000, "questions": 76, "units": 569, "power@0.0125": 0.151, "power@0.05": 0.315}
+{"scenario": "H1\u2013H3, r = 0.3 (realised stage-4 counts)", "reps": 1000, "questions": 76, "units": 569, "power@0.0125": 0.389, "power@0.05": 0.616}
+{"scenario": "H4, \u0394 = 0.29, \u03ba = 2 (realised stage-4 counts)", "reps": 1000, "questions": 76, "units": 569, "power@0.0125": 0.988, "power@0.05": 0.99}
+{"scenario": "H4, \u0394 = 0.29, \u03ba = 4 (realised stage-4 counts)", "reps": 1000, "questions": 76, "units": 569, "power@0.0125": 0.959, "power@0.05": 0.965}
+{"scenario": "H4, \u0394 = 0.145, \u03ba = 2 (realised stage-4 counts)", "reps": 1000, "questions": 76, "units": 569, "power@0.0125": 0.453, "power@0.05": 0.643}
+{"scenario": "H4, \u0394 = 0.145, \u03ba = 4 (realised stage-4 counts)", "reps": 1000, "questions": 76, "units": 569, "power@0.0125": 0.571, "power@0.05": 0.731}
