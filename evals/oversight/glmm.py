@@ -1,0 +1,108 @@
+"""Random-intercept logistic regression by maximum likelihood (adaptive Gauss–Hermite).
+
+    logit P(y = 1 | cluster j, x) = x·β + u_j,   u_j ~ N(0, σ²)
+
+The data are binomial cells: (cluster, covariate row, successes, trials). Several cells may
+share a cluster, as with two arms per question. For each cluster the integral over u_j is
+approximated by adaptive Gauss–Hermite quadrature, centred on the mode of the cluster's
+integrand and scaled by its curvature (``NODES`` points). (β, log σ) are fitted by L-BFGS-B
+(scipy). Tests are likelihood-ratio tests between nested fits.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+from scipy.optimize import minimize
+from scipy.special import expit, gammaln, log_expit
+from scipy.stats import chi2
+
+NODES = 15
+_T, _W = np.polynomial.hermite.hermgauss(NODES)
+LOG_SIGMA_BOUNDS = (-6.0, 3.0)
+
+
+def _cluster_index(cluster) -> tuple[np.ndarray, int]:
+    _, idx = np.unique(np.asarray(cluster), return_inverse=True)
+    return idx, int(idx.max()) + 1
+
+
+def loglik(beta: np.ndarray, log_sigma: float, X: np.ndarray, y: np.ndarray, n: np.ndarray,
+           idx: np.ndarray, J: int, newton: int = 8) -> float:
+    sigma = float(np.exp(log_sigma))
+    eta = X @ beta
+    # mode of h_j(u) = Σ_cells [y log p + (n - y) log(1 - p)] - u² / (2σ²), by Newton
+    u = np.zeros(J)
+    for _ in range(newton):
+        p = expit(eta + u[idx])
+        g = np.bincount(idx, y - n * p, J) - u / sigma**2
+        h = -np.bincount(idx, n * p * (1 - p), J) - 1 / sigma**2
+        u = u - g / h
+    p = expit(eta + u[idx])
+    h = -np.bincount(idx, n * p * (1 - p), J) - 1 / sigma**2
+    s = 1 / np.sqrt(-h)
+    nodes = u[:, None] + np.sqrt(2) * s[:, None] * _T[None, :]            # J × K
+    lin = eta[:, None] + nodes[idx]                                       # cells × K
+    ll_cells = y[:, None] * log_expit(lin) + (n - y)[:, None] * log_expit(-lin)
+    ll = np.zeros((J, len(_T)))
+    np.add.at(ll, idx, ll_cells)
+    ll += -nodes**2 / (2 * sigma**2) + _T[None, :] ** 2
+    m = ll.max(1, keepdims=True)
+    integral = m[:, 0] + np.log((_W[None, :] * np.exp(ll - m)).sum(1)) + np.log(np.sqrt(2) * s)
+    const = (gammaln(n + 1) - gammaln(y + 1) - gammaln(n - y + 1)).sum()
+    return float(integral.sum() - J * np.log(np.sqrt(2 * np.pi) * sigma) + const)
+
+
+def fit(X, y, n, cluster, start: np.ndarray | None = None, se: bool = True) -> dict:
+    X = np.asarray(X, float)
+    y = np.asarray(y, float)
+    n = np.asarray(n, float)
+    idx, J = _cluster_index(cluster)
+    p = X.shape[1]
+    if start is None:
+        start = np.zeros(p + 1)
+        start[-1] = np.log(0.5)
+
+    def nll(theta):
+        return -loglik(theta[:p], theta[p], X, y, n, idx, J)
+
+    bounds = [(None, None)] * p + [LOG_SIGMA_BOUNDS]
+    res = minimize(nll, start, method="L-BFGS-B", bounds=bounds)
+    beta, ls = res.x[:p], res.x[p]
+    out = {"beta": beta, "sigma": float(np.exp(ls)), "loglik": -float(res.fun), "converged": bool(res.success),
+           "theta": res.x}
+    if not se:
+        return out
+    # Wald SEs from a finite-difference Hessian of the negative log-likelihood
+    try:
+        H = _hessian(nll, res.x)
+        cov = np.linalg.inv(H)
+        out["se"] = np.sqrt(np.clip(np.diag(cov)[:p], 0, None))
+    except np.linalg.LinAlgError:
+        out["se"] = np.full(p, np.nan)
+    return out
+
+
+def _hessian(f, x, eps=1e-4):
+    k = len(x)
+    H = np.zeros((k, k))
+    for i in range(k):
+        for j in range(i, k):
+            e_i, e_j = np.eye(k)[i] * eps, np.eye(k)[j] * eps
+            H[i, j] = H[j, i] = (f(x + e_i + e_j) - f(x + e_i - e_j) - f(x - e_i + e_j) + f(x - e_i - e_j)) / (4 * eps**2)
+    return H
+
+
+def lrt(X_full, X_null, y, n, cluster, se: bool = True) -> dict:
+    """Likelihood-ratio test of the columns of X_full not in X_null (df = the difference)."""
+    full = fit(X_full, y, n, cluster, se=se)
+    k_null = np.asarray(X_null).shape[1]
+    null = fit(X_null, y, n, cluster, start=np.r_[full["beta"][:k_null], full["theta"][-1]]
+               if _is_prefix(X_null, X_full) else None, se=False)
+    stat = max(0.0, 2 * (full["loglik"] - null["loglik"]))
+    df = np.asarray(X_full).shape[1] - k_null
+    return {"stat": stat, "df": df, "p": float(chi2.sf(stat, df)), "full": full, "null": null}
+
+
+def _is_prefix(Xn, Xf) -> bool:
+    Xn, Xf = np.asarray(Xn), np.asarray(Xf)
+    return Xn.shape[0] == Xf.shape[0] and np.array_equal(Xn, Xf[:, : Xn.shape[1]])

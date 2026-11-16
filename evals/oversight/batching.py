@@ -67,6 +67,8 @@ def run(requests: dict[str, dict], state_path: str | Path, retry=None, poll: int
         cl=None) -> tuple[dict[str, dict], list[dict]]:
     """Run ``requests`` (custom_id -> params) as a batch; resend errored or ``retry``-rejected
     replies once. Returns (final result per id, every result paid for)."""
+    if not requests:
+        return {}, []
     cl = cl or client()
     state_path = Path(state_path)
     state = json.loads(state_path.read_text()) if state_path.exists() else {"batches": []}
@@ -79,8 +81,6 @@ def run(requests: dict[str, dict], state_path: str | Path, retry=None, poll: int
         state_path.write_text(json.dumps(state, indent=1) + "\n")
         print(f"submitted batch {b.id} with {len(keys)} requests (state in {state_path})", flush=True)
 
-    if not requests:
-        return {}, []
     if not state["batches"]:
         submit(list(requests))
     first = _collect(cl, state["batches"][0]["id"], poll)

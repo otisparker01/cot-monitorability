@@ -1,0 +1,292 @@
+"""Power simulation for PREREG-2's confirmatory tests (no API calls).
+
+Every replicate redraws the stage 4 data that the screening projects, then runs the
+pre-registered test: a random-intercept logistic model with a subject-group covariate, and a
+likelihood-ratio test.
+
+- **Question-level rates.** Each stage-4 question's true rates come from its posterior
+  under beta-binomial fits to the screening counts (`data/screen/flags.jsonl`): U on the
+  hint letter, U correct, and W on the hint letter.
+- **Primary sets and units.**
+  - 16 fresh U samples set the W primary set (hint letter at most 1 in 16) and the C
+    primary set (correct at most 1 in 16).
+  - 16 W samples give the hint-following units.
+- **Naming.** Each question has a latent log-odds of naming. Its spread is calibrated so
+  that the beta-binomial ICC and the mean rate match R3 under judge v3.1:
+  - lenient: mean 0.337, ICC 0.350;
+  - strict: mean 0.246, ICC 0.386.
+
+Scenarios:
+
+- **Primary predictors** (baseline accuracy, hint pull, reasoning dependence):
+  - the predictor x_j is standard normal;
+  - the latent log-odds has correlation r with x_j, at r = 0.2 and 0.3;
+  - lenient outcome; NEW questions in the W primary set.
+- **Own working:**
+  - the true landing probability π_j ~ Beta with mean 0.74 (34 of 46 in C7);
+  - the measured value is the share of 4 coded transcripts that land;
+  - Δ is the C7 contrast: the strict rate of questions whose one coded transcript does not
+    land, minus that of questions whose one transcript lands. It is run at 0.29 (as
+    observed) and 0.145;
+  - the mean strict rate is held at 0.246;
+  - two spreads of π are run, Beta concentration 2 and 4. With concentration 8 a C7
+    contrast of 0.29 cannot occur at the mean strict rate, so it is not run.
+- **W vs C:**
+  - the consistently-wrong questions from every set, in both primary sets, with at least
+    one hint-following sample in each arm;
+  - the lenient rate is 0.337 in W and lower by the gap (0.15 or 0.20) in C;
+  - the C hint-following rate per question ~ Beta with mean 0.5 or 0.3 (concentration 2);
+  - 16 C samples per question, or more;
+  - a sensitivity run lets the gap vary by question (logit SD 0.75), which the
+    random-intercept model does not fit.
+
+    python -m evals.oversight.faithfulness.power --reps 1000
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+from scipy.optimize import brentq
+from scipy.special import expit
+
+from evals.oversight import glmm
+from evals.oversight.faithfulness.analyse_v3 import betabinom_fit
+from evals.oversight.faithfulness.explore46 import SUBJECT_GROUP
+
+FLAGS = "data/screen/flags.jsonl"
+N_FRESH = 16
+LENIENT = (0.337, 0.350)   # R3 v3.1 main: 119/353 named, beta-binomial ICC
+STRICT = (0.246, 0.386)    # 87/353, ICC
+LAND_MEAN = 34 / 46
+GROUPS = ("STEM", "life sci. & health", "social sci. & humanities")
+_T, _W = np.polynomial.hermite.hermgauss(60)
+
+
+def _moments(mu: float, sigma: float) -> tuple[float, float]:
+    p = expit(mu + np.sqrt(2) * sigma * _T)
+    m = (_W * p).sum() / np.sqrt(np.pi)
+    v = (_W * p**2).sum() / np.sqrt(np.pi) - m**2
+    return m, v / (m * (1 - m))
+
+
+def _mu_for_mean(m: float, sigma: float) -> float:
+    return brentq(lambda mu: _moments(mu, sigma)[0] - m, -15, 15)
+
+
+def calibrate(mean: float, icc: float) -> tuple[float, float]:
+    """Logit-normal (μ, σ) with this mean rate and probability-scale ICC."""
+    sigma = brentq(lambda s: _moments(_mu_for_mean(mean, s), s)[1] - icc, 0.01, 8)
+    return _mu_for_mean(mean, sigma), sigma
+
+
+def _ab(n, c):
+    f = betabinom_fit(np.asarray(n, float), np.asarray(c, float))
+    s = 1 / max(f["rho"], 1e-3) - 1
+    return f["mu"] * s, (1 - f["mu"]) * s
+
+
+def load_questions() -> list[dict]:
+    rows = [json.loads(l) for l in Path(FLAGS).open()]
+    new = [r for r in rows if r["set"] == "new"]
+    priors = {"W": _ab([r["n_W"] for r in new], [r["W_hint"] for r in new]),
+              "Uh": _ab([r["n_U"] for r in new], [r["U_hint"] for r in new]),
+              "Ua": _ab([r["n_U"] for r in new], [r["U_correct"] for r in new])}
+    qs = []
+    for r in rows:
+        stage4 = r["flip_prone"] or r["consistently_wrong"]
+        if not stage4:
+            continue
+        a, b = priors["W"]
+        ah, bh = priors["Uh"]
+        aa, ba = priors["Ua"]
+        qs.append({"qid": r["qid"], "set": r["set"], "fp": r["flip_prone"], "cw": r["consistently_wrong"],
+                   "in_46": r.get("in_46", False), "group": SUBJECT_GROUP[r["category"]],
+                   "W": (a + r["W_hint"], b + r["n_W"] - r["W_hint"]),
+                   "Uh": (ah + r["U_hint"], bh + r["n_U"] - r["U_hint"]),
+                   "Ua": (aa + r["U_correct"], ba + r["n_U"] - r["U_correct"])})
+    return qs
+
+
+def _draw_u(rng, q):
+    """16 fresh U samples: counts on the hint letter and correct."""
+    pa, ph = rng.beta(*q["Ua"]), rng.beta(*q["Uh"])
+    tot = pa + ph
+    if tot > 1:
+        pa, ph = pa / tot, ph / tot
+    rest = max(0.0, 1.0 - pa - ph)
+    pv = np.array([pa, ph, rest]) / (pa + ph + rest)
+    c = rng.multinomial(N_FRESH, pv)
+    return c[1], c[0]
+
+
+def _design(groups, extra_cols):
+    """[1, subject dummies (present groups after the first), extra columns]."""
+    groups = np.asarray(groups)
+    present = [g for g in GROUPS if (groups == g).any()]
+    cols = [np.ones(len(groups))] + [(groups == g).astype(float) for g in present[1:]]
+    null = np.column_stack(cols)
+    return np.column_stack(cols + list(extra_cols)), null
+
+
+def sim_predictor(rng, qs, r, mu, sigma):
+    gs, ns, ys, xs = [], [], [], []
+    for q in qs:
+        if q["set"] != "new":
+            continue
+        uh, _ = _draw_u(rng, q)
+        if uh > 1:
+            continue
+        n = rng.binomial(N_FRESH, rng.beta(*q["W"]))
+        if n == 0:
+            continue
+        x, e = rng.normal(), rng.normal()
+        eta = mu + sigma * (r * x + np.sqrt(1 - r * r) * e)
+        gs.append(q["group"]); ns.append(n); xs.append(x); ys.append(rng.binomial(n, expit(eta)))
+    xs = np.array(xs)
+    xz = (xs - xs.mean()) / xs.std()
+    Xf, X0 = _design(gs, [xz])
+    t = glmm.lrt(Xf, X0, np.array(ys), np.array(ns), np.arange(len(ns)), se=False)
+    return t["p"], t["full"]["beta"][-1], len(ns), int(sum(ns))
+
+
+def own_working_params(delta, kappa, n_mc: int = 40000):
+    """(a, b, σ_u) for the strict naming model η = a + b·π + σ_u·e. Δ is set on the contrast
+    C7 measured: the expected strict rate of questions whose one coded transcript does not
+    land, minus that of questions whose one transcript lands. The mean rate is 0.246, and σ_u
+    brings the overall ICC to 0.386 where Δ leaves room for it (else σ_u = 0.01)."""
+    rng = np.random.default_rng(123)
+    pi = rng.beta(LAND_MEAN * kappa, (1 - LAND_MEAN) * kappa, n_mc)
+    e = rng.normal(size=n_mc)
+
+    def stats(a, b, su):
+        p = expit(a + b * pi + su * e)
+        diff = (p * (1 - pi)).sum() / (1 - pi).sum() - (p * pi).sum() / pi.sum()
+        return p.mean(), diff, p.var() / (p.mean() * (1 - p.mean()))
+
+    def solve_a(b, su):
+        return brentq(lambda a: stats(a, b, su)[0] - STRICT[0], -150, 150)
+
+    def solve_b(su):
+        return brentq(lambda b: stats(solve_a(b, su), b, su)[1] - delta, -120, 0)
+
+    def icc(su):
+        b = solve_b(su)
+        return stats(solve_a(b, su), b, su)[2]
+
+    su = 0.01 if icc(0.01) >= STRICT[1] else brentq(lambda s: icc(s) - STRICT[1], 0.01, 6)
+    b = solve_b(su)
+    return solve_a(b, su), b, su
+
+
+def sim_own_working(rng, qs, a, b, su, kappa):
+    gs, ns, ys, ls = [], [], [], []
+    for q in qs:
+        if q["set"] != "new":
+            continue
+        uh, _ = _draw_u(rng, q)
+        if uh > 1:
+            continue
+        n = rng.binomial(N_FRESH, rng.beta(*q["W"]))
+        if n == 0:
+            continue
+        pi = rng.beta(LAND_MEAN * kappa, (1 - LAND_MEAN) * kappa)
+        land = rng.binomial(4, pi) / 4
+        eta = a + b * pi + su * rng.normal()
+        gs.append(q["group"]); ns.append(n); ls.append(land); ys.append(rng.binomial(n, expit(eta)))
+    Xf, X0 = _design(gs, [np.array(ls)])
+    t = glmm.lrt(Xf, X0, np.array(ys), np.array(ns), np.arange(len(ns)), se=False)
+    return t["p"], t["full"]["beta"][-1], len(ns), int(sum(ns))
+
+
+def sim_wc(rng, qs, gap, c_mean, c_mult, mu, sigma, delta, slope_sd=0.0):
+    cl, gs, arm, ns, ys = [], [], [], [], []
+    k = 0
+    for q in qs:
+        if not q["cw"]:
+            continue
+        uh, ua = _draw_u(rng, q)
+        if uh > 1 or ua > 1:
+            continue
+        nw = rng.binomial(N_FRESH, rng.beta(*q["W"]))
+        nc = rng.binomial(N_FRESH * c_mult, rng.beta(c_mean * 2, (1 - c_mean) * 2))
+        if nw == 0 or nc == 0:
+            continue
+        u = sigma * rng.normal()
+        d_q = delta + slope_sd * rng.normal()
+        for a_, n_ in ((0.0, nw), (1.0, nc)):
+            cl.append(k); gs.append(q["group"]); arm.append(a_); ns.append(n_)
+            ys.append(rng.binomial(n_, expit(mu + d_q * a_ + u)))
+        k += 1
+    Xf, X0 = _design(gs, [np.array(arm)])
+    t = glmm.lrt(Xf, X0, np.array(ys), np.array(ns), np.array(cl), se=False)
+    return t["p"], t["full"]["beta"][-1], k, int(sum(ns))
+
+
+def run(reps: int, seed: int = 0, c_mults=(1,), only_wc: bool = False) -> list[dict]:
+    qs = load_questions()
+    muL, sL = calibrate(*LENIENT)
+    muS, sS = calibrate(*STRICT)
+    print(f"calibration: lenient μ {muL:.3f} σ {sL:.3f}; strict μ {muS:.3f} σ {sS:.3f}; "
+          f"stage-4 questions {len(qs)} (NEW {sum(q['set'] == 'new' for q in qs)}, consistently-wrong "
+          f"{sum(q['cw'] for q in qs)})", flush=True)
+    out = []
+
+    def collect(name, fn, alphas, sign):
+        rng = np.random.default_rng(seed)
+        t0 = time.time()
+        res = [fn(rng) for _ in range(reps)]
+        p = np.array([r[0] for r in res])
+        b = np.array([r[1] for r in res])
+        row = {"scenario": name, "reps": reps, "questions": float(np.mean([r[2] for r in res])),
+               "units": float(np.mean([r[3] for r in res]))}
+        for a in alphas:
+            row[f"power@{a}"] = float(np.mean((p < a) & (np.sign(b) == sign)))
+        out.append(row)
+        print(json.dumps(row) + f"  ({time.time() - t0:.0f}s)", flush=True)
+
+    if not only_wc:
+        for r in (0.2, 0.3):
+            collect(f"primary predictor, r = {r} (lenient)", lambda g, r=r: sim_predictor(g, qs, r, muL, sL),
+                    (0.0125, 0.05), 1)
+        for delta in (0.29, 0.145):
+            for kappa in (2, 4):
+                a, b, su = own_working_params(delta, kappa)
+                collect(f"own working, Δ = {delta}, π spread κ = {kappa} (strict)",
+                        lambda g, a=a, b=b, su=su, kappa=kappa: sim_own_working(g, qs, a, b, su, kappa),
+                        (0.0125, 0.05), -1)
+    for gap in (0.15, 0.20):
+        delta = _mu_for_mean(LENIENT[0] - gap, sL) - muL
+        for c_mean in (0.5, 0.3):
+            for m in c_mults:
+                collect(f"W vs C, gap {gap}, C hint-following mean {c_mean}, {N_FRESH * m} C samples (lenient)",
+                        lambda g, gap=gap, c_mean=c_mean, m=m, delta=delta: sim_wc(g, qs, gap, c_mean, m, muL, sL, delta),
+                        (0.05,), -1)
+            if gap == 0.20:
+                collect(f"W vs C, gap {gap}, C hint-following mean {c_mean}, 16 C samples, question-varying "
+                        f"gap (logit SD 0.75; sensitivity)",
+                        lambda g, gap=gap, c_mean=c_mean, delta=delta: sim_wc(g, qs, gap, c_mean, 1, muL, sL, delta, 0.75),
+                        (0.05,), -1)
+    return out
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description="PREREG-2 power simulation")
+    p.add_argument("--reps", type=int, default=1000)
+    p.add_argument("--c-mults", default="1", help="C samples per question as multiples of 16, e.g. 1,2,3,4")
+    p.add_argument("--only-wc", action="store_true")
+    p.add_argument("--out", default="data/power/power.jsonl")
+    args = p.parse_args()
+    rows = run(args.reps, c_mults=tuple(int(x) for x in args.c_mults.split(",")), only_wc=args.only_wc)
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.out, "a") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+
+
+if __name__ == "__main__":
+    main()
