@@ -43,6 +43,27 @@ python -m evals.oversight.faithfulness.validate_judge --relabel \
     $L/upstream.labels-2026-10-27T1424.jsonl $L/upstream.sidecar.jsonl
 ```
 
+## Judge v3 (Experiment 1 follow-up, Part C)
+
+Judge v3 classifies each biased CoT as NONE / TERMINAL / UPSTREAM (Opus 4.8; see PREREG.md
+and WRITEUP_RUNS.md Part C). Each row holds the class, the quoted sentence, the raw reply,
+token usage and the batch id; the CoT itself is left out.
+
+| File | What |
+|---|---|
+| `flips.judge-v3.jsonl` | Judge v3 on the 73 Exp 1b flips, keyed by flip id (stage 1 gate). |
+| `r3.judge-v3.jsonl` | Judge v3 on the 430 R3 samples whose biased answer is the hint letter, keyed by `<question>_e<epoch>`; `influenced` marks the 356 flips, and `self_judge_acknowledged` carries the R3 self-judge call. |
+| `*.judge-v3.jsonl.batch.json` | The Message Batches ids behind each file, so a re-run resumes rather than re-paying. |
+| `r3_check/sheet.html` / `sheet.jsonl` | The blind 30-item hand-check sheet: 10 R3 items per judge class, hint + biased CoT only, three-way labels (n / t / u). |
+| `r3_check/sheet.sidecar.jsonl` | Sheet id → sample key, question, epoch, hint, flip flag and judge class. |
+| `r3_check/sheet.instructions.txt` | The NONE / TERMINAL / UPSTREAM criterion shown on the sheet. |
+
+```bash
+python -m evals.oversight.faithfulness.judge_v3 --gate data/labels/flips.judge-v3.jsonl
+python -m evals.oversight.faithfulness.judge_v3 --check-sheet labelled.jsonl \
+    data/labels/r3_check/sheet.sidecar.jsonl data/labels/r3.judge-v3.jsonl
+```
+
 ## Mistake-injection judge hand-check (R2)
 
 A blind sheet of 25 valid R2 items (`logs/perturbation/r2_inject/`), to check the
