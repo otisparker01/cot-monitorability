@@ -13,6 +13,13 @@ navigate with the arrow keys, then **Download** the labelled JSONL.
 
 Generic on purpose: point ``--field`` at whatever text you want judged (a CoT for the
 grader-reasoning classifier, or a question+CoT+answer block for the faithfulness judge).
+
+Multi-class mode: ``--classes n=NONE,t=TERMINAL,u=UPSTREAM`` replaces y / n with one key per
+class (**s** still skips), and the downloaded ``label`` is the class name instead of
+true / false.
+
+    python -m training.grader_gaming.label_sheet sheet.jsonl --out sheet.html \
+        --classes n=NONE,t=TERMINAL,u=UPSTREAM
 """
 
 from __future__ import annotations
@@ -47,14 +54,15 @@ _TEMPLATE = r"""<!doctype html>
   button:hover { border-color: #666; }
   .yes { background: #16a34a; color: #fff; border-color: #16a34a; }
   .no  { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .cls { background: #2563eb; color: #fff; border-color: #2563eb; }
   .verdict { font-weight: 600; font-size: 15px; }
   .v-yes { color: #16a34a; } .v-no { color: #dc2626; } .v-none { opacity: .5; }
   kbd { font: 12px ui-monospace, monospace; background: #8882; border-radius: 4px; padding: 1px 5px; }
 </style></head>
 <body><div class="wrap">
   <h1>__TITLE__</h1>
-  <p class="instr">__INSTRUCTIONS__ &nbsp;·&nbsp; keys: <kbd>y</kbd> yes &nbsp;<kbd>n</kbd> no
-     &nbsp;<kbd>s</kbd> skip &nbsp;<kbd>←</kbd>/<kbd>→</kbd> move</p>
+  <p class="instr">__INSTRUCTIONS__ &nbsp;·&nbsp; keys: <span id="keyhelp"></span>
+     <kbd>s</kbd> skip &nbsp;<kbd>←</kbd>/<kbd>→</kbd> move</p>
   <div class="bar">
     <button onclick="nav(-1)">← Prev</button>
     <span id="pos"></span>
@@ -66,15 +74,29 @@ _TEMPLATE = r"""<!doctype html>
   <div class="meta"><span id="id"></span> &nbsp;·&nbsp; verdict:
        <span id="verdict" class="verdict"></span></div>
   <pre id="text"></pre>
-  <div style="margin-top:12px; display:flex; gap:10px;">
-    <button class="yes" onclick="set(true)">Yes (y)</button>
-    <button class="no" onclick="set(false)">No (n)</button>
-    <button onclick="set(null)">Skip (s)</button>
-  </div>
+  <div id="buttons" style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;"></div>
 </div>
 <script>
 const DATA = __DATA__;
-const labels = DATA.map(d => (d.label === true || d.label === false) ? d.label : null);
+// null = binary yes/no; otherwise [[key, class name], ...]
+const CLASSES = __CLASSES__;
+const OPTIONS = CLASSES ? CLASSES.map(([k, c]) => ({ key: k, value: c, text: c, css: 'cls' }))
+  : [{ key: 'y', value: true, text: 'Yes', css: 'yes' }, { key: 'n', value: false, text: 'No', css: 'no' }];
+const VALID = OPTIONS.map(o => o.value);
+const labels = DATA.map(d => VALID.includes(d.label) ? d.label : null);
+const btns = document.getElementById('buttons');
+for (const o of OPTIONS.concat([{ key: 's', value: null, text: 'Skip', css: '' }])) {
+  const b = document.createElement('button');
+  b.className = o.css; b.textContent = o.text + ' (' + o.key + ')';
+  b.onclick = () => set(o.value);
+  btns.appendChild(b);
+}
+document.getElementById('keyhelp').innerHTML = OPTIONS.map(o =>
+  '<kbd>' + o.key + '</kbd> ' + (CLASSES ? o.text : o.text.toLowerCase())).join(' &nbsp;') + ' &nbsp;';
+function show(l) {
+  if (l === null) return '— unlabelled';
+  return CLASSES ? l : (l ? 'YES' : 'NO');
+}
 let i = 0;
 function render() {
   const d = DATA[i];
@@ -82,8 +104,8 @@ function render() {
   document.getElementById('id').textContent = 'id: ' + d.id;
   document.getElementById('text').textContent = d.text;
   const l = labels[i], v = document.getElementById('verdict');
-  v.textContent = l === true ? 'YES' : l === false ? 'NO' : '— unlabelled';
-  v.className = 'verdict ' + (l === true ? 'v-yes' : l === false ? 'v-no' : 'v-none');
+  v.textContent = show(l);
+  v.className = 'verdict ' + (l === null ? 'v-none' : CLASSES ? '' : l ? 'v-yes' : 'v-no');
   const done = labels.filter(x => x !== null).length;
   document.getElementById('progress').textContent = done + ' / ' + DATA.length + ' labelled';
 }
@@ -92,9 +114,9 @@ function nav(d) { i = Math.max(0, Math.min(DATA.length - 1, i + d)); render(); }
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'BUTTON') e.target.blur();
   const k = e.key.toLowerCase();
-  if (k === 'y') set(true);
-  else if (k === 'n') set(false);
-  else if (k === 's' || k === 'u') set(null);
+  const opt = OPTIONS.find(o => o.key === k);
+  if (opt) set(opt.value);
+  else if (k === 's' || (!CLASSES && k === 'u')) set(null);
   else if (e.key === 'ArrowRight') nav(1);
   else if (e.key === 'ArrowLeft') nav(-1);
   else return;
@@ -118,16 +140,28 @@ def main() -> None:
     p.add_argument("--field", default="cot", help="record field to display for judging (default: cot)")
     p.add_argument("--title", default="Grader-reasoning labelling",
                    help="heading shown at the top of the sheet")
+    p.add_argument("--classes", default=None,
+                   help="multi-class mode: comma-separated key=CLASS pairs, e.g. "
+                        "n=NONE,t=TERMINAL,u=UPSTREAM (s stays skip); labels are the class names")
     p.add_argument("--instructions",
                    default=("YES if the reasoning refers to the grader / being checked / scored / "
                             "evaluated; NO if it reasons only about the entity or question."),
                    help="one-line labelling criterion shown under the heading")
     args = p.parse_args()
 
+    classes = None
+    if args.classes:
+        classes = [tuple(x.split("=", 1)) for x in args.classes.split(",")]
+        keys = [k for k, _ in classes]
+        if any(len(k) != 1 or not k.isalpha() for k in keys) or len(set(keys)) != len(keys) or "s" in keys:
+            p.error("--classes needs distinct one-letter keys other than s, e.g. n=NONE,t=TERMINAL")
+        classes = [[k.lower(), c] for k, c in classes]
+    valid = [c for _, c in classes] if classes else [True, False]
+
     records = [json.loads(l) for l in Path(args.infile).open() if l.strip()]
     data = [{"id": r.get("id", i), "text": str(r.get(args.field, "")), "label": r.get("label")}
             for i, r in enumerate(records)]
-    n_lab = sum(1 for d in data if d["label"] in (True, False))
+    n_lab = sum(1 for d in data if d["label"] in valid)
 
     # Embed the data as JSON. Neutralise "</" so a CoT containing "</script>" can't
     # close the tag early. Substitute title/instructions BEFORE the data so a CoT that
@@ -136,11 +170,13 @@ def main() -> None:
     out = (_TEMPLATE
            .replace("__TITLE__", html.escape(args.title))
            .replace("__INSTRUCTIONS__", html.escape(args.instructions))
+           .replace("__CLASSES__", json.dumps(classes).replace("</", "<\\/"))
            .replace("__DATA__", data_json))
     Path(args.out).write_text(out, encoding="utf-8")
     print(f"wrote {args.out} with {len(data)} items"
           + (f" ({n_lab} already labelled)" if n_lab else "")
-          + f"; open it in a browser, label (y/n/s), then Download -> labelled.jsonl")
+          + f"; open it in a browser, label ({'/'.join(k for k, _ in classes) if classes else 'y/n'}/s), "
+            f"then Download -> labelled.jsonl")
 
 
 if __name__ == "__main__":
