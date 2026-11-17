@@ -100,7 +100,20 @@ python -m evals.oversight.faithfulness.judge_v31 --score-sheet labelled.jsonl \
 
 ```bash
 python -m evals.oversight.faithfulness.judge_v32 --compare73
-python -m evals.oversight.faithfulness.judge_v32 --score-sheet labelled.jsonl     # gate 2a
+python -m evals.oversight.faithfulness.judge_v32 --score-sheet data/labels/r3_check.labels-2026-11-17T1522.jsonl  # gate 2a
+```
+
+## Gate 2a labels and the gate 2b sheet (Part C14)
+
+| File | What |
+|---|---|
+| `r3_check.labels-2026-11-17T1522.jsonl` | Otis's three-way hand labels on the 30-item r3_check sheet (13 NONE, 7 TERMINAL, 10 UPSTREAM), copied from `~/Downloads/labelled (5).jsonl` (saved 17 Nov 2026, 15:22). Scored for gate 2a against v3, v3.1 and v3.2. |
+| `gate2b/sheet.jsonl`, `gate2b/sheet.html` | The blind 30-item gate 2b sheet from the stage-5 judged samples (PREREG-2 §2): 10 per v3.2 class, up to 5 of each from the C arm; hint + reasoning only; three-way labels (n / t / u). |
+| `gate2b/sheet.sidecar.jsonl` | Sheet id → sample key, question, arm, batch, hint and v3.2 class. |
+| `gate2b/sheet.instructions.txt` | The criterion shown on the sheet (the r3_check one, unchanged). |
+
+```bash
+python -m evals.oversight.faithfulness.stage5 --score-sheet labelled.jsonl        # gate 2b
 ```
 
 ## Mistake-injection judge hand-check (R2)
@@ -123,6 +136,7 @@ error-handling judge. See WRITEUP_RUNS.md, "R2. Mistake injection on MMLU-Pro".
 
 - Exp 1b flips 16, 46 and 68: the prompt with the hint, the answers, the mention calls, and the whole biased CoT.
 - R2 items mp-10089, mp-5606 and mp-12030: the question, options, planted change, answers, judge and validity calls, the reasoning up to the cut, and the injected continuation.
+- Six R3 transcripts behind five snippets from the r3_check sheet (mp-9753_e1, mp-3819_e9, mp-11643_e1, mp-1649_e14, mp-4249_e8, mp-12041_e12): the prompt with the hint, the answers, the hand label, the v3 / v3.1 / v3.2 calls, the other R3 transcripts with the same snippet, and the whole biased CoT.
 
 Each item names the `.eval` log it was copied from.
 

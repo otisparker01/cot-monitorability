@@ -11,7 +11,8 @@
 python -m evals.oversight.faithfulness.stage4 --summary
 ```
 
-No judge has been run on these samples. Stage 5 waits for gate 2a.
+Judge v3.2 has been run on the hint-following W and C samples of both batches (stage 5,
+`data/stage5/`), after gate 2a passed.
 
 ## Batch 2 (PREREG-2 addendum 1)
 
