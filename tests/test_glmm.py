@@ -50,3 +50,22 @@ def test_lrt_null_calibration_and_power():
         ps_alt.append(glmm.lrt(X1, X0, rng.binomial(n, expit(-0.7 + 0.8 * x + u)), n, np.arange(J))["p"])
     assert 0.0 <= np.mean(np.array(ps) < 0.05) <= 0.15      # size near 0.05
     assert np.mean(np.array(ps_alt) < 0.05) > 0.8          # a large effect is found
+
+
+def test_lrt_full_never_below_null():
+    # Realistic W-vs-C-like data on which the earlier lrt (full fitted first, from zeros)
+    # sometimes failed to converge and returned stat 0 and p = 1.
+    rng = np.random.default_rng(7)
+    J = 44
+    cl = np.repeat(np.arange(J), 2)
+    arm = np.tile([0.0, 1.0], J)
+    n = rng.integers(1, 17, 2 * J)
+    worst = []
+    for _ in range(40):
+        u = rng.normal(0, 1.8, J)
+        y = rng.binomial(n, expit(-1.05 + np.repeat(u, 2) - 1.7 * arm))
+        X1 = np.c_[np.ones(2 * J), arm]
+        t = glmm.lrt(X1, X1[:, :1], y, n, cl, se=False)
+        assert t["full"]["loglik"] >= t["null"]["loglik"] - 1e-9
+        worst.append(t["p"])
+    assert max(worst) < 0.05  # a large effect is found every time

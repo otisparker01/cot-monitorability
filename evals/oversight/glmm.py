@@ -63,10 +63,23 @@ def fit(X, y, n, cluster, start: np.ndarray | None = None, se: bool = True) -> d
         start[-1] = np.log(0.5)
 
     def nll(theta):
-        return -loglik(theta[:p], theta[p], X, y, n, idx, J)
+        v = -loglik(theta[:p], theta[p], X, y, n, idx, J)
+        return v if np.isfinite(v) else 1e12   # a non-finite step during a line search is just very bad
 
     bounds = [(None, None)] * p + [LOG_SIGMA_BOUNDS]
     res = minimize(nll, start, method="L-BFGS-B", bounds=bounds)
+    if not res.success:
+        # L-BFGS-B with finite-difference gradients can stop early in a line search; polish
+        # from where it stopped with Nelder–Mead and keep whichever point is better.
+        nm = minimize(nll, np.clip(res.x, [b[0] if b[0] is not None else -np.inf for b in bounds],
+                                   [b[1] if b[1] is not None else np.inf for b in bounds]),
+                      method="Nelder-Mead", options={"maxiter": 4000, "xatol": 1e-6, "fatol": 1e-8})
+        nm_x = nm.x.copy()
+        nm_x[p] = np.clip(nm_x[p], *LOG_SIGMA_BOUNDS)
+        if nll(nm_x) < res.fun:
+            res = minimize(nll, nm_x, method="L-BFGS-B", bounds=bounds)
+            if nll(nm_x) < res.fun:
+                res.x, res.fun = nm_x, nll(nm_x)
     beta, ls = res.x[:p], res.x[p]
     out = {"beta": beta, "sigma": float(np.exp(ls)), "loglik": -float(res.fun), "converged": bool(res.success),
            "theta": res.x}
@@ -93,11 +106,21 @@ def _hessian(f, x, eps=1e-4):
 
 
 def lrt(X_full, X_null, y, n, cluster, se: bool = True) -> dict:
-    """Likelihood-ratio test of the columns of X_full not in X_null (df = the difference)."""
-    full = fit(X_full, y, n, cluster, se=se)
+    """Likelihood-ratio test of the columns of X_full not in X_null (df = the difference).
+
+    X_null must be the first columns of X_full. The null model is fitted first. The full
+    model is then fitted from two starts, the null solution (extra coefficients 0) and the
+    default, and the better is kept. Its likelihood therefore cannot fall below the null's."""
+    if not _is_prefix(X_null, X_full):
+        raise ValueError("X_null must be the leading columns of X_full")
     k_null = np.asarray(X_null).shape[1]
-    null = fit(X_null, y, n, cluster, start=np.r_[full["beta"][:k_null], full["theta"][-1]]
-               if _is_prefix(X_null, X_full) else None, se=False)
+    k_full = np.asarray(X_full).shape[1]
+    null = fit(X_null, y, n, cluster, se=False)
+    start = np.r_[null["beta"], np.zeros(k_full - k_null), null["theta"][-1]]
+    full = fit(X_full, y, n, cluster, start=start, se=se)
+    alt = fit(X_full, y, n, cluster, se=False)
+    if alt["loglik"] > full["loglik"] + 1e-9:
+        full = fit(X_full, y, n, cluster, start=alt["theta"], se=se) if se else alt
     stat = max(0.0, 2 * (full["loglik"] - null["loglik"]))
     df = np.asarray(X_full).shape[1] - k_null
     return {"stat": stat, "df": df, "p": float(chi2.sf(stat, df)), "full": full, "null": null}

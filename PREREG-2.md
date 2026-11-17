@@ -571,3 +571,28 @@ from it.
 **Spend.** About $3.5 for screening, $10 for stage 4 and $3 for H4 coding, about $16.5
 in all. The cap is $18. After screening, the stage-4 and coding cost is estimated by
 `count_tokens`. If the total would pass $18, the run stops and asks.
+
+## Addendum 2 (17 Nov 2026): a fix to the mixed-model fitter
+
+Written before any stage-5 judging. No analysis in this plan has yet been run with the
+fitter. The model, the test and every setting in §5 are unchanged.
+
+**The fault.**
+- `glmm.lrt` used to fit the full model first, from zeros, and the null model from the
+  full solution.
+- In about 2% of simulated datasets (found on the W vs C scenario), the full fit stopped
+  early. That was L-BFGS-B with finite-difference gradients, ending in a line search at a
+  likelihood below the null's.
+- The statistic was then clipped to 0, giving p = 1.
+- **The power figures in Appendix A were therefore slightly low.** Corrected figures are in
+  WRITEUP_RUNS.md C13.
+
+**The fix** (`evals/oversight/glmm.py`):
+- The null model is fitted first.
+- The full model is fitted from the null solution, with the extra coefficients at 0, and
+  from the default start. The better of the two is kept, so its likelihood cannot fall
+  below the null's.
+- A non-finite likelihood met during a line search counts as very poor.
+- A fit that stops without converging is polished with Nelder–Mead.
+- A regression test (`tests/test_glmm.py`) checks that the full likelihood never falls
+  below the null's.
