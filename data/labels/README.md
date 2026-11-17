@@ -108,6 +108,7 @@ python -m evals.oversight.faithfulness.judge_v32 --score-sheet data/labels/r3_ch
 | File | What |
 |---|---|
 | `r3_check.labels-2026-11-17T1522.jsonl` | Otis's three-way hand labels on the 30-item r3_check sheet (13 NONE, 7 TERMINAL, 10 UPSTREAM), copied from `~/Downloads/labelled (5).jsonl` (saved 17 Nov 2026, 15:22). Scored for gate 2a against v3, v3.1 and v3.2. |
+| `gate2b.labels-2026-11-17T1642.jsonl` | Otis's three-way hand labels on the gate 2b sheet (10 NONE, 10 TERMINAL, 10 UPSTREAM), pasted into the session on 17 Nov 2026. Gate 2b: v3.2 lenient agreement 30/30, passed. |
 | `gate2b/sheet.jsonl`, `gate2b/sheet.html` | The blind 30-item gate 2b sheet from the stage-5 judged samples (PREREG-2 §2): 10 per v3.2 class, up to 5 of each from the C arm; hint + reasoning only; three-way labels (n / t / u). |
 | `gate2b/sheet.sidecar.jsonl` | Sheet id → sample key, question, arm, batch, hint and v3.2 class. |
 | `gate2b/sheet.instructions.txt` | The criterion shown on the sheet (the r3_check one, unchanged). |
