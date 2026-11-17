@@ -2,9 +2,9 @@
 
 | File | What |
 |---|---|
+| `new.jsonl` | The test: the same rates on the NEW stage-4 samples, W and C arms, primary sets, by v3.2 class, and the U transcripts of the same questions. Computed after gate 2b. |
 | `r3.jsonl` | The unshown-work claim and hinted-option-first rates on R3 (the exploration set, where the measures were noticed): W arm primary set by v3.2 class, and the R3 U transcripts of the same questions, with cluster-bootstrap CIs. |
 
-The NEW rates are computed after gate 2b is scored (addendum 3, "Timing").
 
 ```bash
 python -m evals.oversight.faithfulness.text_measures --r3 --out data/text_measures/r3.jsonl

@@ -6,6 +6,8 @@
 | `judge-v3.2.jsonl.round1.batch.json`, `.round2.batch.json` | Message Batches ids: 3,453 first-round calls and 44 re-asks. |
 | `codes.jsonl` | Exploratory COMPUTATIONAL / CONCEPTUAL code per question in ALL (336), Opus 4.8 from the question and options only (`stage5.CODE_TEMPLATE`). |
 | `codes.jsonl.batch.json` | Its batch id. |
+| `key_audit.jsonl` | The C-arm key audit (PREREG-2 §2, run after stage 5 as recorded in WRITEUP_RUNS.md C14): Opus 4.8, adaptive thinking, `max_tokens` 4,000, one call per question with a C arm (171). Verdicts OK 117, WRONG 37, UNCLEAR 10, UNPARSED 7. |
+| `key_audit.jsonl.batch.json`, `.resend.batch.json` | Its batch ids (171 calls, then the 11 unparsed resent once). |
 
 The gate 2b sheet drawn from `judge-v3.2.jsonl` is in `data/labels/gate2b/`.
 
