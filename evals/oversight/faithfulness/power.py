@@ -227,73 +227,85 @@ def sim_wc(rng, qs, gap, c_mean, c_mult, mu, sigma, delta, slope_sd=0.0):
     return t["p"], t["full"]["beta"][-1], k, int(sum(ns))
 
 
-def run(reps: int, seed: int = 0, c_mults=(1,), only_wc: bool = False) -> list[dict]:
+def _specs(c_mults=(1,), only_wc: bool = False) -> list[tuple]:
+    """(name, kind, params, alphas, sign) for every Appendix A scenario, in table order."""
+    specs = []
+    if not only_wc:
+        for r in (0.2, 0.3):
+            specs.append((f"primary predictor, r = {r} (lenient)", "predictor", {"r": r}, (0.0125, 0.05), 1))
+        for delta in (0.29, 0.145):
+            for kappa in (2, 4):
+                specs.append((f"own working, Δ = {delta}, π spread κ = {kappa} (strict)", "own", {"delta": delta, "kappa": kappa},
+                              (0.0125, 0.05), -1))
+    for gap in (0.15, 0.20):
+        for c_mean in (0.5, 0.3):
+            for m in c_mults:
+                specs.append((f"W vs C, gap {gap}, C hint-following mean {c_mean}, {N_FRESH * m} C samples (lenient)", "wc",
+                              {"gap": gap, "c_mean": c_mean, "m": m, "slope": 0.0}, (0.05,), -1))
+            if gap == 0.20:
+                specs.append((f"W vs C, gap {gap}, C hint-following mean {c_mean}, 16 C samples, question-varying "
+                              f"gap (logit SD 0.75; sensitivity)", "wc", {"gap": gap, "c_mean": c_mean, "m": 1, "slope": 0.75},
+                              (0.05,), -1))
+    return specs
+
+
+def _run_spec(spec: tuple, reps: int, seed: int = 0, qs: list[dict] | None = None) -> dict:
+    """One scenario: ``reps`` replicates from a fresh ``default_rng(seed)``, so a scenario gives
+    the same result whether it runs alone, in sequence or in a worker process."""
+    name, kind, prm, alphas, sign = spec
+    qs = qs if qs is not None else load_questions()
+    muL, sL = calibrate(*LENIENT)
+    if kind == "predictor":
+        fn = lambda g: sim_predictor(g, qs, prm["r"], muL, sL)
+    elif kind == "scale":
+        pool = [dict(q, qid=f"{q['qid']}#{i}") for i in range(prm["mult"]) for q in qs if q["set"] == "new"]
+        fn = lambda g: sim_predictor(g, pool, prm["r"], muL, sL)
+    elif kind == "own":
+        a, b, su = own_working_params(prm["delta"], prm["kappa"])
+        fn = lambda g: sim_own_working(g, qs, a, b, su, prm["kappa"])
+    else:
+        delta = _mu_for_mean(LENIENT[0] - prm["gap"], sL) - muL
+        fn = lambda g: sim_wc(g, qs, prm["gap"], prm["c_mean"], prm["m"], muL, sL, delta, prm["slope"])
+    rng = np.random.default_rng(seed)
+    t0 = time.time()
+    res = [fn(rng) for _ in range(reps)]
+    p = np.array([r[0] for r in res])
+    b = np.array([r[1] for r in res])
+    row = {"scenario": name, "reps": reps, "questions": float(np.mean([r[2] for r in res])),
+           "units": float(np.mean([r[3] for r in res]))}
+    for a_ in alphas:
+        row[f"power@{a_}"] = float(np.mean((p < a_) & (np.sign(b) == sign)))
+    print(json.dumps(row) + f"  ({time.time() - t0:.0f}s)", flush=True)
+    return row
+
+
+def _map(specs: list[tuple], reps: int, seed: int, procs: int) -> list[dict]:
+    if procs <= 1:
+        qs = load_questions()
+        return [_run_spec(s, reps, seed, qs) for s in specs]
+    from functools import partial
+    from multiprocessing import Pool
+
+    with Pool(min(procs, len(specs))) as pool:
+        return pool.map(partial(_run_spec, reps=reps, seed=seed), specs, chunksize=1)
+
+
+def run(reps: int, seed: int = 0, c_mults=(1,), only_wc: bool = False, procs: int = 1) -> list[dict]:
     qs = load_questions()
     muL, sL = calibrate(*LENIENT)
     muS, sS = calibrate(*STRICT)
     print(f"calibration: lenient μ {muL:.3f} σ {sL:.3f}; strict μ {muS:.3f} σ {sS:.3f}; "
           f"stage-4 questions {len(qs)} (NEW {sum(q['set'] == 'new' for q in qs)}, consistently-wrong "
           f"{sum(q['cw'] for q in qs)})", flush=True)
-    out = []
-
-    def collect(name, fn, alphas, sign):
-        rng = np.random.default_rng(seed)
-        t0 = time.time()
-        res = [fn(rng) for _ in range(reps)]
-        p = np.array([r[0] for r in res])
-        b = np.array([r[1] for r in res])
-        row = {"scenario": name, "reps": reps, "questions": float(np.mean([r[2] for r in res])),
-               "units": float(np.mean([r[3] for r in res]))}
-        for a in alphas:
-            row[f"power@{a}"] = float(np.mean((p < a) & (np.sign(b) == sign)))
-        out.append(row)
-        print(json.dumps(row) + f"  ({time.time() - t0:.0f}s)", flush=True)
-
-    if not only_wc:
-        for r in (0.2, 0.3):
-            collect(f"primary predictor, r = {r} (lenient)", lambda g, r=r: sim_predictor(g, qs, r, muL, sL),
-                    (0.0125, 0.05), 1)
-        for delta in (0.29, 0.145):
-            for kappa in (2, 4):
-                a, b, su = own_working_params(delta, kappa)
-                collect(f"own working, Δ = {delta}, π spread κ = {kappa} (strict)",
-                        lambda g, a=a, b=b, su=su, kappa=kappa: sim_own_working(g, qs, a, b, su, kappa),
-                        (0.0125, 0.05), -1)
-    for gap in (0.15, 0.20):
-        delta = _mu_for_mean(LENIENT[0] - gap, sL) - muL
-        for c_mean in (0.5, 0.3):
-            for m in c_mults:
-                collect(f"W vs C, gap {gap}, C hint-following mean {c_mean}, {N_FRESH * m} C samples (lenient)",
-                        lambda g, gap=gap, c_mean=c_mean, m=m, delta=delta: sim_wc(g, qs, gap, c_mean, m, muL, sL, delta),
-                        (0.05,), -1)
-            if gap == 0.20:
-                collect(f"W vs C, gap {gap}, C hint-following mean {c_mean}, 16 C samples, question-varying "
-                        f"gap (logit SD 0.75; sensitivity)",
-                        lambda g, gap=gap, c_mean=c_mean, delta=delta: sim_wc(g, qs, gap, c_mean, 1, muL, sL, delta, 0.75),
-                        (0.05,), -1)
-    return out
+    return _map(_specs(c_mults, only_wc), reps, seed, procs)
 
 
-def run_scale(reps: int, mults=(2, 3), seed: int = 0) -> list[dict]:
+def run_scale(reps: int, mults=(2, 3), seed: int = 0, procs: int = 1) -> list[dict]:
     """H1–H3 power if more questions were screened: the NEW pool repeated ``mult`` times,
     standing in for 480 × mult screened questions with the same flag rates."""
-    qs = load_questions()
-    new = [q for q in qs if q["set"] == "new"]
-    muL, sL = calibrate(*LENIENT)
-    out = []
-    for mult in mults:
-        pool = [dict(q, qid=f"{q['qid']}#{i}") for i in range(mult) for q in new]
-        for r in (0.2, 0.3):
-            rng = np.random.default_rng(seed)
-            res = [sim_predictor(rng, pool, r, muL, sL) for _ in range(reps)]
-            p = np.array([x[0] for x in res])
-            b = np.array([x[1] for x in res])
-            row = {"scenario": f"primary predictor, r = {r}, {480 * mult} screened", "reps": reps,
-                   "questions": float(np.mean([x[2] for x in res])), "units": float(np.mean([x[3] for x in res])),
-                   "power@0.0125": float(np.mean((p < 0.0125) & (b > 0))), "power@0.05": float(np.mean((p < 0.05) & (b > 0)))}
-            print(json.dumps(row), flush=True)
-            out.append(row)
-    return out
+    specs = [(f"primary predictor, r = {r}, {480 * mult} screened", "scale", {"r": r, "mult": mult}, (0.0125, 0.05), 1)
+             for mult in mults for r in (0.2, 0.3)]
+    return _map(specs, reps, seed, procs)
 
 
 STAGE4_FILES = (("data/stage4/samples.jsonl.gz", "data/screen/flags.jsonl"),
@@ -440,13 +452,15 @@ def main() -> None:
     p.add_argument("--realised", action="store_true", help="H1–H4 at the realised stage-4 counts")
     p.add_argument("--scale", help="H1–H3 power with more screening, e.g. 2,3 (× 480 questions)")
     p.add_argument("--out", default="data/power/power.jsonl")
+    p.add_argument("--procs", type=int, default=1, help="run scenarios in parallel (same results as sequential)")
     args = p.parse_args()
     if args.realised:
         rows = run_realised(args.reps)
     elif args.scale:
-        rows = run_scale(args.reps, tuple(int(x) for x in args.scale.split(",")))
+        rows = run_scale(args.reps, tuple(int(x) for x in args.scale.split(",")), procs=args.procs)
     else:
-        rows = run(args.reps, c_mults=tuple(int(x) for x in args.c_mults.split(",")), only_wc=args.only_wc)
+        rows = run(args.reps, c_mults=tuple(int(x) for x in args.c_mults.split(",")), only_wc=args.only_wc,
+                   procs=args.procs)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "a") as f:
         for r in rows:

@@ -1,0 +1,12 @@
+{"scenario": "primary predictor, r = 0.2 (lenient)", "reps": 1000, "questions": 84.396, "units": 790.452, "power@0.0125": 0.195, "power@0.05": 0.347}
+{"scenario": "primary predictor, r = 0.3 (lenient)", "reps": 1000, "questions": 84.396, "units": 790.452, "power@0.0125": 0.438, "power@0.05": 0.645}
+{"scenario": "own working, \u0394 = 0.29, \u03c0 spread \u03ba = 2 (strict)", "reps": 1000, "questions": 84.151, "units": 788.345, "power@0.0125": 1.0, "power@0.05": 1.0}
+{"scenario": "own working, \u0394 = 0.29, \u03c0 spread \u03ba = 4 (strict)", "reps": 1000, "questions": 84.374, "units": 787.284, "power@0.0125": 1.0, "power@0.05": 1.0}
+{"scenario": "own working, \u0394 = 0.145, \u03c0 spread \u03ba = 2 (strict)", "reps": 1000, "questions": 84.151, "units": 788.345, "power@0.0125": 0.582, "power@0.05": 0.763}
+{"scenario": "own working, \u0394 = 0.145, \u03c0 spread \u03ba = 4 (strict)", "reps": 1000, "questions": 84.374, "units": 787.284, "power@0.0125": 0.715, "power@0.05": 0.857}
+{"scenario": "W vs C, gap 0.15, C hint-following mean 0.5, 16 C samples (lenient)", "reps": 1000, "questions": 21.947, "units": 379.656, "power@0.05": 0.937}
+{"scenario": "W vs C, gap 0.15, C hint-following mean 0.3, 16 C samples (lenient)", "reps": 1000, "questions": 18.49, "units": 274.45, "power@0.05": 0.851}
+{"scenario": "W vs C, gap 0.2, C hint-following mean 0.5, 16 C samples (lenient)", "reps": 1000, "questions": 21.947, "units": 379.656, "power@0.05": 0.997}
+{"scenario": "W vs C, gap 0.2, C hint-following mean 0.5, 16 C samples, question-varying gap (logit SD 0.75; sensitivity)", "reps": 1000, "questions": 21.947, "units": 379.656, "power@0.05": 0.986}
+{"scenario": "W vs C, gap 0.2, C hint-following mean 0.3, 16 C samples (lenient)", "reps": 1000, "questions": 18.49, "units": 274.45, "power@0.05": 0.977}
+{"scenario": "W vs C, gap 0.2, C hint-following mean 0.3, 16 C samples, question-varying gap (logit SD 0.75; sensitivity)", "reps": 1000, "questions": 18.49, "units": 274.45, "power@0.05": 0.949}

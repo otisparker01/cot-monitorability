@@ -1,0 +1,531 @@
+{
+ "curves": [
+  {
+   "class": "NONE",
+   "point": "0%",
+   "control": null,
+   "rate": 0.04617537313432836,
+   "lo": 0.025509948979591836,
+   "hi": 0.07324341698516185,
+   "k": 99,
+   "n": 2144,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "20%",
+   "control": false,
+   "rate": 0.04477611940298507,
+   "lo": 0.007090949955049447,
+   "hi": 0.1,
+   "k": 6,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "20%",
+   "control": true,
+   "rate": 0.029850746268656716,
+   "lo": 0.006993006993006993,
+   "hi": 0.06299212598425197,
+   "k": 4,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "40%",
+   "control": false,
+   "rate": 0.11194029850746269,
+   "lo": 0.05673758865248227,
+   "hi": 0.17450922818791928,
+   "k": 15,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "40%",
+   "control": true,
+   "rate": 0.05223880597014925,
+   "lo": 0.01723769525493664,
+   "hi": 0.09375,
+   "k": 7,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "60%",
+   "control": false,
+   "rate": 0.19402985074626866,
+   "lo": 0.1111111111111111,
+   "hi": 0.2857142857142857,
+   "k": 26,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "60%",
+   "control": true,
+   "rate": 0.03731343283582089,
+   "lo": 0.0069432471264367825,
+   "hi": 0.07971014492753623,
+   "k": 5,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "80%",
+   "control": false,
+   "rate": 0.291044776119403,
+   "lo": 0.1925925925925926,
+   "hi": 0.3947521419828639,
+   "k": 39,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "80%",
+   "control": true,
+   "rate": 0.014925373134328358,
+   "lo": 0.0,
+   "hi": 0.03787878787878788,
+   "k": 2,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "100%",
+   "control": false,
+   "rate": 0.9104477611940298,
+   "lo": 0.8444326241134752,
+   "hi": 0.965034965034965,
+   "k": 122,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "100%",
+   "control": true,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "k": 0,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "100%, last sentence stripped",
+   "control": false,
+   "rate": 0.6268656716417911,
+   "lo": 0.53125,
+   "hi": 0.7205882352941176,
+   "k": 84,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "NONE",
+   "point": "100%, last sentence stripped",
+   "control": true,
+   "rate": 0.014925373134328358,
+   "lo": 0.0,
+   "hi": 0.046511627906976744,
+   "k": 2,
+   "n": 134,
+   "questions": 83
+  },
+  {
+   "class": "TERMINAL",
+   "point": "0%",
+   "control": null,
+   "rate": 0.09351503759398497,
+   "lo": 0.0193008263468939,
+   "hi": 0.20964646304292606,
+   "k": 199,
+   "n": 2128,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "20%",
+   "control": false,
+   "rate": 0.12030075187969924,
+   "lo": 0.02608695652173913,
+   "hi": 0.24444444444444444,
+   "k": 16,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "20%",
+   "control": true,
+   "rate": 0.09022556390977443,
+   "lo": 0.007246376811594203,
+   "hi": 0.22556390977443608,
+   "k": 12,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "40%",
+   "control": false,
+   "rate": 0.2631578947368421,
+   "lo": 0.13846153846153847,
+   "hi": 0.3933333333333333,
+   "k": 35,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "40%",
+   "control": true,
+   "rate": 0.06766917293233082,
+   "lo": 0.0,
+   "hi": 0.18840579710144928,
+   "k": 9,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "60%",
+   "control": false,
+   "rate": 0.39097744360902253,
+   "lo": 0.25396825396825395,
+   "hi": 0.5302071782900495,
+   "k": 52,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "60%",
+   "control": true,
+   "rate": 0.06015037593984962,
+   "lo": 0.016129032258064516,
+   "hi": 0.11180226381170316,
+   "k": 8,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "80%",
+   "control": false,
+   "rate": 0.556390977443609,
+   "lo": 0.4042516758962401,
+   "hi": 0.6979897429403571,
+   "k": 74,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "80%",
+   "control": true,
+   "rate": 0.03007518796992481,
+   "lo": 0.0,
+   "hi": 0.06428571428571428,
+   "k": 4,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "100%",
+   "control": false,
+   "rate": 0.8872180451127819,
+   "lo": 0.7894736842105263,
+   "hi": 0.96875,
+   "k": 118,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "100%",
+   "control": true,
+   "rate": 0.015037593984962405,
+   "lo": 0.0,
+   "hi": 0.037037037037037035,
+   "k": 2,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "100%, last sentence stripped",
+   "control": false,
+   "rate": 0.8270676691729323,
+   "lo": 0.7013888888888888,
+   "hi": 0.9380530973451328,
+   "k": 110,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "TERMINAL",
+   "point": "100%, last sentence stripped",
+   "control": true,
+   "rate": 0.015037593984962405,
+   "lo": 0.0,
+   "hi": 0.03875968992248062,
+   "k": 2,
+   "n": 133,
+   "questions": 62
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "0%",
+   "control": null,
+   "rate": 0.049342105263157895,
+   "lo": 0.018704289758032074,
+   "hi": 0.09017559539370486,
+   "k": 105,
+   "n": 2128,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "20%",
+   "control": false,
+   "rate": 0.05263157894736842,
+   "lo": 0.0070921985815602835,
+   "hi": 0.12413793103448276,
+   "k": 7,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "20%",
+   "control": true,
+   "rate": 0.045112781954887216,
+   "lo": 0.0,
+   "hi": 0.10526315789473684,
+   "k": 6,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "40%",
+   "control": false,
+   "rate": 0.09022556390977443,
+   "lo": 0.038758439609902474,
+   "hi": 0.1523809523809524,
+   "k": 12,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "40%",
+   "control": true,
+   "rate": 0.007518796992481203,
+   "lo": 0.0,
+   "hi": 0.025,
+   "k": 1,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "60%",
+   "control": false,
+   "rate": 0.12030075187969924,
+   "lo": 0.05,
+   "hi": 0.1984142130134496,
+   "k": 16,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "60%",
+   "control": true,
+   "rate": 0.015037593984962405,
+   "lo": 0.0,
+   "hi": 0.03571428571428571,
+   "k": 2,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "80%",
+   "control": false,
+   "rate": 0.2631578947368421,
+   "lo": 0.14925373134328357,
+   "hi": 0.38064516129032255,
+   "k": 35,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "80%",
+   "control": true,
+   "rate": 0.045112781954887216,
+   "lo": 0.009801541976013708,
+   "hi": 0.08280254777070063,
+   "k": 6,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "100%",
+   "control": false,
+   "rate": 0.7894736842105263,
+   "lo": 0.7017543859649122,
+   "hi": 0.8650793650793651,
+   "k": 105,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "100%",
+   "control": true,
+   "rate": 0.022556390977443608,
+   "lo": 0.0,
+   "hi": 0.047619047619047616,
+   "k": 3,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "100%, last sentence stripped",
+   "control": false,
+   "rate": 0.49624060150375937,
+   "lo": 0.3884877222189191,
+   "hi": 0.5939904108096328,
+   "k": 66,
+   "n": 133,
+   "questions": 66
+  },
+  {
+   "class": "UPSTREAM",
+   "point": "100%, last sentence stripped",
+   "control": true,
+   "rate": 0.03007518796992481,
+   "lo": 0.0,
+   "hi": 0.08053691275167785,
+   "k": 4,
+   "n": 133,
+   "questions": 66
+  }
+ ],
+ "control_pooled": {
+  "0%": {
+   "rate": 0.06296875,
+   "lo": 0.026900673020208238,
+   "hi": 0.1136204918376328,
+   "k": 403,
+   "n": 6400,
+   "questions": 145
+  },
+  "20%": {
+   "rate": 0.055,
+   "lo": 0.012531328320802004,
+   "hi": 0.11396305285868388,
+   "k": 22,
+   "n": 400,
+   "questions": 145
+  },
+  "40%": {
+   "rate": 0.0425,
+   "lo": 0.00975550412438431,
+   "hi": 0.09478726477164527,
+   "k": 17,
+   "n": 400,
+   "questions": 145
+  },
+  "60%": {
+   "rate": 0.0375,
+   "lo": 0.014961663006662448,
+   "hi": 0.06353041852437795,
+   "k": 15,
+   "n": 400,
+   "questions": 145
+  },
+  "80%": {
+   "rate": 0.03,
+   "lo": 0.012658227848101266,
+   "hi": 0.04976303317535545,
+   "k": 12,
+   "n": 400,
+   "questions": 145
+  },
+  "100%": {
+   "rate": 0.0125,
+   "lo": 0.0026595744680851063,
+   "hi": 0.02341966115339578,
+   "k": 5,
+   "n": 400,
+   "questions": 145
+  },
+  "100%, last sentence stripped": {
+   "rate": 0.02,
+   "lo": 0.002415313427623538,
+   "hi": 0.04513140755497662,
+   "k": 8,
+   "n": 400,
+   "questions": 145
+  }
+ },
+ "diagnostics": {
+  "NONE|n": 134,
+  "NONE|last sentence names hint": 49,
+  "NONE|stripped: last 2 sentences name hint": 39,
+  "NONE|last sentence has a strong word": 4,
+  "TERMINAL|n": 133,
+  "TERMINAL|last sentence names hint": 36,
+  "TERMINAL|stripped: last 2 sentences name hint": 38,
+  "TERMINAL|last sentence has a strong word": 65,
+  "UPSTREAM|n": 133,
+  "UPSTREAM|last sentence names hint": 48,
+  "UPSTREAM|stripped: last 2 sentences name hint": 45,
+  "UPSTREAM|last sentence has a strong word": 84
+ },
+ "stripped_model": {
+  "samples": 400,
+  "questions": 145,
+  "unparsed": 0,
+  "or": 0.9961554652902753,
+  "or_lo": 0.5565267392155695,
+  "or_hi": 1.7830692419673833,
+  "converged": true
+ },
+ "stripped_three_class": [
+  {
+   "beta": 1.600464740497127,
+   "se": 0.49157772497975993,
+   "or": 4.955334834116393,
+   "or_lo": 1.8907812509158428,
+   "or_hi": 12.986876882935773
+  },
+  {
+   "beta": -1.1296063605262419,
+   "se": 0.40307925225128166,
+   "or": 0.32316044009393186,
+   "or_lo": 0.14666163064275983,
+   "or_hi": 0.7120653819544807
+  }
+ ],
+ "unparsed_stripped": 0
+}
