@@ -26,17 +26,50 @@ def _cluster_index(cluster) -> tuple[np.ndarray, int]:
     return idx, int(idx.max()) + 1
 
 
-def loglik(beta: np.ndarray, log_sigma: float, X: np.ndarray, y: np.ndarray, n: np.ndarray,
-           idx: np.ndarray, J: int, newton: int = 8) -> float:
-    sigma = float(np.exp(log_sigma))
-    eta = X @ beta
-    # mode of h_j(u) = Σ_cells [y log p + (n - y) log(1 - p)] - u² / (2σ²), by Newton
+def _mode(eta, y, n, idx, J, sigma, max_iter: int = 100, tol: float = 1e-10) -> np.ndarray:
+    """Mode of h_j(u) = Σ_cells [y log p + (n − y) log(1 − p)] − u² / (2σ²) per cluster, by
+    damped Newton: each step is halved until h_j does not decrease. Plain Newton can fall into
+    a 2-cycle here (from u = 0 to far in the tail, where the curvature is only the prior's, and
+    back), which misplaces the quadrature and makes the likelihood jump."""
+    def obj(u):
+        lin = eta + u[idx]
+        return np.bincount(idx, y * log_expit(lin) + (n - y) * log_expit(-lin), J) - u**2 / (2 * sigma**2)
+
     u = np.zeros(J)
-    for _ in range(newton):
+    f = obj(u)
+    for _ in range(max_iter):
         p = expit(eta + u[idx])
         g = np.bincount(idx, y - n * p, J) - u / sigma**2
         h = -np.bincount(idx, n * p * (1 - p), J) - 1 / sigma**2
-        u = u - g / h
+        step = -g / h
+        t = np.ones(J)
+        u_new = u + step
+        f_new = obj(u_new)
+        for _ in range(60):
+            bad = f_new < f
+            if not bad.any():
+                break
+            t = np.where(bad, t * 0.5, t)
+            u_new = u + t * step
+            f_new = obj(u_new)
+        keep = f_new < f
+        u_next = np.where(keep, u, u_new)
+        f = np.where(keep, f, f_new)
+        done = np.max(np.abs(u_next - u)) < tol
+        u = u_next
+        if done:
+            break
+    return u
+
+
+def loglik(beta: np.ndarray, log_sigma: float, X: np.ndarray, y: np.ndarray, n: np.ndarray,
+           idx: np.ndarray, J: int, newton: int = 8, w: np.ndarray | None = None) -> float:
+    """Marginal log-likelihood; ``w`` (one weight per cluster, in ``idx`` order) gives the
+    weighted likelihood Σ_j w_j log L_j used by PREREG-2's subject-mix reweighting.
+    ``newton`` is kept for compatibility; the mode is now found to convergence (``_mode``)."""
+    sigma = float(np.exp(log_sigma))
+    eta = X @ beta
+    u = _mode(eta, y, n, idx, J, sigma)
     p = expit(eta + u[idx])
     h = -np.bincount(idx, n * p * (1 - p), J) - 1 / sigma**2
     s = 1 / np.sqrt(-h)
@@ -48,22 +81,31 @@ def loglik(beta: np.ndarray, log_sigma: float, X: np.ndarray, y: np.ndarray, n: 
     ll += -nodes**2 / (2 * sigma**2) + _T[None, :] ** 2
     m = ll.max(1, keepdims=True)
     integral = m[:, 0] + np.log((_W[None, :] * np.exp(ll - m)).sum(1)) + np.log(np.sqrt(2) * s)
-    const = (gammaln(n + 1) - gammaln(y + 1) - gammaln(n - y + 1)).sum()
-    return float(integral.sum() - J * np.log(np.sqrt(2 * np.pi) * sigma) + const)
+    lc = gammaln(n + 1) - gammaln(y + 1) - gammaln(n - y + 1)
+    if w is None:
+        return float(integral.sum() - J * np.log(np.sqrt(2 * np.pi) * sigma) + lc.sum())
+    w = np.asarray(w, float)
+    return float(w @ integral - w.sum() * np.log(np.sqrt(2 * np.pi) * sigma) + (w[idx] * lc).sum())
 
 
-def fit(X, y, n, cluster, start: np.ndarray | None = None, se: bool = True) -> dict:
+def fit(X, y, n, cluster, start: np.ndarray | None = None, se: bool = True,
+        weights: dict | None = None) -> dict:
+    """``weights``: optional cluster label -> weight, for a weighted likelihood."""
     X = np.asarray(X, float)
     y = np.asarray(y, float)
     n = np.asarray(n, float)
     idx, J = _cluster_index(cluster)
+    w = None
+    if weights is not None:
+        labels = np.unique(np.asarray(cluster))
+        w = np.array([weights[c] for c in labels], float)
     p = X.shape[1]
     if start is None:
         start = np.zeros(p + 1)
         start[-1] = np.log(0.5)
 
     def nll(theta):
-        v = -loglik(theta[:p], theta[p], X, y, n, idx, J)
+        v = -loglik(theta[:p], theta[p], X, y, n, idx, J, w=w)
         return v if np.isfinite(v) else 1e12   # a non-finite step during a line search is just very bad
 
     bounds = [(None, None)] * p + [LOG_SIGMA_BOUNDS]

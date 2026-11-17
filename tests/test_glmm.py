@@ -69,3 +69,41 @@ def test_lrt_full_never_below_null():
         assert t["full"]["loglik"] >= t["null"]["loglik"] - 1e-9
         worst.append(t["p"])
     assert max(worst) < 0.05  # a large effect is found every time
+
+
+def test_weights_match_duplicated_clusters():
+    # integer cluster weights give the same fit as repeating those clusters
+    rng = np.random.default_rng(3)
+    J = 60
+    x = rng.normal(size=J)
+    n = rng.integers(1, 12, J)
+    y = rng.binomial(n, expit(-0.4 + 0.5 * x + rng.normal(0, 1.0, J)))
+    w = rng.integers(1, 4, J)
+    X = np.c_[np.ones(J), x]
+    fw = glmm.fit(X, y, n, np.arange(J), se=False, weights={j: float(w[j]) for j in range(J)})
+    rep = np.repeat(np.arange(J), w)
+    fd = glmm.fit(X[rep], y[rep], n[rep], np.arange(len(rep)), se=False)
+    assert np.allclose(fw["beta"], fd["beta"], atol=2e-3) and abs(fw["sigma"] - fd["sigma"]) < 2e-3
+    f1 = glmm.fit(X, y, n, np.arange(J), se=False, weights={j: 1.0 for j in range(J)})
+    f0 = glmm.fit(X, y, n, np.arange(J), se=False)
+    assert abs(f1["loglik"] - f0["loglik"]) < 1e-8
+
+
+def test_mode_converges_and_likelihood_is_smooth():
+    # Clusters with every unit named or none at a large σ sent plain Newton into a 2-cycle
+    # (u = 0 -> far tail -> 0), which misplaced the quadrature and made the likelihood jump.
+    y = np.array([0, 3, 0, 12, 1, 2, 0, 0, 2, 0, 2, 3, 1, 2, 0, 0, 0, 1, 1, 0, 1, 3, 1, 0, 16, 0, 0, 6, 1, 9, 1], float)
+    n = np.array([3, 4, 5, 13, 11, 4, 15, 12, 11, 12, 7, 10, 2, 11, 10, 3, 6, 8, 8, 1, 4, 14, 6, 1, 16, 11, 1, 7, 14, 12, 9], float)
+    J = len(y)
+    x = np.linspace(-1.5, 1.5, J)
+    X = np.c_[np.ones(J), x]
+    idx = np.arange(J)
+    for b1 in (-0.3, 0.0, 0.3):
+        eta = X @ np.array([-2.0, b1])
+        u = glmm._mode(eta, y, n, idx, J, 2.0)
+        grid = np.linspace(-15, 15, 30001)
+        for j in (0, 6, 24):   # a 0/3, a 0/15 and the 16/16 cluster
+            h = y[j] * np.log(expit(eta[j] + grid)) + (n[j] - y[j]) * np.log(expit(-(eta[j] + grid))) - grid**2 / 8
+            assert abs(u[j] - grid[np.argmax(h)]) < 2e-3
+    vals = np.array([glmm.loglik(np.array([-2.0, d]), np.log(2.0), X, y, n, idx, J) for d in np.linspace(-0.4, 0.4, 41)])
+    assert np.max(np.abs(np.diff(vals, 2))) < 0.05      # no jumps
