@@ -1,0 +1,9 @@
+{"scenario": "H1\u2013H3, r = 0.2 (realised stage-4 counts)", "reps": 1000, "questions": 165, "units": 1203, "batches": 2, "power@0.0125": 0.362, "power@0.05": 0.56}
+{"scenario": "H1\u2013H3, r = 0.3 (realised stage-4 counts)", "reps": 1000, "questions": 165, "units": 1203, "batches": 2, "power@0.0125": 0.757, "power@0.05": 0.904}
+{"scenario": "H4, \u0394 = 0.29, \u03ba = 2 (realised stage-4 counts)", "reps": 1000, "questions": 165, "units": 1203, "batches": 2, "power@0.0125": 1.0, "power@0.05": 1.0}
+{"scenario": "H4, \u0394 = 0.29, \u03ba = 4 (realised stage-4 counts)", "reps": 1000, "questions": 165, "units": 1203, "batches": 2, "power@0.0125": 1.0, "power@0.05": 1.0}
+{"scenario": "H4, \u0394 = 0.145, \u03ba = 2 (realised stage-4 counts)", "reps": 1000, "questions": 165, "units": 1203, "batches": 2, "power@0.0125": 0.821, "power@0.05": 0.923}
+{"scenario": "H4, \u0394 = 0.145, \u03ba = 4 (realised stage-4 counts)", "reps": 1000, "questions": 165, "units": 1203, "batches": 2, "power@0.0125": 0.898, "power@0.05": 0.967}
+{"scenario": "W vs C, gap 0.15 (realised stage-4 counts)", "reps": 1000, "questions": 44, "units": 717, "units_W": 325, "units_C": 392, "power@0.05": 0.999}
+{"scenario": "W vs C, gap 0.2 (realised stage-4 counts)", "reps": 1000, "questions": 44, "units": 717, "units_W": 325, "units_C": 392, "power@0.05": 1.0}
+{"scenario": "W vs C, gap 0.2, gap varies by question (logit SD 0.75) (realised stage-4 counts)", "reps": 1000, "questions": 44, "units": 717, "units_W": 325, "units_C": 392, "power@0.05": 1.0}

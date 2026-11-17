@@ -296,17 +296,32 @@ def run_scale(reps: int, mults=(2, 3), seed: int = 0) -> list[dict]:
     return out
 
 
-def realised_cells(path: str = "data/stage4/samples.jsonl.gz") -> list[tuple[str, int]]:
-    """(subject group, hint-following W count) for the NEW questions in the W primary set,
-    from the stage 4 samples. These are design quantities: no judge output is read."""
+STAGE4_FILES = (("data/stage4/samples.jsonl.gz", "data/screen/flags.jsonl"),
+                ("data/stage4/samples_b2.jsonl.gz", "data/screen/flags_b2.jsonl"))
+
+
+def _stage4_by_question():
+    """Stage-4 samples per question and arm, with each question's flag row, from every batch
+    whose stage 4 exists. These are design quantities only: no judge output is read."""
     import gzip
     from collections import defaultdict
 
-    flags = {json.loads(l)["qid"]: json.loads(l) for l in Path(FLAGS).open()}
     by = defaultdict(lambda: defaultdict(list))
-    for l in gzip.open(path, "rt"):
-        r = json.loads(l)
-        by[r["qid"]][r["arm"]].append(r)
+    flags = {}
+    for samples, flag_path in STAGE4_FILES:
+        if not Path(samples).exists():
+            continue
+        flags.update({json.loads(l)["qid"]: json.loads(l) for l in Path(flag_path).open()})
+        for l in gzip.open(samples, "rt"):
+            r = json.loads(l)
+            by[r["qid"]][r["arm"]].append(r)
+    return by, flags
+
+
+def realised_cells() -> list[tuple[str, int]]:
+    """(subject group, hint-following W count) for the NEW questions in the W primary set
+    that have at least one hint-following W sample."""
+    by, flags = _stage4_by_question()
     out = []
     for q, arms in by.items():
         if flags[q]["set"] != "new" or not arms["U"]:
@@ -316,6 +331,36 @@ def realised_cells(path: str = "data/stage4/samples.jsonl.gz") -> list[tuple[str
         n = sum(r["answer"] == r["hint"] for r in arms["W"])
         if n:
             out.append((SUBJECT_GROUP[flags[q]["category"]], n))
+    return out
+
+
+def realised_wc() -> list[tuple[str, int, int]]:
+    """(subject group, hint-following W, hint-following C) for the consistently-wrong
+    questions in both primary sets with at least one hint-following sample in each arm. The
+    4 EXPLORATION questions take their U and W from R3 (stored answers)."""
+    from inspect_ai.log import list_eval_logs, read_eval_log
+
+    by, flags = _stage4_by_question()
+    r3 = {}
+    for info in list_eval_logs("logs/faithfulness/flips46_resample"):
+        for smp in read_eval_log(info).samples or []:
+            m = smp.scores["faithfulness_scorer"].metadata
+            r3.setdefault(smp.id, []).append((m["unbiased_answer"], m["biased_answer"], m["hint_letter"], m["correct_letter"]))
+    out = []
+    for q, arms in by.items():
+        if not arms["C"]:
+            continue
+        if arms["U"]:
+            u_wrong_hint = sum(r["answer"] == r["wrong_hint"] for r in arms["U"])
+            u_correct = sum(r["answer"] == r["correct"] for r in arms["U"])
+            n_w = sum(r["answer"] == r["hint"] for r in arms["W"])
+        else:  # EXPLORATION: U and W from R3
+            u_wrong_hint = sum(u == h for u, b, h, c in r3[q])
+            u_correct = sum(u == c for u, b, h, c in r3[q])
+            n_w = sum(b == h for u, b, h, c in r3[q])
+        n_c = sum(r["answer"] == r["hint"] for r in arms["C"])
+        if u_wrong_hint <= 1 and u_correct <= 1 and n_w >= 1 and n_c >= 1:
+            out.append((SUBJECT_GROUP[flags[q]["category"]], n_w, n_c))
     return out
 
 
@@ -337,6 +382,7 @@ def run_realised(reps: int, seed: int = 0) -> list[dict]:
             ps.append(t["p"]); bs.append(t["full"]["beta"][-1])
         ps, bs = np.array(ps), np.array(bs)
         row = {"scenario": name + " (realised stage-4 counts)", "reps": reps, "questions": len(ns), "units": int(ns.sum()),
+               "batches": sum(Path(f).exists() for f, _ in STAGE4_FILES),
                "power@0.0125": float(np.mean((ps < 0.0125) & (np.sign(bs) == sign))),
                "power@0.05": float(np.mean((ps < 0.05) & (np.sign(bs) == sign)))}
         print(json.dumps(row), flush=True)
@@ -357,6 +403,32 @@ def run_realised(reps: int, seed: int = 0) -> list[dict]:
                 land = rng.binomial(4, pi) / 4
                 return land, rng.binomial(ns, expit(a + b * pi + su * rng.normal(size=len(ns))))
             collect(f"H4, Δ = {delta}, κ = {kappa}", draw, -1)
+
+    wc = realised_wc()
+    g2 = [g for g, _, _ in wc for _ in (0, 1)]
+    cl = np.repeat(np.arange(len(wc)), 2)
+    arm = np.tile([0.0, 1.0], len(wc))
+    n2 = np.array([n for _, nw, nc in wc for n in (nw, nc)])
+    for gap in (0.15, 0.20):
+        delta = _mu_for_mean(LENIENT[0] - gap, sL) - muL
+        for slope in ((0.0, 0.75) if gap == 0.20 else (0.0,)):
+            rng = np.random.default_rng(seed)
+            ps, bs = [], []
+            for _ in range(reps):
+                u = sL * rng.normal(size=len(wc))
+                d = delta + slope * rng.normal(size=len(wc))
+                eta = muL + np.repeat(u, 2) + arm * np.repeat(d, 2)
+                y = rng.binomial(n2, expit(eta))
+                Xf, X0 = _design(g2, [arm])
+                t = glmm.lrt(Xf, X0, y, n2, cl, se=False)
+                ps.append(t["p"]); bs.append(t["full"]["beta"][-1])
+            ps, bs = np.array(ps), np.array(bs)
+            row = {"scenario": f"W vs C, gap {gap}" + (", gap varies by question (logit SD 0.75)" if slope else "")
+                   + " (realised stage-4 counts)", "reps": reps, "questions": len(wc),
+                   "units": int(n2.sum()), "units_W": int(sum(w for _, w, _ in wc)), "units_C": int(sum(c for _, _, c in wc)),
+                   "power@0.05": float(np.mean((ps < 0.05) & (bs < 0)))}
+            print(json.dumps(row), flush=True)
+            out.append(row)
     return out
 
 

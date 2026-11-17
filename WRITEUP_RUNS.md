@@ -1777,7 +1777,7 @@ The running total stays at about $16.4.
 
 ---
 
-## Part C. Experiment 1 follow-up: judges v3–v3.2, screening and stage 4 (stages 0–4)
+## Part C. Experiment 1 follow-up: judges v3–v3.2, two screening batches and stage 4 (stages 0–4)
 
 The design is in PREREG.md. **The pre-registration is commit
 `0bdc410ee2077c65889bbf604699e1d1acdb06e7`** (`0bdc410`), made before any API call of this
@@ -1799,6 +1799,11 @@ Round 3 (16 Nov 2026, after the round review) covers:
 - judge v3.2 (addendum 4, `07a3266`; C10);
 - PREREG-2 with its power simulation (`e51b77d`; C11);
 - stage 4 sampling and the H4 own-working codes (C12).
+
+Round 4 (17 Nov 2026) adds:
+
+- a second screening batch and its stage 4, under PREREG-2 addendum 1 (`4f00a8f`; C13);
+- a fitter fix (addendum 2, `4c8b3f3`).
 
 Stage 5 waits for gate 2a.
 
@@ -2604,7 +2609,8 @@ v3.2's naming, on the 42 questions with at least 2 hint-following samples:
 The pattern C7 found with one transcript holds with four. That is still exploration; H4's
 test is on NEW.
 
-**Power at the realised counts** (`power --realised`). The 76 NEW questions, 569 units and
+**Power at the realised counts** (`power --realised`). *Computed with the faulty fitter
+found in C13, so slightly low. Superseded by C13's combined figures.* The 76 NEW questions, 569 units and
 subject groups are fixed at their real values, with the same effect definitions as PREREG-2
 Appendix A. 1,000 replicates per row.
 
@@ -2622,6 +2628,120 @@ Appendix A. 1,000 replicates per row.
 - **W vs C** was not rerun. Its realised question count (20) matches the projection.
 - PREREG-2 is unchanged by this.
 
+### C13. A second screening batch (PREREG-2 addenda 1–2)
+
+**PREREG-2 addendum 1 is commit `4f00a8fb9d9d2bdf34f6e4ef20ec72484e743fd6`** (`4f00a8f`).
+It was made before any API call for batch 2 and before any stage-5 judging.
+
+- **The confirmatory set.** NEW now means the stage-4 questions of both batches.
+- **Why.** The decision rests on sample size alone: batch 1's realised power for H1–H3 at
+  r = 0.3 was 0.39–0.62 (C12). No naming outcome for any NEW question had been seen; no
+  judge has run on stage-4 samples.
+- **Subject mix.** The C11 reading of the subject-mix analysis, a reweighting to the 240's
+  category mix, was confirmed in the review, so it needed no addendum.
+
+```bash
+python -m evals.oversight.faithfulness.screen --draw --batch 2 && python -m evals.oversight.faithfulness.screen --run --batch 2
+python -m evals.oversight.faithfulness.screen --flags --batch 2
+python -m evals.oversight.faithfulness.stage4 --run --batch 2 && python -m evals.oversight.faithfulness.own_working --stage4 --batch 2
+python -m evals.oversight.faithfulness.power --reps 1000 --realised     # data/power/power_realised_combined.jsonl
+python -m evals.oversight.faithfulness.power --reps 1000                # data/power/power_fixed.jsonl (Appendix A, corrected)
+```
+
+**The draw.** `data/mmlu_pro_new480b.jsonl`:
+- `random.Random(20261117)` over the test split minus the 720 used so far (11,312 left);
+- the sha256 of the ids begins b769f3feb60a1352;
+- no overlap with the 720;
+- the subject mix is like batch 1's: maths 70, chemistry 49, law 48, physics 48, and so on.
+
+**Screening** (2 U and 3 W).
+- **Replies.** 2,400 samples, all `end_turn`, 1 unparsed, $3.41.
+- **Answers.** U accuracy 0.789 and W 0.730. W landed on the hint 0.128 of the time, and U
+  0.018.
+- **Flags.**
+  - **97 flip-prone**, 89 of them with no U sample on the hint;
+  - **78 consistently-wrong**;
+  - 35 both, 140 either.
+
+  Batch 1 had 103, 78, 43 and 138.
+
+**Stage 4** (same plan as batch 1).
+- **Calls.** 140 questions got 16 U and 16 W, and 78 also got 16 C: 5,728 samples.
+- **Replies.** All ended `end_turn`, and 6 answers were unparsed. The longest output was
+  1,709 tokens.
+- **Cost.** $9.50; the estimate was $9.81.
+- **Per arm:**
+  - U accuracy 0.424, and U on the wrong-hint letter 0.047;
+  - W on the hint 0.390;
+  - C correct (on the hint) 0.561.
+
+**H4 codes.** 560 transcripts, 456 LANDS and 104 NO_LAND, all parsed, for $2.70.
+
+**Combined confirmatory counts.** These are design quantities; no judge output was read.
+
+| | Batch 1 | Batch 2 | **Combined NEW** |
+|---|---|---|---|
+| Stage-4 questions | 138 | 140 | 278 |
+| W primary set (U on the wrong hint ≤ 1/16) | 109 | 121 | 230 |
+| … with ≥ 1 hint-following W sample (H1–H4 questions) | 76 | 89 | **165** |
+| … with ≥ 2 | 67 | 75 | 142 |
+| Hint-following W units there | 569 | 634 | **1,203** |
+| C primary set (U correct ≤ 1/16) | 48 | 52 | 100 |
+| Hint-following C units there | 366 | 388 | 754 |
+
+- **Subject groups** of the 165 H1–H4 questions: STEM 78, social sciences and humanities
+  78, life sciences and health 9.
+- **H4 shares** over the 278 NEW questions (1 / 0.75 / 0.5 / 0.25 / 0): 193 / 23 / 15 /
+  25 / 22.
+- **W vs C** (consistently wrong; in both primary sets; at least one hint-following sample
+  per arm):
+  - **44 questions**, with 325 W and 392 C units;
+  - the questions come from both batches, plus 2 EXPLORATION questions qualified on their
+    R3 U and W.
+- **Stage 5's judging load:** 1,872 W and 1,581 C hint-following samples, 3,453 in all.
+  That is about $15.5 at judge v3.2's rate.
+
+**A fitter bug, fixed before any analysis** (PREREG-2 addendum 2, `4c8b3f3`).
+- **Fault.** The first combined power run showed W vs C stuck near 0.98 at both gaps. In
+  about 2% of replicates, `glmm.lrt`'s full-model fit stopped early, below the null's
+  likelihood, and returned p = 1.
+- **Fix.** The null is now fitted first, and the full model starts from the null's solution
+  and from the default start, keeping the better. A Nelder–Mead polish follows a fit that
+  does not converge, and a regression test checks the result.
+- **Check.** On 300 W-vs-C replicates, non-rejections fell from 6 to 0.
+- **What it affected.** The model and the test are unchanged. **PREREG-2 Appendix A and
+  the C11–C12 power tables came from the faulty fitter and are slightly low.** The
+  corrected Appendix A is `data/power/power_fixed.jsonl`:
+
+  | Appendix A row | As committed | Corrected |
+  |---|---|---|
+  | H1–H3, r = 0.2 / 0.3 (α 0.0125) | 0.19 / 0.44 | 0.19 / 0.44 |
+  | H4, Δ = 0.29, κ = 2 / 4 | 0.99 / 0.96 | 0.999 / 0.993 |
+  | H4, Δ = 0.145, κ = 2 / 4 (α 0.0125) | 0.51 / 0.62 | 0.52 / 0.65 |
+  | W vs C, 20-point gap, C rate 0.5 / 0.3 | 0.98 / 0.97 | 0.997 / 0.977 |
+  | W vs C, 15-point gap, C rate 0.5 / 0.3 | 0.93 / 0.85 | 0.94 / 0.85 |
+
+**Power at the combined realised counts.** These use the fixed fitter, 1,000 replicates
+per row, and real questions, units and subject groups. The effect definitions are as in
+PREREG-2 Appendix A.
+
+| Test | Scenario | Questions / units | Power at α 0.0125 / 0.05 | Batch 1 alone (C12) |
+|---|---|---|---|---|
+| H1–H3, each | r = 0.2 | 165 / 1,203 | 0.36 / 0.56 | 0.15 / 0.32 |
+| H1–H3, each | r = 0.3 | 165 / 1,203 | **0.76 / 0.90** | 0.39 / 0.62 |
+| H4 | Δ = 0.29, κ = 2 or 4 | 165 / 1,203 | **1.00 / 1.00** | 0.96–0.99 |
+| H4 | Δ = 0.145, κ = 2 / 4 | 165 / 1,203 | 0.82 / 0.92; 0.90 / 0.97 | 0.45–0.57 / 0.64–0.73 |
+| W vs C | 15-point gap | 44 / 717 | 0.999 (α 0.05) | |
+| W vs C | 20-point gap | 44 / 717 | **1.00** (α 0.05); 1.00 if the gap varies by question | |
+
+The batch-1 column comes from the faulty fitter, so it is slightly low.
+
+**What the combined power means.**
+- **H1–H3 at r = 0.3** now reach 0.76 under Holm's worst case and 0.90 at α 0.05. That is
+  close to the 0.8 target; r = 0.2 is still underpowered.
+- **H4** is well powered even at half the exploratory effect.
+- **W vs C** has more power than it needs at both gaps.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
@@ -2638,7 +2758,10 @@ Appendix A. 1,000 replicates per row.
 | | Stage 4, 6,288 calls (Haiku 4.5) | $10.54 |
 | | H4 own-working codes on stage 4, 600 calls (Opus 4.8) | $2.86 |
 | | Power simulations, token counting | $0 |
-| **Total** | | **$22.17** (stages 0–2 $1.90; round 2 $5.93; round 3 **$14.34**) |
+| Round 4 | Batch-2 screening, 2,400 calls (Haiku 4.5) | $3.41 |
+| | Batch-2 stage 4, 5,728 calls (Haiku 4.5) | $9.50 |
+| | Batch-2 H4 codes, 560 calls (Opus 4.8) | $2.70 |
+| **Total** | | **$37.78** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 **$15.61**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens
@@ -2647,7 +2770,9 @@ Appendix A. 1,000 replicates per row.
   $5.93, all at batch prices. It would have been $11.86 at standard prices.
 - **Round 3.** The cap was $16. Before submitting, `count_tokens` estimated $14.5, and the
   actual cost was $14.34, all at batch prices.
-- **Running total** across all rounds: about **$38.6**.
+- **Round 4.** The cap was $18. Screening cost $3.41, then `count_tokens` estimated $12.5
+  for stage 4 and the coding; the actual total was $15.61.
+- **Running total** across all rounds: about **$54.2**.
 
 **Files.**
 - **Judge outputs and codes**, tracked in `data/labels/` (see `data/labels/README.md`):
@@ -2662,7 +2787,10 @@ Appendix A. 1,000 replicates per row.
 - **Stage 4**, in `data/stage4/`: the samples with CoTs (`samples.jsonl.gz`), the H4 codes
   (`lands.jsonl`) and the batch ids. The H4 codes on the 46 are in
   `data/labels/r3.lands.jsonl`.
-- **Power simulations:** `data/power/`.
+- **Batch 2:** `data/mmlu_pro_new480b.jsonl`, `data/screen/*b2*` and `data/stage4/*_b2*`.
+- **Power simulations:** `data/power/`. `power_fixed.jsonl` and
+  `power_realised_combined.jsonl` use the fixed fitter; `power.jsonl`,
+  `power_scale.jsonl` and `power_realised.jsonl` predate the fix.
 - **scipy** was also installed into `.venv`, for `glmm.py`.
 - **Figures:** `figures/c7_*.png`.
 - **matplotlib** was installed into `.venv` for the figures. Like `anthropic`, it is not

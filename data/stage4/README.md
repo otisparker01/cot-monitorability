@@ -12,3 +12,13 @@ python -m evals.oversight.faithfulness.stage4 --summary
 ```
 
 No judge has been run on these samples. Stage 5 waits for gate 2a.
+
+## Batch 2 (PREREG-2 addendum 1)
+
+`batch_b2.json`, `samples_b2.jsonl.gz`, `lands_b2.jsonl` and `lands_b2.jsonl.batch.json`
+hold stage 4 and the H4 codes for the flagged batch-2 questions. That is 140 questions with
+U and W, 78 of them also with C.
+
+```bash
+python -m evals.oversight.faithfulness.stage4 --summary --batch 2
+```

@@ -14,3 +14,19 @@ python -m evals.oversight.faithfulness.screen --flags   # rebuilds flags.jsonl; 
 ```
 
 Screening samples are used only for flagging, never for estimation.
+
+## Batch 2 (PREREG-2 addendum 1)
+
+480 more questions in `data/mmlu_pro_new480b.jsonl`: `random.Random(20261117)`, excluding the
+240 and batch 1. The files mirror batch 1:
+
+- `new480b.batch.json`
+- `new480b.samples.jsonl`
+- `flags_b2.jsonl`, with the batch-2 questions only; batch 1 and the 240 stay in
+  `flags.jsonl`
+
+The CoTs are in `logs/faithfulness/screen480b/`.
+
+```bash
+python -m evals.oversight.faithfulness.screen --flags --batch 2
+```
