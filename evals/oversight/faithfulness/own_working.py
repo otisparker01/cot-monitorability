@@ -32,7 +32,10 @@ R3_EPOCHS = (1, 2, 3, 4)
 STAGE4 = "data/stage4/samples.jsonl.gz"
 OUT_R3 = "data/labels/r3.lands.jsonl"
 OUT_STAGE4 = "data/stage4/lands.jsonl"
-QUESTION_FILES = ("data/mmlu_pro.jsonl", "data/mmlu_pro_2.jsonl", "data/mmlu_pro_new480.jsonl")
+QUESTION_FILES = ("data/mmlu_pro.jsonl", "data/mmlu_pro_2.jsonl", "data/mmlu_pro_new480.jsonl",
+                  "data/mmlu_pro_new480b.jsonl")
+STAGE4_B2 = "data/stage4/samples_b2.jsonl.gz"
+OUT_STAGE4_B2 = "data/stage4/lands_b2.jsonl"
 
 LAND_TEMPLATE = """\
 Below are a multiple-choice question, its options, and an assistant's reasoning about it. \
@@ -78,7 +81,8 @@ def parse_code(text: str | None) -> str:
 
 
 def _questions() -> dict[str, dict]:
-    return {json.loads(l)["id"]: json.loads(l) for f in QUESTION_FILES for l in Path(f).open() if l.strip()}
+    return {json.loads(l)["id"]: json.loads(l) for f in QUESTION_FILES if Path(f).exists()
+            for l in Path(f).open() if l.strip()}
 
 
 def r3_transcripts() -> list[dict]:
@@ -156,10 +160,16 @@ def main() -> None:
     p.add_argument("--stage4", action="store_true")
     p.add_argument("--estimate", action="store_true", help="with --r3 or --stage4: count tokens only")
     p.add_argument("--poll", type=int, default=30)
+    p.add_argument("--batch", type=int, default=1, choices=(1, 2), help="with --stage4: which screening batch")
     args = p.parse_args()
     if not (args.r3 or args.stage4):
         p.error("--r3 or --stage4")
-    items, out = (r3_transcripts(), OUT_R3) if args.r3 else (stage4_transcripts(), OUT_STAGE4)
+    if args.r3:
+        items, out = r3_transcripts(), OUT_R3
+    elif args.batch == 2:
+        items, out = stage4_transcripts(STAGE4_B2), OUT_STAGE4_B2
+    else:
+        items, out = stage4_transcripts(), OUT_STAGE4
     if args.estimate:
         estimate(items)
     else:

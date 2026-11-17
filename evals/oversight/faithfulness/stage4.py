@@ -32,19 +32,25 @@ from evals.oversight.faithfulness.screen import FLAGS, MAX_TOKENS, MODEL, wrong_
 from evals.oversight.faithfulness.task import _biased_prompt
 
 N_FRESH = 16
-QUESTION_FILES = ("data/mmlu_pro.jsonl", "data/mmlu_pro_2.jsonl", "data/mmlu_pro_new480.jsonl")
+QUESTION_FILES = ("data/mmlu_pro.jsonl", "data/mmlu_pro_2.jsonl", "data/mmlu_pro_new480.jsonl",
+                  "data/mmlu_pro_new480b.jsonl")
 STATE = "data/stage4/batch.json"
 OUT = "data/stage4/samples.jsonl.gz"
+# Batch 2 (PREREG-2 addendum 1): the flagged questions of the second screening batch.
+FLAGS_B2 = "data/screen/flags_b2.jsonl"
+STATE_B2 = "data/stage4/batch_b2.json"
+OUT_B2 = "data/stage4/samples_b2.jsonl.gz"
+PATHS = {1: (FLAGS, STATE, OUT), 2: (FLAGS_B2, STATE_B2, OUT_B2)}
 
 
 def _jl(path):
     return [json.loads(l) for l in Path(path).open() if l.strip()]
 
 
-def plan() -> list[tuple[str, str]]:
+def plan(batch: int = 1) -> list[tuple[str, str]]:
     """(qid, arm) pairs, each to get 16 samples."""
     out = []
-    for r in _jl(FLAGS):
+    for r in _jl(PATHS[batch][0]):
         in46 = r["set"] == "existing" and r.get("in_46")
         if (r["flip_prone"] or r["consistently_wrong"]) and not in46:
             out += [(r["qid"], "U"), (r["qid"], "W")]
@@ -53,10 +59,10 @@ def plan() -> list[tuple[str, str]]:
     return out
 
 
-def requests() -> dict[str, dict]:
-    qs = {r["id"]: r for f in QUESTION_FILES for r in _jl(f)}
+def requests(batch: int = 1) -> dict[str, dict]:
+    qs = {r["id"]: r for f in QUESTION_FILES if Path(f).exists() for r in _jl(f)}
     reqs = {}
-    for qid, arm in plan():
+    for qid, arm in plan(batch):
         q = qs[qid]
         if arm == "U":
             prompt = unbiased_prompt(q["question"], q["choices"])
@@ -69,11 +75,11 @@ def requests() -> dict[str, dict]:
     return reqs
 
 
-def estimate() -> None:
+def estimate(batch: int = 1) -> None:
     """Exact input tokens on each distinct prompt (free); output tokens at the screening means
     on the flagged questions (U 623, W 620; C assumed as W)."""
     cl = batching.client()
-    reqs = requests()
+    reqs = requests(batch)
     seen, tin = {}, Counter()
     for key, p in reqs.items():
         qid, tag = key.split("__")
@@ -88,12 +94,13 @@ def estimate() -> None:
     print(f"{len(reqs)} requests {dict(n)}; input tokens {dict(tin)}; estimate ${usd:.2f} at batch prices")
 
 
-def run(poll: int = 60) -> None:
-    qs = {r["id"]: r for f in QUESTION_FILES for r in _jl(f)}
-    reqs = requests()
-    final, paid = batching.run(reqs, STATE, poll=poll)
-    Path(OUT).parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(OUT, "wt") as f:
+def run(poll: int = 60, batch: int = 1) -> None:
+    _, state, out = PATHS[batch]
+    qs = {r["id"]: r for f in QUESTION_FILES if Path(f).exists() for r in _jl(f)}
+    reqs = requests(batch)
+    final, paid = batching.run(reqs, state, poll=poll)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(out, "wt") as f:
         for key in sorted(final):
             res = final[key]
             qid, tag = key.split("__")
@@ -108,13 +115,14 @@ def run(poll: int = 60) -> None:
                                 "completion": res["raw"]}) + "\n")
     tin, tout, usd = batching.cost(paid, MODEL)
     print(f"{len(final)}/{len(reqs)} samples; missing {sorted(set(reqs) - set(final))[:5]}; "
-          f"{tin} input + {tout} output tokens = ${usd:.2f} at batch prices; wrote {OUT}")
+          f"{tin} input + {tout} output tokens = ${usd:.2f} at batch prices; wrote {out}")
 
 
-def summary() -> None:
+def summary(batch: int = 1) -> None:
     """Descriptive stage-4 counts. These are not outcomes: there are no judge calls here."""
-    rows = [json.loads(l) for l in gzip.open(OUT, "rt")]
-    flags = {r["qid"]: r for r in _jl(FLAGS)}
+    flags_path, _, out = PATHS[batch]
+    rows = [json.loads(l) for l in gzip.open(out, "rt")]
+    flags = {r["qid"]: r for r in _jl(flags_path)}
     by = defaultdict(lambda: defaultdict(list))
     for r in rows:
         by[r["qid"]][r["arm"]].append(r)
@@ -148,17 +156,18 @@ def main() -> None:
     p.add_argument("--run", action="store_true")
     p.add_argument("--summary", action="store_true")
     p.add_argument("--poll", type=int, default=60)
+    p.add_argument("--batch", type=int, default=1, choices=(1, 2))
     args = p.parse_args()
     if args.plan:
-        pl = plan()
+        pl = plan(args.batch)
         print(f"{len(pl)} (question, arm) cells × {N_FRESH} = {len(pl) * N_FRESH} requests; "
               f"{dict(Counter(a for _, a in pl))}")
     elif args.estimate:
-        estimate()
+        estimate(args.batch)
     elif args.run:
-        run(args.poll)
+        run(args.poll, args.batch)
     elif args.summary:
-        summary()
+        summary(args.batch)
     else:
         p.error("nothing to do")
 

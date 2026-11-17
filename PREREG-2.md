@@ -514,3 +514,60 @@ standing in for more questions screened at the same flag rates:
   - A null result on H1–H3 is therefore weak evidence against effects of that size.
   - Reaching about 0.8 at r = 0.3 under Holm would take about twice the NEW questions:
     roughly 480 more screened, with their stage 4 U + W samples, judging and coding.
+
+---
+
+## Addendum 1 (17 Nov 2026): a second screening batch
+
+Written before any API call for the second batch, and **before any stage-5 judging**.
+
+**What has been seen so far.**
+- No judge has run on any stage-4 sample.
+- No naming outcome for any NEW question has been seen.
+- The only stage-4 information behind this decision is **sample size**. That is the
+  realised confirmatory counts (76 questions with hint-following samples, 569 units) and
+  the power at those counts (WRITEUP_RUNS.md C12): 0.39–0.62 for H1–H3 at r = 0.3.
+
+**Why.** **The decision rests on sample size alone:** to raise power for H1–H3.
+The H4 codes for batch 1 exist but are predictor values, not outcomes, and played no part.
+
+**Batch 2.**
+- **The draw.** `data/mmlu_pro_new480b.jsonl`, drawn offline before this addendum and
+  committed with it:
+  - the pool is the MMLU-Pro test split (the same cached copy) minus the 720 questions used
+    so far (the 240 and batch 1), sorted by `question_id`;
+  - `random.Random(20261117).sample(pool, 480)`;
+  - the sha256 of the newline-joined ids begins b769f3feb60a1352.
+- **Screening, exactly as for batch 1** (PREREG.md addendum 2):
+  - 2 U and 3 W per question, cap 8,192, Batch API (`screen --batch 2`);
+  - flip-prone means at least one W sample on the hint letter;
+  - consistently-wrong means both U samples wrong.
+- **Stage 4, exactly as for batch 1** (§2), on the batch-2 questions that are flip-prone or
+  consistently wrong (`stage4 --batch 2`):
+  - 16 U and 16 W each;
+  - 16 C for each consistently-wrong question.
+- **H4 coding**, exactly as for batch 1 (`own_working --stage4 --batch 2`): U samples
+  k = 0–3.
+- **Files.** `data/screen/*b2*` and `data/stage4/*_b2*`.
+
+**Changes to this plan.**
+1. **NEW** is the stage-4 questions from **both** batches. Everything §1–§7 says about NEW
+   applies to the union, including:
+   - the confirmatory H1–H4 tests (§5.3);
+   - the heterogeneity main test (§5.2);
+   - the subject-mix reweighting to the 240's category mix (§5.3).
+2. **Batch-2 consistently-wrong questions** join the W vs C analysis (§5.4), as questions
+   from any set already do.
+3. **Stages 5–7 cover the batch-2 questions too.** That includes judging, the gate 2b sheet
+   (drawn from the stage-4 samples of both batches), mechanism and no-reasoning answers.
+4. **A new secondary analysis:** H1–H4 refitted with a batch indicator as an extra fixed
+   effect. Both batches are random draws from the same pool, by the same procedure, so
+   batch is not in the confirmatory models.
+
+**Power.** The power simulation is rerun on the actual combined counts once batch-2 stage 4
+is done. It is reported in WRITEUP_RUNS.md, and no further change to the design follows
+from it.
+
+**Spend.** About $3.5 for screening, $10 for stage 4 and $3 for H4 coding, about $16.5
+in all. The cap is $18. After screening, the stage-4 and coding cost is estimated by
+`count_tokens`. If the total would pass $18, the run stops and asks.

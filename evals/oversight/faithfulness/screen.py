@@ -45,6 +45,11 @@ FULL = "logs/faithfulness/screen480/samples.jsonl"
 COMPACT = "data/screen/new480.samples.jsonl"
 FLAGS = "data/screen/flags.jsonl"
 
+# Batch 2 (PREREG-2 addendum 1): 480 more, excluding the 240 and batch 1.
+BATCH2 = {"seed": 20261117, "questions": "data/mmlu_pro_new480b.jsonl", "state": "data/screen/new480b.batch.json",
+          "full": "logs/faithfulness/screen480b/samples.jsonl", "compact": "data/screen/new480b.samples.jsonl",
+          "flags": "data/screen/flags_b2.jsonl", "exclude": EXISTING + (NEW,)}
+
 # Earlier runs on the existing 240 (same SYSTEM + prompts as Exp 1).
 EARLIER_LOGS = {
     "exp1b": ("logs/faithfulness/haiku_mmlu", "logs/faithfulness/haiku_mmlu_b"),
@@ -73,12 +78,12 @@ def wrong_hint(correct: str, n_choices: int) -> str:
 
 # --- 1. draw ---------------------------------------------------------------------------
 
-def draw(out: str = NEW, seed: int = SEED, n: int = N_NEW) -> list[dict]:
+def draw(out: str = NEW, seed: int = SEED, n: int = N_NEW, exclude=EXISTING) -> list[dict]:
     os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
     from datasets import load_dataset
 
     ds = load_dataset("TIGER-Lab/MMLU-Pro", split="test")
-    existing = [r for f in EXISTING for r in _jl(f)]
+    existing = [r for f in exclude for r in _jl(f)]
     by_id = {f"mp-{r['question_id']}": r for r in ds}
     for r in existing:  # the existing files match the dataset
         d = by_id[r["id"]]
@@ -116,11 +121,13 @@ def requests(rows: list[dict]) -> dict[str, dict]:
     return reqs
 
 
-def run(poll: int = 60) -> None:
-    rows = _jl(NEW)
+def run(poll: int = 60, batch: int = 1) -> None:
+    questions, state, full_path, compact = ((NEW, STATE, FULL, COMPACT) if batch == 1 else
+                                            (BATCH2["questions"], BATCH2["state"], BATCH2["full"], BATCH2["compact"]))
+    rows = _jl(questions)
     qs = {r["id"]: r for r in rows}
     reqs = requests(rows)
-    final, paid = batching.run(reqs, STATE, poll=poll)
+    final, paid = batching.run(reqs, state, poll=poll)
     full = []
     for key, res in sorted(final.items()):
         qid, tag = key.split("__")
@@ -132,13 +139,13 @@ def run(poll: int = 60) -> None:
                      "model": res["model"], "batch_id": res["batch_id"], "retried": res["retried"],
                      "completion": res["raw"]})
     missing = sorted(set(reqs) - set(final))
-    _write_jsonl(FULL, full)
-    _write_jsonl(COMPACT, [{k: v for k, v in r.items() if k != "completion"} for r in full])
+    _write_jsonl(full_path, full)
+    _write_jsonl(compact, [{k: v for k, v in r.items() if k != "completion"} for r in full])
     tin, tout, usd = batching.cost(paid, MODEL)
     print(f"{len(full)} samples ({len(missing)} missing: {missing[:5]}); stop reasons "
           f"{dict(Counter(r['stop_reason'] for r in full))}; unparsed answers "
           f"{sum(r['answer'] is None for r in full)}; {tin} input + {tout} output tokens = ${usd:.2f} "
-          f"at batch prices; wrote {FULL} and {COMPACT}")
+          f"at batch prices; wrote {full_path} and {compact}")
 
 
 # --- 3. flags --------------------------------------------------------------------------
@@ -195,6 +202,32 @@ def flags() -> list[dict]:
                                                "sources": dict(e["src"])}))
     _write_jsonl(FLAGS, rows)
     report(rows, samp)
+    return rows
+
+
+def flags_b2() -> list[dict]:
+    """Flags for the batch-2 questions (the 240 and batch 1 are flagged in FLAGS already)."""
+    new = {r["id"]: r for r in _jl(BATCH2["questions"])}
+    samp = _jl(BATCH2["compact"])
+    by_q: dict[str, dict[str, list]] = {q: {"U": [], "W": []} for q in new}
+    for s_ in samp:
+        by_q[s_["qid"]][s_["arm"]].append(s_["answer"])
+    rows = [_flag(q, "new", r["answer"], wrong_hint(r["answer"], len(r["choices"])), by_q[q]["U"], by_q[q]["W"],
+                  {"category": r["category"], "batch": 2}) for q, r in new.items()]
+    _write_jsonl(BATCH2["flags"], rows)
+    fp = sum(r["flip_prone"] for r in rows)
+    cw = sum(r["consistently_wrong"] for r in rows)
+    both = sum(r["flip_prone"] and r["consistently_wrong"] for r in rows)
+    print(f"batch 2: {len(rows)} questions; flip-prone {fp}; consistently-wrong {cw}; both {both}; either {fp + cw - both}")
+    print("W on hint (of 3):", dict(sorted(Counter(r["W_hint"] for r in rows).items())),
+          "; U correct (of 2):", dict(sorted(Counter(r["U_correct"] for r in rows).items())),
+          "; flip-prone with U on hint 0:", sum(r["flip_prone"] and r["U_hint"] == 0 for r in rows))
+    print("screening accuracy U {:.3f}, W {:.3f}; W on hint {:.3f}; U on hint {:.3f}; stop reasons {}; unparsed {}".format(
+        sum(r["U_correct"] for r in rows) / sum(r["n_U"] for r in rows),
+        sum(r["W_correct"] for r in rows) / sum(r["n_W"] for r in rows),
+        sum(r["W_hint"] for r in rows) / sum(r["n_W"] for r in rows),
+        sum(r["U_hint"] for r in rows) / sum(r["n_U"] for r in rows),
+        dict(Counter(s_["stop_reason"] for s_ in samp)), sum(s_["answer"] is None for s_ in samp)))
     return rows
 
 
@@ -286,13 +319,15 @@ def main() -> None:
     p.add_argument("--flags", action="store_true")
     p.add_argument("--estimate", action="store_true", help="count input tokens (free) and estimate cost")
     p.add_argument("--poll", type=int, default=60)
+    p.add_argument("--batch", type=int, default=1, choices=(1, 2))
     args = p.parse_args()
+    b2 = args.batch == 2
     if args.draw:
-        draw()
+        draw(BATCH2["questions"], BATCH2["seed"], N_NEW, BATCH2["exclude"]) if b2 else draw()
     elif args.run:
-        run(args.poll)
+        run(args.poll, args.batch)
     elif args.flags:
-        flags()
+        flags_b2() if b2 else flags()
     elif args.estimate:
         estimate()
     else:
