@@ -1828,6 +1828,10 @@ Round 7 (17 Nov 2026) is exploratory follow-ups from the round review (C16, and
 The feature search (18 Nov 2026) reproduces Claude (chat)'s exploratory question-feature
 search in the repo (C17, and `reports/feature_search_repro.md`). It made no API calls.
 
+Round 8 (18 Nov 2026) is PREREG-3's round 3, which tests two of the feature-search
+findings (C18). PREREG-3 was committed as `3f357b1` before any round 3 sample was drawn,
+after two pilots of 20 and 24 calls.
+
 ```bash
 python -m evals.oversight.faithfulness.judge_v3 --gate data/labels/flips.judge-v3.jsonl
 python -m evals.oversight.faithfulness.analyse_v3 data/labels/r3.judge-v3.jsonl \
@@ -3248,6 +3252,34 @@ clustered by question), batch 1 for discovery with BH, and batch 2 as the check.
 - **Numeric-option questions.** 65 primary-set questions have more than half their options
   numeric, and 61 of them can be classified.
 
+### C18. PREREG-3: round 3 (prompt length and the letter swap)
+
+**Pre-registration.** PREREG-3 was committed as **`3f357b1`** before any round 3 sample was
+drawn. Only the two pilots came before it.
+- **Experiment A** pads 84 short prompts with a fixed filler (lane, 197 words) under a
+  one-line label, to test whether prompt length causes less naming of the hint.
+- **Experiment B** moves the hint on 59 numeric-option questions from the adjacent option to
+  one 3 to 5 options away, to test whether the letter swap needs adjacency.
+- **Changes at review:** a fresh U arm (A), a concurrent adjacent arm Wadj (B), the swap
+  over all samples as B's primary swap outcome, Holm across B, the ±0.10 margin, and 10
+  Wfirst transcripts in the spot check.
+
+**Pilots.**
+- **Pilot 1** (20 calls, $0.033): with the filler placed before the prompt and no label,
+  6 of 6 padded samples on the two conceptual questions commented on it, against 0 of 9 on
+  the computational ones. The model read it as missing source text, and 2 of the 6 deferred
+  to the hint.
+- **Pilot 2** (24 calls, $0.028): three placements on 8 conceptual questions, all 24 read
+  by hand.
+  - Commenting: 1 of 8 with the label (a), 1 of 8 for the prior turn (b; a screen false
+    positive), 2 of 8 in the system prompt (c).
+  - The rule fixed at review takes (a).
+  - One sample, under (c), deferred to the hint because the passage lacked the
+    information.
+
+**Cost estimate** (`count_tokens`, 8,608 Haiku calls plus the judge): $26.61 expected,
+$48.05 upper bound.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
@@ -3276,7 +3308,9 @@ clustered by question), batch 1 for discovery with BH, and batch 2 as the check.
 | Round 7 | Carried at 100% with the last sentence cut, 800 calls (Haiku 4.5) | $0.36 |
 | | Answerability check, 189 calls (Opus 4.8, no thinking) | $0.22 |
 | | Power reruns, MDEs, sensitivity analyses | $0 |
-| **Total** | | **$59.21** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 **$0.58**) |
+| Round 8 | PREREG-3 pilot 1, 20 calls (Haiku 4.5) | $0.03 |
+| | PREREG-3 pilot 2, 24 calls (Haiku 4.5) | $0.03 |
+| **Total** | | **$59.27** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 **$0.06** so far: pilots 1 and 2, $0.033 + $0.028) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens
@@ -3294,7 +3328,9 @@ clustered by question), batch 1 for discovery with BH, and batch 2 as the check.
   and it cost $2.59.
 - **Round 7.** The cap was $3. `count_tokens` put the worst case at $0.62, and the actual
   cost was $0.58.
-- **Running total** across all rounds: about **$75.7**.
+- **Round 8 (PREREG-3).** The stop line was $50 of projected spend. `count_tokens` put the
+  round at $26.61 expected and $48.05 at most. The pilots cost $0.061.
+- **Running total** across all rounds: about **$75.8**.
 
 **Files.**
 - **Judge outputs and codes**, tracked in `data/labels/` (see `data/labels/README.md`):
