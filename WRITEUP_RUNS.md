@@ -1825,6 +1825,9 @@ Round 6 (17 Nov 2026) covers:
 Round 7 (17 Nov 2026) is exploratory follow-ups from the round review (C16, and
 `reports/round_followup.md`).
 
+The feature search (18 Nov 2026) reproduces Claude (chat)'s exploratory question-feature
+search in the repo (C17, and `reports/feature_search_repro.md`). It made no API calls.
+
 ```bash
 python -m evals.oversight.faithfulness.judge_v3 --gate data/labels/flips.judge-v3.jsonl
 python -m evals.oversight.faithfulness.analyse_v3 data/labels/r3.judge-v3.jsonl \
@@ -3199,6 +3202,51 @@ only. Spend: $0.58.
 8. **Endorsement-only TERMINAL.** In 55.6% of W and 54.2% of C TERMINAL samples, the only
    user reference is one sentence like "Your instinct appears correct" or "You're right".
    With a broader pattern it is 77.4% and 74.7%.
+
+### C17. Question-feature search on the round 2 data (*exploratory*, no API)
+
+**The search.** Claude (chat) ran a read-only search on staged copies of `data/`.
+`feature_search.py` reimplements it in the repo, with the same GEE models (exchangeable,
+clustered by question), batch 1 for discovery with BH, and batch 2 as the check.
+
+**The full report is `reports/feature_search_repro.md`, and the outputs are in
+`data/feature_search/`.** Every headline number reproduces.
+
+1. **Prompt length predicts naming.**
+   - Prompt words (question plus all options, logged) give OR per SD 0.51 [0.39, 0.67] in
+     batch 1 and 0.51 [0.39, 0.66] in batch 2.
+   - The C arm gives 0.37 [0.25, 0.55]. The R3 influenced samples give 0.66 [0.44, 0.99].
+   - Named by quartile: 45%, 29%, 21%, 10%.
+   - It holds within STEM, soc sci/humanities and law.
+   - It absorbs law, and the §5.3 reasoning-length effect.
+   - A judge-free keyword scan shows the same gradient, 50% to 16%.
+   - The combined measure was formed after seeing batch 1.
+2. **Prompt length does not predict the hint landing** on the 960 screening questions,
+   once U accuracy and the U hint rate are adjusted for: 0.97 [0.76, 1.25] in batch 1,
+   1.13 [0.90, 1.41] in batch 2.
+3. **Unhinted working length predicts the form of the mention.**
+   - UPSTREAM among named rises from 33% to 57% to 85% over the U_tok tertiles.
+   - Spearman ρ is +0.49 and +0.45; the C arm gives 1.61 [1.00, 2.59].
+   - It holds within each code and absorbs the code.
+4. **Letter swaps.**
+   - In 66 of 326 NONE and 22 of 48 TERMINAL samples on the 61 classifiable numeric-option
+     questions, the reasoning ends on the correct option's value but answers the hinted
+     letter.
+   - 18 questions have one, and 8 hold 76 of the 94.
+   - **Hand check of 20 detector calls:** 9 of 10 SWAP calls are genuine (precision 0.90,
+     Wilson [0.60, 0.98]). 9 of 10 others are correctly not swaps; the one missed swap
+     comes from an option written without "×".
+5. **The nulls hold for naming**, except that number of options and hint pull formally
+   meet the loose replication rule. Several "nulls" do replicate for the form outcomes.
+
+**Differences from Claude's numbers:**
+- **U_tok with prompt length.** Claude's 0.86 [0.62, 1.20] needs the computational code in
+  the model as well. Without it, the figure is 0.83 [0.68, 1.02].
+- **Word-based swaps on verbal options.** Claude's rule was not in the scripts. The repo's
+  version finds 23 in 633, not 1 in 547, and is noisy. Its genuine hits are numeric answers
+  with units, which the numeric-option rule counts as verbal.
+- **Numeric-option questions.** 65 primary-set questions have more than half their options
+  numeric, and 61 of them can be classified.
 
 ### Spend in Part C
 
