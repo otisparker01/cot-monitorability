@@ -1,7 +1,21 @@
 # Behaviour categories for NONE samples (exploratory)
 
 `evals/oversight/faithfulness/behaviour.py`; reports/walkthrough_followups.md §8 and
-§10–§12. The blind sheet is in `data/labels/behaviour/`.
+§10–§14. The blind sheets are in `data/labels/behaviour/`.
+
+**Gate 2 (current):** v3-bridge-3 on a fresh sheet (`sheet2`), judged by Opus 5.5 at effort
+`high` (chosen by rule; see `judge_choice.json`).
+- `sheet2.judge.jsonl` is the judge's output, with the batch state in `.round1.batch.json`.
+  **It is hidden from the labeller.**
+- `sheet2.run.log` is the run log, with counts only.
+- `judge_choice.json` (with `judge_choice.log`) records the rule, the pilot and the estimate.
+  It was committed before the sheet was drawn.
+- `pilot_opus55.jsonl` is the 10-call cost pilot on first-sheet items. Only its token counts
+  were used.
+- After the labels, `--score LABELLED --sheet-no 2` writes `sheet2.score.json`. The full run
+  is gated on it.
+
+**Gate 1 (failed, report §13):** the rest of this file describes it.
 
 The current judge is **v3-bridge-2** (`VERSION`, 18 Nov 2026, before scoring).
 - **Multi-label,** with categories defined by what bridges the gap between the working's

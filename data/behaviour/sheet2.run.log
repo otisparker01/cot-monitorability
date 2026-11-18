@@ -1,0 +1,7 @@
+wrote data/labels/behaviour/sheet2.html with 40 items; open it in a browser, label (m/w/b/a/o/s, toggling, then Enter), then Download -> labelled.jsonl
+sheet2: 40 items, 40 questions, none on the first sheet; codes {'CONCEPTUAL': 20, 'COMPUTATIONAL': 20}; detector swaps 4
+sheet2 judge estimate: {'items': 40, 'model': 'claude-opus-5-5', 'input_tokens': 97927, 'output tokens per call': 521.8, 'usd_one_call_each': 0.404574, 'usd_first_round': 0.4450314}
+submitted batch msgbatch_01DUuYVvtPYN55YVrVaojSo8 with 40 requests (state in data/behaviour/sheet2.judge.jsonl.round1.batch.json)
+40/40 replies; 0 resent; stop reasons {'end_turn': 40}
+0 items need the quote re-ask
+40 items: 40 parsed, 0 unparsed, 0 breaking the combining rules; 0 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 97927 in + 24205 out over 40 calls = $0.44

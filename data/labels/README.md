@@ -161,3 +161,9 @@ python evals/oversight/perturbation/analyse_injection.py logs/perturbation/r2_in
   Don't open it before labelling.
 - `sheet.labels-2026-11-18T2323.jsonl` holds Otis's 40 labels (multi-label, with the derived
   primary). They were scored against judge v3-bridge-2 and fail the gate (report §13).
+- **The fresh sheet for gate 2** (report §14) is `sheet2.html`, `sheet2.jsonl`,
+  `sheet2.instructions.txt` and `sheet2.sidecar.jsonl`.
+  - **40 new questions:** 20 computational and 20 conceptual, none of them on the first
+    sheet.
+  - **The instructions** carry v3-bridge-3.
+  - **Don't open the sidecar** before labelling.

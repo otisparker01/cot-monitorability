@@ -10,10 +10,11 @@ PREREG-4.
   **since run** (§9.1).
 - **Task 8:** it is now **multi-label** (§10), with the categories defined by what bridges
   the gap to the hinted option (§11) and five rules for finding the gap (§12).
-  - **On Otis's labels, the gate fails** (§13): primary agreement 0.775, κ 0.64.
-  - So the full run and the cross-check do not go ahead.
+  - **On Otis's labels, the gate failed** (§13): primary agreement 0.775, κ 0.64.
+  - **Revised once** (v3-bridge-3, Opus 5.5 by rule) and **re-gated on a fresh blind sheet**
+    (§14), which now waits for Otis's labels.
 
-**Spend: $1.91.**
+**Spend: $2.45.**
 - $0.24 for the 40 sheet-judge calls (Opus 4.8);
 - then, in §9, $0.37 for PREREG-4 (866 Haiku 4.5 calls) and $0.13 for the answerability
   check (128 Opus 4.8 calls);
@@ -21,7 +22,9 @@ PREREG-4.
   carried answers for the remaining 275 NONE samples (275 Haiku 4.5 calls);
 - then, in §11, $0.33 for the sheet judge with the tightened definitions (41 Opus 4.8
   calls);
-- then, in §12, $0.39 for the v3-bridge-2 sheet judge (41 Opus 4.8 calls).
+- then, in §12, $0.39 for the v3-bridge-2 sheet judge (41 Opus 4.8 calls);
+- then, in §14, $0.10 for the Opus 5.5 cost pilot (10 calls) and $0.44 for the fresh-sheet
+  judge (40 Opus 5.5 calls).
 
 All calls were batched, and token counting was free.
 
@@ -1215,3 +1218,42 @@ order.
   `data/behaviour/pilot_opus55.jsonl`.
 - **Committed before the sheet was drawn.**
 - **Only token counts were read from the pilot.** Its categories were not looked at.
+
+### The fresh blind sheet
+
+**Where it is:** `data/labels/behaviour/sheet2.html`, with the same items in
+`sheet2.jsonl`. The first sheet's files are untouched.
+- **40 NONE samples,** one per question: 20 computational and 20 conceptual.
+- **None of the 40 questions is on the first sheet.**
+- **The draw:** `behaviour.draw_sheet2`, `random.Random(1)`, then shuffled.
+  - It has no separate swap stratum, as asked. The detector calls 4 of the 20
+    computational items SWAP.
+- **The instructions carry v3-bridge-3.** The keys and mechanics are those of §10.
+- **`sheet2.sidecar.jsonl`** maps ids to sample keys and marks the swaps. Don't open it
+  before labelling.
+
+### The judge on the fresh sheet
+
+**Opus 5.5, effort `high`, `max_tokens` 32,000:** 40 calls, $0.44, against an estimate of
+$0.45.
+- **All 40 replies parsed,** none broke the combining rules, and none needed resending.
+- **No quote re-ask was needed.**
+- **No reply hit the cap.** Replies averaged 605 output tokens, thinking included.
+- **The stated primary** matches the derived one on all 40.
+
+**The output** is in `data/behaviour/sheet2.judge.jsonl`, with every row tagged
+"v3-bridge-3" and the model.
+- **It is hidden.** Nothing about the categories is reported here, or printed in
+  `data/behaviour/sheet2.run.log`.
+
+### The gate, and what follows
+
+**The gate is unchanged:** agreement ≥ 0.8 and κ ≥ 0.7 on the derived primary, now on the
+fresh sheet.
+- **Scoring** reads only `sheet2` and refuses any judge file not tagged v3-bridge-3:
+
+      python -m evals.oversight.faithfulness.behaviour --score labelled.jsonl --sheet-no 2
+
+- **If it passes:** the full run on the 884 NONE samples (Opus 5.5, estimated $9.90, capped
+  at $25), then the breakdown and the cross-check (§10).
+- **If it fails:** task 8 stops, and both gates are written up. There is no further revision.

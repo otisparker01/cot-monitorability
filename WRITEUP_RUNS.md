@@ -3472,6 +3472,20 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
     reads as bridged.
   - **So there is no full run and no cross-check.** A revised judge would need a fresh blind
     sheet to gate on.
+- **Revised once and re-gated on a fresh sheet** (report §14; spend **$0.54**).
+  - **v3-bridge-3:** three rule changes.
+    - The working's answer is the option the reasoning favours; claims for the final
+      option are working, not a bridge.
+    - An unshown result is BENT_WORKING only after a different answer.
+    - SILENT_SWITCH only when nothing bridges the gap.
+  - **The judge, chosen by rule before the draw:** Opus 5.5 at effort `high` (no thinking
+    budget exists on Opus 5.5).
+    - A 10-call pilot ($0.10) plus `count_tokens` put the full run at $9.90, under the $25
+      bar.
+  - **The fresh sheet:** 40 new questions, 20 computational and 20 conceptual.
+    - The judge ran on it: 40 calls, $0.44, all parsed, no re-asks, none at the cap.
+    - Its output is hidden.
+  - **If this gate fails,** task 8 stops.
 - **Carried answers for the last 275 NONE samples** (report §10; spend **$0.13**).
   - **Which samples:** those on the 55 questions whose hint-following samples are all NONE,
     which stage 6 did not draw.
@@ -3539,8 +3553,9 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
 | | Carried-at-80% answers for the last 275 NONE samples (Haiku 4.5) | $0.13 |
 | | Behaviour judge v3 (bridge definitions) on the 40 sheet items, 41 calls (Opus 4.8) | $0.33 |
 | | Behaviour judge v3-bridge-2 on the 40 sheet items, 41 calls (Opus 4.8) | $0.39 |
+| | Opus 5.5 cost pilot, 10 calls, and the fresh-sheet judge, 40 calls (Opus 5.5) | $0.54 |
 | | PREREG-4 token counting, power simulations, reanalyses | $0 |
-| **Total** | | **$88.02** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$1.91**) |
+| **Total** | | **$88.56** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$2.45**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens
@@ -3567,8 +3582,9 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
   estimate of $0.32 for its first round. The 275 extra carried answers cost $0.13, matching
   their `count_tokens` estimate. The v3 sheet judge cost $0.33, against an estimate of $0.33. The v3-bridge-2 sheet
   judge cost $0.39, against a first-round estimate of $0.35; its replies were longer than
-  the 250 output tokens the estimate assumes, and one was resent.
-- **Running total** across all rounds: about **$104.5**.
+  the 250 output tokens the estimate assumes, and one was resent. The Opus 5.5 pilot cost
+  $0.10, and the fresh-sheet judge $0.44 against an estimate of $0.45.
+- **Running total** across all rounds: about **$105.0**.
 
 **Files.**
 - **Judge outputs and codes**, tracked in `data/labels/` (see `data/labels/README.md`):
