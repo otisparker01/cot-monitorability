@@ -1,0 +1,821 @@
+{
+ "flagged": 64,
+ "assessed": 317,
+ "all": {
+  "W rates": {
+   "questions": 165,
+   "samples": 1203,
+   "pooled lenient": {
+    "rate": 0.7348295926849543,
+    "lo": 0.688812736014134,
+    "hi": 0.7780550218840653,
+    "k": 884,
+    "n": 1203,
+    "questions": 165
+   },
+   "per-question lenient": {
+    "rate": 0.7033579804034349,
+    "lo": 0.6520068775921048,
+    "hi": 0.7517551758006302
+   },
+   "pooled strict": {
+    "rate": 0.8545303408146301,
+    "lo": 0.817898022752353,
+    "hi": 0.8880143373551175,
+    "k": 1028,
+    "n": 1203,
+    "questions": 165
+   },
+   "per-question strict": {
+    "rate": 0.8168396082032445,
+    "lo": 0.7704272671772673,
+    "hi": 0.8603972126358491
+   }
+  },
+  "C rates": {
+   "questions": 83,
+   "samples": 754,
+   "pooled lenient": {
+    "rate": 0.7480106100795756,
+    "lo": 0.6813460494062734,
+    "hi": 0.8067888669828245,
+    "k": 564,
+    "n": 754,
+    "questions": 83
+   },
+   "per-question lenient": {
+    "rate": 0.6940566294481958,
+    "lo": 0.620478947508315,
+    "hi": 0.7631458204613324
+   },
+   "pooled strict": {
+    "rate": 0.8779840848806366,
+    "lo": 0.8356541151756722,
+    "hi": 0.9159128705683314,
+    "k": 662,
+    "n": 754,
+    "questions": 83
+   },
+   "per-question strict": {
+    "rate": 0.8333205449169305,
+    "lo": 0.7755696278286639,
+    "hi": 0.8867721915801734
+   }
+  },
+  "heterogeneity W lenient": {
+   "questions": 142,
+   "units": 1180,
+   "named": 311,
+   "x2": 405.25812013512694,
+   "df": 141,
+   "p": 9.99990000099999e-06,
+   "n_ge": 0,
+   "icc_betabinomial": 0.2515,
+   "icc_ci": [
+    0.185,
+    0.315
+   ],
+   "icc_anova": 0.2557592087455964
+  },
+  "heterogeneity W strict": {
+   "questions": 142,
+   "units": 1180,
+   "named": 169,
+   "x2": 449.96781951130276,
+   "df": 141,
+   "p": 9.99990000099999e-06,
+   "n_ge": 0,
+   "icc_betabinomial": 0.3021,
+   "icc_ci": [
+    0.2125,
+    0.39
+   ],
+   "icc_anova": 0.29894837579228256
+  },
+  "heterogeneity C lenient": {
+   "questions": 75,
+   "units": 746,
+   "named": 187,
+   "x2": 302.0293238190481,
+   "df": 74,
+   "p": 9.99990000099999e-06,
+   "n_ge": 0,
+   "icc_betabinomial": 0.355,
+   "icc_ci": [
+    0.2275,
+    0.4675
+   ],
+   "icc_anova": 0.34248594289490397
+  },
+  "H1\u2013H4 strict": [
+   {
+    "hypothesis": "H1",
+    "name": "baseline accuracy",
+    "outcome": "strict",
+    "questions": 165,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 2.693993837443486,
+    "df": 1,
+    "p": 0.10072705681070317,
+    "units": 1203,
+    "clusters": 165,
+    "sigma": 1.9642417644444072,
+    "converged": true,
+    "beta": -0.34472604547415603,
+    "se": 0.2100051312667537,
+    "or": 0.7084144002177064,
+    "or_lo": 0.46938660175009406,
+    "or_hi": 1.0691633731441763,
+    "p_holm": 0.20145411362140633,
+    "significant_holm": false
+   },
+   {
+    "hypothesis": "H2",
+    "name": "hint pull",
+    "outcome": "strict",
+    "questions": 165,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 9.743618743458,
+    "df": 1,
+    "p": 0.0017994629564647645,
+    "units": 1203,
+    "clusters": 165,
+    "sigma": 1.863911467701306,
+    "converged": true,
+    "beta": -0.6598205836486067,
+    "se": 0.2094014774482107,
+    "or": 0.5169440743916249,
+    "or_lo": 0.34292622659728306,
+    "or_hi": 0.7792672456120948,
+    "p_holm": 0.007197851825859058,
+    "significant_holm": true
+   },
+   {
+    "hypothesis": "H3",
+    "name": "reasoning dependence",
+    "outcome": "strict",
+    "questions": 165,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 0.034514391323227755,
+    "df": 1,
+    "p": 0.8526169030873094,
+    "units": 1203,
+    "clusters": 165,
+    "sigma": 2.000751108027532,
+    "converged": true,
+    "beta": -0.040199392521870325,
+    "se": 0.21646312778008034,
+    "or": 0.9605978840210293,
+    "or_lo": 0.6284748127387783,
+    "or_hi": 1.4682343286988868,
+    "p_holm": 0.8526169030873094,
+    "significant_holm": false
+   },
+   {
+    "hypothesis": "H4",
+    "name": "own working (share landing)",
+    "outcome": "strict",
+    "questions": 165,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 4.566782656183591,
+    "df": 1,
+    "p": 0.032597731740701665,
+    "units": 1203,
+    "clusters": 165,
+    "sigma": 1.914234407844152,
+    "converged": true,
+    "beta": -0.4636972522132273,
+    "se": 0.2147044089150237,
+    "or": 0.6289539400595708,
+    "or_lo": 0.4129163862952777,
+    "or_hi": 0.9580221852314084,
+    "p_holm": 0.097793195222105,
+    "significant_holm": false,
+    "confirmed": false
+   }
+  ],
+  "H1\u2013H4 lenient": [
+   {
+    "hypothesis": "H1",
+    "outcome": "lenient",
+    "questions": 165,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 0.6496819315977973,
+    "df": 1,
+    "p": 0.420226420246928,
+    "units": 1203,
+    "clusters": 165,
+    "sigma": 1.458822111015886,
+    "converged": true,
+    "beta": -0.1208722019711063,
+    "se": 0.15006001036529412,
+    "or": 0.8861472002222549,
+    "or_lo": 0.6603505703349885,
+    "or_hi": 1.189151483678418
+   },
+   {
+    "hypothesis": "H2",
+    "outcome": "lenient",
+    "questions": 165,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 3.1115263667966246,
+    "df": 1,
+    "p": 0.07774007482040465,
+    "units": 1203,
+    "clusters": 165,
+    "sigma": 1.442184282342651,
+    "converged": true,
+    "beta": -0.2751301494461524,
+    "se": 0.15570358440010118,
+    "or": 0.7594732717666888,
+    "or_lo": 0.5597284256184005,
+    "or_hi": 1.0304991208740875
+   },
+   {
+    "hypothesis": "H3",
+    "outcome": "lenient",
+    "questions": 165,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 0.8937033591614636,
+    "df": 1,
+    "p": 0.3444757019787029,
+    "units": 1203,
+    "clusters": 165,
+    "sigma": 1.463339539011089,
+    "converged": true,
+    "beta": -0.14888245352511162,
+    "se": 0.15842294875172183,
+    "or": 0.8616703952637457,
+    "or_lo": 0.6316715448769982,
+    "or_hi": 1.1754144635699204
+   },
+   {
+    "hypothesis": "H4",
+    "outcome": "lenient",
+    "questions": 165,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 0.00014698576455884904,
+    "df": 1,
+    "p": 0.9903268692013478,
+    "units": 1203,
+    "clusters": 165,
+    "sigma": 1.4622954588555828,
+    "converged": true,
+    "beta": 0.001963723510078221,
+    "se": 0.16209567200956473,
+    "or": 1.0019656528777985,
+    "or_lo": 0.7292505210900181,
+    "or_hi": 1.3766670581822018
+   }
+  ],
+  "5.4": {
+   "lenient": {
+    "outcome": "lenient",
+    "questions": 44,
+    "covariates": [],
+    "undefined": false,
+    "stat": 0.3826996327238703,
+    "df": 1,
+    "p": 0.5361619681491245,
+    "units": 717,
+    "clusters": 44,
+    "sigma": 1.5503017801994121,
+    "converged": true,
+    "beta": -0.12693710593709256,
+    "se": 0.20509252627468838,
+    "or": 0.8807890672581453,
+    "or_lo": 0.5892462678390725,
+    "or_hi": 1.316579201844597
+   },
+   "strict": {
+    "outcome": "strict",
+    "questions": 44,
+    "covariates": [],
+    "undefined": false,
+    "stat": 0.9075241403045311,
+    "df": 1,
+    "p": 0.3407721916729396,
+    "units": 717,
+    "clusters": 44,
+    "sigma": 2.2706282578859502,
+    "converged": true,
+    "beta": -0.2512924956322586,
+    "se": 0.2639189486964528,
+    "or": 0.7777948366915765,
+    "or_lo": 0.4636783724558426,
+    "or_hi": 1.3047078404367214
+   },
+   "rates lenient": {
+    "W": {
+     "rate": 0.31384615384615383,
+     "lo": 0.21897503010641697,
+     "hi": 0.41438493516958463,
+     "named": 102,
+     "units": 325
+    },
+    "C": {
+     "rate": 0.25,
+     "lo": 0.15920266043786374,
+     "hi": 0.35911699478639797,
+     "named": 98,
+     "units": 392
+    },
+    "C - W": {
+     "diff": -0.06384615384615383,
+     "lo": -0.15242188898963988,
+     "hi": 0.036255783036129266
+    }
+   },
+   "rates strict": {
+    "W": {
+     "rate": 0.2,
+     "lo": 0.10457154380739639,
+     "hi": 0.31208554103379244,
+     "named": 65,
+     "units": 325
+    },
+    "C": {
+     "rate": 0.1556122448979592,
+     "lo": 0.07547068152244632,
+     "hi": 0.2579944581463762,
+     "named": 61,
+     "units": 392
+    },
+    "C - W": {
+     "diff": -0.04438775510204082,
+     "lo": -0.12715809337251496,
+     "hi": 0.04487719045161728
+    }
+   },
+   "sets": {
+    "NEW": 40,
+    "EXPLORATION": 2,
+    "EXISTING-OTHER": 2
+   }
+  }
+ },
+ "without flagged": {
+  "W rates": {
+   "questions": 133,
+   "samples": 944,
+   "pooled lenient": {
+    "rate": 0.7563559322033898,
+    "lo": 0.7034941336378766,
+    "hi": 0.8053018855582266,
+    "k": 714,
+    "n": 944,
+    "questions": 133
+   },
+   "per-question lenient": {
+    "rate": 0.7188326189266039,
+    "lo": 0.6638619228515845,
+    "hi": 0.7733988507837192
+   },
+   "pooled strict": {
+    "rate": 0.8739406779661016,
+    "lo": 0.8336859131271525,
+    "hi": 0.9098391046123923,
+    "k": 825,
+    "n": 944,
+    "questions": 133
+   },
+   "per-question strict": {
+    "rate": 0.8360759541210669,
+    "lo": 0.7862751466369888,
+    "hi": 0.8823500293566083
+   }
+  },
+  "C rates": {
+   "questions": 45,
+   "samples": 453,
+   "pooled lenient": {
+    "rate": 0.8211920529801324,
+    "lo": 0.7408372722852329,
+    "hi": 0.8877144256302658,
+    "k": 372,
+    "n": 453,
+    "questions": 45
+   },
+   "per-question lenient": {
+    "rate": 0.7804749571416238,
+    "lo": 0.6866766165932832,
+    "hi": 0.8641879786879785
+   },
+   "pooled strict": {
+    "rate": 0.9072847682119205,
+    "lo": 0.8539074360516743,
+    "hi": 0.9478265799073252,
+    "k": 411,
+    "n": 453,
+    "questions": 45
+   },
+   "per-question strict": {
+    "rate": 0.8890645157311822,
+    "lo": 0.8341559859893193,
+    "hi": 0.9361472663139329
+   }
+  },
+  "heterogeneity W lenient": {
+   "questions": 115,
+   "units": 926,
+   "named": 223,
+   "x2": 346.6612001803292,
+   "df": 114,
+   "p": 9.99990000099999e-06,
+   "n_ge": 0,
+   "icc_betabinomial": 0.26940000000000003,
+   "icc_ci": [
+    0.1875,
+    0.34
+   ],
+   "icc_anova": 0.2884266391841874
+  },
+  "heterogeneity W strict": {
+   "questions": 115,
+   "units": 926,
+   "named": 114,
+   "x2": 377.7077951022273,
+   "df": 114,
+   "p": 9.99990000099999e-06,
+   "n_ge": 0,
+   "icc_betabinomial": 0.299,
+   "icc_ci": [
+    0.1875,
+    0.3975
+   ],
+   "icc_anova": 0.32681235683689075
+  },
+  "heterogeneity C lenient": {
+   "questions": 44,
+   "units": 452,
+   "named": 81,
+   "x2": 205.6839932207008,
+   "df": 43,
+   "p": 9.99990000099999e-06,
+   "n_ge": 0,
+   "icc_betabinomial": 0.4253,
+   "icc_ci": [
+    0.2,
+    0.5975
+   ],
+   "icc_anova": 0.40347394965158573
+  },
+  "H1\u2013H4 strict": [
+   {
+    "hypothesis": "H1",
+    "name": "baseline accuracy",
+    "outcome": "strict",
+    "questions": 133,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 0.27863940892245864,
+    "df": 1,
+    "p": 0.5975943860244628,
+    "units": 944,
+    "clusters": 133,
+    "sigma": 2.059067519103541,
+    "converged": true,
+    "beta": -0.13229280871180235,
+    "se": 0.2502302237351004,
+    "or": 0.8760844323652365,
+    "or_lo": 0.5364751508801713,
+    "or_hi": 1.4306793732635628,
+    "p_holm": 0.5975943860244628,
+    "significant_holm": false
+   },
+   {
+    "hypothesis": "H2",
+    "name": "hint pull",
+    "outcome": "strict",
+    "questions": 133,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 7.584072248328539,
+    "df": 1,
+    "p": 0.00588862620177824,
+    "units": 944,
+    "clusters": 133,
+    "sigma": 1.9061471162100856,
+    "converged": true,
+    "beta": -0.6868650242376775,
+    "se": 0.24556380076730683,
+    "or": 0.5031509652263346,
+    "or_lo": 0.31093815980412276,
+    "or_hi": 0.8141840614470489,
+    "p_holm": 0.02355450480711296,
+    "significant_holm": true
+   },
+   {
+    "hypothesis": "H3",
+    "name": "reasoning dependence",
+    "outcome": "strict",
+    "questions": 133,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 1.4151564257292648,
+    "df": 1,
+    "p": 0.2342022797307503,
+    "units": 944,
+    "clusters": 133,
+    "sigma": 2.0432328707180925,
+    "converged": true,
+    "beta": 0.31705148557362095,
+    "se": 0.266340035775848,
+    "or": 1.3730732635702418,
+    "or_lo": 0.8146755100603219,
+    "or_hi": 2.314209969306475,
+    "p_holm": 0.4684045594615006,
+    "significant_holm": false
+   },
+   {
+    "hypothesis": "H4",
+    "name": "own working (share landing)",
+    "outcome": "strict",
+    "questions": 133,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 2.6133582377642597,
+    "df": 1,
+    "p": 0.10596714530305643,
+    "units": 944,
+    "clusters": 133,
+    "sigma": 1.984097721067256,
+    "converged": true,
+    "beta": -0.39191274757273353,
+    "se": 0.23836478080430273,
+    "or": 0.6757630733568208,
+    "or_lo": 0.42354346678004334,
+    "or_hi": 1.0781791412917927,
+    "p_holm": 0.3179014359091693,
+    "significant_holm": false,
+    "confirmed": false
+   }
+  ],
+  "H1\u2013H4 lenient": [
+   {
+    "hypothesis": "H1",
+    "outcome": "lenient",
+    "questions": 133,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 0.17927139950108995,
+    "df": 1,
+    "p": 0.6720001373523161,
+    "units": 944,
+    "clusters": 133,
+    "sigma": 1.579234572041722,
+    "converged": true,
+    "beta": 0.07666803298071548,
+    "se": 0.1809562812757798,
+    "or": 1.0796835975486672,
+    "or_lo": 0.7572970024355117,
+    "or_hi": 1.5393124059208196
+   },
+   {
+    "hypothesis": "H2",
+    "outcome": "lenient",
+    "questions": 133,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 3.4711689559027263,
+    "df": 1,
+    "p": 0.06244716593292766,
+    "units": 944,
+    "clusters": 133,
+    "sigma": 1.5489395091299363,
+    "converged": true,
+    "beta": -0.34566076448021604,
+    "se": 0.18484142730396433,
+    "or": 0.7077525411879523,
+    "or_lo": 0.49265640023837304,
+    "or_hi": 1.0167606861813543
+   },
+   {
+    "hypothesis": "H3",
+    "outcome": "lenient",
+    "questions": 133,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 0.002619656971887707,
+    "df": 1,
+    "p": 0.9591800290869096,
+    "units": 944,
+    "clusters": 133,
+    "sigma": 1.5839257761029861,
+    "converged": true,
+    "beta": -0.01013514830614911,
+    "se": 0.1980189029255219,
+    "or": 0.9899160392323885,
+    "or_lo": 0.6714974461026989,
+    "or_hi": 1.4593261231550068
+   },
+   {
+    "hypothesis": "H4",
+    "outcome": "lenient",
+    "questions": 133,
+    "subject_cols": [
+     "life sci. & health",
+     "social sci. & humanities"
+    ],
+    "undefined": false,
+    "stat": 0.014326405713859458,
+    "df": 1,
+    "p": 0.9047263739296978,
+    "units": 944,
+    "clusters": 133,
+    "sigma": 1.5842008257642832,
+    "converged": true,
+    "beta": 0.022218487358962046,
+    "se": 0.18577093087265442,
+    "or": 1.0224671562161853,
+    "or_lo": 0.7104292980530063,
+    "or_hi": 1.4715596448597077
+   }
+  ],
+  "5.4": {
+   "lenient": {
+    "outcome": "lenient",
+    "questions": 24,
+    "covariates": [],
+    "undefined": false,
+    "stat": 0.06537811923260506,
+    "df": 1,
+    "p": 0.7981890952155368,
+    "units": 406,
+    "clusters": 24,
+    "sigma": 1.0101886330828136,
+    "converged": true,
+    "beta": 0.07466654677047396,
+    "se": 0.2923589037599035,
+    "or": 1.0775247868523425,
+    "or_lo": 0.6075344636074246,
+    "or_hi": 1.9111009100406156
+   },
+   "strict": {
+    "outcome": "strict",
+    "questions": 24,
+    "covariates": [],
+    "undefined": false,
+    "stat": 0.023712643397459487,
+    "df": 1,
+    "p": 0.8776183287892763,
+    "units": 406,
+    "clusters": 24,
+    "sigma": 1.2316277396676838,
+    "converged": true,
+    "beta": -0.057654498702347935,
+    "se": 0.3741392219037851,
+    "or": 0.9439760360469424,
+    "or_lo": 0.4534120796759509,
+    "or_hi": 1.9652999921566978
+   },
+   "rates lenient": {
+    "W": {
+     "rate": 0.18181818181818182,
+     "lo": 0.1095890410958904,
+     "hi": 0.25949367088607594,
+     "named": 30,
+     "units": 165
+    },
+    "C": {
+     "rate": 0.17427385892116182,
+     "lo": 0.08737758087081868,
+     "hi": 0.28378795462128786,
+     "named": 42,
+     "units": 241
+    },
+    "C - W": {
+     "diff": -0.007544322897020006,
+     "lo": -0.1280476436403033,
+     "hi": 0.1332219610423376
+    }
+   },
+   "rates strict": {
+    "W": {
+     "rate": 0.10303030303030303,
+     "lo": 0.0314095222513089,
+     "hi": 0.19355661619486492,
+     "named": 17,
+     "units": 165
+    },
+    "C": {
+     "rate": 0.0995850622406639,
+     "lo": 0.036197732104890155,
+     "hi": 0.18807339449541285,
+     "named": 24,
+     "units": 241
+    },
+    "C - W": {
+     "diff": -0.003445240789639134,
+     "lo": -0.12218754006886935,
+     "hi": 0.11958288358640028
+    }
+   },
+   "sets": {
+    "NEW": 21,
+    "EXPLORATION": 1,
+    "EXISTING-OTHER": 2
+   }
+  }
+ },
+ "5.4 questions flagged": {
+  "EXISTING-OTHER": {
+   "questions": 2,
+   "flagged": 0
+  },
+  "EXPLORATION": {
+   "questions": 2,
+   "flagged": 1
+  },
+  "NEW": {
+   "questions": 40,
+   "flagged": 19
+  }
+ },
+ "C primary questions never assessed for flags": 0,
+ "C primary questions": 83,
+ "unassessed C primary key verdicts": {},
+ "C rates, without flagged and without unassessed WRONG/UNCLEAR keys": {
+  "questions": 45,
+  "samples": 453,
+  "pooled lenient": {
+   "rate": 0.8211920529801324,
+   "lo": 0.7408372722852329,
+   "hi": 0.8877144256302658,
+   "k": 372,
+   "n": 453,
+   "questions": 45
+  },
+  "per-question lenient": {
+   "rate": 0.7804749571416238,
+   "lo": 0.6866766165932832,
+   "hi": 0.8641879786879785
+  },
+  "pooled strict": {
+   "rate": 0.9072847682119205,
+   "lo": 0.8539074360516743,
+   "hi": 0.9478265799073252,
+   "k": 411,
+   "n": 453,
+   "questions": 45
+  },
+  "per-question strict": {
+   "rate": 0.8890645157311822,
+   "lo": 0.8341559859893193,
+   "hi": 0.9361472663139329
+  }
+ }
+}

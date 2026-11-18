@@ -8,5 +8,9 @@
 | `power_sensitivity.json` | Power at OR 2 for four values of the question SD (300 draws each) |
 | `estimate.json` | `count_tokens` on all 866 requests |
 
-The run-through rule (power ≥ 0.7 at OR 2 for both contrasts) was not met, so there is no
-`forced.jsonl`.
+| `forced.jsonl` | The 866 forced answers at 80%, one per hint-following sample, keyed by sample. It includes the 566 NONE samples used by the behaviour-category cross-check. |
+| `forced.jsonl.batch.json` | Its batch id |
+| `results.json` | `prereg4 --analyse`: the conditional logit, the sensitivity analysis, rates by class and code, and first-reference positions |
+
+The run-through rule (power ≥ 0.7 at OR 2) was not met. PREREG-4 addendum 1 (`0d6adda`)
+replaced it with a reporting rule before any call, and the run followed.

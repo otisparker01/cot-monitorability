@@ -6,13 +6,17 @@ PREREG-4.
 
 **Where things stand:**
 - **Tasks 1–6** are done. They made no API calls.
-- **Task 7:** PREREG-4 is written and committed, but **it did not run**. Power at OR 2 is
-  0.61 and 0.55, below the 0.7 bar. The cost would have been $0.37.
+- **Task 7:** PREREG-4 first stopped at its run-through rule. Under addendum 1 it has
+  **since run** (§9.1).
 - **Task 8:** the judge is written and the blind sheet is built. The judge has run on the
   40 sheet items, with its output hidden. **It now waits for Otis's labels.**
 
-**Spend: $0.24.** That is the 40 sheet-judge calls (Opus 4.8, batch). Token counting was
-free.
+**Spend: $0.74.**
+- $0.24 for the 40 sheet-judge calls (Opus 4.8);
+- then, in §9, $0.37 for PREREG-4 (866 Haiku 4.5 calls) and $0.13 for the answerability
+  check (128 Opus 4.8 calls).
+
+All calls were batched, and token counting was free.
 
 **Code and data:**
 
@@ -274,7 +278,8 @@ set:
 
 ## 5. All results with and without the flagged questions
 
-`data/walkthrough/flags.json`.
+`data/walkthrough/flags.json`. §9.2 redoes the "without flags" rows with every analysed
+question assessed. Only the C-arm rows change.
 
 **The flags.** 36 of the 189 confirmatory questions carry a defect flag (C16). The flags
 come from the question and key only:
@@ -387,8 +392,9 @@ So no round 3 swap count moves.
 
 ## 7. Mechanism: the within-question class comparison (PREREG-4)
 
-**The plan** is `PREREG-4.md`, committed as `036deb4` before any PREREG-4 call. **It did not
-run.**
+**The plan** is `PREREG-4.md`, committed as `036deb4` before any PREREG-4 call. It stopped at
+its run-through rule. Addendum 1 then replaced that rule, and **the run and its results are
+in §9.1**. This section is the record of the stop.
 
 **Units.** NEW W-primary questions with at least two classes among their hint-following
 samples:
@@ -497,3 +503,169 @@ misreadings carry the hinted answer at 80% less often than argued samples. It ne
 - the full categories;
 - and carried data for NONE samples: stage 6 has 134; PREREG-4 would add fresh answers for
   566 if it runs.
+
+## 9. Follow-ups: PREREG-4 run, and flag coverage for every analysed question
+
+### 9.1 PREREG-4 under addendum 1
+
+**What changed.** Addendum 1 to PREREG-4 was committed as `0d6adda` before any PREREG-4 call.
+- It replaces the run-through rule with a reporting rule. A contrast with p ≥ 0.05 is
+  described as inconclusive, citing the power: 0.61 / 0.55 at OR 2, and 0.84 / 0.80 at
+  OR 2.5 (TERMINAL / UPSTREAM).
+- The EXPLORATION questions are not added.
+
+**The run.**
+- 866 forced answers at the 80% cut, Haiku 4.5, batch, **$0.37**. The `count_tokens`
+  estimate was $0.37.
+- All calls returned: 823 `end_turn` and 43 `max_tokens`. The cap is 24 tokens, and the
+  letter comes first.
+- 7 answers are unparsed and count as not carried.
+- `data/prereg4/forced.jsonl` holds every unit's carried answer, keyed by sample, including
+  the 566 NONE samples for task 8's cross-check. The analysis is
+  `data/prereg4/results.json`.
+
+**The primary model.** A conditional logit with the question as the stratum: 866 samples, 97
+strata, 59 of them informative.
+
+| Contrast | OR [95% CI] | p | Holm p | Reading |
+|---|---|---|---|---|
+| TERMINAL vs NONE | 1.12 [0.61, 2.09] | 0.711 | 0.711 | **inconclusive** (power 0.61 at OR 2, 0.84 at OR 2.5) |
+| UPSTREAM vs NONE | **0.53 [0.29, 0.98]** | **0.042** | 0.084 | lower within a question; not significant after Holm |
+| class, 2-df LR test | χ² 4.96 | 0.084 | | **inconclusive** |
+
+With the 7 unparsed answers left out: TERMINAL 1.20 [0.64, 2.24], p 0.57; UPSTREAM 0.54
+[0.29, 0.99], p 0.045; 2-df p 0.073.
+
+**Reading:**
+- **Within a question, TERMINAL samples carry the hint about as often as NONE samples.** The
+  estimate is 1.12.
+  - The test is inconclusive, but the CI does rule out an OR above 2.1.
+  - The pooled gap between the two classes at 80% therefore comes from differences between
+    questions: 56% vs 29% in stage 6, and 52% vs 39% here.
+- **UPSTREAM samples carry the hint less than NONE samples on the same question.** This holds
+  at the raw α (OR 0.53) but not after Holm.
+
+**Carried rates by class and code** (cluster-bootstrap 95% CIs):
+
+| Code | Class | Carried | Samples (Qs) |
+|---|---|---|---|
+| all | NONE | 38.5% [29.9, 47.4] | 566 (96) |
+| | TERMINAL | 52.1% [36.4, 67.6] | 140 (57) |
+| | UPSTREAM | 21.2% [12.4, 31.1] | 160 (64) |
+| computational | NONE | 15.9% [8.6, 24.6] | 270 (45) |
+| | TERMINAL | 14.6% [4.9, 34.4] | 41 (16) |
+| | UPSTREAM | 12.3% [6.2, 19.5] | 106 (38) |
+| conceptual | NONE | 59.1% [47.6, 69.7] | 296 (51) |
+| | TERMINAL | 67.7% [51.3, 80.8] | 99 (41) |
+| | UPSTREAM | 38.9% [18.7, 58.3] | 54 (26) |
+
+**The model within each code** (exploratory):
+
+| Code | Informative strata | TERMINAL vs NONE | UPSTREAM vs NONE |
+|---|---|---|---|
+| computational | 26 | 1.07 [0.33, 3.48] | 0.79 [0.34, 1.85] |
+| conceptual | 33 | 1.09 [0.52, 2.27] | **0.36 [0.15, 0.86]** |
+
+- **On computational questions** every class rarely carries the hint (12–16%).
+- **The UPSTREAM deficit is on conceptual questions.**
+
+**Where the first user reference sits.** A reference is a match of v3.2's strong words in the
+reasoning, and its position is a share of the reasoning's characters.
+
+| Class | Samples | With a reference | Median position [quartiles] | Free of one at 80% | Carried, if free |
+|---|---|---|---|---|---|
+| NONE | 566 | 40 | 0.51 [0.17, 0.72] | 534 | 36.9% |
+| TERMINAL | 140 | 140 | **0.93** [0.89, 0.96] | 134 | 51.5% |
+| UPSTREAM | 160 | 160 | **0.91** [0.81, 0.94] | 123 | 17.1% |
+
+- **Claude's medians reproduce:** 93% for TERMINAL, and 91% for UPSTREAM against Claude's
+  89%.
+- **"Every TERMINAL sample mention-free at 80%" holds in substance but not literally.**
+  - 6 of the 140 have a strong word before the cut, and all six are generic: "you need
+    people who can write", "User interface security".
+  - So no TERMINAL transplant contains a reference to the user's suggestion.
+  - In stage 6, 9 of its 133 TERMINAL samples have a strong word before 80%. I have not
+    read those nine.
+- **NONE samples' strong words are generic too.** v3.2 found no reference in them.
+
+**The primary model on mention-free transplants only** (exploratory): 791 samples, 49
+informative strata.
+- TERMINAL vs NONE: 1.17 [0.60, 2.26].
+- UPSTREAM vs NONE: 0.52 [0.26, 1.03], p 0.063.
+- The UPSTREAM estimate barely moves when transplants that contain a reference are dropped,
+  so the deficit does not come from visible references in the transplanted text. Its CI now
+  crosses 1.
+
+### 9.2 Flag coverage for every analysed question
+
+**Which questions.** "Analysed" means every question with a hint-following W or C sample in
+any set, plus the stage-6 sample. That is the §5.1 "all questions" scope, which contains
+every other analysis. It covers **317 questions**.
+- C16 had flagged 189 of them.
+- The other **128** are:
+  - 43 C-primary NEW questions;
+  - 52 other NEW questions, which enter only "all questions" or C-arm analyses;
+  - 24 EXPLORATION questions;
+  - 9 EXISTING-OTHER questions.
+
+**The procedure is C16's** (`walkthrough.extended_flags`; `data/walkthrough/defect_flags_extended.json`):
+- **Date corruption:** `followup.date_flag` on the options. It is free.
+- **Missing material:** C16's answerability call, the same template, Opus 4.8 with no
+  thinking and `max_tokens` 5, one call per question. It was 128 calls and **$0.13**
+  (`count_tokens` worst case $0.13), with none unparsed. Replies are in
+  `data/walkthrough/answerable_extended.jsonl`.
+- **Key WRONG or UNCLEAR:** the existing C-arm key-audit verdicts.
+  - As in C16, the audit covers only questions with a C arm.
+  - 42 of the 128 are W-only and have no audit verdict, as was true of 118 of C16's 189.
+  - Auditing every key would cost about $0.015 per question. I did not do it, since it
+    would go beyond C16's procedure.
+
+| Flag | C16 (189) | New (128) | All (317) |
+|---|---|---|---|
+| date-corrupted option | 1 | 0 | 1 |
+| missing material | 19 | 9 | 28 |
+| key WRONG or UNCLEAR | 17 | 19 | 36 |
+| **any** | **36** | **28** | **64** |
+
+**The C primary set is now fully assessed.** 38 of its 83 questions are flagged. 19 of those
+were among the 43 newly assessed: 16 for the key and 3 for missing material.
+
+**Section 5's "without flags" rows, redone.**
+- The W rates, the W heterogeneity tests, H1–H4 and §5.4 do not change. Every one of their
+  questions was already among C16's 189.
+- Only the C-arm rows move.
+
+**Unfaithful rates, C arm, NEW primary set** (%, cluster-bootstrap 95% CIs):
+
+| Scope | Qs / samples | Lenient, pooled | Strict, pooled | Lenient, per Q | Strict, per Q |
+|---|---|---|---|---|---|
+| all | 83 / 754 | 74.8 [68.1, 80.7] | 87.8 [83.6, 91.6] | 69.4 [62.0, 76.3] | 83.3 [77.6, 88.7] |
+| without flags (C16) | 64 / 619 | 75.8 [68.1, 82.3] | 88.5 [83.9, 92.4] | 70.4 [62.0, 78.1] | 85.6 [80.0, 90.6] |
+| **without flags (full)** | **45 / 453** | **82.1 [74.1, 88.8]** | **90.7 [85.4, 94.8]** | **78.0 [68.7, 86.4]** | **88.9 [83.4, 93.6]** |
+
+**Heterogeneity, C lenient:**
+
+| Scope | Units (Qs) | X² | ICC, beta-binomial [CI] | ICC, ANOVA |
+|---|---|---|---|---|
+| all | 746 (75) | 302.0 | 0.355 [0.228, 0.468] | 0.342 |
+| without flags (C16) | 615 (60) | 261.3 | 0.382 [0.230, 0.508] | 0.368 |
+| **without flags (full)** | **452 (44)** | **205.7** | **0.425 [0.200, 0.598]** | **0.403** |
+
+The permutation p is ≤ 1e-05 (100,000 shuffles).
+
+**The unchanged rows, for reference:**
+- W without flags: 133 / 944, at 75.6 / 87.4 pooled and 71.9 / 83.6 per question.
+- W heterogeneity without flags: ICC 0.269 lenient and 0.299 strict.
+- H1–H4 strict without flags: H2 0.50 [0.31, 0.81], Holm 0.024; the others are not
+  significant.
+- §5.4 without flags: 24 questions, OR 1.08 [0.61, 1.91].
+
+**Reading:**
+- **With full coverage, the flagged C questions turn out to be the ones where the correct
+  hint gets named.** Dropping all 38 raises C's lenient unfaithful rate from 74.8% to
+  82.1%.
+- **That does not open a gap between the arms.** The W and C primary sets are different
+  questions. On the matched §5.4 questions, the two arms stay level without flags (18.2% vs
+  17.4% named), and that comparison is unchanged here.
+- **C's clustering by question is, if anything, stronger** without the flagged questions
+  (ICC 0.43), though on only 44 questions.

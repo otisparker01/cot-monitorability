@@ -10,3 +10,6 @@ calls. The report is `reports/walkthrough_followups.md`.
 | `faithful_k_heterogeneity.json` | 4: faithful@k on the fixed set, the keyword-scan heterogeneity test, v3.2 on W and C, with the ANOVA ICC |
 | `flags.json` | 5: the main results with and without the 36 defect-flagged questions |
 | `swap_fix.json` | 6: swap counts before and after the bare-exponent fix |
+| `answerable_extended.jsonl` (+ `.batch.json`) | C16's answerability call on the 128 analysed questions C16 did not cover |
+| `defect_flags_extended.json` | C16's flags plus the same three checks on those 128 (317 questions, 64 flagged) |
+| `flags_extended.json` | Task 5 redone with the extended flags (`--tasks 5x`) |

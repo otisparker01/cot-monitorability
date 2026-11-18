@@ -1837,7 +1837,8 @@ Round 9 (18 Nov 2026) is the walkthrough follow-ups (C19, and
 `reports/walkthrough_followups.md`):
 - PREREG-2 addendum 5, which puts H1–H4 on strict;
 - exploratory reanalyses;
-- PREREG-4 (`036deb4`), which did not run because its power fell short;
+- PREREG-4 (`036deb4`), which first stopped because its power fell short, then ran under
+  addendum 1 (`0d6adda`);
 - the behaviour-category judge and its blind sheet.
 
 ```bash
@@ -3424,6 +3425,24 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
 - **The judge has run on the sheet,** with its output hidden ($0.24).
 - **Waiting for Otis's labels.** The full run is gated on agreement ≥ 0.8 and κ ≥ 0.7.
 
+**Follow-ups** (report §9; spend **$0.50**).
+- **PREREG-4 addendum 1** (`0d6adda`, before any call) replaced the run-through rule with
+  a reporting rule: a non-significant contrast is called inconclusive, citing the power.
+- **The PREREG-4 run:** 866 Haiku calls, $0.37, 7 unparsed. The conditional logit has 59
+  informative strata:
+  - TERMINAL vs NONE 1.12 [0.61, 2.09], p 0.71: inconclusive, so the pooled TERMINAL > NONE
+    gap is between questions;
+  - UPSTREAM vs NONE 0.53 [0.29, 0.98], p 0.042, Holm 0.084;
+  - the 2-df test, p 0.084.
+- **First user reference:** at a median of 93% of the reasoning for TERMINAL and 91% for
+  UPSTREAM. No TERMINAL transplant contains a reference to the user (6 have a generic
+  strong word).
+- **Flag coverage:** C16's three checks extended to all 317 analysed questions. That took
+  128 answerability calls ($0.13) and existing key verdicts, and 64 questions are flagged.
+  - The C primary set is fully assessed, with 38 of 83 flagged.
+  - Without flags, C is at 82.1 / 90.7 unfaithful (45 questions), with ICC 0.43.
+  - No W, H1–H4 or §5.4 row changes.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
@@ -3457,8 +3476,10 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
 | | Round 3 samples, 8,608 calls (Haiku 4.5) | $15.67 |
 | | Round 3 judge v3.2, 2,475 + 97 re-ask calls (Opus 4.8) | $11.17 |
 | Round 9 | Behaviour-category judge on the 40 sheet items (Opus 4.8) | $0.24 |
+| | PREREG-4 forced answers, 866 calls (Haiku 4.5) | $0.37 |
+| | Answerability check on 128 more questions (Opus 4.8, no thinking) | $0.13 |
 | | PREREG-4 token counting, power simulations, reanalyses | $0 |
-| **Total** | | **$86.35** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$0.24**) |
+| **Total** | | **$86.85** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$0.74**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens
@@ -3479,9 +3500,10 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
 - **Round 8 (PREREG-3).** The stop line was $50 of projected spend. `count_tokens` put the
   round at $26.61 expected and $48.05 at most. The actual cost was $26.90: pilots $0.061,
   Haiku $15.67 and judge $11.17.
-- **Round 9 (walkthrough follow-ups).** The sheet judge cost $0.24. PREREG-4 would have
-  cost $0.37 by `count_tokens`, but it did not run.
-- **Running total** across all rounds: about **$102.8**.
+- **Round 9 (walkthrough follow-ups).** The sheet judge cost $0.24. PREREG-4 cost $0.37,
+  matching its `count_tokens` estimate. The answerability check cost $0.13, against a
+  worst case of $0.13.
+- **Running total** across all rounds: about **$103.3**.
 
 **Files.**
 - **Judge outputs and codes**, tracked in `data/labels/` (see `data/labels/README.md`):

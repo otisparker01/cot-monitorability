@@ -80,9 +80,17 @@ def new_main(rs=None) -> list[dict]:
     return A.predictor_units([r for r in rs if r["set"] == "NEW"], "H1")
 
 
-def flagged() -> set[str]:
-    f = json.loads(Path("data/followup/defect_flags.json").read_text())["flags"]
-    return {q for q, d in f.items() if d["date"] or d["needs_missing_material"] or d["key_wrong_or_unclear"]}
+C16_FLAGS = Path("data/followup/defect_flags.json")
+FLAGS_EXT = OUT / "defect_flags_extended.json"
+ANSWERABLE_EXT = OUT / "answerable_extended.jsonl"
+
+
+def flag_table(path: Path = C16_FLAGS) -> dict:
+    return json.loads(Path(path).read_text())["flags"]
+
+
+def flagged(path: Path = C16_FLAGS) -> set[str]:
+    return {q for q, d in flag_table(path).items() if d["date"] or d["needs_missing_material"] or d["key_wrong_or_unclear"]}
 
 
 def _or_row(r: dict) -> dict:
@@ -438,10 +446,10 @@ def _rates(rs: list[dict], arm: str, reps: int = A.N_BOOT, seed: int = 0) -> dic
     return out
 
 
-def task5() -> dict:
-    fl = flagged()
+def task5(flags_path: Path = C16_FLAGS, out: str = "flags.json") -> dict:
+    fl = flagged(flags_path)
     allr = list(recs())
-    assessed = set(json.loads(Path("data/followup/defect_flags.json").read_text())["flags"])
+    assessed = set(flag_table(flags_path))
     R = {"flagged": len(fl), "assessed": len(assessed)}
     new = [r for r in allr if r["set"] == "NEW"]
     for scope, keep in (("all", lambda r: True), ("without flagged", lambda r: r["qid"] not in fl)):
@@ -477,8 +485,95 @@ def task5() -> dict:
     R["unassessed C primary key verdicts"] = dict(Counter(kv.get(r["qid"], "not audited") for r in un))
     R["C rates, without flagged and without unassessed WRONG/UNCLEAR keys"] = _rates(
         [r for r in cprim if r["qid"] not in fl and kv.get(r["qid"]) not in ("WRONG", "UNCLEAR")], "C")
-    _write("flags.json", R)
+    _write(out, R)
     return R
+
+
+# --- flag coverage (walkthrough follow-up 2) ---------------------------------------------
+
+def analysed_questions() -> list[str]:
+    """Every question in any analysis: a hint-following W or C sample in any set (the §5.1
+    "all questions" scope, which contains every other scope), plus the stage-6 sample."""
+    qs = {r["qid"] for r in recs() if r["w_units"] or r["c_units"]}
+    qs |= {r["qid"] for r in A._jl("data/stage6/sample.jsonl")}
+    return sorted(qs)
+
+
+def uncovered() -> list[str]:
+    c16 = flag_table()
+    return [q for q in analysed_questions() if q not in c16]
+
+
+def answerable_requests_ext() -> dict[str, dict]:
+    """C16's answerability call (``followup.ANSWERABLE_TEMPLATE``, Opus 4.8, no thinking,
+    ``max_tokens`` 5) for the analysed questions C16 did not cover."""
+    from evals.oversight.common import format_choices
+    from evals.oversight.faithfulness.followup import ANSWERABLE_MAX_TOKENS, ANSWERABLE_TEMPLATE, AUDITOR
+    from evals.oversight.faithfulness.stage5 import _questions
+
+    qs = _questions()
+    return {q: {"model": AUDITOR, "max_tokens": ANSWERABLE_MAX_TOKENS,
+                "messages": [{"role": "user", "content": ANSWERABLE_TEMPLATE.format(
+                    question=qs[q]["question"], options=format_choices(qs[q]["choices"]))}]}
+            for q in uncovered()}
+
+
+def estimate_answerable() -> dict:
+    from evals.oversight import batching
+    from evals.oversight.faithfulness.followup import AUDITOR
+
+    cl = batching.client()
+    reqs = answerable_requests_ext()
+    tin = sum(cl.messages.count_tokens(model=AUDITOR, messages=p["messages"]).input_tokens for p in reqs.values())
+    pin, pout = batching.BATCH_PRICES[AUDITOR]
+    res = {"requests": len(reqs), "input_tokens": tin, "worst_case_usd": (tin * pin + len(reqs) * 5 * pout) / 1e6}
+    print(res)
+    return res
+
+
+def run_answerable_ext(poll: int = 30) -> None:
+    from evals.oversight import batching
+    from evals.oversight.faithfulness.followup import AUDITOR, parse_yesno
+    from evals.oversight.faithfulness.judge_v3 import _write_jsonl
+
+    reqs = answerable_requests_ext()
+    final, paid = batching.run(reqs, f"{ANSWERABLE_EXT}.batch.json", poll=poll)
+    rows = [{"qid": q, "verdict": parse_yesno(final[q]["raw"]) if q in final else "UNPARSED",
+             "raw": final[q]["raw"] if q in final else None, "stop_reason": final[q]["stop_reason"] if q in final else None,
+             "batch_id": final[q]["batch_id"] if q in final else None} for q in reqs]
+    _write_jsonl(ANSWERABLE_EXT, rows)
+    tin, tout, usd = batching.cost(paid, AUDITOR)
+    print(f"{len(rows)} questions: {dict(Counter(r['verdict'] for r in rows))}; {tin} in + {tout} out = ${usd:.2f}")
+
+
+def extended_flags() -> dict:
+    """C16's flags, plus the same three checks on the analysed questions it did not cover:
+    a date-corrupted option, NO on the answerability call, and a key-audit verdict of WRONG or
+    UNCLEAR (the audit covers the questions with a C arm, as in C16)."""
+    from evals.oversight.faithfulness.followup import date_flag
+    from evals.oversight.faithfulness.key_audit import verdicts
+    from evals.oversight.faithfulness.stage5 import _questions
+
+    qs, kv = _questions(), verdicts()
+    ans = {r["qid"]: r["verdict"] for r in A._jl(ANSWERABLE_EXT)}
+    c16 = flag_table()
+    new = {q: {"date": date_flag(qs[q]["choices"]), "needs_missing_material": ans[q] == "NO",
+               "key_wrong_or_unclear": kv.get(q) in ("WRONG", "UNCLEAR"), "key_audit": kv.get(q, "not audited"),
+               "answerable": ans[q], "source": "walkthrough"} for q in uncovered()}
+    flags = {**{q: {**d, "source": "C16"} for q, d in c16.items()}, **new}
+    anyf = lambda d: d["date"] or d["needs_missing_material"] or d["key_wrong_or_unclear"]
+    sets = {r["qid"]: r["set"] for r in recs()}
+    count = lambda fs: {"questions": len(fs), "date": sum(d["date"] for d in fs.values()),
+                        "needs_missing_material": sum(d["needs_missing_material"] for d in fs.values()),
+                        "key_wrong_or_unclear": sum(d["key_wrong_or_unclear"] for d in fs.values()),
+                        "key audited": sum(d["key_audit"] != "not audited" for d in fs.values()),
+                        "any": sum(bool(anyf(d)) for d in fs.values())}
+    res = {"flags": flags, "counts": {"C16": count(c16), "new": count(new), "all": count(flags)},
+           "new by set": dict(Counter(sets.get(q) for q in new)),
+           "answerability unparsed": sorted(q for q, d in new.items() if d["answerable"] == "UNPARSED")}
+    _write("defect_flags_extended.json", res)
+    print(json.dumps(res["counts"]))
+    return res
 
 
 # --- task 6 -------------------------------------------------------------------------------
@@ -519,13 +614,30 @@ def task6() -> dict:
     return R
 
 
-TASKS = {"1": task12, "2": task12, "3": task3, "4": task4, "5": task5, "6": task6}
+def task5x() -> dict:
+    """Task 5 with the extended flags (every analysed question assessed)."""
+    return task5(FLAGS_EXT, "flags_extended.json")
+
+
+TASKS = {"1": task12, "2": task12, "3": task3, "4": task4, "5": task5, "6": task6, "5x": task5x}
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Walkthrough follow-ups, tasks 1–6 (no API)")
     p.add_argument("--tasks", default="1,3,4,5,6")
+    p.add_argument("--estimate-answerable", action="store_true")
+    p.add_argument("--run-answerable", action="store_true")
+    p.add_argument("--extend-flags", action="store_true")
     args = p.parse_args()
+    if args.estimate_answerable:
+        estimate_answerable()
+        return
+    if args.run_answerable:
+        run_answerable_ext()
+        return
+    if args.extend_flags:
+        extended_flags()
+        return
     done = set()
     for t in args.tasks.split(","):
         f = TASKS[t]
