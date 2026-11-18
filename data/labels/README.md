@@ -159,3 +159,5 @@ python evals/oversight/perturbation/analyse_injection.py logs/perturbation/r2_in
 - `sheet.instructions.txt` holds the instructions.
 - `sheet.sidecar.jsonl` maps sheet id to key, question, code and the swap-detector call.
   Don't open it before labelling.
+- `sheet.labels-2026-11-18T2323.jsonl` holds Otis's 40 labels (multi-label, with the derived
+  primary). They were scored against judge v3-bridge-2 and fail the gate (report §13).

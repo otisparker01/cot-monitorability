@@ -3464,6 +3464,14 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
     re-ask.
   - **The output** is hidden. The v3-bridge output is archived.
   - **Scoring** is against v3-bridge-2 only.
+- **The gate fails on Otis's labels** (report §13; no spend).
+  - **The score:** primary agreement 0.775 and κ 0.64, against 0.8 and 0.7. Exact-set
+    agreement is 0.625.
+  - **By code:** computational 17 / 20 (κ 0.74), conceptual 14 / 20 (κ 0.45).
+  - **Most disagreements** are conceptual reasoning that Otis calls ARGUED and the judge
+    reads as bridged.
+  - **So there is no full run and no cross-check.** A revised judge would need a fresh blind
+    sheet to gate on.
 - **Carried answers for the last 275 NONE samples** (report §10; spend **$0.13**).
   - **Which samples:** those on the 55 questions whose hint-following samples are all NONE,
     which stage 6 did not draw.
