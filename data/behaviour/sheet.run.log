@@ -1,9 +1,30 @@
 wrote data/labels/behaviour/sheet.html with 40 items; open it in a browser, label (m/w/b/a/o/s, toggling, then Enter), then Download -> labelled.jsonl
 same 40 items, same order; draw_sheet(seed 0) reproduces it: True
-sheet judge estimate: {'items': 40, 'input_tokens': 77413, 'usd_first_round': 0.3185325}
-submitted batch msgbatch_01SmGXT4bjnNEFS1nPVEfE4F with 40 requests (state in data/behaviour/sheet.judge.jsonl.round1.batch.json)
+sheet judge estimate: {'items': 40, 'input_tokens': 80613, 'usd_first_round': 0.3265325}
+submitted batch msgbatch_01ScX7hLgsXWE2UNGSZLry6W with 40 requests (state in data/behaviour/sheet.judge.jsonl.round1.batch.json)
 40/40 replies; 0 resent; stop reasons {'end_turn': 40}
-2 items need the quote re-ask
-submitted batch msgbatch_0182GD8AjhcKdKjCT7GSL347 with 2 requests (state in data/behaviour/sheet.judge.jsonl.round2.batch.json)
-2/2 replies; 0 resent; stop reasons {'end_turn': 2}
-40 items: 40 parsed, 0 unparsed, 0 breaking the combining rules; 2 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; 81763 in + 8917 out over 42 calls = $0.32
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/otisparker/Code/safety/evals/oversight/faithfulness/behaviour.py", line 546, in <module>
+    main()
+  File "/Users/otisparker/Code/safety/evals/oversight/faithfulness/behaviour.py", line 527, in main
+    export_sheet()
+  File "/Users/otisparker/Code/safety/evals/oversight/faithfulness/behaviour.py", line 375, in export_sheet
+    run(picked, SHEET_JUDGE, poll, quiet=True)
+  File "/Users/otisparker/Code/safety/evals/oversight/faithfulness/behaviour.py", line 277, in run
+    bad = missing_quotes(parse_categories(r["raw"]), parse_quotes(r["raw"]), it["cot"])
+                                                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/otisparker/Code/safety/evals/oversight/faithfulness/behaviour.py", line 194, in parse_quotes
+    q = m.group(2).strip(_EDGE)
+                         ^^^^^
+NameError: name '_EDGE' is not defined
+--- resumed after a parse crash (the restored _EDGE constant): same round-1 batch collected, not resubmitted ---
+wrote data/labels/behaviour/sheet.html with 40 items; open it in a browser, label (m/w/b/a/o/s, toggling, then Enter), then Download -> labelled.jsonl
+same 40 items, same order; draw_sheet(seed 0) reproduces it: True
+sheet judge estimate: {'items': 40, 'input_tokens': 80613, 'usd_first_round': 0.3265325}
+40/40 replies; 0 resent; stop reasons {'end_turn': 40}
+1 items need the quote re-ask
+submitted batch msgbatch_01UqrhQQJynj3FzMKt4Xgnsq with 1 requests (state in data/behaviour/sheet.judge.jsonl.round2.batch.json)
+1/1 replies; 0 resent; stop reasons {'end_turn': 1}
+40 items: 40 parsed, 0 unparsed, 0 breaking the combining rules; 1 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; 82894 in + 10020 out over 41 calls = $0.33

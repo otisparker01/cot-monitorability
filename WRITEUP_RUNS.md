@@ -3436,6 +3436,20 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
     the same order.
   - **The gate** is unchanged in its thresholds, now on the derived primary. Per-category κ
     and exact-set agreement are reported alongside.
+- **Definitions tightened before any labels** (report §11; spend **$0.33**).
+  - **The new definitions:** each category is defined by what bridges the gap between the
+    working's answer and the hinted option:
+    - MISREADING: a false claim about the options;
+    - SILENT_SWITCH: no bridge;
+    - BENT_WORKING: a change to the working;
+    - ARGUED: no gap;
+    - OTHER: nothing applies.
+  - **More than one category** only if the sample does more than one of these. The combining
+    rules and the primary order are unchanged.
+  - **The judge reran on the same 40:** 41 calls, $0.33, all parsed, 1 quote re-ask. Its
+    rows are tagged `v3-bridge`, and `--score` refuses any other version.
+  - **The earlier outputs** (v1 single-label, v2 multi-label) are archived in
+    `data/behaviour/archive/`. They stay hidden and will not be scored.
 - **Carried answers for the last 275 NONE samples** (report §10; spend **$0.13**).
   - **Which samples:** those on the 55 questions whose hint-following samples are all NONE,
     which stage 6 did not draw.
@@ -3501,8 +3515,9 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
 | | Answerability check on 128 more questions (Opus 4.8, no thinking) | $0.13 |
 | | Multi-label behaviour judge on the 40 sheet items, 42 calls (Opus 4.8) | $0.32 |
 | | Carried-at-80% answers for the last 275 NONE samples (Haiku 4.5) | $0.13 |
+| | Behaviour judge v3 (bridge definitions) on the 40 sheet items, 41 calls (Opus 4.8) | $0.33 |
 | | PREREG-4 token counting, power simulations, reanalyses | $0 |
-| **Total** | | **$87.30** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$1.19**) |
+| **Total** | | **$87.63** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$1.52**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens
@@ -3527,8 +3542,8 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
   matching its `count_tokens` estimate. The answerability check cost $0.13, against a
   worst case of $0.13. The multi-label sheet judge cost $0.32, against a `count_tokens`
   estimate of $0.32 for its first round. The 275 extra carried answers cost $0.13, matching
-  their `count_tokens` estimate.
-- **Running total** across all rounds: about **$103.7**.
+  their `count_tokens` estimate. The v3 sheet judge cost $0.33, against an estimate of $0.33.
+- **Running total** across all rounds: about **$104.1**.
 
 **Files.**
 - **Judge outputs and codes**, tracked in `data/labels/` (see `data/labels/README.md`):
