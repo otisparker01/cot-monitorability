@@ -127,6 +127,19 @@ def test_behaviour_judge_settings():
     assert "{hint}" not in B.judge_prompt({"hint": "C", "question": "Q", "choices": ["a", "b", "c"], "cot": "x"})
 
 
+def test_behaviour_chunk_decision():
+    prior = {"items": 40, "calls": 40, "usd": 0.44}
+    d = B.chunk_decision([], prior, 100, 11.0)
+    assert abs(d["estimate"] - 1.1) < 1e-9 and d["submit"]
+    done = [{"items": 100, "calls": 110, "usd": 1.3}] * 7          # $9.10 spent
+    d = B.chunk_decision(done, prior, 100, 11.0)
+    per_item = (0.44 + 9.1) / 740
+    assert abs(d["per item"] - per_item) < 1e-12 and abs(d["spent so far"] - 9.1) < 1e-9
+    assert d["submit"] == (9.1 + 100 * per_item <= 11.0)
+    d = B.chunk_decision([{"items": 100, "calls": 100, "usd": 1.5}] * 7, prior, 100, 11.0)   # $10.50 + ~$1.47
+    assert not d["submit"]
+
+
 def test_prereg4_clogit_recovers_or():
     from evals.oversight.faithfulness.prereg4 import clogit
 

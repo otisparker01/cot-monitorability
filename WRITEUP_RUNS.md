@@ -3486,6 +3486,15 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
     - The judge ran on it: 40 calls, $0.44, all parsed, no re-asks, none at the cap.
     - Its output is hidden.
   - **If this gate fails,** task 8 stops.
+  - **The full-run rule was changed before gate 2 was scored,** because $11.47 of credit is
+    left until the reset.
+    - The configuration is unchanged.
+    - The 884 are in a fixed random order (seed 20261118); sheet2's 40 are reused.
+    - The other 844 go in chunks of 100. Before each chunk, its cost is re-estimated from the
+      actual cost per item, and it is not submitted if the total would pass $11.00.
+    - If it stops early, it waits for the reset. No category results until all 884 are
+      done.
+    - The cross-check makes no calls.
 - **Carried answers for the last 275 NONE samples** (report §10; spend **$0.13**).
   - **Which samples:** those on the 55 questions whose hint-following samples are all NONE,
     which stage 6 did not draw.

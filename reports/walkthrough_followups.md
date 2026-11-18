@@ -1254,6 +1254,54 @@ fresh sheet.
 
       python -m evals.oversight.faithfulness.behaviour --score labelled.jsonl --sheet-no 2
 
-- **If it passes:** the full run on the 884 NONE samples (Opus 5.5, estimated $9.90, capped
-  at $25), then the breakdown and the cross-check (§10).
+- **If it passes:** the full run on the 884 NONE samples, under the chunked rule below
+  (which replaces the earlier $25 cap), then the breakdown and the cross-check (§10).
 - **If it fails:** task 8 stops, and both gates are written up. There is no further revision.
+
+### The full-run rule, changed before gate 2 was scored
+
+18 Nov 2026, at Otis's request. **Budget:** $11.47 of API credit is left until the monthly
+reset, shared with anything else on the account. He wants the full 884, not a subset. This
+section replaces the "if it passes" line above. It was committed before any gate-2 label was
+scored.
+
+**The judge configuration is the one validated on sheet2:** Opus 5.5, effort `high`,
+`max_tokens` 32,000. No setting changes to save cost.
+
+**A fixed random order of the 884 NONE samples.**
+- **How it is made:** the keys are sorted, then shuffled with `random.Random(20261118)`.
+- **Where it is:** `data/behaviour/full_order.json`, with the chunk plan.
+- **Sheet2's 40 are reused, not paid for again.** They were judged with exactly this
+  configuration and procedure. They are merged into the final file, marked as reused from
+  sheet2. This is my addition; say if you would rather they were judged again (about $0.44).
+- **The other 844 make 9 chunks,** in the fixed order: eight of 100 and one of 44.
+
+**The spend rule** (`behaviour.run_full`, decided by `behaviour.chunk_decision`).
+- **Before each new chunk,** its cost is re-estimated: the chunk's size times the actual cost
+  per item so far.
+  - "So far" covers sheet2's run plus every chunk done, with resends and quote re-asks
+    included.
+  - It is not submitted if the full run's total would then pass **$11.00**.
+- **Before chunk 0,** the cost per item is sheet2's actual $0.0109. That gives $1.09 for the
+  chunk, and about $9.24 for all 844 at that rate.
+- **The ledger:** each chunk's spend, calls, tokens, re-asks and batch ids go to
+  `data/behaviour/full/ledger.json`.
+- **A chunk already submitted is resumed** from its saved batch state, not paid for again.
+
+**If it stops early:**
+- the run records the stop in the ledger and reports how many are judged and how many are
+  left;
+- then it waits. After the monthly reset, the remaining chunks are run with the same
+  configuration (`--run-all` with a new `--spend-cap`).
+
+**No category results until all 884 are done.**
+- While it runs, only counts and spend are printed.
+- `--analyse` refuses to run until the merged file covers all 884.
+
+**The transplant cross-check makes no calls.** It uses the existing carried answers (§10):
+PREREG-4, the 275-sample extension and stage 6.
+
+**No other paid call** will be made without asking Otis first.
+
+**Still first:** gate 2 must pass on Otis's sheet2 labels. `--run-all` refuses to start
+otherwise.

@@ -61,7 +61,8 @@ Cohen's κ at least 0.7. Per-category κ and exact-set agreement are reported al
     python -m evals.oversight.faithfulness.behaviour --choose-judge     # pilot, estimate, decide (before the sheet)
     python -m evals.oversight.faithfulness.behaviour --sheet2           # draw the fresh sheet, judge it (hidden)
     python -m evals.oversight.faithfulness.behaviour --score LABELLED --sheet-no 2   # agreement and κ
-    python -m evals.oversight.faithfulness.behaviour --run-all          # only after the gate
+    python -m evals.oversight.faithfulness.behaviour --make-order       # fix the full run's order (once)
+    python -m evals.oversight.faithfulness.behaviour --run-all          # chunks under $11, only after gate 2
     python -m evals.oversight.faithfulness.behaviour --analyse          # breakdown and cross-check
 """
 
@@ -88,7 +89,16 @@ ALL_JUDGE = JUDGE_DIR / "none.judge.jsonl"
 RESULTS = JUDGE_DIR / "results.json"
 N_SHEET, N_SWAPS = 40, 6
 GATE_AGREE, GATE_KAPPA = 0.8, 0.7
-SHEET_CAP, ALL_CAP = 3.0, 25.0
+SHEET_CAP = 3.0
+# The full run (18 Nov 2026 rule, before gate 2 was scored): the 884 in a fixed random order,
+# submitted in chunks of 100; before each new chunk its cost is estimated from the actual cost per
+# item so far (re-asks included), and it is not submitted if the full run's total would pass the cap.
+FULL_DIR = JUDGE_DIR / "full"
+ORDER = JUDGE_DIR / "full_order.json"
+LEDGER = FULL_DIR / "ledger.json"
+ORDER_SEED = 20261118
+CHUNK = 100
+SPEND_CAP = 11.00
 # v1 single-label, v2 multi-label, v3-bridge the bridge definitions, v3-bridge-2 the same with five
 # clarifications on finding the gap (gate 1, failed), v3-bridge-3 three rule changes (gate 2)
 VERSION = "v3-bridge-3"
@@ -384,7 +394,14 @@ def run(its: list[dict], out: Path, poll: int = 30, quiet: bool = False, model: 
     if not quiet:
         msg += f"\nprimary: {dict(Counter(r['primary'] for r in rows))}"
     print(msg)
+    LAST_COST.clear()
+    LAST_COST.update({"usd": usd, "calls": len(paid1) + len(paid2), "input_tokens": tin, "output_tokens": tout,
+                      "reasked": len(pending), "capped": capped,
+                      "batch_ids": sorted({x["batch_id"] for x in paid1 + paid2})})
     return rows
+
+
+LAST_COST: dict = {}    # cost of the last run() call
 
 
 def count_input(its: list[dict], model: str, workers: int = 8) -> int:
@@ -691,6 +708,103 @@ def cross_check(rows: list[dict]) -> dict:
     return out
 
 
+# --- the full run, in chunks under a spend cap ---------------------------------------------
+
+def _sheet2_cost() -> dict:
+    """The actual cost of the validated sheet2 run (its log line), the prior for chunk 1."""
+    line = next(l for l in (JUDGE_DIR / "sheet2.run.log").read_text().splitlines() if " calls = $" in l)
+    m = re.search(r"(\d+) in \+ (\d+) out over (\d+) calls", line)
+    tin, tout, calls = map(int, m.groups())
+    pin, pout = batching.BATCH_PRICES[OPUS55]
+    return {"items": N_SHEET, "calls": calls, "usd": (tin * pin + tout * pout) / 1e6}
+
+
+def make_order() -> dict:
+    """Fix the random order of the 884 NONE samples and the chunk plan (once; committed before
+    gate 2 is scored). Sheet2's 40 were judged with the same configuration, so they are reused
+    rather than paid for again, and the chunks are the other samples in order."""
+    import datetime
+
+    if ORDER.exists():
+        raise SystemExit(f"{ORDER} exists; the order is fixed")
+    keys = sorted(it["key"] for it in items())
+    random.Random(ORDER_SEED).shuffle(keys)
+    reused = sorted(r["key"] for r in _jl(SHEET2_JUDGE) if r["version"] == VERSION and r["model"] == OPUS55)
+    todo = [k for k in keys if k not in set(reused)]
+    plan = [todo[i:i + CHUNK] for i in range(0, len(todo), CHUNK)]
+    res = {"created": datetime.datetime.now().isoformat(timespec="minutes"), "seed": ORDER_SEED,
+           "method": "keys sorted, then random.Random(seed).shuffle", "n": len(keys), "order": keys,
+           "reused from sheet2 (same configuration)": reused, "chunk size": CHUNK,
+           "chunks": plan, "spend cap usd": SPEND_CAP, "judge": {"model": OPUS55, **JUDGES[OPUS55]}, "version": VERSION}
+    ORDER.write_text(json.dumps(res, indent=1) + "\n")
+    print(f"order of {len(keys)} fixed (seed {ORDER_SEED}); {len(reused)} reused from sheet2; "
+          f"{len(plan)} chunks of sizes {[len(c) for c in plan]}")
+    return res
+
+
+def chunk_decision(done: list[dict], prior: dict, n_items: int, cap: float) -> dict:
+    """Estimate the next chunk from the actual cost per item so far (sheet2's run plus the chunks
+    done, re-asks included), and whether submitting it keeps the full run's total within the cap."""
+    usd = prior["usd"] + sum(c["usd"] for c in done)
+    items_ = prior["items"] + sum(c["items"] for c in done)
+    calls = prior["calls"] + sum(c["calls"] for c in done)
+    per_item = usd / items_
+    spent = sum(c["usd"] for c in done)
+    est = per_item * n_items
+    return {"spent so far": spent, "per item": per_item, "per call": usd / calls, "calls per item": calls / items_,
+            "estimate": est, "total if submitted": spent + est, "cap": cap, "submit": spent + est <= cap}
+
+
+def _ledger() -> dict:
+    return json.loads(LEDGER.read_text()) if LEDGER.exists() else {"chunks": [], "stops": []}
+
+
+def run_full(cap: float = SPEND_CAP, poll: int = 30) -> None:
+    """Gated on sheet2. Judges the chunks in order with the validated configuration; stops before a
+    chunk that would take the total past ``cap``. Prints counts and spend only, never categories."""
+    import datetime
+
+    s = json.loads((JUDGE_DIR / "sheet2.score.json").read_text())
+    if not s["gate"]:
+        raise SystemExit(f"gate not passed: primary agreement {s['primary']['agreement']:.2f}, "
+                         f"κ {s['primary']['kappa']:.2f}")
+    order = json.loads(ORDER.read_text())
+    if judge_model() != OPUS55 or order["judge"] != {"model": OPUS55, **JUDGES[OPUS55]} or order["version"] != VERSION:
+        raise SystemExit("the judge configuration differs from the one fixed with the order")
+    by = {it["key"]: it for it in items()}
+    FULL_DIR.mkdir(parents=True, exist_ok=True)
+    led, prior = _ledger(), _sheet2_cost()
+    done_ids = {c["chunk"] for c in led["chunks"]}
+    for i, keys in enumerate(order["chunks"]):
+        if i in done_ids:
+            continue
+        out = FULL_DIR / f"chunk{i:02d}.jsonl"
+        if not Path(f"{out}.round1.batch.json").exists():          # not yet submitted: the spend rule applies
+            d = chunk_decision(led["chunks"], prior, len(keys), cap)
+            print(f"chunk {i} ({len(keys)} items): {json.dumps(d)}", flush=True)
+            if not d["submit"]:
+                n_done = len(order["reused from sheet2 (same configuration)"]) + sum(c["items"] for c in led["chunks"])
+                led["stops"].append({"at": datetime.datetime.now().isoformat(timespec="minutes"), "before chunk": i,
+                                     **d, "judged": n_done, "left": order["n"] - n_done,
+                                     "chunks left": len(order["chunks"]) - i})
+                LEDGER.write_text(json.dumps(led, indent=1) + "\n")
+                print(f"STOP before chunk {i}: {n_done} of {order['n']} judged, {order['n'] - n_done} left "
+                      f"({len(order['chunks']) - i} chunks); spent ${d['spent so far']:.2f} of ${cap:.2f}")
+                return
+        run([by[k] for k in keys], out, poll, quiet=True, model=OPUS55)
+        led["chunks"].append({"chunk": i, "items": len(keys), **LAST_COST,
+                              "finished": datetime.datetime.now().isoformat(timespec="minutes")})
+        LEDGER.write_text(json.dumps(led, indent=1) + "\n")
+        print(f"chunk {i} done: ${LAST_COST['usd']:.2f}; full-run total ${sum(c['usd'] for c in led['chunks']):.2f}",
+              flush=True)
+    rows = [{**r, "reused_from": "sheet2"} for r in _jl(SHEET2_JUDGE) if r["key"] in set(order["reused from sheet2 (same configuration)"])]
+    for i in range(len(order["chunks"])):
+        rows += _jl(FULL_DIR / f"chunk{i:02d}.jsonl")
+    assert sorted(r["key"] for r in rows) == sorted(order["order"]), "the merged run does not cover the 884"
+    _write_jsonl(ALL_JUDGE, sorted(rows, key=lambda r: order["order"].index(r["key"])))
+    print(f"all {len(rows)} judged; wrote {ALL_JUDGE}; full-run spend ${sum(c['usd'] for c in led['chunks']):.2f}")
+
+
 def analyse() -> dict:
     J = _jl(ALL_JUDGE)
     ok = [r for r in J if r["status"] == "ok"]
@@ -735,7 +849,10 @@ def main() -> None:
     p.add_argument("--sheet2", action="store_true", help="draw the fresh blind sheet and judge it (output hidden)")
     p.add_argument("--score", metavar="LABELLED")
     p.add_argument("--sheet-no", type=int, default=2, choices=(1, 2), help="which sheet --score scores (default 2)")
-    p.add_argument("--run-all", action="store_true", help="judge every NONE unit (only after the gate passes)")
+    p.add_argument("--make-order", action="store_true", help="fix the full run's random order and chunk plan (once)")
+    p.add_argument("--run-all", action="store_true",
+                   help="judge the 884 in chunks under the spend cap (only after gate 2 passes)")
+    p.add_argument("--spend-cap", type=float, default=SPEND_CAP, help="full-run spend cap in $ (default 11.00)")
     p.add_argument("--analyse", action="store_true", help="breakdown and transplant cross-check of the full run")
     args = p.parse_args()
     if args.sheet:
@@ -746,18 +863,14 @@ def main() -> None:
         export_sheet2()
     if args.score:
         score(args.score, args.sheet_no)
+    if args.make_order:
+        make_order()
     if args.run_all:
-        s = json.loads((JUDGE_DIR / "sheet2.score.json").read_text())
-        if not s["gate"]:
-            raise SystemExit(f"gate not passed: primary agreement {s['primary']['agreement']:.2f}, "
-                             f"κ {s['primary']['kappa']:.2f}")
-        its = items()
-        est = estimate(its)
-        print(f"full-run estimate: {est}")
-        if est["usd_first_round"] > ALL_CAP:
-            raise SystemExit(f"full-run estimate ${est['usd_first_round']:.2f} is over ${ALL_CAP}")
-        run(its, ALL_JUDGE, model=judge_model())
+        run_full(args.spend_cap)
     if args.analyse:
+        J = _jl(ALL_JUDGE) if ALL_JUDGE.exists() else []
+        if len(J) != json.loads(ORDER.read_text())["n"]:
+            raise SystemExit("not all 884 are judged; category results are not reported until they are")
         analyse()
 
 

@@ -14,6 +14,14 @@
   were used.
 - After the labels, `--score LABELLED --sheet-no 2` writes `sheet2.score.json`. The full run
   is gated on it.
+- **The full run** follows the rule in report §14:
+  - `full_order.json` holds the fixed random order of the 884 (seed 20261118) and the chunk
+    plan (sheet2's 40 reused; 9 chunks for the other 844).
+  - The run goes in chunks of 100 under an $11.00 spend cap. Before each chunk, its cost is
+    re-estimated from the actual cost per item.
+  - Each chunk's output and batch state go to `full/chunkNN.jsonl`, with the spend in
+    `full/ledger.json`.
+  - `none.judge.jsonl` is written only when all 884 are done.
 
 **Gate 1 (failed, report §13):** the rest of this file describes it.
 
