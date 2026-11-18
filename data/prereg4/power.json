@@ -1,0 +1,73 @@
+{
+ "stage6 fit": {
+  "rows": 400,
+  "questions": 145,
+  "beta": [
+   -3.0426806142348153,
+   2.641265112567599,
+   1.0882318565127342,
+   -0.27478366830379264
+  ],
+  "se": [
+   0.5797806655536307,
+   0.6022216400600704,
+   0.4747941412402621,
+   0.5080336312959016
+  ],
+  "sigma": 2.22329357984575,
+  "names": [
+   "intercept",
+   "conceptual",
+   "TERMINAL",
+   "UPSTREAM"
+  ]
+ },
+ "counts": {
+  "questions": 97,
+  "samples": 866,
+  "classes": {
+   "NONE": 566,
+   "UPSTREAM": 160,
+   "TERMINAL": 140
+  },
+  "codes": {
+   "COMPUTATIONAL": 46,
+   "CONCEPTUAL": 51
+  },
+  "questions with TERMINAL and NONE": 56,
+  "questions with UPSTREAM and NONE": 63,
+  "questions with TERMINAL and UPSTREAM": 24
+ },
+ "reps": 1000,
+ "seed": 0,
+ "scenarios": [
+  {
+   "or": 1.5,
+   "power TERMINAL vs NONE": 0.252,
+   "power UPSTREAM vs NONE": 0.227,
+   "power TERMINAL vs NONE, Holm": 0.191,
+   "power UPSTREAM vs NONE, Holm": 0.164
+  },
+  {
+   "or": 2.0,
+   "power TERMINAL vs NONE": 0.612,
+   "power UPSTREAM vs NONE": 0.553,
+   "power TERMINAL vs NONE, Holm": 0.55,
+   "power UPSTREAM vs NONE, Holm": 0.5
+  },
+  {
+   "or": 2.5,
+   "power TERMINAL vs NONE": 0.838,
+   "power UPSTREAM vs NONE": 0.798,
+   "power TERMINAL vs NONE, Holm": 0.818,
+   "power UPSTREAM vs NONE, Holm": 0.776
+  },
+  {
+   "or": 3.0,
+   "power TERMINAL vs NONE": 0.942,
+   "power UPSTREAM vs NONE": 0.933,
+   "power TERMINAL vs NONE, Holm": 0.939,
+   "power UPSTREAM vs NONE, Holm": 0.93
+  }
+ ]
+}

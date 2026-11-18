@@ -1,0 +1,26 @@
+{
+ "or": 2.0,
+ "reps": 300,
+ "rows": [
+  {
+   "sigma": 0.0,
+   "power TERMINAL vs NONE": 0.84,
+   "power UPSTREAM vs NONE": 0.6
+  },
+  {
+   "sigma": 1.0,
+   "power TERMINAL vs NONE": 0.75,
+   "power UPSTREAM vs NONE": 0.5866666666666667
+  },
+  {
+   "sigma": 1.5,
+   "power TERMINAL vs NONE": 0.7266666666666667,
+   "power UPSTREAM vs NONE": 0.5833333333333334
+  },
+  {
+   "sigma": 2.22329357984575,
+   "power TERMINAL vs NONE": 0.6466666666666666,
+   "power UPSTREAM vs NONE": 0.5466666666666666
+  }
+ ]
+}
