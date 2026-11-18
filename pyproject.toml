@@ -10,6 +10,8 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "inspect-ai>=0.3",
+    "scipy>=1.11",         # glmm.py, power simulations, analyses
+    "statsmodels>=0.14",   # GEE in feature_search.py
 ]
 
 [project.optional-dependencies]

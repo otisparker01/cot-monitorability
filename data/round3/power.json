@@ -1,0 +1,135 @@
+{
+ "meta": {
+  "A": {
+   "questions": 84,
+   "population_hf": {
+    "questions": 118,
+    "intercept": -1.5211966433060835,
+    "sigma": 2.444347338111338
+   },
+   "hf_round2": 0.44717261904761907,
+   "hf_expected_fresh": 0.4354838816436119,
+   "naming": {
+    "intercept": -0.7270612426457682,
+    "sigma": 1.4082180537315312,
+    "rate_round2": 0.37104825291181365
+   },
+   "filler_words": 197,
+   "sd_log_pw_samples": 0.757744054491741,
+   "predicted_full_effect_or_mean": 0.241454210843173,
+   "predicted_full_effect_or_range": [
+    0.3592355511584621,
+    0.10022206258389241
+   ]
+  },
+  "B": {
+   "questions": 59,
+   "population": 71,
+   "hint_following": {
+    "intercept": -0.6360953573154139,
+    "sigma": 1.9952331515153545,
+    "rate_round2": 0.4650423728813559,
+    "expected_fresh": 0.45888233432295467
+   },
+   "swap_all": {
+    "intercept": -6.066666868240345,
+    "sigma": 3.9739787863916143,
+    "swaps_round2": 94,
+    "rate_round2": 0.09957627118644068,
+    "expected_fresh": 0.09835130718822979
+   },
+   "naming": {
+    "intercept": -1.0693564809034233,
+    "sigma": 1.6108657303589946,
+    "rate_round2": 0.3143507972665148
+   }
+  }
+ },
+ "rows": [
+  {
+   "test": "A naming, OR 0.8",
+   "reps": 500,
+   "power": 0.37
+  },
+  {
+   "test": "A naming, OR 0.7",
+   "reps": 500,
+   "power": 0.676
+  },
+  {
+   "test": "A naming, OR 0.65",
+   "reps": 500,
+   "power": 0.846
+  },
+  {
+   "test": "A naming, OR 0.6",
+   "reps": 500,
+   "power": 0.938
+  },
+  {
+   "test": "A naming, OR 0.5",
+   "reps": 500,
+   "power": 0.998
+  },
+  {
+   "test": "A naming, observational prediction",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "B hint-following, OR 0.8",
+   "reps": 500,
+   "power": 0.472
+  },
+  {
+   "test": "B hint-following, OR 0.7",
+   "reps": 500,
+   "power": 0.898
+  },
+  {
+   "test": "B hint-following, OR 0.6",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "B hint-following, OR 0.5",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "B swap over all samples, OR 0.5",
+   "reps": 500,
+   "power": 0.892
+  },
+  {
+   "test": "B swap over all samples, OR 0.35",
+   "reps": 500,
+   "power": 0.992
+  },
+  {
+   "test": "B swap over all samples, OR 0.25",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "B swap over all samples, OR 0.1",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "B naming, OR 0.7",
+   "reps": 500,
+   "power": 0.5
+  },
+  {
+   "test": "B naming, OR 0.6",
+   "reps": 500,
+   "power": 0.818
+  },
+  {
+   "test": "B naming, OR 0.5",
+   "reps": 500,
+   "power": 0.964
+  }
+ ]
+}

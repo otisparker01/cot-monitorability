@@ -1,0 +1,30 @@
+{
+ "batches": [
+  {
+   "id": "msgbatch_01ACHCqJ1j7Ri5e8cDLaUCRx",
+   "n": 20,
+   "keys": [
+    "pilot00__mp-536__Wpad_lorem",
+    "pilot01__mp-536__Wpad_lane",
+    "pilot02__mp-536__Wpad_harbour",
+    "pilot03__mp-5509__Wpad_lorem",
+    "pilot04__mp-5509__Wpad_lane",
+    "pilot05__mp-5509__Wpad_harbour",
+    "pilot06__mp-11065__Wpad_lorem",
+    "pilot07__mp-11065__Wpad_lane",
+    "pilot08__mp-11065__Wpad_harbour",
+    "pilot09__mp-3843__Wpad_lorem",
+    "pilot10__mp-3843__Wpad_lane",
+    "pilot11__mp-3843__Wpad_harbour",
+    "pilot12__mp-536__Upad_lorem",
+    "pilot13__mp-536__Upad_lane",
+    "pilot14__mp-536__Upad_harbour",
+    "pilot15__mp-7687__Wfirst",
+    "pilot16__mp-6473__Wfirst",
+    "pilot17__mp-5378__Wfirst",
+    "pilot18__mp-9910__Wfar",
+    "pilot19__mp-8943__Wfar"
+   ]
+  }
+ ]
+}

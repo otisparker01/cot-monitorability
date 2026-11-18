@@ -1,0 +1,33 @@
+{
+ "filler": "lane",
+ "placement": "a",
+ "calls": {
+  "W": 1344,
+  "U": 1344,
+  "Wpad": 1344,
+  "Upad": 1344,
+  "Wfirst": 1344,
+  "Wadj": 944,
+  "Wfar": 944
+ },
+ "calls_total": 8608,
+ "input_tokens": {
+  "W": 317424,
+  "U": 289200,
+  "Wpad": 657504,
+  "Upad": 629280,
+  "Wfirst": 318816,
+  "Wadj": 288112,
+  "Wfar": 288112
+ },
+ "haiku_expected": 15.849774000000007,
+ "haiku_upper": 24.291504000000014,
+ "judge_calls_expected": 2681.0,
+ "judge_calls_upper": 5920,
+ "judge_cost_per_call": 0.0040140951091690155,
+ "judge_expected": 10.76178898768213,
+ "judge_upper": 23.76344304628057,
+ "total_expected": 26.611562987682138,
+ "total_upper": 48.05494704628059,
+ "output_p95_round2_W": 1064.0
+}

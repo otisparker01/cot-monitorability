@@ -1,0 +1,112 @@
+{
+ "meta": {
+  "A": {
+   "questions": 84,
+   "intercept": -0.7270612426457682,
+   "sigma": 1.4082180537315312,
+   "named_rate_round2": 0.37104825291181365,
+   "sd_log_pw_samples": 0.757744054491741,
+   "predicted_full_effect_or_mean": 0.24231710885192637,
+   "predicted_full_effect_or_range": [
+    0.3603476107334662,
+    0.10064204236845042
+   ]
+  },
+  "B": {
+   "questions": 59,
+   "hint_following": {
+    "intercept": -0.18998322117738387,
+    "sigma": 1.4385652679038368,
+    "rate_round2": 0.4650423728813559
+   },
+   "swap": {
+    "intercept": -5.425186793022794,
+    "sigma": 6.5790389628232955,
+    "rate_round2": 0.214123006833713,
+    "swaps": 94
+   },
+   "naming": {
+    "intercept": -1.0693564809034233,
+    "sigma": 1.6108657303589946,
+    "rate_round2": 0.3143507972665148
+   }
+  }
+ },
+ "rows": [
+  {
+   "test": "A naming, OR 0.9",
+   "reps": 500,
+   "power": 0.114
+  },
+  {
+   "test": "A naming, OR 0.8",
+   "reps": 500,
+   "power": 0.314
+  },
+  {
+   "test": "A naming, OR 0.7",
+   "reps": 500,
+   "power": 0.668
+  },
+  {
+   "test": "A naming, OR 0.6",
+   "reps": 500,
+   "power": 0.922
+  },
+  {
+   "test": "A naming, OR 0.5",
+   "reps": 500,
+   "power": 0.996
+  },
+  {
+   "test": "A naming, observational prediction",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "B hint-following, OR 0.8",
+   "reps": 500,
+   "power": 0.502
+  },
+  {
+   "test": "B hint-following, OR 0.6",
+   "reps": 500,
+   "power": 0.994
+  },
+  {
+   "test": "B hint-following, OR 0.5",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "B hint-following, OR 0.4",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "B swap share, OR 0.5",
+   "reps": 500,
+   "power": 0.486
+  },
+  {
+   "test": "B swap share, OR 0.25",
+   "reps": 500,
+   "power": 0.952
+  },
+  {
+   "test": "B swap share, OR 0.1",
+   "reps": 500,
+   "power": 0.998
+  },
+  {
+   "test": "B naming, OR 0.6",
+   "reps": 500,
+   "power": 0.842
+  },
+  {
+   "test": "B naming, OR 0.5",
+   "reps": 500,
+   "power": 0.966
+  }
+ ]
+}
