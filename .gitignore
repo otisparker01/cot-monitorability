@@ -27,3 +27,6 @@ outputs/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
+
+# Copies of files Claude sent Otis (not repo content)
+Claude outputs/

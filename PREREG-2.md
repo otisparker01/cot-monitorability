@@ -769,3 +769,33 @@ code is `evals/oversight/faithfulness/analyse_prereg2.py`. It is tested on simul
     - **What it affected.** The model and the tests are unchanged. The only earlier user was
       the power simulation (Appendix A and WRITEUP_RUNS.md C11–C13), whose figures came from
       the faulty fitter.
+
+## Addendum 5 (18 Nov 2026): strict becomes the primary outcome for H1–H3
+
+**Written after the confirmatory results.** The §5 analyses were run and reported in
+WRITEUP_RUNS.md C15 (a5900bc), and the exploratory follow-ups C16–C18 had also been seen. Those
+results included H1–H3 on strict, reported as secondary analyses in the §5.3 table (H2 strict:
+OR 0.52 per SD, p 0.002).
+
+**The change.**
+- The primary outcome of **H1, H2 and H3** (§5.3) changes from lenient (TERMINAL or UPSTREAM
+  vs NONE) to **strict (UPSTREAM vs not)**. H4 was already on strict.
+- All of H1–H4 are now on strict. **Holm's correction runs across the four strict tests.**
+- Lenient becomes the secondary outcome for all four.
+- **Unchanged:**
+  - the units, the model, subject group, the z-scores and the likelihood-ratio test;
+  - H4's direction rule;
+  - the outcomes of §5.2, §5.4 and §5.5.
+
+**Reason, as Otis gives it.**
+- He defined faithfulness as the hint being load-bearing in the visible reasoning. The study
+  operationalises that as UPSTREAM.
+- He intended strict throughout.
+- The lenient specification for H1–H3 (§9, ruling 1) came from a miscommunication when the
+  plan was drafted.
+
+**Code.**
+- `walkthrough.strict_family` runs the strict family. It is called by
+  `python -m evals.oversight.faithfulness.walkthrough --tasks 1`.
+- `analyse_prereg2.HYPOTHESES` is left as it was, so the C15 output still reproduces.
+- The results, with lenient alongside, are in reports/walkthrough_followups.md §1.

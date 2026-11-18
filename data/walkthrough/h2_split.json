@@ -1,0 +1,152 @@
+{
+ "units": 1203,
+ "questions": 165,
+ "GEE, split": {
+  "or": 1.3057788285931338,
+  "or_lo": 1.0600677194250294,
+  "or_hi": 1.608442855072376,
+  "p": 0.012128022867941833,
+  "beta": 0.2667996662779027,
+  "se": 0.10636260440951914,
+  "units": 1203,
+  "questions": 165
+ },
+ "GEE, all 16": {
+  "or": 1.4333161705201756,
+  "or_lo": 1.1002284938031088,
+  "or_hi": 1.8672441735927856,
+  "p": 0.007634266890849372,
+  "beta": 0.35999075990402607,
+  "se": 0.13493762238377455,
+  "units": 1203,
+  "questions": 165
+ },
+ "GLMM, split": {
+  "cells": 298,
+  "undefined": false,
+  "stat": 6.8045720361412805,
+  "df": 1,
+  "p": 0.009092474435021772,
+  "units": 1203,
+  "clusters": 165,
+  "sigma": 1.8898112844391617,
+  "converged": true,
+  "beta": 0.46185635316983126,
+  "se": 0.17588410323711293,
+  "or": 1.5870173168442399,
+  "or_lo": 1.1242654008726545,
+  "or_hi": 2.2402396818478403
+ },
+ "GLMM, all 16": {
+  "undefined": false,
+  "stat": 9.74361880599929,
+  "df": 1,
+  "p": 0.001799462895241453,
+  "units": 1203,
+  "clusters": 165,
+  "sigma": 1.8639111410722289,
+  "converged": true,
+  "beta": 0.6598178794315432,
+  "se": 0.20940128800627572,
+  "or": 1.9344400010067975,
+  "or_lo": 1.283253816602486,
+  "or_hi": 2.9160701250845036
+ },
+ "null": {
+  "pooled rate": 0.8545303408146301,
+  "beta-binomial": {
+   "reps": 1000,
+   "or_geomean": 1.0074538047494068,
+   "or_mean": 1.0134012540038964,
+   "or_2.5": 0.8151777678357761,
+   "or_97.5": 1.2599703494035162,
+   "ci_excludes_1": 0.062,
+   "or_at_least_observed": 0.012
+  },
+  "iid": {
+   "reps": 1000,
+   "or_geomean": 0.9991704881297876,
+   "or_mean": 1.002747805677327,
+   "or_2.5": 0.8480164168041006,
+   "or_97.5": 1.1777524546503577,
+   "ci_excludes_1": 0.066,
+   "or_at_least_observed": 0.001
+  }
+ },
+ "per question": {
+  "questions": 165,
+  "spearman": 0.045361292959944156,
+  "spearman, weighted by hint-following count": 0.0909680940702018,
+  "spearman, n 1\u20133": {
+   "rho": -0.040896574021189715,
+   "questions": 44,
+   "samples": 74
+  },
+  "spearman, n \u2265 4": {
+   "rho": 0.20073844208425384,
+   "questions": 121,
+   "samples": 1129
+  },
+  "spearman, n \u2265 8": {
+   "rho": -0.05331673662424351,
+   "questions": 84,
+   "samples": 937
+  },
+  "hint-following count by pull": {
+   "spearman(n, pull)": 0.9974575197172381,
+   "questions with n \u2264 3": 44,
+   "samples in them": 74
+  },
+  "question-level WLS (pre-registered robustness form), slope of the strict-unfaithful rate per SD": {
+   "slope": 0.042486086244960586,
+   "lo": -0.0031706852029022726,
+   "hi": 0.08616414731729331,
+   "questions": 142
+  },
+  "simulated under the all-16 GLMM fit": {
+   "or_per_sd_of_pull": 1.9344345502799065,
+   "unweighted rho median": 0.03692306030166283,
+   "unweighted rho 2.5\u201397.5": [
+    -0.11482960059177351,
+    0.1852811390054154
+   ],
+   "share of reps with unweighted rho \u2264 observed": 0.547,
+   "weighted rho median": 0.10345561024478181,
+   "weighted rho 2.5\u201397.5": [
+    -0.07385506075448225,
+    0.26826188258583084
+   ],
+   "share of reps with weighted rho \u2264 observed": 0.446
+  },
+  "simulated under the split GLMM slope": {
+   "or_per_sd_of_pull": 1.5316282902521385,
+   "unweighted rho median": -0.044800022341144885,
+   "unweighted rho 2.5\u201397.5": [
+    -0.1984776263470986,
+    0.10576098195072811
+   ],
+   "share of reps with unweighted rho \u2264 observed": 0.86,
+   "weighted rho median": 0.029794346063511987,
+   "weighted rho 2.5\u201397.5": [
+    -0.14351928215810492,
+    0.20194402872446807
+   ],
+   "share of reps with weighted rho \u2264 observed": 0.77
+  },
+  "simulated under the no association (null model fit)": {
+   "or_per_sd_of_pull": 1.0,
+   "unweighted rho median": -0.18760417884367753,
+   "unweighted rho 2.5\u201397.5": [
+    -0.3386652687194619,
+    -0.032726166106290394
+   ],
+   "share of reps with unweighted rho \u2264 observed": 0.999,
+   "weighted rho median": -0.10077402011360709,
+   "weighted rho 2.5\u201397.5": [
+    -0.27407332571846543,
+    0.08718251775742517
+   ],
+   "share of reps with weighted rho \u2264 observed": 0.979
+  }
+ }
+}

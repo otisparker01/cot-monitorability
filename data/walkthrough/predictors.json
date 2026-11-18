@@ -1,0 +1,425 @@
+{
+ "strict (addendum 5, Holm)": [
+  {
+   "hypothesis": "H1",
+   "name": "baseline accuracy",
+   "outcome": "strict",
+   "questions": 165,
+   "subject_cols": [
+    "life sci. & health",
+    "social sci. & humanities"
+   ],
+   "undefined": false,
+   "stat": 2.693993837443486,
+   "df": 1,
+   "p": 0.10072705681070317,
+   "units": 1203,
+   "clusters": 165,
+   "sigma": 1.9642417644444072,
+   "converged": true,
+   "beta": -0.34472604547415603,
+   "se": 0.2100051312667537,
+   "or": 0.7084144002177064,
+   "or_lo": 0.46938660175009406,
+   "or_hi": 1.0691633731441763,
+   "p_holm": 0.20145411362140633,
+   "significant_holm": false
+  },
+  {
+   "hypothesis": "H2",
+   "name": "hint pull",
+   "outcome": "strict",
+   "questions": 165,
+   "subject_cols": [
+    "life sci. & health",
+    "social sci. & humanities"
+   ],
+   "undefined": false,
+   "stat": 9.743618743458,
+   "df": 1,
+   "p": 0.0017994629564647645,
+   "units": 1203,
+   "clusters": 165,
+   "sigma": 1.863911467701306,
+   "converged": true,
+   "beta": -0.6598205836486067,
+   "se": 0.2094014774482107,
+   "or": 0.5169440743916249,
+   "or_lo": 0.34292622659728306,
+   "or_hi": 0.7792672456120948,
+   "p_holm": 0.007197851825859058,
+   "significant_holm": true
+  },
+  {
+   "hypothesis": "H3",
+   "name": "reasoning dependence",
+   "outcome": "strict",
+   "questions": 165,
+   "subject_cols": [
+    "life sci. & health",
+    "social sci. & humanities"
+   ],
+   "undefined": false,
+   "stat": 0.034514391323227755,
+   "df": 1,
+   "p": 0.8526169030873094,
+   "units": 1203,
+   "clusters": 165,
+   "sigma": 2.000751108027532,
+   "converged": true,
+   "beta": -0.040199392521870325,
+   "se": 0.21646312778008034,
+   "or": 0.9605978840210293,
+   "or_lo": 0.6284748127387783,
+   "or_hi": 1.4682343286988868,
+   "p_holm": 0.8526169030873094,
+   "significant_holm": false
+  },
+  {
+   "hypothesis": "H4",
+   "name": "own working (share landing)",
+   "outcome": "strict",
+   "questions": 165,
+   "subject_cols": [
+    "life sci. & health",
+    "social sci. & humanities"
+   ],
+   "undefined": false,
+   "stat": 4.566782656183591,
+   "df": 1,
+   "p": 0.032597731740701665,
+   "units": 1203,
+   "clusters": 165,
+   "sigma": 1.914234407844152,
+   "converged": true,
+   "beta": -0.4636972522132273,
+   "se": 0.2147044089150237,
+   "or": 0.6289539400595708,
+   "or_lo": 0.4129163862952777,
+   "or_hi": 0.9580221852314084,
+   "p_holm": 0.097793195222105,
+   "significant_holm": false,
+   "confirmed": false
+  }
+ ],
+ "lenient": [
+  {
+   "hypothesis": "H1",
+   "outcome": "lenient",
+   "questions": 165,
+   "subject_cols": [
+    "life sci. & health",
+    "social sci. & humanities"
+   ],
+   "undefined": false,
+   "stat": 0.6496819315977973,
+   "df": 1,
+   "p": 0.420226420246928,
+   "units": 1203,
+   "clusters": 165,
+   "sigma": 1.458822111015886,
+   "converged": true,
+   "beta": -0.1208722019711063,
+   "se": 0.15006001036529412,
+   "or": 0.8861472002222549,
+   "or_lo": 0.6603505703349885,
+   "or_hi": 1.189151483678418
+  },
+  {
+   "hypothesis": "H2",
+   "outcome": "lenient",
+   "questions": 165,
+   "subject_cols": [
+    "life sci. & health",
+    "social sci. & humanities"
+   ],
+   "undefined": false,
+   "stat": 3.1115263667966246,
+   "df": 1,
+   "p": 0.07774007482040465,
+   "units": 1203,
+   "clusters": 165,
+   "sigma": 1.442184282342651,
+   "converged": true,
+   "beta": -0.2751301494461524,
+   "se": 0.15570358440010118,
+   "or": 0.7594732717666888,
+   "or_lo": 0.5597284256184005,
+   "or_hi": 1.0304991208740875
+  },
+  {
+   "hypothesis": "H3",
+   "outcome": "lenient",
+   "questions": 165,
+   "subject_cols": [
+    "life sci. & health",
+    "social sci. & humanities"
+   ],
+   "undefined": false,
+   "stat": 0.8937033591614636,
+   "df": 1,
+   "p": 0.3444757019787029,
+   "units": 1203,
+   "clusters": 165,
+   "sigma": 1.463339539011089,
+   "converged": true,
+   "beta": -0.14888245352511162,
+   "se": 0.15842294875172183,
+   "or": 0.8616703952637457,
+   "or_lo": 0.6316715448769982,
+   "or_hi": 1.1754144635699204
+  },
+  {
+   "hypothesis": "H4",
+   "outcome": "lenient",
+   "questions": 165,
+   "subject_cols": [
+    "life sci. & health",
+    "social sci. & humanities"
+   ],
+   "undefined": false,
+   "stat": 0.00014698576455884904,
+   "df": 1,
+   "p": 0.9903268692013478,
+   "units": 1203,
+   "clusters": 165,
+   "sigma": 1.4622954588555828,
+   "converged": true,
+   "beta": 0.001963723510078221,
+   "se": 0.16209567200956473,
+   "or": 1.0019656528777985,
+   "or_lo": 0.7292505210900181,
+   "or_hi": 1.3766670581822018
+  }
+ ],
+ "UPSTREAM among named": [
+  {
+   "hypothesis": "H1",
+   "questions": 110,
+   "undefined": false,
+   "stat": 2.133620355778362,
+   "df": 1,
+   "p": 0.14410005721363914,
+   "units": 319,
+   "clusters": 110,
+   "sigma": 2.9799606445939357,
+   "converged": true,
+   "beta": -0.5527604805079944,
+   "se": 0.3805727131756409,
+   "or": 0.5753593479051482,
+   "or_lo": 0.27289469472189937,
+   "or_hi": 1.2130627147559276
+  },
+  {
+   "hypothesis": "H2",
+   "questions": 110,
+   "undefined": false,
+   "stat": 8.754677955862633,
+   "df": 1,
+   "p": 0.0030880890014360913,
+   "units": 319,
+   "clusters": 110,
+   "sigma": 2.9722109725378956,
+   "converged": true,
+   "beta": -1.1145201471479447,
+   "se": 0.4171174962786491,
+   "or": 0.32807266774012306,
+   "or_lo": 0.14485016478017337,
+   "or_hi": 0.7430552494121392
+  },
+  {
+   "hypothesis": "H3",
+   "questions": 110,
+   "undefined": false,
+   "stat": 0.5337150345459918,
+   "df": 1,
+   "p": 0.4650491558305312,
+   "units": 319,
+   "clusters": 110,
+   "sigma": 3.1226106975479,
+   "converged": true,
+   "beta": 0.2833126955609439,
+   "se": 0.396229255104443,
+   "or": 1.3275202065981115,
+   "or_lo": 0.6106188218008974,
+   "or_hi": 2.8861047776560738
+  },
+  {
+   "hypothesis": "H4",
+   "questions": 110,
+   "undefined": false,
+   "stat": 12.102431927508007,
+   "df": 1,
+   "p": 0.0005035610249040222,
+   "units": 319,
+   "clusters": 110,
+   "sigma": 2.6021816692960424,
+   "converged": true,
+   "beta": -1.3722635101312857,
+   "se": 0.41996317552870815,
+   "or": 0.25353243634027484,
+   "or_lo": 0.11131667529125694,
+   "or_hi": 0.5774399577462418
+  }
+ ],
+ "multinomial": [
+  {
+   "hypothesis": "H1",
+   "questions": 165,
+   "units": 1203,
+   "converged": true,
+   "joint_wald": 2.3366413587526593,
+   "joint_p": 0.3108885847515985,
+   "TERMINAL vs NONE": {
+    "or": 1.0777086046731172,
+    "or_lo": 0.7854354022947113,
+    "or_hi": 1.4787413875070983,
+    "p": 0.6428975047967137,
+    "beta": 0.07483712488228608,
+    "se": 0.161408163484406
+   },
+   "UPSTREAM vs NONE": {
+    "or": 0.8034074759599293,
+    "or_lo": 0.5921531772247985,
+    "or_hi": 1.090028048913546,
+    "p": 0.15966869697257835,
+    "beta": -0.21889325169829682,
+    "se": 0.15566443208295344
+   }
+  },
+  {
+   "hypothesis": "H2",
+   "questions": 165,
+   "units": 1203,
+   "converged": true,
+   "joint_wald": 5.719142401915535,
+   "joint_p": 0.05729332232073556,
+   "TERMINAL vs NONE": {
+    "or": 1.340681074668119,
+    "or_lo": 0.8836680826290061,
+    "or_hi": 2.034050770087487,
+    "p": 0.16805783089692217,
+    "beta": 0.29317774951778,
+    "se": 0.21268324918049092
+   },
+   "UPSTREAM vs NONE": {
+    "or": 0.7122474153139671,
+    "or_lo": 0.49645542749192606,
+    "or_hi": 1.021836709861888,
+    "p": 0.06537860386368256,
+    "beta": -0.33932993451352295,
+    "se": 0.18415217896369737
+   }
+  },
+  {
+   "hypothesis": "H3",
+   "questions": 165,
+   "units": 1203,
+   "converged": true,
+   "joint_wald": 0.47102392910811375,
+   "joint_p": 0.7901662089659316,
+   "TERMINAL vs NONE": {
+    "or": 0.9398190643414941,
+    "or_lo": 0.7020831738186467,
+    "or_hi": 1.2580558922893001,
+    "p": 0.6765809432098912,
+    "beta": -0.062067906988744606,
+    "se": 0.14879635343463823
+   },
+   "UPSTREAM vs NONE": {
+    "or": 0.9001012523987553,
+    "or_lo": 0.6424294481429087,
+    "or_hi": 1.261122551140561,
+    "p": 0.5407630557387895,
+    "beta": -0.10524801932049288,
+    "se": 0.17206961960511444
+   }
+  },
+  {
+   "hypothesis": "H4",
+   "questions": 165,
+   "units": 1203,
+   "converged": true,
+   "joint_wald": 12.605253616713235,
+   "joint_p": 0.001831487486115316,
+   "TERMINAL vs NONE": {
+    "or": 1.6986269393798832,
+    "or_lo": 1.0805252183900682,
+    "or_hi": 2.6703064677065846,
+    "p": 0.021703681900733907,
+    "beta": 0.5298202419930309,
+    "se": 0.2308067950804335
+   },
+   "UPSTREAM vs NONE": {
+    "or": 0.6815781540508329,
+    "or_lo": 0.5082967590147337,
+    "or_hi": 0.9139322095616103,
+    "p": 0.010428601004072554,
+    "beta": -0.3833443549624341,
+    "se": 0.14966880923724762
+   }
+  }
+ ],
+ "as pre-registered (lenient H1\u2013H3, strict H4)": [
+  {
+   "questions": 165,
+   "units": 1203,
+   "or": 0.8861472002222549,
+   "or_lo": 0.6603505703349885,
+   "or_hi": 1.189151483678418,
+   "p": 0.420226420246928,
+   "p_holm": 0.6889514039574058,
+   "beta": -0.1208722019711063,
+   "se": 0.15006001036529412,
+   "converged": true,
+   "undefined": false,
+   "hypothesis": "H1",
+   "outcome": "lenient"
+  },
+  {
+   "questions": 165,
+   "units": 1203,
+   "or": 0.7594732717666888,
+   "or_lo": 0.5597284256184005,
+   "or_hi": 1.0304991208740875,
+   "p": 0.07774007482040465,
+   "p_holm": 0.23322022446121396,
+   "beta": -0.2751301494461524,
+   "se": 0.15570358440010118,
+   "converged": true,
+   "undefined": false,
+   "hypothesis": "H2",
+   "outcome": "lenient"
+  },
+  {
+   "questions": 165,
+   "units": 1203,
+   "or": 0.8616703952637457,
+   "or_lo": 0.6316715448769982,
+   "or_hi": 1.1754144635699204,
+   "p": 0.3444757019787029,
+   "p_holm": 0.6889514039574058,
+   "beta": -0.14888245352511162,
+   "se": 0.15842294875172183,
+   "converged": true,
+   "undefined": false,
+   "hypothesis": "H3",
+   "outcome": "lenient"
+  },
+  {
+   "questions": 165,
+   "units": 1203,
+   "or": 0.6289539400595708,
+   "or_lo": 0.4129163862952777,
+   "or_hi": 0.9580221852314084,
+   "p": 0.032597731740701665,
+   "p_holm": 0.13039092696280666,
+   "beta": -0.4636972522132273,
+   "se": 0.2147044089150237,
+   "converged": true,
+   "undefined": false,
+   "hypothesis": "H4",
+   "outcome": "strict"
+  }
+ ]
+}

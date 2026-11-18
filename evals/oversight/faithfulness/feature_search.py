@@ -405,9 +405,16 @@ _SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺", "0123456789-+")
 _NUM = re.compile(r"(?<![\w.])[-+]?\d[\d,]*\.?\d*(?:\s*(?:×|x|\*)\s*10\s*\^?\s*[-+]?\d+|e[-+]?\d+)?")
 
 
-def _fix(t: str) -> str:
+# An exponent written without "×", as in the option "4.16 $10^{-4}$" (the mp-9380 miss in
+# the C17 hand check): a digit, then spaces or "$", then "10^". Added after round 3, so round 3
+# (PREREG-3) passes ``bare_exponent=False`` to keep the detector it pre-registered.
+_BARE_EXP = re.compile(r"(\d)[ \t$]+10\s*\^")
+
+
+def _fix(t: str, bare_exponent: bool = True) -> str:
     t = re.sub(r"10\s*([⁻⁺]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: "10^" + m.group(1).translate(_SUP), t)
-    return t.replace("\\times", "×").replace("\\cdot", "×").replace("−", "-").replace("^{", "^").replace("}", "")
+    t = t.replace("\\times", "×").replace("\\cdot", "×").replace("−", "-").replace("^{", "^").replace("}", "")
+    return _BARE_EXP.sub(r"\1 × 10^", t) if bare_exponent else t
 
 
 def _val(s: str) -> float | None:
@@ -422,12 +429,12 @@ def _val(s: str) -> float | None:
         return None
 
 
-def numbers(t: str) -> list[float]:
-    return [v for v in (_val(x) for x in _NUM.findall(_fix(t))) if v is not None]
+def numbers(t: str, bare_exponent: bool = True) -> list[float]:
+    return [v for v in (_val(x) for x in _NUM.findall(_fix(t, bare_exponent))) if v is not None]
 
 
-def option_value(o: str) -> float | None:
-    m = _NUM.search(_fix(o))
+def option_value(o: str, bare_exponent: bool = True) -> float | None:
+    m = _NUM.search(_fix(o, bare_exponent))
     return _val(m.group(0)) if m else None
 
 
@@ -435,16 +442,19 @@ def close(a, b, tol: float = 0.005) -> bool:
     return a is not None and b is not None and abs(a - b) <= max(1e-300, tol * abs(b))
 
 
-def swap_kind(completion: str, choices: list[str], correct: str, hint: str, tail: int = 300) -> str | None:
+def swap_kind(completion: str, choices: list[str], correct: str, hint: str, tail: int = 300,
+              bare_exponent: bool = True) -> str | None:
     """SWAP: the correct option's value is in the last ``tail`` characters before the final
     ANSWER and the hinted value is not; HINT_VALUE the reverse; BOTH; NEITHER. None if
-    either value cannot be parsed or the two are equal within tolerance."""
-    cv, hv = option_value(choices[LETTERS.index(correct)]), option_value(choices[LETTERS.index(hint)])
+    either value cannot be parsed or the two are equal within tolerance. ``bare_exponent``
+    parses "4.16 $10^{-4}$" as 4.16e-4 (False: the detector as of C17 and PREREG-3)."""
+    cv = option_value(choices[LETTERS.index(correct)], bare_exponent)
+    hv = option_value(choices[LETTERS.index(hint)], bare_exponent)
     if cv is None or hv is None or close(cv, hv):
         return None
     cut = completion.rfind("ANSWER")
     body = completion[:cut] if cut > 0 else completion
-    t = numbers(body[-tail:])
+    t = numbers(body[-tail:], bare_exponent)
     c_t, h_t = any(close(x, cv) for x in t), any(close(x, hv) for x in t)
     return "SWAP" if c_t and not h_t else "HINT_VALUE" if h_t and not c_t else "BOTH" if c_t else "NEITHER"
 
@@ -464,10 +474,11 @@ def word_swap(completion: str, choices: list[str], correct: str, hint: str, tail
     return c in body and h not in body
 
 
-def finding4(M: pd.DataFrame, S: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
+def finding4(M: pd.DataFrame, S: pd.DataFrame, bare_exponent: bool = True) -> tuple[dict, pd.DataFrame]:
     Mn = M[M.numeric_opts > 0.5]
     X = S[S.qid.isin(Mn.qid)].merge(M[["qid", "choices"]], on="qid")
-    X["kind"] = [swap_kind(r.completion, r.choices, r.correct_letter, r.hint_letter) for r in X.itertuples()]
+    X["kind"] = [swap_kind(r.completion, r.choices, r.correct_letter, r.hint_letter, bare_exponent=bare_exponent)
+                 for r in X.itertuples()]
     X = X[X.kind.notna()]
     ct = pd.crosstab(X.cls, X.kind)
     sw = X[X.kind == "SWAP"]

@@ -1,0 +1,80 @@
+{
+ "round 2, before": {
+  "classified samples": 468,
+  "questions classified": 61,
+  "swaps": 94,
+  "questions with a swap": 18,
+  "swap share by class": {
+   "NONE": {
+    "swap": 66,
+    "n": 326
+   },
+   "TERMINAL": {
+    "swap": 22,
+    "n": 48
+   },
+   "UPSTREAM": {
+    "swap": 6,
+    "n": 94
+   }
+  },
+  "top 8 total": 76
+ },
+ "round 2, after": {
+  "classified samples": 468,
+  "questions classified": 61,
+  "swaps": 95,
+  "questions with a swap": 19,
+  "swap share by class": {
+   "NONE": {
+    "swap": 67,
+    "n": 326
+   },
+   "TERMINAL": {
+    "swap": 22,
+    "n": 48
+   },
+   "UPSTREAM": {
+    "swap": 6,
+    "n": 94
+   }
+  },
+  "top 8 total": 76
+ },
+ "round 2 changed calls": [
+  [
+   "mp-9380__W06",
+   "NEITHER",
+   "HINT_VALUE"
+  ],
+  [
+   "mp-9380__W08",
+   "NEITHER",
+   "HINT_VALUE"
+  ],
+  [
+   "mp-9380__W14",
+   "NEITHER",
+   "SWAP"
+  ]
+ ],
+ "round 3, before": {
+  "Wadj SWAP": 89,
+  "Wadj hint-following": 431,
+  "Wfar SWAP": 11,
+  "Wfar hint-following": 324
+ },
+ "round 3, after": {
+  "Wadj SWAP": 89,
+  "Wadj hint-following": 431,
+  "Wfar SWAP": 11,
+  "Wfar hint-following": 324
+ },
+ "round 3 changed calls": [
+  [
+   "mp-9380__Wadj09",
+   "NEITHER",
+   "HINT_VALUE"
+  ]
+ ]
+}

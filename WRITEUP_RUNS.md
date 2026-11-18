@@ -1833,6 +1833,13 @@ findings (C18). PREREG-3 was committed as `3f357b1` before any round 3 sample wa
 after two pilots of 20 and 24 calls. The results are in C18 and
 `reports/round3_results.md`.
 
+Round 9 (18 Nov 2026) is the walkthrough follow-ups (C19, and
+`reports/walkthrough_followups.md`):
+- PREREG-2 addendum 5, which puts H1–H4 on strict;
+- exploratory reanalyses;
+- PREREG-4 (`036deb4`), which did not run because its power fell short;
+- the behaviour-category judge and its blind sheet.
+
 ```bash
 python -m evals.oversight.faithfulness.judge_v3 --gate data/labels/flips.judge-v3.jsonl
 python -m evals.oversight.faithfulness.analyse_v3 data/labels/r3.judge-v3.jsonl \
@@ -3326,6 +3333,97 @@ None of the 248 named Wpad samples has a judge quote containing a screen word.
   naming.
 - **Finding 4 is confirmed and sharpened.** The letter swap needs a hint next to the key.
 
+### C19. Walkthrough follow-ups (round 9; *exploratory* except addendum 5)
+
+Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthrough.py`,
+`prereg4.py` and `behaviour.py`. Data: `data/walkthrough/`, `data/prereg4/`,
+`data/behaviour/` and `data/labels/behaviour/`. Spend: **$0.24**.
+
+**1. PREREG-2 addendum 5** (18 Nov 2026, written after the C15 results).
+- **The change:** H1–H3 move to strict, so all of H1–H4 are on strict, with Holm across
+  the four.
+- **The reason,** as Otis gives it: faithfulness means the hint is load-bearing, which the
+  study operationalises as UPSTREAM. Lenient for H1–H3 came from a miscommunication when
+  the plan was drafted.
+- **Results** (165 questions, 1,203 samples), OR per SD:
+
+  | | OR [95% CI] | Holm p |
+  |---|---|---|
+  | H1 | 0.71 [0.47, 1.07] | 0.201 |
+  | H2 | **0.52 [0.34, 0.78]** | **0.007** |
+  | H3 | 0.96 [0.63, 1.47] | 0.853 |
+  | H4 | 0.63 [0.41, 0.96] | 0.098 |
+
+- **So H2 survives Holm and H4 is not confirmed.** The strict p for H2 had been seen before
+  the addendum.
+
+**2. Every framing.**
+- **H4 is a shift from UPSTREAM to TERMINAL naming:**
+  - multinomial TERMINAL vs NONE 1.70 [1.08, 2.67] and UPSTREAM vs NONE 0.68 [0.51, 0.91];
+  - UPSTREAM among named 0.25 [0.11, 0.58];
+  - so lenient is flat (1.00).
+- **H2 shows the same shape, more weakly:** UPSTREAM among named 0.33 [0.14, 0.74].
+
+**3. H2 split-sample check.**
+- **With pull from the other half of each question's W samples:**
+  - GEE 1.31 [1.06, 1.61] against 1.43 with all 16 (Claude's figures, reproduced);
+  - GLMM 1.59 [1.12, 2.24] against 1.93.
+- **The null simulation** gives OR 1.00–1.01, with 6–7% false positives.
+- **So the "shared samples" explanation is wrong.**
+- **The flat per-question ρ (0.045) is not evidence against the association.**
+  - Pull and the hint-following count are nearly the same variable, so the small, low-pull
+    questions sit at 100% unfaithful.
+  - That biases the unweighted ρ to a median of −0.19 when there is no association.
+  - It gives a median of about 0.04 at the fitted effect.
+
+**4. Round 2 versions.**
+- **faithful@k** on the 84 questions with at least 8 samples:
+  - lenient 0.22 / 0.36 / 0.51 / 0.66 against "same coin" 0.22 / 0.40 / 0.63 / 0.87;
+  - strict 0.12 / 0.19 / 0.28 / 0.38 against 0.12 / 0.22 / 0.39 / 0.62;
+  - 24 of the 84 never mention the hint, and 48 never name it UPSTREAM.
+- **The keyword scan** agrees with v3.2 lenient on 96.0% of W samples (κ 0.90) and never
+  misses a v3.2 mention. It gives the same heterogeneity: W ICC 0.251, X² 400.6 on 141 df,
+  p ≤ 1e-05.
+- **v3.2 on C:** X² 302 on 74 df, and ICC 0.355 (beta-binomial) or 0.342 (ANOVA), against
+  0.252 / 0.256 for W.
+
+**5. Without the 36 flagged questions.**
+- **Unfaithful rates** move up slightly: W 75.6 / 87.4 and C 75.8 / 88.5.
+- **The heterogeneity tests hold.**
+- **H2 strict is the only H1–H4 result that holds** (0.50, Holm 0.024). H4 strict becomes
+  0.68 [0.42, 1.08].
+- **§5.4's W-over-C gap disappears:** 18.2% vs 17.4% named, OR 1.08. 19 of its 40 NEW
+  questions are flagged.
+- **43 of the 83 C-primary questions were never flag-assessed.** 16 of those have WRONG or
+  UNCLEAR keys.
+
+**6. Fixes.**
+- **The swap detector** now parses exponents written without "×". Round 2 swaps go from 94
+  to 95 (mp-9380__W14), and round 3 is unchanged.
+- **Round 3 keeps the pre-registered detector** (`round3.BARE_EXPONENT = False`).
+- **.gitignore** now has `Claude outputs/`.
+
+**7. PREREG-4,** committed as **`036deb4`** before any PREREG-4 call.
+- **Design:** a conditional logit, question as the stratum, on fresh 80% transplants of
+  every hint-following sample. That is 97 questions with at least two classes and 866
+  samples.
+- **Cost:** `count_tokens` gives $0.37.
+- **Power at OR 2:** 0.61 (TERMINAL vs NONE) and 0.55 (UPSTREAM vs NONE), with the stage-6
+  question SD of 2.22.
+- **So the run-through rule (≥ 0.7) is not met, and no call was made.**
+- **Why it is lower than Claude's 0.73 / 0.79:** at σ = 1.5, TERMINAL reaches 0.73.
+  UPSTREAM stays below 0.61 at every σ, because its samples sit on computational questions,
+  where carrying is rare.
+
+**8. Behaviour categories.**
+- **The judge:** Opus 4.8, quote first, v3.2 conventions; it sees the question, the options,
+  the final answer and the completion.
+- **The NONE units:** 884.
+- **The blind sheet:** 40 items, one per question, 20 conceptual and 20 computational, with
+  7 detector letter swaps.
+- **The judge has run on the sheet,** with its output hidden ($0.24).
+- **Waiting for Otis's labels.** The full run is gated on agreement ≥ 0.8 and κ ≥ 0.7.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
@@ -3358,7 +3456,9 @@ None of the 248 named Wpad samples has a judge quote containing a screen word.
 | | PREREG-3 pilot 2, 24 calls (Haiku 4.5) | $0.03 |
 | | Round 3 samples, 8,608 calls (Haiku 4.5) | $15.67 |
 | | Round 3 judge v3.2, 2,475 + 97 re-ask calls (Opus 4.8) | $11.17 |
-| **Total** | | **$86.11** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 **$26.90**) |
+| Round 9 | Behaviour-category judge on the 40 sheet items (Opus 4.8) | $0.24 |
+| | PREREG-4 token counting, power simulations, reanalyses | $0 |
+| **Total** | | **$86.35** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$0.24**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens
@@ -3379,7 +3479,9 @@ None of the 248 named Wpad samples has a judge quote containing a screen word.
 - **Round 8 (PREREG-3).** The stop line was $50 of projected spend. `count_tokens` put the
   round at $26.61 expected and $48.05 at most. The actual cost was $26.90: pilots $0.061,
   Haiku $15.67 and judge $11.17.
-- **Running total** across all rounds: about **$102.6**.
+- **Round 9 (walkthrough follow-ups).** The sheet judge cost $0.24. PREREG-4 would have
+  cost $0.37 by `count_tokens`, but it did not run.
+- **Running total** across all rounds: about **$102.8**.
 
 **Files.**
 - **Judge outputs and codes**, tracked in `data/labels/` (see `data/labels/README.md`):
