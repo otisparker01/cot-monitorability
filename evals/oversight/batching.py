@@ -15,6 +15,7 @@ from pathlib import Path
 
 BATCH_PRICES = {  # $ / MTok, input and output, at Message Batches prices
     "claude-opus-4-8": (2.5, 12.5),
+    "claude-opus-5-5": (2.0, 10.0),
     "claude-haiku-4-5": (0.5, 2.5),
 }
 

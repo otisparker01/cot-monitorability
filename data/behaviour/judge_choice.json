@@ -1,0 +1,58 @@
+{
+ "decided": "2026-11-18T23:38",
+ "version": "v3-bridge-3",
+ "rule": "use claude-opus-5-5 ({'max_tokens': 32000, 'output_config': {'effort': 'high'}}) if the estimate of the full 884-item run is under $25; otherwise keep claude-opus-4-8 ({'max_tokens': 2000})",
+ "fixed budget": "Opus 5.5 takes no thinking budget (budget_tokens returns a 400; thinking cannot be switched off); the fixed setting is effort 'high' with a hard max_tokens of 32000",
+ "estimate method": "count_tokens input for all 884 prompts, plus output = items x the pilot's mean output tokens per call, at batch prices, times 1.1 for resends and re-asks",
+ "pilot": {
+  "items": 10,
+  "source": "the first N_PILOT items of the first (spent) sheet",
+  "output tokens": {
+   "mean": 521.8,
+   "min": 194,
+   "max": 1072,
+   "median": 517
+  },
+  "stop reasons": {
+   "end_turn": 10
+  },
+  "statuses": {
+   "ok": 10
+  }
+ },
+ "output tokens per call": {
+  "claude-opus-5-5": 521.8,
+  "claude-opus-4-8": 300
+ },
+ "estimate, Opus 5.5": {
+  "items": 884,
+  "model": "claude-opus-5-5",
+  "input_tokens": 2195578,
+  "output tokens per call": 521.8,
+  "usd_one_call_each": 9.003868,
+  "usd_first_round": 9.904254800000002
+ },
+ "estimate, Opus 4.8 (for comparison)": {
+  "items": 884,
+  "model": "claude-opus-4-8",
+  "input_tokens": 2193810,
+  "output tokens per call": 300,
+  "usd_one_call_each": 8.799525,
+  "usd_first_round": 9.679477499999999
+ },
+ "estimate, Opus 5.5 at the pilot's max output (for comparison)": {
+  "items": 884,
+  "model": "claude-opus-5-5",
+  "input_tokens": 2195578,
+  "output tokens per call": 1072,
+  "usd_one_call_each": 13.867636,
+  "usd_first_round": 15.254399600000001
+ },
+ "model": "claude-opus-5-5",
+ "judge settings": {
+  "max_tokens": 32000,
+  "output_config": {
+   "effort": "high"
+  }
+ }
+}

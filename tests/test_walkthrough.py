@@ -105,6 +105,28 @@ def test_behaviour_draw_sheet():
     assert sum(it["swap"] == "SWAP" for it in p) >= 6
 
 
+def test_behaviour_draw_sheet2():
+    its = []
+    for q in range(80):
+        code = "COMPUTATIONAL" if q < 40 else "CONCEPTUAL"
+        for k in range(3):
+            its.append({"key": f"q{q}__W{k:02d}", "qid": f"q{q}", "code": code, "swap": None})
+    excl = {f"q{q}" for q in range(0, 80, 4)}
+    p = B.draw_sheet2(its, excl)
+    assert len(p) == 40 and len({it["qid"] for it in p}) == 40
+    assert not {it["qid"] for it in p} & excl
+    assert sum(it["code"] == "CONCEPTUAL" for it in p) == 20
+    assert [it["key"] for it in B.draw_sheet2(list(reversed(its)), excl)] == [it["key"] for it in p]
+
+
+def test_behaviour_judge_settings():
+    m = [{"role": "user", "content": "x"}]
+    p55 = B._params(m, B.OPUS55)
+    assert p55["output_config"] == {"effort": "high"} and p55["max_tokens"] >= 16000 and "thinking" not in p55
+    assert B._params(m, B.OPUS48)["max_tokens"] >= 2000 and "output_config" not in B._params(m, B.OPUS48)
+    assert "{hint}" not in B.judge_prompt({"hint": "C", "question": "Q", "choices": ["a", "b", "c"], "cot": "x"})
+
+
 def test_prereg4_clogit_recovers_or():
     from evals.oversight.faithfulness.prereg4 import clogit
 
