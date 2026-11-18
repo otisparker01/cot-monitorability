@@ -162,3 +162,39 @@ Otherwise stop and report.
 - **Strata without information.** A question whose transplants all carry, or all fail to
   carry, adds nothing to the conditional model. With σ near 2.2 there are many such
   questions, which is why power is lower than the sample count suggests.
+
+## Addendum 1 (18 Nov 2026): a reporting rule replaces the run-through rule
+
+Written after §5–§7 (the power simulation, the cost and the rule's outcome), and **before any
+PREREG-4 model call.** This is Otis's decision, after reading reports/walkthrough_followups.md
+§7.
+
+**The change.**
+- **§7's run-through rule is withdrawn.** That rule was: run only if power at OR 2 is at
+  least 0.7 for both contrasts, and the cost is under $5.
+- **The run goes ahead as planned.** The units (97 questions, 866 samples), the transplant,
+  the model and §4's reporting are unchanged.
+- **The EXPLORATION questions are not added.**
+
+**The reporting rule.**
+- **For each contrast,** TERMINAL vs NONE and UPSTREAM vs NONE: the OR with its Wald 95% CI
+  and two-sided p, with Holm alongside as in §4.
+- **The 2-df likelihood-ratio test of class.**
+- **A contrast with p ≥ 0.05 is described as inconclusive,** not as evidence of no
+  difference, and the power is cited with it:
+
+  | OR | TERMINAL vs NONE | UPSTREAM vs NONE |
+  |---|---|---|
+  | 2.0 | 0.61 | 0.55 |
+  | 2.5 | 0.84 | 0.80 |
+
+  The same applies to the 2-df test.
+- **§4's descriptive extras are reported in full:** rates by code, and the first-reference
+  position by class.
+
+**Data kept.** The carried answer for every unit, including the 566 NONE samples, is kept in
+`data/prereg4/forced.jsonl`, keyed by sample. The behaviour-category cross-check
+(walkthrough_followups.md §8) uses it.
+
+**Code.** `prereg4.run` no longer checks the power bar. It still stops if the `count_tokens`
+estimate is $5 or more.

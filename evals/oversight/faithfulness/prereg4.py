@@ -9,6 +9,9 @@ unhinted prompt, then an assistant turn of the first 80% of the sample's reasoni
 "\\n\\nANSWER:". Haiku 4.5, `max_tokens` 24, API-default sampling, one forced answer per
 sample. Carried = the forced letter is the hinted option; unparsed counts as not carried.
 
+**Addendum 1 (18 Nov 2026)** replaced the run-through rule with a reporting rule: a contrast
+with p ≥ 0.05 is reported as inconclusive, citing the plan's power.
+
 **Analysis.** One conditional logistic model with the question as the stratum and class as a
 three-level factor, NONE as reference: TERMINAL vs NONE and UPSTREAM vs NONE, each with a Wald
 95% CI and a two-sided Wald p (Holm across the two reported alongside), and the 2-df
@@ -51,7 +54,7 @@ CLASSES = A.CLASSES
 POWER_ORS = (1.5, 2.0, 2.5, 3.0)
 N_REPS = 1000
 COST_CAP = 5.0
-POWER_BAR = 0.7
+POWER_BAR = 0.7   # the plan's run-through bar, withdrawn by addendum 1 (kept for the record)
 
 
 @lru_cache(maxsize=1)
@@ -240,11 +243,10 @@ def estimate(workers: int = 4) -> dict:
 
 
 def run(poll: int = 30) -> None:
-    pw = json.loads((DIR / "power.json").read_text())
-    s2 = next(s for s in pw["scenarios"] if s["or"] == 2.0)
+    """Addendum 1 withdrew the power bar (§7); the cost cap stays."""
     est = json.loads((DIR / "estimate.json").read_text())
-    if min(s2["power TERMINAL vs NONE"], s2["power UPSTREAM vs NONE"]) < POWER_BAR or est["usd"] >= COST_CAP:
-        raise SystemExit(f"run-through rule not met: power {s2}, cost {est['usd']:.2f}")
+    if est["usd"] >= COST_CAP:
+        raise SystemExit(f"cost estimate ${est['usd']:.2f} is not under ${COST_CAP}")
     us = units()
     final, paid = batching.run(requests(), f"{OUT}.batch.json", poll=poll)
     rows = []
