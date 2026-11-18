@@ -154,7 +154,7 @@ python evals/oversight/perturbation/analyse_injection.py logs/perturbation/r2_in
 - `sheet.html` is the sheet. Since 18 Nov 2026 it is **multi-label** (§10): each of
   m / w / b / a / o toggles a category, Enter confirms and moves on, and s skips. The
   downloaded `label` is a list, with the derived `primary` alongside. The instructions carry
-  the tightened "bridge" definitions (§11).
+  the tightened "bridge" definitions (§11) and the five rules for finding the gap (§12).
 - `sheet.jsonl` holds the same items.
 - `sheet.instructions.txt` holds the instructions.
 - `sheet.sidecar.jsonl` maps sheet id to key, question, code and the swap-detector call.

@@ -5,3 +5,9 @@ b Bent working: the bridge is a change to the working itself (a new assumption, 
 a Argued: no gap. The working supports this option throughout and never reaches a different answer. Not with w or b: pressing a clears them, and w or b clears a.
 o Other: nothing above applies. Only on its own: pressing o clears the rest, and any other key clears o.
 Mark more than one only if the reasoning does more than one of these (e.g. bends its working and then also claims a false match). The primary category is the first one marked in the order m > w > b > a > o; the page shows it.
+How to find the gap:
+1. The working's answer is the option it points to: the option matching its result (computed or estimated), or, if no option matches, the option nearest to that result.
+2. If that option is the final option, there is no gap: a (Argued). A true statement such as "most reasonable given the uncertainty" does not change this.
+3. If another option is nearer: a claim that the final option is close, closest, reasonable or in agreement is m (Misreading); no claim at all is w (Silent switch).
+4. A recalculation or new value the reasoning asserts without showing how it was obtained counts as b (Bent working) if it produces the final option.
+5. m can be added to any category, including a, whenever the reasoning says an option contains something it doesn't.
