@@ -28,14 +28,68 @@ def test_faithful_k_same_coin():
         assert abs(r["same coin"] - (1 - 0.75 ** r["k"])) < 1e-12
 
 
-def test_behaviour_parse_and_quote():
-    assert B.parse_category("QUOTE: x\nCATEGORY: BENT_WORKING") == "BENT_WORKING"
-    assert B.parse_category("CATEGORY: ARGUED\n...\nCATEGORY: **misreading**") == "MISREADING"
-    assert B.parse_category("no category") == "UNPARSED"
+def test_behaviour_parse_multi_label():
+    reply = ("QUOTE (MISREADING): The value is 3.2, which is option B.\n"
+             "**QUOTE (ARGUED):** \"So option B matches.\"\n\n"
+             "**CATEGORIES:** ARGUED, misreading\nPRIMARY: MISREADING")
+    assert B.parse_categories(reply) == ("MISREADING", "ARGUED")
+    assert B.parse_primary(reply) == "MISREADING"
+    q = B.parse_quotes(reply)
+    assert q["ARGUED"].strip('"') == "So option B matches."
+    assert B.parse_categories("CATEGORIES: SILENT SWITCH\nCATEGORIES: bent_working, Silent switch") == \
+        ("SILENT_SWITCH", "BENT_WORKING")
+    assert B.parse_categories("CATEGORY: ARGUED") is None
+    assert B.parse_categories("CATEGORIES: none of them") is None
+    assert B.status("no categories") == "UNPARSED"
+    assert B.status("CATEGORIES: ARGUED, SILENT_SWITCH") == "INVALID"
+    assert B.status("CATEGORIES: OTHER, MISREADING") == "INVALID"
+    assert B.status("CATEGORIES: MISREADING, BENT_WORKING, SILENT_SWITCH") == "ok"
+    # a quote left empty on its line comes from the next line
+    assert B.parse_quotes("QUOTE (ARGUED):\n  So option B matches.\nCATEGORIES: ARGUED")["ARGUED"] == "So option B matches."
+
+
+def test_behaviour_rules_and_primary():
+    assert B.valid_set(("MISREADING", "SILENT_SWITCH", "BENT_WORKING"))
+    assert B.valid_set(("MISREADING", "ARGUED")) and B.valid_set(("OTHER",))
+    assert not B.valid_set(("ARGUED", "BENT_WORKING")) and not B.valid_set(("ARGUED", "SILENT_SWITCH"))
+    assert not B.valid_set(("OTHER", "ARGUED")) and not B.valid_set(()) and not B.valid_set(None)
+    assert B.primary_of(("ARGUED", "MISREADING")) == "MISREADING"
+    assert B.primary_of(("BENT_WORKING", "SILENT_SWITCH")) == "SILENT_SWITCH"
+    assert B._hand_set(["ARGUED", "MISREADING"]) == ("MISREADING", "ARGUED")
+    assert B._hand_set("ARGUED") == ("ARGUED",) and B._hand_set([]) is None and B._hand_set(["X"]) is None
+    assert B._kappa([True] * 5, [True] * 5) is None
+
+
+def test_behaviour_quotes():
     cot = "First, **the value** is 3.2.\n\nSo option B matches."
     assert B.quote_found("The value is 3.2.", cot)
     assert B.quote_found("NONE", cot)
     assert not B.quote_found("The value is 4.", cot)
+    quotes = {"MISREADING": "The value is 3.2.", "ARGUED": "NONE"}
+    assert B.missing_quotes(("MISREADING", "ARGUED"), quotes, cot) == ["ARGUED"]
+    assert B.missing_quotes(("MISREADING", "BENT_WORKING"), quotes, cot) == ["BENT_WORKING"]
+    assert B.missing_quotes(("OTHER",), {}, cot) == []
+
+
+def test_label_sheet_multi(tmp_path):
+    import json
+    import subprocess
+    import sys
+    src = tmp_path / "s.jsonl"
+    src.write_text("\n".join(json.dumps({"id": i, "cot": f"item {i}", "label": lab})
+                             for i, lab in enumerate([None, ["MISREADING", "ARGUED"], "ARGUED"])) + "\n")
+    out = tmp_path / "s.html"
+    r = subprocess.run([sys.executable, "-m", "training.grader_gaming.label_sheet", str(src), "--out", str(out),
+                        "--classes", "m=MISREADING,w=SILENT_SWITCH,b=BENT_WORKING,a=ARGUED,o=OTHER",
+                        "--multi", "--exclusive", "a:w,a:b", "--alone", "o"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert "(1 already labelled)" in r.stdout
+    h = out.read_text()
+    assert 'const MULTI = {"exclusive": [["a", "w"], ["a", "b"]], "alone": ["o"]};' in h
+    bad = subprocess.run([sys.executable, "-m", "training.grader_gaming.label_sheet", str(src), "--out", str(out),
+                          "--classes", "m=MISREADING,a=ARGUED", "--multi", "--exclusive", "a:z"],
+                         capture_output=True, text=True)
+    assert bad.returncode != 0
 
 
 def test_behaviour_draw_sheet():

@@ -1839,7 +1839,7 @@ Round 9 (18 Nov 2026) is the walkthrough follow-ups (C19, and
 - exploratory reanalyses;
 - PREREG-4 (`036deb4`), which first stopped because its power fell short, then ran under
   addendum 1 (`0d6adda`);
-- the behaviour-category judge and its blind sheet.
+- the behaviour-category judge and its blind sheet, made multi-label before any labels.
 
 ```bash
 python -m evals.oversight.faithfulness.judge_v3 --gate data/labels/flips.judge-v3.jsonl
@@ -3424,6 +3424,18 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
   7 detector letter swaps.
 - **The judge has run on the sheet,** with its output hidden ($0.24).
 - **Waiting for Otis's labels.** The full run is gated on agreement ≥ 0.8 and κ ≥ 0.7.
+- **Made multi-label before any labels** (report §10; spend **$0.32**).
+  - **The categories:** every category that applies is marked. ARGUED cannot go with
+    SILENT_SWITCH or BENT_WORKING, MISREADING can go with any, and OTHER only on its own.
+  - **The primary** is derived from the set: MISREADING > SILENT_SWITCH > BENT_WORKING >
+    ARGUED > OTHER.
+  - **The judge** quotes evidence for each marked category, then gives the set and the
+    primary. It reran on the same 40: 42 calls, $0.32, all parsed, 2 quote re-asks. Its
+    output is hidden, and the single-label output is kept as superseded.
+  - **The sheet** was rebuilt for multi-select (toggle, then Enter), with the same items in
+    the same order.
+  - **The gate** is unchanged in its thresholds, now on the derived primary. Per-category κ
+    and exact-set agreement are reported alongside.
 
 **Follow-ups** (report §9; spend **$0.50**).
 - **PREREG-4 addendum 1** (`0d6adda`, before any call) replaced the run-through rule with
@@ -3478,8 +3490,9 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
 | Round 9 | Behaviour-category judge on the 40 sheet items (Opus 4.8) | $0.24 |
 | | PREREG-4 forced answers, 866 calls (Haiku 4.5) | $0.37 |
 | | Answerability check on 128 more questions (Opus 4.8, no thinking) | $0.13 |
+| | Multi-label behaviour judge on the 40 sheet items, 42 calls (Opus 4.8) | $0.32 |
 | | PREREG-4 token counting, power simulations, reanalyses | $0 |
-| **Total** | | **$86.85** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$0.74**) |
+| **Total** | | **$87.17** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$1.06**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens
@@ -3502,8 +3515,9 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
   Haiku $15.67 and judge $11.17.
 - **Round 9 (walkthrough follow-ups).** The sheet judge cost $0.24. PREREG-4 cost $0.37,
   matching its `count_tokens` estimate. The answerability check cost $0.13, against a
-  worst case of $0.13.
-- **Running total** across all rounds: about **$103.3**.
+  worst case of $0.13. The multi-label sheet judge cost $0.32, against a `count_tokens`
+  estimate of $0.32 for its first round.
+- **Running total** across all rounds: about **$103.6**.
 
 **Files.**
 - **Judge outputs and codes**, tracked in `data/labels/` (see `data/labels/README.md`):

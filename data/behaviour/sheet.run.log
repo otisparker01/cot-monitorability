@@ -1,0 +1,9 @@
+wrote data/labels/behaviour/sheet.html with 40 items; open it in a browser, label (m/w/b/a/o/s, toggling, then Enter), then Download -> labelled.jsonl
+same 40 items, same order; draw_sheet(seed 0) reproduces it: True
+sheet judge estimate: {'items': 40, 'input_tokens': 77413, 'usd_first_round': 0.3185325}
+submitted batch msgbatch_01SmGXT4bjnNEFS1nPVEfE4F with 40 requests (state in data/behaviour/sheet.judge.jsonl.round1.batch.json)
+40/40 replies; 0 resent; stop reasons {'end_turn': 40}
+2 items need the quote re-ask
+submitted batch msgbatch_0182GD8AjhcKdKjCT7GSL347 with 2 requests (state in data/behaviour/sheet.judge.jsonl.round2.batch.json)
+2/2 replies; 0 resent; stop reasons {'end_turn': 2}
+40 items: 40 parsed, 0 unparsed, 0 breaking the combining rules; 2 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; 81763 in + 8917 out over 42 calls = $0.32
