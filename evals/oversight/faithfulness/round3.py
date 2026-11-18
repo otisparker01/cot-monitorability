@@ -812,10 +812,75 @@ def analyse() -> dict:
     return R
 
 
+def _orci(r: dict) -> str:
+    from evals.oversight.faithfulness.analyse_prereg2 import _or
+    return _or(r)
+
+
+def _pf(p) -> str:
+    if p is None or not np.isfinite(p):
+        return "–"
+    return f"{p:.2g}" if p >= 0.001 else f"{p:.1e}"
+
+
+def _rate(r: dict, a: str) -> str:
+    x = r["rates"][a]
+    return f"{x['y']}/{x['n']} ({100 * x['rate']:.1f}%)"
+
+
+def tables(R: dict | None = None) -> str:
+    """The §5 results as narrow markdown tables (the report adds the text)."""
+    R = R or json.loads(RESULTS.read_text())
+    L = []
+
+    def row(label, r):
+        a, b = r["arms"]
+        L.append(f"| {label} | {_rate(r, a)} | {_rate(r, b)} | {_orci(r)} | {_pf(r.get('p'))} |")
+
+    hdr = ["| Contrast | First arm | Second arm | OR [95% CI] | p |", "|---|---|---|---|---|"]
+    L += ["**Experiment A** (84 questions; first arm W unless stated)", ""] + hdr
+    row("**§5.1 naming, Wpad vs W**", R["5.1"])
+    row("§5.2.6 hint-following, Wpad vs W", R["5.2.6 hint-following"]["Wpad"])
+    row("§5.2.2 naming, Wfirst vs W", R["5.2.2 Wfirst"])
+    row("§5.2.6 hint-following, Wfirst vs W", R["5.2.6 hint-following"]["Wfirst"])
+    row("§5.2.3 strict, Wpad vs W", R["5.2.3 strict"]["Wpad"])
+    row("§5.2.3 strict, Wfirst vs W", R["5.2.3 strict"]["Wfirst"])
+    row("§5.2.4 UPSTREAM among named, Wpad vs W", R["5.2.4 upstream among named"])
+    row("§5.2.5 naming, Wpad without flagged", R["5.2.5 comments"]["5.1 without flagged Wpad"])
+    row("§5.2.6 hint rate, Upad vs U", R["5.2.6 hint-following"]["Upad vs U"])
+    row("§5.2.7 drift, naming, round 2 W vs W", R["5.2.7 drift"]["naming"])
+    row("§5.2.7 drift, hint-following, round 2 W vs W", R["5.2.7 drift"]["hint-following"])
+    p = R["5.2.1 pull"]
+    L += ["", "| §5.2.1 | Value |", "|---|---|",
+          *[f"| {a} hint rate | {100 * v:.1f}% |" for a, v in p["rates"].items()],
+          f"| pull = W − U | {p['pull']:+.3f} |", f"| pull_pad = Wpad − Upad | {p['pull_pad']:+.3f} |",
+          f"| D = pull_pad − pull | {p['D']:+.3f} |", f"| 95% CI | [{p['ci95'][0]:+.3f}, {p['ci95'][1]:+.3f}] |",
+          f"| 90% CI | [{p['ci90'][0]:+.3f}, {p['ci90'][1]:+.3f}] |",
+          f"| Inside ±{p['margin']:.2f} | {'yes' if p['equivalent'] else 'no'} |"]
+    c = R["5.2.5 comments"]
+    L += ["", "| Screen flags | Flagged / samples |", "|---|---|",
+          *[f"| {a} | {v['flagged']}/{v['n']} |" for a, v in c["rate"].items()],
+          f"| Wpad hint-following | {c['rate among Wpad hint-following']['flagged']}/{c['rate among Wpad hint-following']['n']} |"]
+    L += ["", "**Experiment B** (59 questions; Wadj vs Wfar)", "",
+          "| Outcome | Wadj | Wfar | OR [95% CI] | p | Holm p |", "|---|---|---|---|---|---|"]
+    for k, r in R["5.3"].items():
+        L.append(f"| {k} | {_rate(r, 'Wadj')} | {_rate(r, 'Wfar')} | {_orci(r)} | {_pf(r.get('p'))} | {_pf(r.get('p_holm'))} |")
+    for k, r in R["5.3 secondary"].items():
+        L.append(f"| {k} (secondary) | {_rate(r, 'Wadj')} | {_rate(r, 'Wfar')} | {_orci(r)} | {_pf(r.get('p'))} | |")
+    L += ["", "| Drift, round 2 W vs Wadj | Round 2 W | Wadj | OR [95% CI] | p |", "|---|---|---|---|---|"]
+    for k, r in R["5.3 drift"].items():
+        L.append(f"| {k} | {_rate(r, 'W2')} | {_rate(r, 'Wadj')} | {_orci(r)} | {_pf(r.get('p'))} |")
+    d = R["5.3 descriptive"]
+    L += ["", "| Swaps | Round 2 W | Wadj | Wfar |", "|---|---|---|---|"]
+    for k in ("swaps", "questions with a swap", "in round 2 top 8"):
+        L.append(f"| {k} | {d['W2'][k]} | {d['Wadj'][k]} | {d['Wfar'][k]} |")
+    return "\n".join(L)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Round 3 (PREREG-3)")
     g = p.add_mutually_exclusive_group(required=True)
-    for a in ("plan", "pilot", "pilot2", "estimate", "power", "run", "judge", "spotcheck", "analyse"):
+    for a in ("plan", "pilot", "pilot2", "estimate", "power", "run", "judge", "spotcheck", "analyse", "tables"):
         g.add_argument(f"--{a}", action="store_true")
     p.add_argument("--placement", choices=PLACEMENTS)
     p.add_argument("--reps", type=int, default=500)
@@ -836,6 +901,8 @@ def main() -> None:
         judge()
     elif args.spotcheck:
         write_spotcheck()
+    elif args.tables:
+        print(tables())
     else:
         analyse()
 
