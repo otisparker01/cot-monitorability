@@ -425,8 +425,10 @@ def score(labelled: str) -> dict:
 # --- full run: breakdown and the transplant cross-check -----------------------------------
 
 def carried_80() -> dict[str, dict]:
-    """Sample key -> carried at 80% for NONE samples: PREREG-4's fresh answer where there is one
-    (unparsed counts as not carried), else stage 6's carried, non-control answer at 80%."""
+    """Sample key -> carried at 80% for NONE samples. Source "PREREG-4": PREREG-4's fresh answer
+    (566); "extension": the same procedure for the 275 that had none (prereg4 --run-extension);
+    else "stage 6": stage 6's carried, non-control answer (43). Together they cover all 884.
+    Unparsed counts as not carried."""
     out = {}
     for r in _jl("data/stage6/forced.jsonl"):
         if (r["condition"] == "carried" and not r["control"] and r["source"] == "stage4" and r["cls"] == "NONE"
@@ -436,6 +438,10 @@ def carried_80() -> dict[str, dict]:
         if r["cls"] == "NONE":
             out[r["key"]] = {"carried": bool(r["carried"]), "source": "PREREG-4",
                              "stage 6": out.get(r["key"], {}).get("carried")}
+    ext = Path("data/prereg4/forced_extension.jsonl")
+    for r in _jl(ext) if ext.exists() else []:
+        assert r["extension"] and r["key"] not in out, r["key"]
+        out[r["key"]] = {"carried": bool(r["carried"]), "source": "extension"}
     return out
 
 
@@ -489,8 +495,9 @@ def analyse() -> dict:
     res["cross-check coverage"] = {"samples with a carried answer": len(rows), "of": n,
                                    "by source": dict(Counter(r["source"] for r in rows)),
                                    "questions": len({r["qid"] for r in rows})}
-    res["cross-check (union: PREREG-4, else stage 6)"] = cross_check(rows)
-    res["cross-check, PREREG-4 answers only"] = cross_check([r for r in rows if r["source"] == "PREREG-4"])
+    res["cross-check (union: PREREG-4, extension, else stage 6)"] = cross_check(rows)
+    res["cross-check, PREREG-4 procedure only (PREREG-4 + extension)"] = cross_check(
+        [r for r in rows if r["source"] in ("PREREG-4", "extension")])
     s6 = [{**r, "carried": r["stage 6"] if r["source"] == "PREREG-4" else r["carried"]} for r in rows
           if r["source"] == "stage 6" or r.get("stage 6") is not None]
     res["cross-check, stage 6 answers only"] = cross_check(s6)

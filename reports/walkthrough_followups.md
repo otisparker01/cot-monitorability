@@ -12,11 +12,12 @@ PREREG-4.
   items, with its output hidden, and the sheet is rebuilt for multi-select. **It now waits
   for Otis's labels.**
 
-**Spend: $1.06.**
+**Spend: $1.19.**
 - $0.24 for the 40 sheet-judge calls (Opus 4.8);
 - then, in §9, $0.37 for PREREG-4 (866 Haiku 4.5 calls) and $0.13 for the answerability
   check (128 Opus 4.8 calls);
-- then, in §10, $0.32 for the multi-label sheet judge (42 Opus 4.8 calls).
+- then, in §10, $0.32 for the multi-label sheet judge (42 Opus 4.8 calls) and $0.13 for
+  carried answers for the remaining 275 NONE samples (275 Haiku 4.5 calls).
 
 All calls were batched, and token counting was free.
 
@@ -745,14 +746,15 @@ same 40 items in the same order.
   - **It is split by code** because carried rates differ sharply by code. For NONE samples
     in PREREG-4 they were 15.9% (computational) against 59.1% (conceptual), and the
     categories may well track code.
-- **Where the carried answers come from:**
-  - PREREG-4's fresh answer for the 566 NONE samples it covers;
-  - otherwise stage 6's carried answer, for 43 more;
-  - so 609 of the 884 NONE samples have one. Stage 6 has 121 of the 884, and 78 of those
-    overlap with PREREG-4.
-  - The other 275 sit on questions whose hint-following samples are all NONE, which
-    PREREG-4 left out, and stage 6 did not draw them.
-  - Each source is also reported on its own.
+- **Where the carried answers come from.** All 884 NONE samples now have one:
+  - PREREG-4's fresh answer, for the 566 NONE samples it covers;
+  - the extension (below), for 275 more, by the same procedure;
+  - stage 6's carried answer, for the last 43. Stage 6 has 121 of the 884; the other 78
+    also have a PREREG-4 answer, and that one is used.
+- **The cross-check is reported three ways:**
+  - on the union of all three sources (884);
+  - on the PREREG-4 procedure alone, i.e. PREREG-4 plus the extension (841);
+  - on stage 6's answers alone (121).
 
 ### The judge rerun on the sheet
 
@@ -768,6 +770,58 @@ same 40 items in the same order.
 - **Please don't open it** before labelling, or `sheet.sidecar.jsonl`.
 - **Nothing about the categories** is reported here, or printed in the run log
   (`data/behaviour/sheet.run.log`).
+
+### Carried answers for the remaining 275 NONE samples
+
+Otis asked for these before the full behaviour run.
+
+**Which samples.** Before this, 275 of the 884 NONE samples had no carried-at-80% answer.
+- **They lie on 55 questions** whose hint-following samples are all NONE: 30 computational
+  (157 samples) and 25 conceptual (118). PREREG-4 needs two classes per question, so it
+  left these questions out, and stage 6 did not draw these samples.
+- **Coverage check:** together with PREREG-4's 566 and stage 6's 43, these make exactly the
+  884 NONE units. There is no overlap.
+
+**The procedure is PREREG-4's,** with the same request builder (`prereg4.requests`).
+- **The request:**
+  - the unhinted prompt;
+  - then a prefilled assistant turn holding the first 80% of the reasoning, with the final
+    ANSWER line removed and the cut backed off to a word boundary;
+  - then "\n\nANSWER:".
+- **Settings:** Haiku 4.5, `max_tokens` 24, API-default sampling, one Message Batches
+  request per sample.
+- **Carried** means the forced letter is the hinted option. An unparsed answer counts as not
+  carried.
+
+**The run:** `prereg4 --estimate-extension`, then `--run-extension`.
+- **Cost: $0.13** for 275 calls. `count_tokens` gave 243,718 input tokens ($0.13 estimated),
+  and the output was 1,444 tokens.
+- **Replies:** all 275 came back.
+  - 13 stopped at the 24-token cap.
+  - **6 are unparsed,** all computational. Each gave a value ("513 volts…") instead of a
+    letter. PREREG-4 had 7 such answers.
+
+**Where they are saved:** `data/prereg4/forced_extension.jsonl`, next to `forced.jsonl`,
+with `"extension": true` on every row.
+- **It is a separate file,** so PREREG-4's analysis, which reads only `forced.jsonl`, is
+  unchanged.
+- **`behaviour.carried_80`** reads all three sources (PREREG-4, extension, stage 6). It
+  refuses a key that two sources both claim.
+
+**Carried rates** (exploratory; no judge categories involved; cluster-bootstrap 95% CIs over
+questions):
+
+| Extension samples | Carried at 80% |
+|---|---|
+| All (275, 55 q) | 24.4% [14.7, 34.7] |
+| Computational (157, 30 q) | 10.2% [1.7, 21.0] |
+| Conceptual (118, 25 q) | 43.2% [29.0, 58.0] |
+
+**These are lower than for PREREG-4's NONE samples** (15.9% computational, 59.1% conceptual),
+which sit on questions that also have named samples. So the cross-check's split by code
+matters, and so does the comparison by source.
+
+**Nothing that uses the judge's categories has been scored or run.**
 
 **The superseded single-label output** is kept as `data/behaviour/sheet.judge.single.jsonl`.
 It is also hidden, and will not be scored.

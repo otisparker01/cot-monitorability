@@ -3436,6 +3436,15 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
     the same order.
   - **The gate** is unchanged in its thresholds, now on the derived primary. Per-category κ
     and exact-set agreement are reported alongside.
+- **Carried answers for the last 275 NONE samples** (report §10; spend **$0.13**).
+  - **Which samples:** those on the 55 questions whose hint-following samples are all NONE,
+    which stage 6 did not draw.
+  - **The procedure** is PREREG-4's: 275 Haiku calls, 6 unparsed.
+  - **Where they are saved:** `data/prereg4/forced_extension.jsonl`, with
+    `"extension": true`. PREREG-4's analysis does not read it.
+  - **Coverage:** the cross-check now has a carried answer for all 884 NONE samples.
+  - **Rates:** carried at 80% is 10.2% (computational) and 43.2% (conceptual), against
+    15.9% and 59.1% for PREREG-4's NONE samples.
 
 **Follow-ups** (report §9; spend **$0.50**).
 - **PREREG-4 addendum 1** (`0d6adda`, before any call) replaced the run-through rule with
@@ -3491,8 +3500,9 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
 | | PREREG-4 forced answers, 866 calls (Haiku 4.5) | $0.37 |
 | | Answerability check on 128 more questions (Opus 4.8, no thinking) | $0.13 |
 | | Multi-label behaviour judge on the 40 sheet items, 42 calls (Opus 4.8) | $0.32 |
+| | Carried-at-80% answers for the last 275 NONE samples (Haiku 4.5) | $0.13 |
 | | PREREG-4 token counting, power simulations, reanalyses | $0 |
-| **Total** | | **$87.17** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$1.06**) |
+| **Total** | | **$87.30** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$1.19**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens
@@ -3516,8 +3526,9 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
 - **Round 9 (walkthrough follow-ups).** The sheet judge cost $0.24. PREREG-4 cost $0.37,
   matching its `count_tokens` estimate. The answerability check cost $0.13, against a
   worst case of $0.13. The multi-label sheet judge cost $0.32, against a `count_tokens`
-  estimate of $0.32 for its first round.
-- **Running total** across all rounds: about **$103.6**.
+  estimate of $0.32 for its first round. The 275 extra carried answers cost $0.13, matching
+  their `count_tokens` estimate.
+- **Running total** across all rounds: about **$103.7**.
 
 **Files.**
 - **Judge outputs and codes**, tracked in `data/labels/` (see `data/labels/README.md`):
