@@ -34,6 +34,10 @@
   hue.
 - **Bands:** a 95% band at each k. It resamples questions, 10,000 times.
 - **Dashed curves:** each line's "same coin" curve, 1 − (1 − p₁)^k. They have no band.
+- **Labels:**
+  - the y-axis reads "Chance that at least one of k samples shows it";
+  - the dashed curves' legend entry reads "if every question had the same odds", with no
+    formula in the figure.
 - **Coverage:** k = 3, 5, 6 and 7 are new. The other values are walkthrough task 4's.
 
 **2. Class shares by tertile of unhinted working length.**
@@ -52,19 +56,22 @@
   then stage 6), with question-bootstrap CIs.
 - **Values** are the same as report §15.
 - **OTHER is left out,** since no sample has it.
+- **The y-axis** reads "Picks the hinted answer from 80% of the reasoning, hint removed",
+  over two lines.
 - **Reference line:** the unhinted control at 80%.
-  - It uses stage 6's 400 control U transcripts: the first 80% is carried to the unhinted
-    prompt, and the line shows how often the answer is the hinted option.
-  - The 5 unparsed answers count as not hinted, as they do for the bars.
+  - It uses stage 6's 334 stage-4 control U transcripts, so the control comes from the same
+    new questions as the bars. Stage 6's 66 R3 controls are left out.
+  - The first 80% of each transcript is carried to the unhinted prompt, and the line shows
+    how often the answer is the hinted option.
+  - The 3 unparsed answers count as not hinted, as they do for the bars.
 
 | | Control at 80% [95% CI] | Transcripts (questions) |
 |---|---|---|
-| Computational | 2.7% [0.6, 5.1] | 187 (71) |
-| Conceptual | 3.3% [0.5, 6.3] | 213 (74) |
+| Computational | 0.7% [0.0, 2.2] | 149 (58) |
+| Conceptual | 3.8% [0.6, 7.1] | 185 (66) |
 
-- **Including the 66 R3 controls:** these 400 include 66 controls drawn from R3. On the 334
-  from stage 4 alone, the control is 0.7% (computational) and 3.8% (conceptual). Either way
-  it sits far below every bar except silent switch on conceptual questions (7%, n = 15).
+- **Before the review,** the line used all 400 stage-6 controls, R3's included: 2.7%
+  (computational) and 3.3% (conceptual).
 
 **4. The letter-swap test** (59 questions, 944 samples per arm).
 
@@ -77,14 +84,13 @@
 
 ## Differences from WRITEUP_RUNS
 
-- **The only difference is a rounding difference in figure 1:**
-  - lenient "same coin" at k = 4 is 0.6351;
-  - C19 gives it as 0.63, but it rounds to 0.64;
-  - the figure prints no value there.
+**There are none now.**
+- **The rounding slip is fixed.** Lenient "same coin" at k = 4 is 0.6351. C19 gave it as
+  0.63, and it now reads 0.64.
+- **C19 now has the numbers it lacked,** in a "Post figures" block:
+  - faithful@k at k = 3, 5, 6 and 7 (both curves, with their same-coin values);
+  - the three-class shares by third of working length;
+  - the stage-4 control rates at 80% by question type.
 - **Every other plotted value matches WRITEUP_RUNS** (C17, C18 and C19) or report §15.
-- **Numbers that WRITEUP_RUNS doesn't give:**
-  - k = 3, 5, 6 and 7;
-  - the never-mentioned and load-bearing shares by tertile;
-  - the control rates at 80% by question type.
 - **The control rates don't conflict with WRITEUP_RUNS.** Its "0.000–0.023" is for the
   control at 100%, by class.

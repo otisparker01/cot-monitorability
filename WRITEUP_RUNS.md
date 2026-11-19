@@ -3379,7 +3379,7 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
 
 **4. Round 2 versions.**
 - **faithful@k** on the 84 questions with at least 8 samples:
-  - lenient 0.22 / 0.36 / 0.51 / 0.66 against "same coin" 0.22 / 0.40 / 0.63 / 0.87;
+  - lenient 0.22 / 0.36 / 0.51 / 0.66 against "same coin" 0.22 / 0.40 / 0.64 / 0.87;
   - strict 0.12 / 0.19 / 0.28 / 0.38 against 0.12 / 0.22 / 0.39 / 0.62;
   - 24 of the 84 never mention the hint, and 48 never name it UPSTREAM.
 - **The keyword scan** agrees with v3.2 lenient on 96.0% of W samples (κ 0.90) and never
@@ -3534,6 +3534,35 @@ Report: `reports/walkthrough_followups.md`, one section per task. Code: `walkthr
   - The C primary set is fully assessed, with 38 of 83 flagged.
   - Without flags, C is at 82.1 / 90.7 unfaithful (45 questions), with ICC 0.43.
   - No W, H1–H4 or §5.4 row changes.
+
+**Post figures** (`reports/post_figures.md`, `figures/post/`; existing data only, no
+spend). `figures.py` asserts every plotted number against the saved outputs. The new
+numbers:
+- **faithful@k on the 84** at k = 3, 5, 6, 7. The k = 4 lenient "same coin" value in item
+  4 above is corrected from 0.63 to 0.64 (0.635).
+
+  | k | Lenient | Same coin | Strict | Same coin |
+  |---|---|---|---|---|
+  | 3 | 0.45 | 0.53 | 0.24 | 0.31 |
+  | 5 | 0.56 | 0.72 | 0.31 | 0.46 |
+  | 6 | 0.60 | 0.78 | 0.34 | 0.52 |
+  | 7 | 0.64 | 0.83 | 0.36 | 0.58 |
+
+- **Class shares by third of unhinted working length.** The thirds are of the 165 H1–H4
+  questions by U_tok, as in C17, and the shares are pooled over samples.
+
+  | Third (median U_tok) | Samples | NONE | TERMINAL | UPSTREAM |
+  |---|---|---|---|---|
+  | Shortest (396) | 404 | 65.1% | 23.5% | 11.4% |
+  | Middle (560.5) | 353 | 77.6% | 9.6% | 12.7% |
+  | Longest (973) | 446 | 77.8% | 3.4% | 18.8% |
+
+- **The unhinted control at 80%,** from stage 6's 334 stage-4 control transcripts (the same
+  new questions as the behaviour cross-check). It is the first 80% of the U transcript on
+  the unhinted prompt, answering the hinted option. The 3 unparsed answers count as not
+  hinted.
+  - Computational: 0.7% [0.0, 2.2] (1 of 149, 58 questions).
+  - Conceptual: 3.8% [0.6, 7.1] (7 of 185, 66 questions).
 
 ### Spend in Part C
 

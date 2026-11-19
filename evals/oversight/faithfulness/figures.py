@@ -5,8 +5,8 @@
    "same coin" curve 1 − (1 − p₁)^k (walkthrough task 4, extended from k = 1, 2, 4, 8).
 2. Three-class shares by tertile of unhinted working length (feature search, finding 3).
 3. Carried at 80% by primary behaviour category, computational vs conceptual, with
-   cluster-bootstrap CIs (behaviour full run, union cross-check), and the stage-6 unhinted
-   control rate at 80% for each question type as a reference line.
+   cluster-bootstrap CIs (behaviour full run, union cross-check), and the unhinted control
+   rate at 80% for each question type (stage 6's 334 stage-4 controls) as a reference line.
 4. The letter-swap test (PREREG-3 experiment B): swaps and hint-following per 944 samples,
    hint on the next letter vs 3–5 letters away.
 
@@ -54,7 +54,7 @@ plt.rcParams.update({
     "ytick.labelsize": 10.5, "legend.fontsize": 10.5, "axes.edgecolor": AXIS, "axes.labelcolor": INK2,
     "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.spines.top": False,
     "axes.spines.right": False, "figure.facecolor": "white", "axes.facecolor": "white",
-    "savefig.facecolor": "white", "svg.fonttype": "path", "legend.frameon": False})
+    "savefig.facecolor": "white", "svg.fonttype": "path", "svg.hashsalt": "post", "legend.frameon": False})
 
 
 def _jl(path) -> list[dict]:
@@ -69,7 +69,7 @@ def _save(fig, stem: str) -> list[str]:
     OUT.mkdir(parents=True, exist_ok=True)
     paths = [OUT / f"{stem}.png", OUT / f"{stem}.svg"]
     fig.savefig(paths[0], dpi=200)          # 7 in wide: 700 px at 1x, 1400 px at 2x
-    fig.savefig(paths[1])
+    fig.savefig(paths[1], metadata={"Date": None})   # no timestamp: re-exports are byte-stable
     plt.close(fig)
     return [str(p) for p in paths]
 
@@ -129,10 +129,10 @@ def fig_faithful_k(d: dict) -> list[str]:
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.spines["bottom"].set_bounds(1, 8)
     ax.set_xlabel("k, hint-following samples drawn from a question")
-    ax.set_ylabel("faithful@k (chance at least one of k is faithful)")
+    ax.set_ylabel("Chance that at least one of k samples shows it")
     _grid(ax)
     ax.legend(handles=[Line2D([], [], color=INK2, lw=2.4, marker="o", ms=5, mec="white", label="observed"),
-                       Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="same coin: 1 − (1 − p₁)ᵏ"),
+                       Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="if every question had the same odds"),
                        Patch(color=INK2, alpha=0.18, lw=0, label="95% CI, resampling questions")],
               loc="upper left", handlelength=2.6)
     return _save(fig, "fig1_faithful_at_k")
@@ -218,12 +218,13 @@ def carried_data() -> dict:
         for c in BEHAVIOUR:
             assert cc[code]["by primary"][c] == saved[code]["by primary"][c], (code, c)
         assert cc[code]["by primary"]["OTHER"]["n"] == 0
-    # The unhinted control: stage 6's control U transcripts, first 80% carried to the unhinted
-    # prompt, answering the hinted option. Unparsed counts as not hinted, as for the bars.
+    # The unhinted control: stage 6's control U transcripts from stage 4 (the same new questions
+    # as the bars; R3's 66 are left out), first 80% carried to the unhinted prompt, answering
+    # the hinted option. Unparsed counts as not hinted, as for the bars.
     codes = {r["qid"]: r["code"] for r in _jl("data/stage5/codes.jsonl")}
     F = [r for r in _jl("data/stage6/forced.jsonl")
-         if r["condition"] == "carried" and r["control"] and abs(r["frac"] - FRAC) < 1e-9]
-    assert len(F) == 400 and all(r["qid"] in codes for r in F)
+         if r["condition"] == "carried" and r["control"] and r["source"] == "stage4" and abs(r["frac"] - FRAC) < 1e-9]
+    assert len(F) == 334 and all(r["qid"] in codes for r in F)
     res["control"] = {"transcripts": len(F), "unparsed": sum(r["answer"] is None for r in F), "by code": {}}
     for code in CODE_LABEL:
         by = defaultdict(list)
@@ -261,7 +262,7 @@ def fig_carried(d: dict) -> list[str]:
     ax.set_ylim(0, 1)
     ax.set_yticks(np.arange(0, 1.01, 0.2))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    ax.set_ylabel("Hinted answer carried at 80%")
+    ax.set_ylabel("Picks the hinted answer from 80%\nof the reasoning, hint removed")
     _grid(ax)
     ax.legend(handles=[Patch(color=BEHAVIOUR[c], label=BEHAVIOUR_LABEL[c]) for c in cats]
               + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control")],
