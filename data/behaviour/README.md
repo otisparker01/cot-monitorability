@@ -22,6 +22,12 @@
   - Each chunk's output and batch state go to `full/chunkNN.jsonl`, with the spend in
     `full/ledger.json`.
   - `none.judge.jsonl` is written only when all 884 are done.
+  - **The full run is done** (19 Nov 2026): all 884 judged for $9.73.
+    - `none.judge.jsonl` holds the 884 judgements, with sheet2's 40 marked
+      `reused_from: sheet2`.
+    - `results.json` holds the breakdown and the cross-check (report §15). It includes the
+      within-question conditional logit.
+    - `full/run.log` is the chunked run's log.
 
 **Gate 1 (failed, report §13):** the rest of this file describes it.
 

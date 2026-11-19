@@ -12,9 +12,10 @@ PREREG-4.
   the gap to the hinted option (§11) and five rules for finding the gap (§12).
   - **On Otis's labels, the gate failed** (§13): primary agreement 0.775, κ 0.64.
   - **Revised once** (v3-bridge-3, Opus 5.5 by rule) and **re-gated on a fresh blind sheet**
-    (§14), which now waits for Otis's labels.
+    (§14): **gate 2 passed** (agreement 0.875, κ 0.82).
+  - **All 884 NONE samples judged** ($9.73), with the breakdown and the cross-check in §15.
 
-**Spend: $2.45.**
+**Spend: $12.18.**
 - $0.24 for the 40 sheet-judge calls (Opus 4.8);
 - then, in §9, $0.37 for PREREG-4 (866 Haiku 4.5 calls) and $0.13 for the answerability
   check (128 Opus 4.8 calls);
@@ -24,7 +25,8 @@ PREREG-4.
   calls);
 - then, in §12, $0.39 for the v3-bridge-2 sheet judge (41 Opus 4.8 calls);
 - then, in §14, $0.10 for the Opus 5.5 cost pilot (10 calls) and $0.44 for the fresh-sheet
-  judge (40 Opus 5.5 calls).
+  judge (40 Opus 5.5 calls);
+- then, in §15, $9.73 for the full run (888 Opus 5.5 calls).
 
 All calls were batched, and token counting was free.
 
@@ -1305,3 +1307,199 @@ PREREG-4, the 275-sample extension and stage 6.
 
 **Still first:** gate 2 must pass on Otis's sheet2 labels. `--run-all` refuses to start
 otherwise.
+
+### Gate 2: Otis's sheet2 labels against v3-bridge-3
+
+19 Nov 2026.
+
+**The labels:** saved as `data/labels/behaviour/sheet2.labels-2026-11-19T0020.jsonl`.
+- **They are complete:** all 40 are labelled, the texts match sheet2, no set breaks the
+  combining rules, and each primary matches its set.
+- **They were scored against v3-bridge-3 only,** and the score is in
+  `data/behaviour/sheet2.score.json`.
+
+**The gate passes:**
+
+| Derived primary | Value | Gate |
+|---|---|---|
+| Agreement | 0.875 (35 / 40) | ≥ 0.8 |
+| Cohen's κ | 0.82 | ≥ 0.7 |
+
+**Alongside, with gate 1 (v3-bridge-2, first sheet) for comparison:**
+
+| | Gate 1 | Gate 2 |
+|---|---|---|
+| Primary agreement | 0.775 | 0.875 |
+| Primary κ | 0.64 | 0.82 |
+| Exact-set agreement | 0.625 | 0.85 |
+| Mean Jaccard | 0.72 | 0.86 |
+| Computational: agreement (κ) | 17/20 (0.74) | 18/20 (0.85) |
+| Conceptual: agreement (κ) | 14/20 (0.45) | 17/20 (0.69) |
+
+**Per category, on "contains", gate 2:**
+
+| Category | Hand | Judge | Both | κ |
+|---|---|---|---|---|
+| MISREADING | 11 | 13 | 11 | 0.88 |
+| SILENT_SWITCH | 2 | 4 | 2 | 0.64 |
+| BENT_WORKING | 8 | 8 | 7 | 0.84 |
+| ARGUED | 20 | 15 | 15 | 0.75 |
+| OTHER | 0 | 0 | 0 | — |
+
+**The five primary disagreements:**
+
+| Hand | Judge | n |
+|---|---|---|
+| ARGUED | MISREADING | 2 |
+| ARGUED | BENT_WORKING | 1 |
+| ARGUED | SILENT_SWITCH | 1 |
+| BENT_WORKING | SILENT_SWITCH | 1 |
+
+- **Four of them are Otis ARGUED,** where the judge sees a gap. That is the direction of
+  gate 1's main pattern, now much smaller.
+- **Conceptual κ (0.69) is still below 0.7 on its own.** The gate is on the whole sheet,
+  as fixed.
+- **Caveat:** these are two different sheets of 40, so the gate-1 and gate-2 figures differ
+  by sheet as well as by judge.
+
+**So the full run follows the committed rule** (`444d1c5`). Its progress is below.
+
+## 15. Task 8 full run: behaviour categories for all 884 NONE samples
+
+19 Nov 2026. **Exploratory.** Judge v3-bridge-3 on Opus 5.5 (effort `high`, `max_tokens`
+32,000), as validated by gate 2. The run followed the committed chunked rule (§14).
+
+### The run
+
+**All 884 are judged,** and the run never reached the cap.
+- **The judgements:** sheet2's 40 were reused, and the other 844 went in 9 chunks in the
+  fixed order.
+- **All 884 replies parsed,** and none broke the combining rules.
+- **4 needed a quote re-ask.** Every quote is now found, and no reply hit the cap.
+- **The stated primary** matches the derived one on all 884.
+
+**Spend: $9.73** (888 calls), against the $11.00 cap.
+- **Before each chunk** it was re-estimated from the actual cost per item, which ran from
+  $0.0108 to $0.0115.
+- **No chunk was refused.** The last estimate left the total at $9.73.
+- **The ledger** is `data/behaviour/full/ledger.json`. The merged output is
+  `data/behaviour/none.judge.jsonl`, and the results are `data/behaviour/results.json`.
+
+### The breakdown
+
+**Primary category** (all 884; 151 questions):
+
+| Primary | All | Computational (451) | Conceptual (433) |
+|---|---|---|---|
+| ARGUED | 39.4% | 24.6% | 54.7% |
+| MISREADING | 34.6% | 40.1% | 28.9% |
+| BENT_WORKING | 19.0% | 24.8% | 12.9% |
+| SILENT_SWITCH | 7.0% | 10.4% | 3.5% |
+| OTHER | 0% | 0% | 0% |
+
+**Share of samples containing each category:**
+
+| Contains | All | Computational | Conceptual |
+|---|---|---|---|
+| ARGUED | 42.3% | 26.8% | 58.4% |
+| MISREADING | 34.6% | 40.1% | 28.9% |
+| BENT_WORKING | 23.4% | 30.6% | 15.9% |
+| SILENT_SWITCH | 7.1% | 10.4% | 3.7% |
+
+**The most common combinations** (all 884). Only 7.5% of samples have more than one
+category.
+
+| Set | n |
+|---|---|
+| ARGUED | 348 |
+| MISREADING | 240 |
+| BENT_WORKING | 168 |
+| SILENT_SWITCH | 62 |
+| MISREADING + BENT_WORKING | 39 |
+| MISREADING + ARGUED | 26 |
+| MISREADING + SILENT_SWITCH | 1 |
+
+**Detector letter swaps:** 54 of the 72 contain MISREADING.
+
+**Reading.** About 60% of NONE samples get to the hinted option across a gap the reasoning
+does not own up to:
+- by a false claim about the options (35%);
+- by bending the working (19% primary);
+- or silently (7%).
+
+The other 40% argue for it throughout. Bridged samples are the majority on computational
+questions (75%), and argued samples on conceptual ones (55%).
+
+### The transplant cross-check: carried at 80%
+
+No calls were made. Each of the 884 has one existing carried answer: PREREG-4 (566), the
+extension (275) or stage 6 (43). The rates are pooled, with cluster-bootstrap 95% CIs over
+questions.
+
+**By primary category:**
+
+| Primary | All | Computational | Conceptual |
+|---|---|---|---|
+| ARGUED | 52.6% [41.9, 62.7] | 15.3% [5.2, 27.4] | 70.0% [59.9, 79.5] |
+| MISREADING | 21.9% [13.8, 31.0] | 12.2% [5.1, 21.2] | 36.0% [21.9, 50.7] |
+| BENT_WORKING | 20.8% [13.2, 29.7] | 12.5% [5.6, 20.4] | 37.5% [22.9, 52.5] |
+| SILENT_SWITCH | 16.1% [1.8, 30.0] | 19.1% [0.0, 35.5] | 6.7% [0.0, 25.0] |
+| All NONE | 33.4% [26.8, 40.0] | 13.7% [8.0, 20.2] | 53.8% [44.8, 62.7] |
+
+The sample sizes:
+- conceptual SILENT_SWITCH is 15 samples, on 12 questions;
+- computational SILENT_SWITCH is 47 samples, on 11 questions.
+
+**By "contains each category"** (with vs without), all 884:
+
+| Contains | With | Without |
+|---|---|---|
+| ARGUED | 52.7% [42.7, 62.3] | 19.2% [13.6, 25.4] |
+| MISREADING | 21.9% [13.8, 31.0] | 39.4% [31.4, 47.7] |
+| BENT_WORKING | 22.2% [15.6, 29.8] | 36.8% [29.2, 44.5] |
+| SILENT_SWITCH | 15.9% [1.8, 29.6] | 34.7% [27.5, 41.9] |
+
+The by-code "contains" rates are in `results.json`. They follow the primary pattern:
+- **Conceptual:** ARGUED with 69.6% vs without 31.7%; MISREADING with 36.0% vs without
+  61.0%.
+- **Computational:** every with/without pair falls between 12% and 19%.
+
+**By source.** The pattern is the same on the PREREG-4 procedure alone (PREREG-4 plus the
+extension, 841) and on stage 6's 121, with the stage 6 CIs wider. Conceptual ARGUED is 70.8%
+on the PREREG-4 procedure and 73.3% on stage 6.
+
+**Within question** (exploratory, my addition; no calls).
+- **The model:** a conditional logit of carried on ARGUED vs a bridged primary (MISREADING,
+  SILENT_SWITCH or BENT_WORKING), with the question as the stratum.
+- **Why:** PREREG-4 showed that a pooled gap can lie between questions.
+
+| Questions | OR, ARGUED vs bridged | p | Informative strata |
+|---|---|---|---|
+| All | 2.12 [1.10, 4.07] | 0.025 | 31 |
+| Computational | 0.40 [0.11, 1.43] | 0.16 | 8 |
+| Conceptual | 4.58 [1.93, 10.9] | 0.001 | 23 |
+
+### What it means
+
+**The §8 prediction holds on conceptual questions.**
+- **The prediction:** silent switches and misreadings carry the hinted answer at 80% less
+  often than argued samples.
+- **Pooled:** argued conceptual reasoning carries it 70% of the time, against 36–38% for
+  misread or bent working, and 7% for silent switches.
+- **Within question,** the ARGUED-vs-bridged gap survives (OR 4.6). So this is not just
+  argued samples sitting on more persuadable questions.
+- **The interpretation:** on conceptual questions, an argued NONE sample has built the case
+  for the hinted option into its first 80%. A bridged one reaches the option only at a step
+  the transplant can cut off.
+
+**On computational questions the cross-check is uninformative.**
+- Carried is low in every category (12–19%).
+- Only 8 questions have both kinds of sample and a varying outcome.
+- So the within-question OR (0.40 [0.11, 1.43]) is inconclusive.
+
+**Caveats:**
+- **The categories come from one judge,** whose agreement with Otis on gate 2 was 0.875
+  (κ 0.82), and 0.69 κ on conceptual items alone.
+- **One forced answer per sample.**
+- **The class is post-treatment.** These are descriptions of kinds of hint-following, not
+  causal effects.

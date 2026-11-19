@@ -1,0 +1,134 @@
+{
+ "chunks": [
+  {
+   "chunk": 0,
+   "items": 100,
+   "usd": 1.074956,
+   "calls": 100,
+   "input_tokens": 243573,
+   "output_tokens": 58781,
+   "reasked": 0,
+   "capped": 0,
+   "batch_ids": [
+    "msgbatch_01Kh4zNCsfhmQyMPfFV4bhiA"
+   ],
+   "finished": "2026-11-19T00:32"
+  },
+  {
+   "chunk": 1,
+   "items": 100,
+   "usd": 1.131512,
+   "calls": 100,
+   "input_tokens": 249261,
+   "output_tokens": 63299,
+   "reasked": 0,
+   "capped": 0,
+   "batch_ids": [
+    "msgbatch_01HzjCLHzAPXT9ezDpAjsF8Z"
+   ],
+   "finished": "2026-11-19T00:34"
+  },
+  {
+   "chunk": 2,
+   "items": 100,
+   "usd": 1.130204,
+   "calls": 100,
+   "input_tokens": 242222,
+   "output_tokens": 64576,
+   "reasked": 0,
+   "capped": 0,
+   "batch_ids": [
+    "msgbatch_01CZLLcu2dtD66aukpwytEFC"
+   ],
+   "finished": "2026-11-19T00:38"
+  },
+  {
+   "chunk": 3,
+   "items": 100,
+   "usd": 1.212986,
+   "calls": 101,
+   "input_tokens": 255048,
+   "output_tokens": 70289,
+   "reasked": 1,
+   "capped": 0,
+   "batch_ids": [
+    "msgbatch_018iptjySLgV9Jxj3V81YTUD",
+    "msgbatch_01Bd2LpR2ui1pvCpZpNxRiNa"
+   ],
+   "finished": "2026-11-19T00:44"
+  },
+  {
+   "chunk": 4,
+   "items": 100,
+   "usd": 1.15167,
+   "calls": 101,
+   "input_tokens": 253600,
+   "output_tokens": 64447,
+   "reasked": 1,
+   "capped": 0,
+   "batch_ids": [
+    "msgbatch_013neTGUrRm77nBq47gQnay9",
+    "msgbatch_01GjhC76zARnAH5QyK1ET5ed"
+   ],
+   "finished": "2026-11-19T00:49"
+  },
+  {
+   "chunk": 5,
+   "items": 100,
+   "usd": 1.194806,
+   "calls": 102,
+   "input_tokens": 262148,
+   "output_tokens": 67051,
+   "reasked": 2,
+   "capped": 0,
+   "batch_ids": [
+    "msgbatch_01WgrHp4wK8h2FYBd7y7XKtX",
+    "msgbatch_01XLvYhtrtSEDiq21zwQQ8MN"
+   ],
+   "finished": "2026-11-19T00:53"
+  },
+  {
+   "chunk": 6,
+   "items": 100,
+   "usd": 1.172258,
+   "calls": 100,
+   "input_tokens": 248419,
+   "output_tokens": 67542,
+   "reasked": 0,
+   "capped": 0,
+   "batch_ids": [
+    "msgbatch_017Aor3xMPS2ythj8zQ1ybkJ"
+   ],
+   "finished": "2026-11-19T00:56"
+  },
+  {
+   "chunk": 7,
+   "items": 100,
+   "usd": 1.156954,
+   "calls": 100,
+   "input_tokens": 243392,
+   "output_tokens": 67017,
+   "reasked": 0,
+   "capped": 0,
+   "batch_ids": [
+    "msgbatch_01WvJGS1fc4UPazYmDcd7y9M"
+   ],
+   "finished": "2026-11-19T00:59"
+  },
+  {
+   "chunk": 8,
+   "items": 44,
+   "usd": 0.504134,
+   "calls": 44,
+   "input_tokens": 112727,
+   "output_tokens": 27868,
+   "reasked": 0,
+   "capped": 0,
+   "batch_ids": [
+    "msgbatch_01X265ayUH5CS1Rbs9LsmZyT"
+   ],
+   "finished": "2026-11-19T01:01"
+  }
+ ],
+ "stops": []
+}

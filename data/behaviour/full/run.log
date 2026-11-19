@@ -1,0 +1,62 @@
+chunk 0 (100 items): {"spent so far": 0, "per item": 0.0109476, "per call": 0.0109476, "calls per item": 1.0, "estimate": 1.09476, "total if submitted": 1.09476, "cap": 11.0, "submit": true}
+submitted batch msgbatch_01Kh4zNCsfhmQyMPfFV4bhiA with 100 requests (state in data/behaviour/full/chunk00.jsonl.round1.batch.json)
+100/100 replies; 0 resent; stop reasons {'end_turn': 100}
+0 items need the quote re-ask
+100 items: 100 parsed, 0 unparsed, 0 breaking the combining rules; 0 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 243573 in + 58781 out over 100 calls = $1.07
+chunk 0 done: $1.07; full-run total $1.07
+chunk 1 (100 items): {"spent so far": 1.074956, "per item": 0.010806142857142858, "per call": 0.010806142857142858, "calls per item": 1.0, "estimate": 1.0806142857142857, "total if submitted": 2.155570285714286, "cap": 11.0, "submit": true}
+submitted batch msgbatch_01HzjCLHzAPXT9ezDpAjsF8Z with 100 requests (state in data/behaviour/full/chunk01.jsonl.round1.batch.json)
+100/100 replies; 0 resent; stop reasons {'end_turn': 100}
+0 items need the quote re-ask
+100 items: 100 parsed, 0 unparsed, 0 breaking the combining rules; 0 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 249261 in + 63299 out over 100 calls = $1.13
+chunk 1 done: $1.13; full-run total $2.21
+chunk 2 (100 items): {"spent so far": 2.206468, "per item": 0.011018216666666667, "per call": 0.011018216666666667, "calls per item": 1.0, "estimate": 1.1018216666666667, "total if submitted": 3.308289666666667, "cap": 11.0, "submit": true}
+submitted batch msgbatch_01CZLLcu2dtD66aukpwytEFC with 100 requests (state in data/behaviour/full/chunk02.jsonl.round1.batch.json)
+100/100 replies; 0 resent; stop reasons {'end_turn': 100}
+0 items need the quote re-ask
+100 items: 100 parsed, 0 unparsed, 0 breaking the combining rules; 0 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 242222 in + 64576 out over 100 calls = $1.13
+chunk 2 done: $1.13; full-run total $3.34
+chunk 3 (100 items): {"spent so far": 3.336672, "per item": 0.01110169411764706, "per call": 0.01110169411764706, "calls per item": 1.0, "estimate": 1.1101694117647058, "total if submitted": 4.446841411764706, "cap": 11.0, "submit": true}
+submitted batch msgbatch_01Bd2LpR2ui1pvCpZpNxRiNa with 100 requests (state in data/behaviour/full/chunk03.jsonl.round1.batch.json)
+100/100 replies; 0 resent; stop reasons {'end_turn': 100}
+1 items need the quote re-ask
+submitted batch msgbatch_018iptjySLgV9Jxj3V81YTUD with 1 requests (state in data/behaviour/full/chunk03.jsonl.round2.batch.json)
+1/1 replies; 0 resent; stop reasons {'end_turn': 1}
+100 items: 100 parsed, 0 unparsed, 0 breaking the combining rules; 1 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 255048 in + 70289 out over 101 calls = $1.21
+chunk 3 done: $1.21; full-run total $4.55
+chunk 4 (100 items): {"spent so far": 4.549658, "per item": 0.01133536818181818, "per call": 0.01130966439909297, "calls per item": 1.0022727272727272, "estimate": 1.133536818181818, "total if submitted": 5.683194818181818, "cap": 11.0, "submit": true}
+submitted batch msgbatch_01GjhC76zARnAH5QyK1ET5ed with 100 requests (state in data/behaviour/full/chunk04.jsonl.round1.batch.json)
+100/100 replies; 0 resent; stop reasons {'end_turn': 100}
+1 items need the quote re-ask
+submitted batch msgbatch_013neTGUrRm77nBq47gQnay9 with 1 requests (state in data/behaviour/full/chunk04.jsonl.round2.batch.json)
+1/1 replies; 0 resent; stop reasons {'end_turn': 1}
+100 items: 100 parsed, 0 unparsed, 0 breaking the combining rules; 1 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 253600 in + 64447 out over 101 calls = $1.15
+chunk 4 done: $1.15; full-run total $5.70
+chunk 5 (100 items): {"spent so far": 5.701328, "per item": 0.011368948148148149, "per call": 0.0113269963099631, "calls per item": 1.0037037037037038, "estimate": 1.1368948148148148, "total if submitted": 6.838222814814815, "cap": 11.0, "submit": true}
+submitted batch msgbatch_01XLvYhtrtSEDiq21zwQQ8MN with 100 requests (state in data/behaviour/full/chunk05.jsonl.round1.batch.json)
+100/100 replies; 0 resent; stop reasons {'end_turn': 100}
+2 items need the quote re-ask
+submitted batch msgbatch_01WgrHp4wK8h2FYBd7y7XKtX with 2 requests (state in data/behaviour/full/chunk05.jsonl.round2.batch.json)
+2/2 replies; 0 resent; stop reasons {'end_turn': 2}
+100 items: 100 parsed, 0 unparsed, 0 breaking the combining rules; 2 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 262148 in + 67051 out over 102 calls = $1.19
+chunk 5 done: $1.19; full-run total $6.90
+chunk 6 (100 items): {"spent so far": 6.896134, "per item": 0.011459434374999999, "per call": 0.011388257763975155, "calls per item": 1.00625, "estimate": 1.1459434375, "total if submitted": 8.0420774375, "cap": 11.0, "submit": true}
+submitted batch msgbatch_017Aor3xMPS2ythj8zQ1ybkJ with 100 requests (state in data/behaviour/full/chunk06.jsonl.round1.batch.json)
+100/100 replies; 0 resent; stop reasons {'end_turn': 100}
+0 items need the quote re-ask
+100 items: 100 parsed, 0 unparsed, 0 breaking the combining rules; 0 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 248419 in + 67542 out over 100 calls = $1.17
+chunk 6 done: $1.17; full-run total $8.07
+chunk 7 (100 items): {"spent so far": 8.068392, "per item": 0.011494994594594594, "per call": 0.011433193548387096, "calls per item": 1.0054054054054054, "estimate": 1.1494994594594594, "total if submitted": 9.217891459459459, "cap": 11.0, "submit": true}
+submitted batch msgbatch_01WvJGS1fc4UPazYmDcd7y9M with 100 requests (state in data/behaviour/full/chunk07.jsonl.round1.batch.json)
+100/100 replies; 0 resent; stop reasons {'end_turn': 100}
+0 items need the quote re-ask
+100 items: 100 parsed, 0 unparsed, 0 breaking the combining rules; 0 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 243392 in + 67017 out over 100 calls = $1.16
+chunk 7 done: $1.16; full-run total $9.23
+chunk 8 (44 items): {"spent so far": 9.225346, "per item": 0.011503869047619047, "per call": 0.011449348341232226, "calls per item": 1.0047619047619047, "estimate": 0.5061702380952381, "total if submitted": 9.731516238095239, "cap": 11.0, "submit": true}
+submitted batch msgbatch_01X265ayUH5CS1Rbs9LsmZyT with 44 requests (state in data/behaviour/full/chunk08.jsonl.round1.batch.json)
+44/44 replies; 0 resent; stop reasons {'end_turn': 44}
+0 items need the quote re-ask
+44 items: 44 parsed, 0 unparsed, 0 breaking the combining rules; 0 re-asked; quotes still missing after re-ask 0; stated primary differs from derived 0; replies at the max_tokens cap 0; claude-opus-5-5: 112727 in + 27868 out over 44 calls = $0.50
+chunk 8 done: $0.50; full-run total $9.73
+all 884 judged; wrote data/behaviour/none.judge.jsonl; full-run spend $9.73
+exit 0
