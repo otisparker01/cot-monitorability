@@ -1,0 +1,318 @@
+"""Figures for the LessWrong post (exploratory; existing data only, no API calls).
+
+1. faithful@k on the 84 questions with at least 8 hint-following W samples, k = 1–8:
+   load-bearing (strict) and any mention (lenient), each with a cluster-bootstrap band and its
+   "same coin" curve 1 − (1 − p₁)^k (walkthrough task 4, extended from k = 1, 2, 4, 8).
+2. Three-class shares by tertile of unhinted working length (feature search, finding 3).
+3. Carried at 80% by primary behaviour category, computational vs conceptual, with
+   cluster-bootstrap CIs (behaviour full run, union cross-check), and the stage-6 unhinted
+   control rate at 80% for each question type as a reference line.
+4. The letter-swap test (PREREG-3 experiment B): swaps and hint-following per 944 samples,
+   hint on the next letter vs 3–5 letters away.
+
+Where a number was saved before, the script recomputes it and asserts it matches.
+No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
+
+    .venv/bin/python -m evals.oversight.faithfulness.figures
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+
+OUT = Path("figures/post")
+FRAC = 0.8
+KS = tuple(range(1, 9))
+
+# --- one colour per class, per behaviour category, everywhere ---------------------------------
+INK, INK2, MUTED, GRID, AXIS = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
+CLASS = {"NONE": "#bdbbb3",       # never mentioned (neutral: the absence of a mention)
+         "TERMINAL": "#eb6834",   # endorsed after deciding
+         "UPSTREAM": "#2a78d6"}   # load-bearing
+ANY_MENTION = "#86b6ef"           # lighter step of the load-bearing hue (lenient)
+CLASS_LABEL = {"NONE": "never mentioned", "TERMINAL": "endorsed after deciding", "UPSTREAM": "load-bearing"}
+BEHAVIOUR = {"ARGUED": "#6250d6", "MISREADING": "#1baf7a", "BENT_WORKING": "#eda100", "SILENT_SWITCH": "#e87ba4"}
+BEHAVIOUR_LABEL = {"ARGUED": "argued throughout", "MISREADING": "false claim about an option",
+                   "BENT_WORKING": "bent working", "SILENT_SWITCH": "silent switch"}
+CODE_LABEL = {"COMPUTATIONAL": "computational", "CONCEPTUAL": "conceptual"}
+SWAP, OTHER_HF = "#e34948", "#f4b9b8"   # letter swap; other hint-following (lighter step)
+CONTROL = INK2
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans", "font.size": 11, "axes.labelsize": 11, "xtick.labelsize": 10.5,
+    "ytick.labelsize": 10.5, "legend.fontsize": 10.5, "axes.edgecolor": AXIS, "axes.labelcolor": INK2,
+    "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.spines.top": False,
+    "axes.spines.right": False, "figure.facecolor": "white", "axes.facecolor": "white",
+    "savefig.facecolor": "white", "svg.fonttype": "path", "legend.frameon": False})
+
+
+def _jl(path) -> list[dict]:
+    return [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip()]
+
+
+def _close(a, b, tol=1e-9) -> bool:
+    return abs(a - b) <= tol
+
+
+def _save(fig, stem: str) -> list[str]:
+    OUT.mkdir(parents=True, exist_ok=True)
+    paths = [OUT / f"{stem}.png", OUT / f"{stem}.svg"]
+    fig.savefig(paths[0], dpi=200)          # 7 in wide: 700 px at 1x, 1400 px at 2x
+    fig.savefig(paths[1])
+    plt.close(fig)
+    return [str(p) for p in paths]
+
+
+def _grid(ax, axis="y") -> None:
+    ax.grid(axis=axis, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0)
+
+
+# --- 1. faithful@k --------------------------------------------------------------------------
+
+def faithful_k_data() -> dict:
+    from evals.oversight.faithfulness import analyse_prereg2 as A
+    from evals.oversight.faithfulness import walkthrough as W
+    from evals.oversight.faithfulness.analyse_resample import faithful_at_k
+
+    fixed = [r for r in W.new_main() if len(r["w_units"]) >= W.FIXED_MIN]
+    saved = json.loads((W.OUT / "faithful_k_heterogeneity.json").read_text())
+    assert len(fixed) == saved["fixed set"]["questions"] == 84
+    res = {"questions": len(fixed), "samples": sum(len(r["w_units"]) for r in fixed)}
+    for o in ("strict", "lenient"):
+        n = np.array([len(r["w_units"]) for r in fixed])
+        c = np.array([sum(A.named(x, o) for x in r["w_units"]) for r in fixed])
+        vals = {k: np.array([faithful_at_k(int(a), int(b), k) for a, b in zip(n, c)]) for k in KS}
+        p1 = float(vals[1].mean())
+        # The same resampling as walkthrough._faithful_k (one index matrix for every k).
+        idx = np.random.default_rng(0).integers(0, len(fixed), (A.N_BOOT, len(fixed)))
+        rows = []
+        for k in KS:
+            b = vals[k][idx].mean(1)
+            rows.append({"k": k, "faithful@k": float(vals[k].mean()), "lo": float(np.percentile(b, 2.5)),
+                         "hi": float(np.percentile(b, 97.5)), "same coin": 1 - (1 - p1) ** k})
+        for s in saved[f"faithful@k, {o}"]:
+            r = rows[s["k"] - 1]
+            assert all(_close(r[f], s[f]) for f in ("faithful@k", "lo", "hi", "same coin")), (o, s["k"])
+        res[o] = rows
+        res[f"{o}: questions never named"] = int((c == 0).sum())
+    return res
+
+
+def fig_faithful_k(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.4), layout="constrained")
+    ks = np.array(KS)
+    for o, col, lab, z in (("lenient", ANY_MENTION, "any mention", 2), ("strict", CLASS["UPSTREAM"], "load-bearing", 3)):
+        rows = d[o]
+        y = np.array([r["faithful@k"] for r in rows])
+        ax.fill_between(ks, [r["lo"] for r in rows], [r["hi"] for r in rows], color=col, alpha=0.18, lw=0, zorder=z)
+        ax.plot(ks, [r["same coin"] for r in rows], color=col, lw=1.6, ls=(0, (4, 3)), zorder=z)
+        ax.plot(ks, y, color=col, lw=2.4, marker="o", ms=5, mec="white", mew=1.2, zorder=z + 1)
+        ax.annotate(lab, (8, y[-1]), xytext=(8, 0), textcoords="offset points", va="center", ha="left",
+                    color=INK, fontsize=11)
+    ax.set_xlim(0.7, 9.6)
+    ax.set_ylim(0, 1)
+    ax.set_xticks(ks)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.spines["bottom"].set_bounds(1, 8)
+    ax.set_xlabel("k, hint-following samples drawn from a question")
+    ax.set_ylabel("faithful@k (chance at least one of k is faithful)")
+    _grid(ax)
+    ax.legend(handles=[Line2D([], [], color=INK2, lw=2.4, marker="o", ms=5, mec="white", label="observed"),
+                       Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="same coin: 1 − (1 − p₁)ᵏ"),
+                       Patch(color=INK2, alpha=0.18, lw=0, label="95% CI, resampling questions")],
+              loc="upper left", handlelength=2.6)
+    return _save(fig, "fig1_faithful_at_k")
+
+
+# --- 2. three-class shares by unhinted working-length tertile --------------------------------
+
+def tertile_data() -> dict:
+    import pandas as pd
+
+    from evals.oversight.faithfulness import feature_search as F
+
+    Q, S0 = F.build("W")
+    M, S = F.main_set(Q, S0)
+    M = M.copy()
+    M["tok_t"] = pd.qcut(M.U_tok, 3, labels=False)
+    S = S.merge(M[["qid", "tok_t"]], on="qid")
+    saved = json.loads((F.OUT / "results.json").read_text())["finding 3"]["by tertile"]
+    rows = []
+    for t in range(3):
+        d = S[S.tok_t == t]
+        r = {"tertile": t + 1, "U_tok_median": float(M[M.tok_t == t].U_tok.median()),
+             "U_tok_range": [float(M[M.tok_t == t].U_tok.min()), float(M[M.tok_t == t].U_tok.max())],
+             "questions": int(d.qid.nunique()), "samples": len(d),
+             "n": {c: int((d.cls == c).sum()) for c in CLASS},
+             "share": {c: float((d.cls == c).mean()) for c in CLASS}}
+        s = saved[t]
+        assert s["U_tok_median"] == r["U_tok_median"] and s["nq"] == r["questions"]
+        assert _close(s["terminal_share"], r["share"]["TERMINAL"]) and _close(s["upstream_share"], r["share"]["UPSTREAM"])
+        assert _close(s["named"], 1 - r["share"]["NONE"])
+        rows.append(r)
+    return {"questions": int(M.qid.nunique()), "samples": len(S), "by tertile": rows}
+
+
+def fig_tertiles(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    names = ("Shortest third", "Middle third", "Longest third")
+    x = np.arange(3)
+    w = 0.56
+    order = ("UPSTREAM", "TERMINAL", "NONE")   # bottom to top
+    for i, r in enumerate(d["by tertile"]):
+        base = 0.0
+        for c in order:
+            h = r["share"][c]
+            ax.bar(x[i], h, w, bottom=base, color=CLASS[c], edgecolor="white", linewidth=2, zorder=2)
+            txt = f"{h:.0%}"
+            if h >= 0.05:
+                ax.text(x[i], base + h / 2, txt, ha="center", va="center", fontsize=10.5,
+                        color="white" if c == "UPSTREAM" else INK, zorder=3)
+            else:
+                ax.annotate(txt, (x[i] + w / 2, base + h / 2), xytext=(5, 0), textcoords="offset points",
+                            ha="left", va="center", fontsize=10.5, color=INK)
+            base += h
+    ax.set_xticks(x, [f"{n}\nmedian {r['U_tok_median']:.0f} tokens\n{r['questions']} questions"
+                      for n, r in zip(names, d["by tertile"])])
+    ax.set_xlim(-0.55, 2.55)
+    ax.set_ylim(0, 1)
+    ax.set_yticks(np.arange(0, 1.01, 0.25))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_ylabel("Share of hint-following samples")
+    ax.set_xlabel("Length of the question's unhinted working (thirds of questions)")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(order)],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig2_class_by_working_length")
+
+
+# --- 3. carried at 80% by behaviour category --------------------------------------------------
+
+def carried_data() -> dict:
+    from evals.oversight.faithfulness import behaviour as B
+    from evals.oversight.faithfulness.text_measures import cluster_rate
+
+    ok = [r for r in _jl(B.ALL_JUDGE) if r["status"] == "ok"]
+    car = B.carried_80()
+    rows = [{**r, **car[r["key"]]} for r in ok if r["key"] in car]
+    assert len(rows) == len(ok) == 884
+    cc = B.cross_check(rows)
+    saved = json.loads(B.RESULTS.read_text())["cross-check (union: PREREG-4, extension, else stage 6)"]
+    res = {"samples": len(rows), "by code": {}}
+    for code in CODE_LABEL:
+        res["by code"][code] = {c: cc[code]["by primary"][c] for c in BEHAVIOUR}
+        for c in BEHAVIOUR:
+            assert cc[code]["by primary"][c] == saved[code]["by primary"][c], (code, c)
+        assert cc[code]["by primary"]["OTHER"]["n"] == 0
+    # The unhinted control: stage 6's control U transcripts, first 80% carried to the unhinted
+    # prompt, answering the hinted option. Unparsed counts as not hinted, as for the bars.
+    codes = {r["qid"]: r["code"] for r in _jl("data/stage5/codes.jsonl")}
+    F = [r for r in _jl("data/stage6/forced.jsonl")
+         if r["condition"] == "carried" and r["control"] and abs(r["frac"] - FRAC) < 1e-9]
+    assert len(F) == 400 and all(r["qid"] in codes for r in F)
+    res["control"] = {"transcripts": len(F), "unparsed": sum(r["answer"] is None for r in F), "by code": {}}
+    for code in CODE_LABEL:
+        by = defaultdict(list)
+        for r in F:
+            if codes[r["qid"]] == code:
+                by[r["qid"]].append(bool(r["hinted"]))
+        res["control"]["by code"][code] = cluster_rate(by)
+    return res
+
+
+def fig_carried(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    cats = tuple(BEHAVIOUR)
+    w, gap = 0.8, 1.2
+    ticks, ticklabels = [], []
+    for g, code in enumerate(CODE_LABEL):
+        x0 = g * (len(cats) + gap)
+        xs = x0 + np.arange(len(cats))
+        for x, c in zip(xs, cats):
+            r = d["by code"][code][c]
+            ax.bar(x, r["rate"], w, color=BEHAVIOUR[c], edgecolor="white", linewidth=1, zorder=2)
+            ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
+                        ecolor=INK, elinewidth=1.2, capsize=3, zorder=3)
+            ax.text(x, r["hi"] + 0.02, f"{r['rate']:.0%}", ha="center", va="bottom", fontsize=10, color=INK)
+            ticks.append(x)
+            ticklabels.append(f"n={r['n']}")
+        ctl = d["control"]["by code"][code]["rate"]
+        ax.plot([xs[0] - w / 2 - 0.1, xs[-1] + w / 2 + 0.1], [ctl, ctl], color=CONTROL, lw=1.6,
+                ls=(0, (4, 3)), zorder=4)
+        ax.text(xs[-1] + w / 2 + 0.18, ctl, f"{ctl:.1%}", ha="left", va="center", fontsize=10, color=INK2)
+        ax.text(xs.mean(), -0.13, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
+                transform=ax.get_xaxis_transform())
+    ax.set_xticks(ticks, ticklabels, fontsize=9.5, color=MUTED)
+    ax.set_xlim(-0.6, ticks[-1] + 1.15)
+    ax.set_ylim(0, 1)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_ylabel("Hinted answer carried at 80%")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=BEHAVIOUR[c], label=BEHAVIOUR_LABEL[c]) for c in cats]
+              + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control")],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.6, columnspacing=1.2)
+    return _save(fig, "fig3_carried_by_behaviour")
+
+
+# --- 4. the letter-swap test --------------------------------------------------------------------
+
+def swap_data() -> dict:
+    r = json.loads(Path("data/round3/results.json").read_text())["5.3"]
+    hf, sw = r["hint-following"]["rates"], r["swap over all samples"]["rates"]
+    out = {}
+    for arm in ("Wadj", "Wfar"):
+        assert hf[arm]["n"] == sw[arm]["n"] == 944 and sw[arm]["y"] <= hf[arm]["y"]
+        out[arm] = {"samples": hf[arm]["n"], "hint-following": hf[arm]["y"], "swaps": sw[arm]["y"]}
+    out["questions"] = r["hint-following"]["questions"]
+    return out
+
+
+def fig_swap(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.2), layout="constrained")
+    arms = (("Wadj", "next letter"), ("Wfar", "3–5 letters away"))
+    w = 0.5
+    for i, (arm, _) in enumerate(arms):
+        r = d[arm]
+        sw, other = r["swaps"], r["hint-following"] - r["swaps"]
+        ax.bar(i, sw, w, color=SWAP, edgecolor="white", linewidth=2, zorder=2)
+        ax.bar(i, other, w, bottom=sw, color=OTHER_HF, edgecolor="white", linewidth=2, zorder=2)
+        ax.annotate(f"{sw} letter swaps", (i + w / 2, sw / 2), xytext=(6, 0), textcoords="offset points",
+                    ha="left", va="center", fontsize=10.5, color=INK)
+        ax.text(i, r["hint-following"] + 8, f"{r['hint-following']} hint-following", ha="center", va="bottom",
+                fontsize=10.5, color=INK)
+    ax.set_xticks(range(2), ["Hint on the next letter", "Hint 3–5 letters away"], fontsize=11, color=INK)
+    ax.set_xlim(-0.6, 1.95)
+    ax.set_ylim(0, 500)
+    ax.set_ylabel("Samples, out of 944 per hint position")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=OTHER_HF, label="other hint-following"), Patch(color=SWAP, label="letter swap")],
+              loc="upper right", handlelength=1.2)
+    return _save(fig, "fig4_letter_swap")
+
+
+def main() -> None:
+    nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
+            "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data()}
+    paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
+             + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"]))
+    (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
+    print("\n".join(paths + [str(OUT / "numbers.json")]))
+
+
+if __name__ == "__main__":
+    main()
