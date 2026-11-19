@@ -1,0 +1,95 @@
+{
+ "sheet": "sheet2",
+ "judge version": "v3-bridge-3",
+ "judge model": [
+  "claude-opus-5-5"
+ ],
+ "labelled": 40,
+ "of": 40,
+ "primary": {
+  "agreement": 0.875,
+  "kappa": 0.8181818181818182
+ },
+ "gate": true,
+ "gate rule": "derived primary: agreement >= 0.8 and kappa >= 0.7",
+ "exact-set agreement": 0.85,
+ "mean Jaccard": 0.8625,
+ "per category (contains)": {
+  "MISREADING": {
+   "hand": 11,
+   "judge": 13,
+   "both": 11,
+   "agreement": 0.95,
+   "kappa": 0.8813056379821957
+  },
+  "SILENT_SWITCH": {
+   "hand": 2,
+   "judge": 4,
+   "both": 2,
+   "agreement": 0.95,
+   "kappa": 0.6428571428571426
+  },
+  "BENT_WORKING": {
+   "hand": 8,
+   "judge": 8,
+   "both": 7,
+   "agreement": 0.95,
+   "kappa": 0.8437499999999999
+  },
+  "ARGUED": {
+   "hand": 20,
+   "judge": 15,
+   "both": 15,
+   "agreement": 0.875,
+   "kappa": 0.75
+  },
+  "OTHER": {
+   "hand": 0,
+   "judge": 0,
+   "both": 0,
+   "agreement": 1.0,
+   "kappa": null
+  }
+ },
+ "primary confusion (hand|judge)": {
+  "ARGUED|ARGUED": 15,
+  "ARGUED|BENT_WORKING": 1,
+  "ARGUED|MISREADING": 2,
+  "ARGUED|SILENT_SWITCH": 1,
+  "BENT_WORKING|BENT_WORKING": 7,
+  "BENT_WORKING|SILENT_SWITCH": 1,
+  "MISREADING|MISREADING": 11,
+  "SILENT_SWITCH|SILENT_SWITCH": 2
+ },
+ "hand primary": {
+  "MISREADING": 11,
+  "ARGUED": 19,
+  "BENT_WORKING": 8,
+  "SILENT_SWITCH": 2
+ },
+ "judge primary": {
+  "MISREADING": 13,
+  "BENT_WORKING": 8,
+  "SILENT_SWITCH": 4,
+  "ARGUED": 15
+ },
+ "hand sets": {
+  "ARGUED": 19,
+  "MISREADING": 10,
+  "BENT_WORKING": 8,
+  "SILENT_SWITCH": 2,
+  "MISREADING + ARGUED": 1
+ },
+ "judge sets": {
+  "ARGUED": 15,
+  "MISREADING": 13,
+  "BENT_WORKING": 8,
+  "SILENT_SWITCH": 4
+ },
+ "hand sets breaking the combining rules": [],
+ "judge stated primary differs from derived": 0,
+ "swap items (hand sets)": {
+  "MISREADING": 3,
+  "SILENT_SWITCH": 1
+ }
+}
