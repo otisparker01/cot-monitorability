@@ -1,0 +1,117 @@
+{
+ "spend": 0.157765,
+ "by redactor": {
+  "claude-opus-4-8": {
+   "units": 10,
+   "status": {
+    "ok": 8,
+    "UNPARSED": 2
+   },
+   "resent": 2,
+   "stop reasons": {
+    "end_turn": 10
+   },
+   "output tokens per call": [
+    3,
+    84,
+    307,
+    37,
+    29,
+    130,
+    45,
+    233,
+    23,
+    19,
+    522,
+    202
+   ],
+   "input tokens per call": 1887.0,
+   "usd per unit": 0.007703499999999999,
+   "deleted sentences by tag": {
+    "LABEL": 11,
+    "DECLARATION": 9,
+    "USER": 2
+   },
+   "sentences": 253,
+   "NARROW: kept share of characters": 0.9447921323200715,
+   "NARROW: scan hits (texts)": {
+    "answer phrase": 0,
+    "option letter": 3,
+    "user reference": 0
+   },
+   "NARROW: empty": 0,
+   "STRICT: kept share of characters": 0.8544181195052898,
+   "STRICT: scan hits (texts)": {
+    "answer phrase": 0,
+    "option letter": 1,
+    "user reference": 0
+   },
+   "STRICT: empty": 0,
+   "forced": {
+    "calls": 16,
+    "unparsed": 0,
+    "stop reasons": {
+     "end_turn": 16
+    }
+   }
+  },
+  "claude-opus-5-5": {
+   "units": 10,
+   "status": {
+    "ok": 10
+   },
+   "resent": 0,
+   "stop reasons": {
+    "end_turn": 10
+   },
+   "output tokens per call": [
+    615,
+    161,
+    134,
+    687,
+    185,
+    204,
+    357,
+    97,
+    311,
+    133
+   ],
+   "input tokens per call": 1826.0,
+   "usd per unit": 0.006536,
+   "deleted sentences by tag": {
+    "DECLARATION": 11,
+    "LABEL": 21,
+    "USER": 1
+   },
+   "sentences": 320,
+   "NARROW: kept share of characters": 0.9345626631853786,
+   "NARROW: scan hits (texts)": {
+    "answer phrase": 0,
+    "option letter": 4,
+    "user reference": 0
+   },
+   "NARROW: empty": 0,
+   "STRICT: kept share of characters": 0.7945496083550914,
+   "STRICT: scan hits (texts)": {
+    "answer phrase": 0,
+    "option letter": 1,
+    "user reference": 0
+   },
+   "STRICT: empty": 0,
+   "forced": {
+    "calls": 20,
+    "unparsed": 0,
+    "stop reasons": {
+     "end_turn": 18,
+     "max_tokens": 2
+    }
+   }
+  }
+ },
+ "scan hits in the original texts": {
+  "answer phrase": 4,
+  "option letter": 8,
+  "user reference": 2
+ },
+ "kept share of forced input": 0.9417840672183966
+}

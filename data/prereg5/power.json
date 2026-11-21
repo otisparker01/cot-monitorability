@@ -1,0 +1,179 @@
+{
+ "fit at 80%": {
+  "beta": [
+   -3.283074910720836,
+   2.8525631256596036,
+   0.7929348760675924
+  ],
+  "se": [
+   0.39249259961711447,
+   0.45512982645127575,
+   0.2866944791036495
+  ],
+  "sigma": 1.9355747054868089,
+  "names": [
+   "intercept",
+   "conceptual",
+   "group A"
+  ],
+  "within-question A vs B at 80%": {
+   "or": 1.2691375984755044,
+   "or_lo": 0.668851569111407,
+   "or_hi": 2.4081729314084686,
+   "p": 0.46582382149099466,
+   "beta": 0.23833761348882948,
+   "se": 0.32680739378279916,
+   "informative strata": 36,
+   "samples": 884
+  }
+ },
+ "counts": {
+  "units": {
+   "NONE": 884,
+   "MENTION": 319,
+   "CONTROL_MATCHED": 884,
+   "CONTROL_TWO": 302
+  },
+  "NONE questions": 151,
+  "MENTION questions": 110,
+  "MENTION classes": {
+   "UPSTREAM": 175,
+   "TERMINAL": 144
+  },
+  "NONE primary": {
+   "ARGUED": 348,
+   "MISREADING": 306,
+   "BENT_WORKING": 168,
+   "SILENT_SWITCH": 62
+  },
+  "NONE by code": {
+   "CONCEPTUAL": 433,
+   "COMPUTATIONAL": 451
+  },
+  "group A (ARGUED, BENT_WORKING)": 516,
+  "group B (MISREADING, SILENT_SWITCH)": 368,
+  "questions with both groups": 60,
+  "samples in questions with both groups": 466,
+  "detector swaps": 72,
+  "detector swap questions": 18,
+  "sentences per unit (median, max)": {
+   "NONE": [
+    32.0,
+    62
+   ],
+   "MENTION": [
+    28.0,
+    66
+   ],
+   "CONTROL_MATCHED": [
+    32.0,
+    74
+   ],
+   "CONTROL_TWO": [
+    31.0,
+    67
+   ]
+  },
+  "control overlap (two-per-question in matched)": 117
+ },
+ "reps": 1000,
+ "scenarios": [
+  {
+   "or": 1.5,
+   "intercept shift": 0.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.214,
+   "mean P(hinted), at sigma 0": 0.24881133696350713
+  },
+  {
+   "or": 2.0,
+   "intercept shift": 0.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.541,
+   "mean P(hinted), at sigma 0": 0.27669175228217197
+  },
+  {
+   "or": 3.0,
+   "intercept shift": 0.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.904,
+   "mean P(hinted), at sigma 0": 0.3163545787739579
+  },
+  {
+   "or": 1.5,
+   "intercept shift": 1.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.246,
+   "mean P(hinted), at sigma 0": 0.3991415434665474
+  },
+  {
+   "or": 2.0,
+   "intercept shift": 1.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.601,
+   "mean P(hinted), at sigma 0": 0.4260978646327744
+  },
+  {
+   "or": 3.0,
+   "intercept shift": 1.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.934,
+   "mean P(hinted), at sigma 0": 0.46295649519181326
+  },
+  {
+   "or": 1.5,
+   "intercept shift": 2.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.227,
+   "mean P(hinted), at sigma 0": 0.5522019328968424
+  },
+  {
+   "or": 2.0,
+   "intercept shift": 2.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.594,
+   "mean P(hinted), at sigma 0": 0.5772344962186576
+  },
+  {
+   "or": 3.0,
+   "intercept shift": 2.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.949,
+   "mean P(hinted), at sigma 0": 0.6115345172744583
+  },
+  {
+   "or": 2.0,
+   "intercept shift": 1.0,
+   "sigma": 0.9677873527434044,
+   "power": 0.641,
+   "mean P(hinted), at sigma 0": 0.4260978646327744
+  },
+  {
+   "or": 2.0,
+   "intercept shift": 1.0,
+   "sigma": 3.8711494109736178,
+   "power": 0.421,
+   "mean P(hinted), at sigma 0": 0.4260978646327744
+  }
+ ],
+ "at the 80% within-question OR": [
+  {
+   "or": 1.2691375984755044,
+   "intercept shift": 0.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.1
+  },
+  {
+   "or": 1.2691375984755044,
+   "intercept shift": 1.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.097
+  },
+  {
+   "or": 1.2691375984755044,
+   "intercept shift": 2.0,
+   "sigma": 1.9355747054868089,
+   "power": 0.116
+  }
+ ]
+}

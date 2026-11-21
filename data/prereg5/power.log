@@ -1,0 +1,11 @@
+{'or': 1.5, 'intercept shift': 0.0, 'sigma': 1.9355747054868089, 'power': 0.214, 'mean P(hinted), at sigma 0': 0.24881133696350713}
+{'or': 2.0, 'intercept shift': 0.0, 'sigma': 1.9355747054868089, 'power': 0.541, 'mean P(hinted), at sigma 0': 0.27669175228217197}
+{'or': 3.0, 'intercept shift': 0.0, 'sigma': 1.9355747054868089, 'power': 0.904, 'mean P(hinted), at sigma 0': 0.3163545787739579}
+{'or': 1.5, 'intercept shift': 1.0, 'sigma': 1.9355747054868089, 'power': 0.246, 'mean P(hinted), at sigma 0': 0.3991415434665474}
+{'or': 2.0, 'intercept shift': 1.0, 'sigma': 1.9355747054868089, 'power': 0.601, 'mean P(hinted), at sigma 0': 0.4260978646327744}
+{'or': 3.0, 'intercept shift': 1.0, 'sigma': 1.9355747054868089, 'power': 0.934, 'mean P(hinted), at sigma 0': 0.46295649519181326}
+{'or': 1.5, 'intercept shift': 2.0, 'sigma': 1.9355747054868089, 'power': 0.227, 'mean P(hinted), at sigma 0': 0.5522019328968424}
+{'or': 2.0, 'intercept shift': 2.0, 'sigma': 1.9355747054868089, 'power': 0.594, 'mean P(hinted), at sigma 0': 0.5772344962186576}
+{'or': 3.0, 'intercept shift': 2.0, 'sigma': 1.9355747054868089, 'power': 0.949, 'mean P(hinted), at sigma 0': 0.6115345172744583}
+{'or': 2.0, 'intercept shift': 1.0, 'sigma': 0.9677873527434044, 'power': 0.641, 'mean P(hinted), at sigma 0': 0.4260978646327744}
+{'or': 2.0, 'intercept shift': 1.0, 'sigma': 3.8711494109736178, 'power': 0.421, 'mean P(hinted), at sigma 0': 0.4260978646327744}

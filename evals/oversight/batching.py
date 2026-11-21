@@ -45,6 +45,7 @@ def _collect(cl, batch_id: str, poll: int) -> dict[str, dict]:
         msg = res.result.message
         u = msg.usage
         out[res.custom_id] = {
+            "custom_id": res.custom_id,
             "raw": "".join(b.text for b in msg.content if b.type == "text"),
             "stop_reason": msg.stop_reason,
             "model": msg.model,

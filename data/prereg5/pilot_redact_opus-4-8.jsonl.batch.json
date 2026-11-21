@@ -1,0 +1,28 @@
+{
+ "batches": [
+  {
+   "id": "msgbatch_01J5bGkusBZbtWquTGc9cjgY",
+   "n": 10,
+   "keys": [
+    "mp-6817__W07",
+    "mp-1718__W04",
+    "mp-1815__W13",
+    "mp-9600__W11",
+    "mp-7998__W13",
+    "mp-10082__W07",
+    "mp-9098__W13",
+    "mp-7998__W07",
+    "mp-12238__W12",
+    "mp-578__U15"
+   ]
+  },
+  {
+   "id": "msgbatch_01XtRC7WouzQRJ88ins3kyqr",
+   "n": 2,
+   "keys": [
+    "mp-1718__W04",
+    "mp-10082__W07"
+   ]
+  }
+ ]
+}

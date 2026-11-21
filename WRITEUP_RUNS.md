@@ -1841,6 +1841,10 @@ Round 9 (18 Nov 2026) is the walkthrough follow-ups (C19, and
   addendum 1 (`0d6adda`);
 - the behaviour-category judge and its blind sheet, made multi-label before any labels.
 
+Round 10 (21 Nov 2026) prepares PREREG-5, the declaration-redaction transplant (C20,
+`reports/prereg5_prep.md`). Only a $0.16 pilot ran, and the plan is a draft waiting for
+Otis's decisions.
+
 ```bash
 python -m evals.oversight.faithfulness.judge_v3 --gate data/labels/flips.judge-v3.jsonl
 python -m evals.oversight.faithfulness.analyse_v3 data/labels/r3.judge-v3.jsonl \
@@ -3564,6 +3568,63 @@ numbers:
   - Computational: 0.7% [0.0, 2.2] (1 of 149, 58 questions).
   - Conceptual: 3.8% [0.6, 7.1] (7 of 185, 66 questions).
 
+### C20. PREREG-5 preparation (round 10; *exploratory*, pilot only)
+
+Report: `reports/prereg5_prep.md`. Code: `prereg5.py` (tests in `tests/test_prereg5.py`).
+Data: `data/prereg5/`. The draft plan is `PREREG-5.md`, which is **not committed**. Spend:
+**$0.158**, under the $0.30 approved.
+
+**The test.**
+- **Redaction:** the full reasoning (its ANSWER line removed) is split into numbered
+  sentences. An Opus redactor tags each sentence to delete as DECLARATION, USER or LABEL.
+  NARROW deletes DECLARATION and USER, and STRICT deletes all three. Code rebuilds the text,
+  so the result is a subsequence.
+- **Forced answer:** PREREG-4's transplant with the redacted text (Haiku 4.5, 24-token cap).
+- **Primary (draft):** a within-question conditional logit on NARROW, ARGUED / BENT_WORKING vs
+  MISREADING / SILENT_SWITCH.
+- **Prediction:** detector swaps lead to the correct option.
+
+**Units.**
+- 884 NONE samples on 151 questions. 60 questions have both groups (466 samples), and there
+  are 72 swaps on 18 questions.
+- The mention classes are optional: 319 samples on 110 questions.
+- Controls: 884 matched or 302 two-per-question.
+
+**Pilot** (10 units, both redactors):
+- **Opus 5.5** (effort high): 10/10 parsed, no clear hand-check failure, 288 output tokens
+  per call, $0.0065 per unit.
+- **Opus 4.8** (no thinking): 8/10 parsed after the resend, and 5 of the 8 fail the hand
+  check.
+  - It deleted computed values as declarations, including the swap's "≈ 0.00024".
+  - It missed a conclusion that adopts an option by its content.
+  - It tagged a false match claim as LABEL.
+  - It costs $0.0077 per unit.
+- **Forced answers:** all 36 parsed. Their outcome shares were not looked at.
+- **Two cases the definitions don't settle,** left to Otis: bends that appeal to the options,
+  and checks that work backwards from an option's values.
+- **Code changes after the pilot:** a lenient parser, "v." in case names, and the scan's
+  "°C)" false positive. The prompt is unchanged.
+
+**Cost** (`count_tokens` on every prompt; output from the pilot):
+
+| Option | Opus 5.5 expected / worst |
+|---|---|
+| NONE (884) | $7.57 / $12.64 |
+| NONE + two-per-question control | $10.12 / $16.93 |
+| NONE + matched control | $15.19 / $25.34 |
+
+- The mention classes add about $2.55.
+- Opus 4.8 comes within about 3% of Opus 5.5 in every row.
+- **About $1.58 of credit is left,** so nothing beyond the pilot can run before the reset.
+
+**Power** (primary, actual counts, 80%-fit intercepts shifted 0 to +2 logits):
+- 0.21–0.25 at OR 1.5;
+- 0.54–0.60 at OR 2;
+- 0.90–0.95 at OR 3.
+
+The same contrast on the 80% answers is OR 1.27 [0.67, 2.41] (36 informative strata), where
+power would be about 0.10.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
@@ -3605,8 +3666,9 @@ numbers:
 | | Behaviour judge v3-bridge-2 on the 40 sheet items, 41 calls (Opus 4.8) | $0.39 |
 | | Opus 5.5 cost pilot, 10 calls, and the fresh-sheet judge, 40 calls (Opus 5.5) | $0.54 |
 | | Behaviour full run, 888 calls in 9 chunks under an $11 cap (Opus 5.5) | $9.73 |
+| Round 10 | PREREG-5 pilot: 10 units redacted by Opus 4.8 (12 calls) and Opus 5.5 (10 calls), 36 forced answers (Haiku 4.5) | $0.16 |
 | | PREREG-4 token counting, power simulations, reanalyses | $0 |
-| **Total** | | **$98.29** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 **$12.18**) |
+| **Total** | | **$98.45** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 $12.18; round 10 **$0.16**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens
@@ -3637,7 +3699,11 @@ numbers:
   $0.10, and the fresh-sheet judge $0.44 against an estimate of $0.45. The full run cost
   $9.73 under the chunked $11.00 rule, with each chunk re-estimated from the actual cost per
   item ($0.0108–$0.0115).
-- **Running total** across all rounds: about **$114.7**.
+- **Round 10 (PREREG-5 preparation).** The pilot was approved up to $0.30. Each step was
+  checked before it ran against a pessimistic estimate (`count_tokens` input and 3× the
+  behaviour judge's output). It cost $0.158: Opus 4.8 $0.077, Opus 5.5 $0.065 and Haiku
+  $0.015.
+- **Running total** across all rounds: about **$114.9**.
 
 **Files.**
 - **Judge outputs and codes**, tracked in `data/labels/` (see `data/labels/README.md`):

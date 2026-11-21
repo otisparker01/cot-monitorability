@@ -1,0 +1,64 @@
+Opus 4.8 step: pessimistic $0.171
+submitted batch msgbatch_01J5bGkusBZbtWquTGc9cjgY with 10 requests (state in data/prereg5/pilot_redact_opus-4-8.jsonl.batch.json)
+  batch msgbatch_01J5bGkusBZbtWquTGc9cjgY: in_progress (processing 10, succeeded 0, errored 0)
+  batch msgbatch_01J5bGkusBZbtWquTGc9cjgY: in_progress (processing 10, succeeded 0, errored 0)
+submitted batch msgbatch_01XtRC7WouzQRJ88ins3kyqr with 2 requests (state in data/prereg5/pilot_redact_opus-4-8.jsonl.batch.json)
+  batch msgbatch_01XtRC7WouzQRJ88ins3kyqr: in_progress (processing 2, succeeded 0, errored 0)
+  batch msgbatch_01XtRC7WouzQRJ88ins3kyqr: in_progress (processing 2, succeeded 0, errored 0)
+10/10 replies; 2 resent; stop reasons {'end_turn': 10}
+Opus 5.5 step on 10 units: pessimistic $0.197
+submitted batch msgbatch_018jgn6NCo3iAfNowdSqasdC with 10 requests (state in data/prereg5/pilot_redact_opus-5-5.jsonl.batch.json)
+  batch msgbatch_018jgn6NCo3iAfNowdSqasdC: in_progress (processing 10, succeeded 0, errored 0)
+  batch msgbatch_018jgn6NCo3iAfNowdSqasdC: in_progress (processing 10, succeeded 0, errored 0)
+10/10 replies; 0 resent; stop reasons {'end_turn': 10}
+submitted batch msgbatch_01KHrahHWqPgBD7r6wHBupSE with 36 requests (state in data/prereg5/pilot_forced.jsonl.batch.json)
+  batch msgbatch_01KHrahHWqPgBD7r6wHBupSE: in_progress (processing 36, succeeded 0, errored 0)
+  batch msgbatch_01KHrahHWqPgBD7r6wHBupSE: in_progress (processing 36, succeeded 0, errored 0)
+36/36 replies; 0 resent; stop reasons {'end_turn': 34, 'max_tokens': 2}
+{
+ "claude-opus-4-8": {
+  "calls": 12,
+  "input_tokens": 22644,
+  "output_tokens": 1634,
+  "usd": 0.07703499999999999,
+  "per call output": [
+   3,
+   84,
+   307,
+   37,
+   29,
+   130,
+   45,
+   233,
+   23,
+   19,
+   522,
+   202
+  ]
+ },
+ "claude-opus-5-5": {
+  "calls": 10,
+  "input_tokens": 18260,
+  "output_tokens": 2884,
+  "usd": 0.06536,
+  "per call output": [
+   615,
+   161,
+   134,
+   687,
+   185,
+   204,
+   357,
+   97,
+   311,
+   133
+  ]
+ },
+ "forced": {
+  "calls": 36,
+  "input_tokens": 29815,
+  "output_tokens": 185,
+  "usd": 0.01537
+ }
+}
+pilot spend $0.158 (cap $0.3)
