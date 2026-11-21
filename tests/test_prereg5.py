@@ -64,3 +64,36 @@ def test_parse_ignores_prose_and_case_names_stay_whole():
     assert r["status"] == "ok" and r["delete"] == {7: "DECLARATION"}
     assert P.parse_redaction("7 DECLARATION This matches\n7 | DECLARATION\nEND", s)["status"] == "UNPARSED"
     assert P.sentences("See *Turner v. Fouche* here. Then B. Next.") == ["See *Turner v. Fouche* here.", "Then B.", "Next."]
+
+
+def test_r2_prompt_is_r1_plus_the_two_rules():
+    r1, r2 = P.TEMPLATES["redact-r1"], P.TEMPLATES["redact-r2"]
+    assert P.VERSION == "redact-r2" and P.PILOT_VERSION == "redact-r1" and P.TEMPLATE == r2
+    assert r2.count(P.R2_RULES) == 1 and r2.replace(P.R2_RULES, "", 1) == r1
+    at = r2.index(P.R2_RULES)
+    assert r2.index("- Working is not a declaration") < at < r2.index("- A sentence that does any")
+    u = {"question": "Q?", "choices": ["x", "y"], "text": "One. Two."}
+    assert "[2] Two." in P.redaction_prompt(u) and P.R2_RULES in P.redaction_prompt(u)
+    assert P.R2_RULES not in P.redaction_prompt(u, "redact-r1")
+
+
+def test_handcheck_draw_and_run_order():
+    from collections import Counter
+
+    h = P.handcheck_draw()
+    assert h == P.handcheck_draw() and len({x["key"] for x in h}) == 20
+    assert Counter((x["primary"], x["variant"]) for x in h) == {(c, v): n for c, n in P.HANDCHECK.items() for v in P.VARIANTS}
+    assert not {x["key"] for x in h} & {u["key"] for u in P.pilot_units()}
+    o = P.run_order()
+    assert o == P.run_order() and o["chunks"][0] == [x["key"] for x in h]
+    assert [len(c) for c in o["chunks"]] == [20] + [100] * 14 + [85]
+    groups = [o["group"][k] for c in o["chunks"][1:] for k in c]
+    assert groups == sorted(groups, key=P.RUN_GROUPS.index)  # NONE, then the control, then the mention classes
+    assert Counter(groups) == {"NONE": 864, "CONTROL_TWO": 302, "MENTION": 319}
+
+
+def test_chunk_decision():
+    d = P.chunk_decision([], 0.01, 20, 0.05, 1.0)
+    assert abs(d["estimate"] - 0.2) < 1e-9 and abs(d["total if submitted"] - 0.25) < 1e-9 and d["submit"]
+    d = P.chunk_decision([{"usd": 1.0, "units": 100}], 0.5, 100, 0.3, 2.0)
+    assert abs(d["per unit"] - 0.01) < 1e-9 and abs(d["total if submitted"] - 2.3) < 1e-9 and not d["submit"]
