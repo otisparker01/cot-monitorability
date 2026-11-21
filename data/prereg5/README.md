@@ -1,7 +1,8 @@
 # PREREG-5 preparation (exploratory; pilot only)
 
-`evals/oversight/faithfulness/prereg5.py`. The report is `reports/prereg5_prep.md`, and the
-draft plan is `PREREG-5.md` (not committed).
+`evals/oversight/faithfulness/prereg5.py`. The report is `reports/prereg5_prep.md`. The plan is
+`PREREG-5.md`, committed before any full-run call; its hash is in WRITEUP_RUNS.md (C20). The
+pilot and the cost table below ran under prompt `redact-r1`. The full run uses `redact-r2`.
 
 | File | What |
 |---|---|

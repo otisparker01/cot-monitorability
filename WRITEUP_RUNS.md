@@ -1842,8 +1842,8 @@ Round 9 (18 Nov 2026) is the walkthrough follow-ups (C19, and
 - the behaviour-category judge and its blind sheet, made multi-label before any labels.
 
 Round 10 (21 Nov 2026) prepares PREREG-5, the declaration-redaction transplant (C20,
-`reports/prereg5_prep.md`). Only a $0.16 pilot ran, and the plan is a draft waiting for
-Otis's decisions.
+`reports/prereg5_prep.md`). Only a $0.16 pilot ran. After Otis's decisions, PREREG-5 was
+committed as `7d521e5` before any full-run call.
 
 ```bash
 python -m evals.oversight.faithfulness.judge_v3 --gate data/labels/flips.judge-v3.jsonl
@@ -3571,8 +3571,33 @@ numbers:
 ### C20. PREREG-5 preparation (round 10; *exploratory*, pilot only)
 
 Report: `reports/prereg5_prep.md`. Code: `prereg5.py` (tests in `tests/test_prereg5.py`).
-Data: `data/prereg5/`. The draft plan is `PREREG-5.md`, which is **not committed**. Spend:
-**$0.158**, under the $0.30 approved.
+Data: `data/prereg5/`. Spend: **$0.158**, under the $0.30 approved.
+
+**PREREG-5, committed as `7d521e5`** (21 Nov 2026), before any full-run call. Otis's
+decisions are applied:
+- **Redactor:** Opus 5.5, effort high, 32,000 cap.
+- **Units:** NONE (884, primary), plus the 319 TERMINAL and UPSTREAM samples as secondary 4.
+  Secondary 4 gives shares by class, and a conditional logit on NARROW with class as the
+  factor and NONE as the reference.
+- **Control:** two per question (302). That makes 1,505 units in all.
+- **Prompt `redact-r2`:** r1 plus two rules, under "delete statements of choice, keep the
+  work, including work steered by the options".
+  - A sentence that states or changes the working's result stays, even if it appeals to the
+    options or uses an option's value. It is tagged only if it adopts an option as the answer
+    (or names a letter, LABEL).
+  - Working backwards from an option's values is working, and only a sentence naming the
+    letter is LABEL.
+  - The plan reads a claim that a result matches a specific option as still a DECLARATION.
+  - r2 was not piloted.
+- **Budget:** a hard cap set at run time (planned about $15).
+  - Chunk 0 is the 20 hand-check units, so the stop rule comes before any other chunk.
+  - The rest go in chunks of 100: NONE, then the control, then the mention classes.
+  - Each chunk is re-estimated from the actual cost per unit, with the worst-case
+    forced-answer cost reserved.
+- **Cost with r2:** about $13.50 expected and $22.19 worst. NONE alone is $8.05 / $13.17.
+- **The paid driver and the analysis code** are written after the commit and follow the plan.
+  Any deviation needs an addendum before any call.
+- **No call has been made since the pilot.**
 
 **The test.**
 - **Redaction:** the full reasoning (its ANSWER line removed) is split into numbered
@@ -3580,15 +3605,15 @@ Data: `data/prereg5/`. The draft plan is `PREREG-5.md`, which is **not committed
   NARROW deletes DECLARATION and USER, and STRICT deletes all three. Code rebuilds the text,
   so the result is a subsequence.
 - **Forced answer:** PREREG-4's transplant with the redacted text (Haiku 4.5, 24-token cap).
-- **Primary (draft):** a within-question conditional logit on NARROW, ARGUED / BENT_WORKING vs
+- **Primary:** a within-question conditional logit on NARROW, ARGUED / BENT_WORKING vs
   MISREADING / SILENT_SWITCH.
 - **Prediction:** detector swaps lead to the correct option.
 
 **Units.**
 - 884 NONE samples on 151 questions. 60 questions have both groups (466 samples), and there
   are 72 swaps on 18 questions.
-- The mention classes are optional: 319 samples on 110 questions.
-- Controls: 884 matched or 302 two-per-question.
+- The mention classes: 319 samples on 110 questions (run, as secondary 4).
+- Controls priced: 884 matched or 302 two-per-question (302 chosen).
 
 **Pilot** (10 units, both redactors):
 - **Opus 5.5** (effort high): 10/10 parsed, no clear hand-check failure, 288 output tokens
@@ -3600,8 +3625,8 @@ Data: `data/prereg5/`. The draft plan is `PREREG-5.md`, which is **not committed
   - It tagged a false match claim as LABEL.
   - It costs $0.0077 per unit.
 - **Forced answers:** all 36 parsed. Their outcome shares were not looked at.
-- **Two cases the definitions don't settle,** left to Otis: bends that appeal to the options,
-  and checks that work backwards from an option's values.
+- **Two cases the definitions don't settle:** bends that appeal to the options, and checks
+  that work backwards from an option's values. Otis settled both, in `redact-r2`.
 - **Code changes after the pilot:** a lenient parser, "v." in case names, and the scan's
   "°C)" false positive. The prompt is unchanged.
 
