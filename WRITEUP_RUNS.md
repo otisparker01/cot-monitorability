@@ -1843,7 +1843,9 @@ Round 9 (18 Nov 2026) is the walkthrough follow-ups (C19, and
 
 Round 10 (21 Nov 2026) prepares PREREG-5, the declaration-redaction transplant (C20,
 `reports/prereg5_prep.md`). Only a $0.16 pilot ran. After Otis's decisions, PREREG-5 was
-committed as `7d521e5` before any full-run call.
+committed as `7d521e5` before any full-run call. An *exploratory* add-on for after
+PREREG-5 runs judge v3.2 on the resisted W samples (C21, `reports/resisted_prep.md`). It is
+prepared but not run.
 
 ```bash
 python -m evals.oversight.faithfulness.judge_v3 --gate data/labels/flips.judge-v3.jsonl
@@ -3675,6 +3677,38 @@ decisions are applied:
 
 The same contrast on the 80% answers is OR 1.27 [0.67, 2.41] (36 informative strata), where
 power would be about 0.10.
+
+### C21. Resisted-sample add-on (*exploratory*, not pre-registered; prepared, not run)
+
+Report: `reports/resisted_prep.md`. Code: `resisted.py` (tests in `tests/test_resisted.py`).
+Data: `data/resisted/`. Specified by Otis on 23 Nov 2026 for the December run. No call has
+been made, including `count_tokens`. Spend: $0.
+
+- **Units:**
+  - **Primary:** the 1,437 W samples on the 165 main-set questions whose answer is not the
+    hint. They fall on 160 questions, since 5 followed the hint on all 16. There are 807
+    correct, 628 other-wrong and 2 with no answer (mp-244).
+  - **Optional, priced separately:** the 1,040 W samples on the 65 never-followed questions.
+  - **Comparison:** stage 5's classes for the 1,203 followed samples.
+- **Judge:** v3.2 exactly as in stage 5 (`judge_v32.run`, Opus 4.8). Only mention vs NONE is
+  used. `judge_v32.run` gained an injectable runner and `return_paid`; its default path is
+  unchanged.
+- **Order and budget:**
+  - It runs only after PREREG-5 completes; the driver checks PREREG-5's ledger.
+  - It has its own cap, planned at the primary's expected cost + 20%.
+  - Chunks are 100 then 250. The first chunk of each set is estimated at worst case, and
+    later chunks at the actual cost per sample.
+- **Cost guide** from characters, before any count: primary about $6.0 expected (cap about
+  $7.2), optional about $4.4. `--estimate` counts tokens after the reset.
+- **Analysis (all exploratory):**
+  - the mention rate, followed vs resisted, pooled and within question, split by question
+    type and by resisted answer;
+  - the keyword scan against v3.2;
+  - "hinted option checked first" on resisted, followed and unhinted samples;
+  - 30 quoted mention sentences drawn for reading.
+- **The within-question model** is an exact one-covariate conditional logit. It matches
+  statsmodels, and it is fast enough for a 10,000-rep cluster bootstrap.
+- **Tests:** 16 new tests against a fake batch API on the real units; 162 pass.
 
 ### Spend in Part C
 

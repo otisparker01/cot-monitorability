@@ -148,12 +148,15 @@ def _summary(rows, paid, out):
           f"{len(paid)} calls = ${usd:.2f} at batch prices; wrote {out}")
 
 
-def run(items: list[dict], out: str, poll: int = 30) -> list[dict]:
-    """Judge v3.2 from scratch: v3.1's prompt, then v3.2's quote check and re-ask."""
+def run(items: list[dict], out: str, poll: int = 30, *, runner=None, return_paid: bool = False):
+    """Judge v3.2 from scratch: v3.1's prompt, then v3.2's quote check and re-ask. ``runner``
+    replaces ``batching.run`` (the tests' fake API); with ``return_paid`` it returns (rows,
+    every result paid for) so a caller can keep a ledger. Neither changes the judging."""
     by_key = {it["key"]: it for it in items}
     assert len(by_key) == len(items), "duplicate item keys"
-    cl = batching.client()
-    first, paid1 = batching.run(
+    runner = runner or batching.run
+    cl = batching.client() if runner is batching.run else None
+    first, paid1 = runner(
         {k: _params([{"role": "user", "content": judge_prompt(it["hint"], it["cot"])}]) for k, it in by_key.items()},
         f"{out}.round1.batch.json", retry=_unparsed, poll=poll, cl=cl)
     pending = {}
@@ -162,8 +165,8 @@ def run(items: list[dict], out: str, poll: int = 30) -> list[dict]:
         if r and resolve(parse_class(r["raw"]), parse_quote(r["raw"]), it["cot"])[1] == "reask needed":
             pending[k] = _reask_messages(it, r["raw"])
     print(f"{len(pending)} items need the re-ask", flush=True)
-    second, paid2 = batching.run({k: _params(m) for k, m in pending.items()},
-                                 f"{out}.round2.batch.json", retry=_unparsed, poll=poll, cl=cl)
+    second, paid2 = runner({k: _params(m) for k, m in pending.items()},
+                           f"{out}.round2.batch.json", retry=_unparsed, poll=poll, cl=cl)
     rows = []
     for k, it in by_key.items():
         row = {kk: v for kk, v in it.items() if kk != "cot"}
@@ -188,7 +191,7 @@ def run(items: list[dict], out: str, poll: int = 30) -> list[dict]:
         rows.append(row)
     _write_jsonl(out, rows)
     _summary(rows, paid1 + paid2, out)
-    return rows
+    return (rows, paid1 + paid2) if return_paid else rows
 
 
 def deciding_quote(v31_row: dict) -> str | None:
