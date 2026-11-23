@@ -16,3 +16,16 @@ pilot and the cost table below ran under prompt `redact-r1`. The full run uses `
 | `estimate_tokens.json` | `count_tokens` per unit: redaction under both Opus models, and forced answers with the full text |
 | `estimate.json`, `estimate.log` | The cost table: each option, each redactor, expected and worst |
 | `pilot.run.log` | The pilot's run log: the plan, batch ids, replies and spend |
+
+**The full run** (`prereg5 --run --cap X`; nothing has run yet) writes:
+
+| File | What |
+|---|---|
+| `run/order.json` | The 16 chunks, the hand-check draw and the configuration, fixed at the first call |
+| `run/ledger.json` | The cap and its approvals, each chunk's spend, stops, the hand-check gate and any early end |
+| `run/redactNN.jsonl` | Chunk NN's redactions, with `.batch.json` batch state (a rerun resumes) |
+| `run/handcheck_sheet.md`, `handcheck.md` | Chunk 0's 20 redactions, and Claude's verdicts |
+| `run/forced_tokens.json` | `count_tokens` of each forced prompt with the full reasoning (the reserve) |
+| `run/scan.json` | The leakage scan, by group and variant |
+| `run/forced.jsonl` | Both forced answers for every parsed redaction |
+| `results.json` | The analysis (PREREG-5 §6, plus the exploratory kept share by category) |

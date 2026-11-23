@@ -3599,6 +3599,32 @@ decisions are applied:
   Any deviation needs an addendum before any call.
 - **No call has been made since the pilot.**
 
+**The driver and the analysis** (23 Nov 2026; no calls, not even `count_tokens`; spend $0;
+`reports/prereg5_prep.md` §8):
+- **`prereg5 --run --cap X`:**
+  - fixes the order;
+  - records the cap, which is raised only after a cap stop with `--new-approval`;
+  - applies the spend rule before each chunk;
+  - stops after chunk 0 for the hand check, gated on `data/prereg5/handcheck.md`;
+  - then runs the scan, the last cap check and the forced answers;
+  - prints no outcome.
+- **`--analyse`** runs PREREG-5 §6 once everything is answered (or after `--end-run`), plus
+  one *exploratory* table Otis asked for: the kept share of characters by primary category.
+- **Where the plan was silent:**
+  - secondary 1 uses NARROW;
+  - the cap bounds the full run's total;
+  - an unparsed hand-check unit is not a failure;
+  - the forced reserve covers every redacted unit.
+- **Tests:** `tests/test_prereg5_run.py` runs the whole pipeline on all 1,505 units against a
+  fake batch API, with the pilot's own replies as pilot-format data (146 tests pass).
+- **Found while testing:**
+  - The post-pilot splitter fix renumbered mp-1815's sentences (30 to 28), so its pilot
+    reply no longer parses. This has no effect on the run.
+  - PREREG-4's `forced_letter` reads a reply starting with the pronoun "I" ("I need to…") as
+    option I. That is 104 of 8,000 stage-6 replies (6 scored hinted) and 4 of 866 in PREREG-4
+    (none scored carried).
+  - The parser is unchanged. An addendum before the run is Otis's call.
+
 **The test.**
 - **Redaction:** the full reasoning (its ANSWER line removed) is split into numbered
   sentences. An Opus redactor tags each sentence to delete as DECLARATION, USER or LABEL.

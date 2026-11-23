@@ -220,3 +220,98 @@ including work steered by the options":
 | + mention | $13.50 | $22.19 |
 
 At $15, the expected run finishes. At the worst case, it stops with NONE done.
+
+## 8. The paid driver and the analysis (23 Nov 2026; no calls)
+
+Both are written to the committed plan (`7d521e5`) and are tested end to end against a fake
+Message Batches API. Nothing has run, not even `count_tokens`. Spend: $0.
+
+**Commands:**
+
+```bash
+.venv/bin/pytest && .venv/bin/python -m evals.oversight.faithfulness.prereg5 --run --cap 15
+.venv/bin/python -m evals.oversight.faithfulness.prereg5 --handcheck-status
+.venv/bin/python -m evals.oversight.faithfulness.prereg5 --analyse
+```
+
+**The driver** (`run_full`):
+- **The order:** `run/order.json` is fixed at the first call. Every later call checks that
+  the code still gives the same order and configuration.
+- **The cap:** it is recorded in `run/ledger.json` at the first call.
+  - A higher cap is refused, unless the cap has stopped the run and `--new-approval` is
+    passed; the approval is recorded.
+  - A lower cap is allowed.
+- **The spend rule** applies before each chunk:
+  - chunk 0 is estimated from `count_tokens` and 687 output tokens, × 1.2;
+  - later chunks from the actual cost per unit;
+  - plus the worst-case forced-answer reserve.
+  - A chunk whose batch is already submitted is resumed, not re-decided.
+- **The hand check.** The run stops after chunk 0 and writes:
+  - `run/handcheck_sheet.md`, with deletions struck for the variant checked;
+  - `handcheck.md`, a verdict table.
+- **The gate:** the same `--run` waits until all 20 verdicts are in.
+  - More than 2 leak or over-deletion verdicts stop the run for good. After that there are
+    no other chunks, no forced answers and no analysis.
+- **After the last chunk** (or after `--end-run NOTE` at a cap stop), the driver runs:
+  1. the leakage scan;
+  2. the last cap check;
+  3. both forced answers for every parsed redaction.
+- **It prints counts and spend only.**
+
+**The analysis** (`analyse`) refuses to run until every unit is answered, or until Otis has
+ended the run. It covers the primary and its sensitivity, the prediction with its reading
+rule, secondaries 1–4 and the descriptives, all as in §6. A model that cannot be fitted is
+recorded as "not fitted" (for example, secondary 4 after an early end).
+
+**Exploratory, as you asked:**
+- **The table:** the kept share of characters by primary category, for each variant, overall
+  and by code.
+- **Two measures:** the ratio of sums, and the mean per unit.
+- **Labelling:** it is marked as outside PREREG-5 in `results.json`.
+
+**Where the plan was silent, I chose:**
+
+| Point | Choice |
+|---|---|
+| Secondary 1's variant | NARROW, the primary variant |
+| What the cap bounds | The full run's total spend (not the pilot) |
+| A hand-check unit still unparsed | Verdict "unparsed", not a failure (the plan's failures are leak and over-deletion) |
+| The forced reserve | Every redacted unit, including unparsed ones (so it over-reserves) |
+| Secondary 4's shares | Both codes, plus the two pooled |
+
+**Tests** (`tests/test_prereg5_run.py`, 10 tests; 146 in the suite):
+- **No API access:** `batching.client` and `count_tokens` are replaced by stubs that fail.
+- **What runs:** the whole run on all 1,505 units, through every stage above.
+- **Pilot-format data.** The pilot's own Opus 5.5 replies and forced replies are fed back
+  in. The 8 run units whose sentences are unchanged reproduce the pilot's deletions and
+  texts exactly.
+- **Also covered:**
+  - the resend path;
+  - a failed hand check;
+  - malformed verdicts;
+  - a stop on the cap, a refused raise, a new approval and an early end;
+  - the prediction's reading rule;
+  - that the run's printed output never mentions an outcome.
+
+**Two findings:**
+1. **One pilot reply no longer parses.**
+   - **Why:** the splitter fix made after the pilot ("v." in case names) renumbered mp-1815's
+     sentences from 30 to 28, so its pilot reply is now out of range.
+   - **Effect:** none on the run, because prompts and replies use the same numbering. The
+     tests use this unit to exercise the resend path.
+2. **The forced-letter parser reads the pronoun "I" as option I.**
+   - **Where:** it is PREREG-4's `forced_letter`, which the plan fixes.
+   - **What it does:** a reply such as "ANSWER: I need to work through this…" is scored as
+     option I.
+   - **How often in stored data:**
+
+     | Data | Replies | Read as I | Effect |
+     |---|---|---|---|
+     | Stage 6 | 8,000 | 104 | 6 counted as hinted |
+     | PREREG-4 | 866 | 4 | none counted as carried |
+     | Pilot | 36 | 0 | – |
+
+   - **Expected in PREREG-5:** at stage 6's rate, about 40 of the ~3,000 forced replies, and
+     a few of those would be scored wrongly.
+   - **I have not changed it.** A one-line addendum before the run could treat "I" followed by
+     a lower-case word as unparsed. That is your call.
