@@ -1,0 +1,1871 @@
+{
+ "complete": true,
+ "reps": 10000,
+ "baseline reps": 500,
+ "seed": 0,
+ "latent level-1 variance": 3.289868133696453,
+ "correlates": [
+  "log prompt words",
+  "median unhinted working length",
+  "baseline accuracy (H1)",
+  "reasoning dependence (H3)",
+  "own working (H4)",
+  "computational vs conceptual",
+  "hint pull, split sample"
+ ],
+ "subject indicators (STEM the reference)": [
+  "life sci. & health",
+  "social sci. & humanities"
+ ],
+ "models": {
+  "all seven": 7,
+  "without hint pull": 6,
+  "with subject group": 9
+ },
+ "flagged (C16)": 36,
+ "flagged among the H1\u2013H4 questions": 32,
+ "\u00a75.2 units, latent vs observed scale": {
+  "questions": 142,
+  "samples": 1180,
+  "strict": {
+   "latent ICC (GLMM)": 0.5491829786175317,
+   "observed-scale rho (beta-binomial ML)": 0.3021
+  },
+  "lenient": {
+   "latent ICC (GLMM)": 0.39527872696518684,
+   "observed-scale rho (beta-binomial ML)": 0.2515
+  }
+ },
+ "all": {
+  "strict": {
+   "questions": 165,
+   "cells": 298,
+   "samples": 1203,
+   "not named": 1028,
+   "null": {
+    "sigma2": 4.1092393164134995,
+    "ICC": 0.555369596146686,
+    "ICC CI": [
+     0.4379302215179951,
+     0.6589705686973852
+    ],
+    "sigma2 CI": [
+     2.5632630260130926,
+     6.357006418665324
+    ],
+    "ICC bootstrap median": 0.5518852636301267,
+    "converged": true
+   },
+   "all seven": {
+    "sigma2": 2.7263436623409265,
+    "residual ICC": 0.4531661708014755,
+    "share explained": 0.3365332480269243,
+    "fixed-part share": 0.23568054992406232,
+    "fixed-part variance": 0.8406775119469385,
+    "converged": true,
+    "residual ICC CI": [
+     0.29102404558093903,
+     0.5477548178515393
+    ],
+    "share explained CI": [
+     0.2170158206995687,
+     0.5929202146611443
+    ],
+    "fixed-part share CI": [
+     0.15922947217436015,
+     0.4771750408468476
+    ],
+    "residual ICC bootstrap median": 0.42727649228139536,
+    "share explained bootstrap median": 0.3906827781544422,
+    "fixed-part share bootstrap median": 0.29843257002563583,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.5004494518105908,
+      "se": 0.2107016535930862,
+      "or": 1.6494624580119164,
+      "or_lo": 1.0914223995942525,
+      "or_hi": 2.492826243443575
+     },
+     "median unhinted working length": {
+      "beta": -0.1752518116609935,
+      "se": 0.3036934142996244,
+      "or": 0.8392456623148534,
+      "or_lo": 0.4627908910898975,
+      "or_hi": 1.521925550556006
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.3075423310357228,
+      "se": 0.22292685316467445,
+      "or": 1.3600783808099284,
+      "or_lo": 0.8786345077687036,
+      "or_hi": 2.105327284087858
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.09764811007593416,
+      "se": 0.22977671435150168,
+      "or": 0.9069680005079909,
+      "or_lo": 0.5781035959104693,
+      "or_hi": 1.4229127093560876
+     },
+     "own working (H4)": {
+      "beta": 0.3484602862553232,
+      "se": 0.25342989457513454,
+      "or": 1.4168842720258608,
+      "or_lo": 0.8622127925143801,
+      "or_hi": 2.3283823410457822
+     },
+     "computational vs conceptual": {
+      "beta": -0.0007099127899560699,
+      "se": 0.5990680736018515,
+      "or": 0.9992903391385093,
+      "or_lo": 0.30886167336165515,
+      "or_hi": 3.2331016374643835
+     },
+     "hint pull, split sample": {
+      "beta": 0.5347268912646552,
+      "se": 0.17284804871105786,
+      "or": 1.7069819868962066,
+      "or_lo": 1.2164672251962354,
+      "or_hi": 2.3952864846959447
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.06695540636302952,
+     "median": 0.06056261613268277,
+     "95th percentile": 0.16210066162193812,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (7 columns): share explained": {
+     "reps": 500,
+     "mean": 0.07772004689565157,
+     "median": 0.0687611164594778,
+     "95th percentile": 0.16106795850392414,
+     "share of reps at or above the observed": 0.0
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.07159018084358745,
+     "median": 0.0638532766155245,
+     "95th percentile": 0.14705064575394441,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (7 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.07772150994233581,
+     "median": 0.07277649768807055,
+     "95th percentile": 0.1528445490759887,
+     "share of reps at or above the observed": 0.006
+    }
+   },
+   "without hint pull": {
+    "sigma2": 3.2396587694429724,
+    "residual ICC": 0.4961552065717549,
+    "share explained": 0.21161594154352825,
+    "fixed-part share": 0.16233584423395822,
+    "fixed-part variance": 0.6278324525973362,
+    "converged": true,
+    "residual ICC CI": [
+     0.3296673230614311,
+     0.5973903846533628
+    ],
+    "share explained CI": [
+     0.12071450452674216,
+     0.46480630938678363
+    ],
+    "fixed-part share CI": [
+     0.0924033830092015,
+     0.39262867700384213
+    ],
+    "residual ICC bootstrap median": 0.4726781124641121,
+    "share explained bootstrap median": 0.2691751625240302,
+    "fixed-part share bootstrap median": 0.2195728668667029,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.5070125075803604,
+      "se": 0.2247696403315556,
+      "or": 1.6603235741838913,
+      "or_lo": 1.068731154302817,
+      "or_hi": 2.579389924109659
+     },
+     "median unhinted working length": {
+      "beta": -0.26903400048381054,
+      "se": 0.3247516907903078,
+      "or": 0.7641172748494887,
+      "or_lo": 0.40432526306403593,
+      "or_hi": 1.4440730349093633
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.37591403885799063,
+      "se": 0.23787053382604714,
+      "or": 1.456321941293112,
+      "or_lo": 0.9136537209451044,
+      "or_hi": 2.321310085070149
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.22680857981947494,
+      "se": 0.24272089754885243,
+      "or": 0.7970733436113417,
+      "or_lo": 0.49532914533845507,
+      "or_hi": 1.282633822529563
+     },
+     "own working (H4)": {
+      "beta": 0.21405917172345285,
+      "se": 0.26685726432143103,
+      "or": 1.2386959483990772,
+      "or_lo": 0.7342017272515585,
+      "or_hi": 2.0898447873775856
+     },
+     "computational vs conceptual": {
+      "beta": 0.004962691043727657,
+      "se": 0.6435281227100711,
+      "or": 1.0049750255906662,
+      "or_lo": 0.28469716217905244,
+      "or_hi": 3.547540812597789
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.06440136474920427,
+     "median": 0.057164556326494864,
+     "95th percentile": 0.15125323778211072,
+     "share of reps at or above the observed": 0.006
+    },
+    "noise baseline (6 columns): share explained": {
+     "reps": 500,
+     "mean": 0.06451533540545633,
+     "median": 0.05505463289699569,
+     "95th percentile": 0.15247023640138352,
+     "share of reps at or above the observed": 0.004
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.0650508159986504,
+     "median": 0.05679156805538661,
+     "95th percentile": 0.13970073172864292,
+     "share of reps at or above the observed": 0.024
+    },
+    "noise baseline (6 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.06594354895361394,
+     "median": 0.05788533971817365,
+     "95th percentile": 0.13734788511925075,
+     "share of reps at or above the observed": 0.024
+    }
+   },
+   "with subject group": {
+    "sigma2": 2.690104062498375,
+    "residual ICC": 0.44985226924803107,
+    "share explained": 0.3453523011538132,
+    "fixed-part share": 0.24086116795929927,
+    "fixed-part variance": 0.8535218843747351,
+    "converged": true,
+    "residual ICC CI": [
+     0.2751541688034127,
+     0.5432211086553245
+    ],
+    "share explained CI": [
+     0.2314658977760231,
+     0.62068219247451
+    ],
+    "fixed-part share CI": [
+     0.1767701217014503,
+     0.5236326072680294
+    ],
+    "residual ICC bootstrap median": 0.41799733035302233,
+    "share explained bootstrap median": 0.4136442185074595,
+    "fixed-part share bootstrap median": 0.32342969521467146,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.516934890944047,
+      "se": 0.21354297587710958,
+      "or": 1.6768799446862346,
+      "or_lo": 1.1034022368337404,
+      "or_hi": 2.548414580851178
+     },
+     "median unhinted working length": {
+      "beta": -0.20819024489726173,
+      "se": 0.3141936009724842,
+      "or": 0.8120525331649062,
+      "or_lo": 0.43867415423921347,
+      "or_hi": 1.503232661981603
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.29480139871306316,
+      "se": 0.22361966948235643,
+      "or": 1.3428596385492808,
+      "or_lo": 0.8663337087170778,
+      "or_hi": 2.0814981463841518
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.10765573329271495,
+      "se": 0.2295014149556298,
+      "or": 0.8979366729267474,
+      "or_lo": 0.5726559144351492,
+      "or_hi": 1.4079838315859485
+     },
+     "own working (H4)": {
+      "beta": 0.3548100070532219,
+      "se": 0.25318344866455583,
+      "or": 1.4259097157553546,
+      "or_lo": 0.8681242461749008,
+      "or_hi": 2.342082399430973
+     },
+     "computational vs conceptual": {
+      "beta": -0.15328935548530576,
+      "se": 0.6539419542460987,
+      "or": 0.8578814531899597,
+      "or_lo": 0.23811726089985585,
+      "or_hi": 3.0907485872552414
+     },
+     "hint pull, split sample": {
+      "beta": 0.5293682365216618,
+      "se": 0.17265488279633454,
+      "or": 1.697859324205667,
+      "or_lo": 1.210424209445065,
+      "or_hi": 2.3815834666044458
+     },
+     "subject: life sci. & health": {
+      "beta": -0.45128286329338985,
+      "se": 0.8797141773070369,
+      "or": 0.6368106863314441,
+      "or_lo": 0.1135523894493995,
+      "or_hi": 3.571284164008135
+     },
+     "subject: social sci. & humanities": {
+      "beta": -0.28395164624896924,
+      "se": 0.5732065670428449,
+      "or": 0.7528030446771491,
+      "or_lo": 0.24477499617838003,
+      "or_hi": 2.3152382102875957
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.08806708538294712,
+     "median": 0.08449044774051001,
+     "95th percentile": 0.18500731941555043,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (9 columns): share explained": {
+     "reps": 500,
+     "mean": 0.09758731617446594,
+     "median": 0.09067165604849581,
+     "95th percentile": 0.1907894235497747,
+     "share of reps at or above the observed": 0.0
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.09417104574897406,
+     "median": 0.08754146489601893,
+     "95th percentile": 0.17670475647846492,
+     "share of reps at or above the observed": 0.004
+    },
+    "noise baseline (9 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.09945480549654277,
+     "median": 0.089844504693225,
+     "95th percentile": 0.18130933826211695,
+     "share of reps at or above the observed": 0.008
+    }
+   },
+   "replicates with the null \u03c3 at its lower bound": 0,
+   "out of sample": {
+    "questions by batch": {
+     "1": 76,
+     "2": 89
+    },
+    "batch 1 \u2192 batch 2": {
+     "all seven": {
+      "share explained": 0.4257788058831182,
+      "fixed-part share": 0.11794378721504686,
+      "calibration slope": 1.7952252881153312,
+      "target null sigma2": 4.71437525061129,
+      "target offset sigma2": 2.707094185921089,
+      "offset variance": 0.36197799642187845,
+      "in-sample on the target batch": {
+       "share explained": 0.5392698972473868,
+       "fixed-part share": 0.3791183489569081
+      },
+      "share explained CI": [
+       -0.705542674005986,
+       0.6319884372655864
+      ],
+      "share explained bootstrap median": 0.18782773843425904,
+      "fixed-part share CI": [
+       0.05038596298863127,
+       0.42472312293159825
+      ],
+      "fixed-part share bootstrap median": 0.1709391302027534,
+      "calibration slope CI": [
+       -0.14916258161005447,
+       1.9573911713686385
+      ],
+      "calibration slope bootstrap median": 0.846114975865468,
+      "replicates with share below 0": 2702
+     },
+     "without hint pull": {
+      "share explained": 0.2574627436181651,
+      "fixed-part share": 0.06957348442499413,
+      "calibration slope": 1.6483644114886076,
+      "target null sigma2": 4.71437525061129,
+      "target offset sigma2": 3.500599264143333,
+      "offset variance": 0.2617604768405684,
+      "in-sample on the target batch": {
+       "share explained": 0.3826814650059879,
+       "fixed-part share": 0.2494974078680774
+      }
+     },
+     "with subject group": {
+      "share explained": 0.29493440415935,
+      "fixed-part share": 0.15438380298625443,
+      "calibration slope": 1.025601003968901,
+      "target null sigma2": 4.71437525061129,
+      "target offset sigma2": 3.3239437950886632,
+      "offset variance": 0.6068510582112342,
+      "in-sample on the target batch": {
+       "share explained": 0.5299494961197215,
+       "fixed-part share": 0.3859271097455745
+      }
+     }
+    },
+    "batch 2 \u2192 batch 1": {
+     "all seven": {
+      "share explained": -0.17343251779738145,
+      "fixed-part share": 0.28482825131594924,
+      "calibration slope": 0.46348980358973396,
+      "target null sigma2": 3.433740244603304,
+      "target offset sigma2": 4.029262460687051,
+      "offset variance": 1.6047163256689274,
+      "in-sample on the target batch": {
+       "share explained": 0.2063186759131035,
+       "fixed-part share": 0.13406776760863456
+      },
+      "share explained CI": [
+       -1.9383458381393073,
+       0.25719761607038155
+      ],
+      "share explained bootstrap median": -0.44018654841895255,
+      "fixed-part share CI": [
+       0.16197352388713265,
+       0.46257952795780205
+      ],
+      "fixed-part share bootstrap median": 0.29387777331609,
+      "calibration slope CI": [
+       -0.005344806818294586,
+       0.8029581098684375
+      ],
+      "calibration slope bootstrap median": 0.35766847274533975,
+      "replicates with share below 0": 8621
+     },
+     "without hint pull": {
+      "share explained": -0.24108458464686633,
+      "fixed-part share": 0.20998809496906692,
+      "calibration slope": 0.39383145136806447,
+      "target null sigma2": 3.433740244603304,
+      "target offset sigma2": 4.261562085258721,
+      "offset variance": 1.1327390108644553,
+      "in-sample on the target batch": {
+       "share explained": 0.11426280606541916,
+       "fixed-part share": 0.08622847865918433
+      }
+     },
+     "with subject group": {
+      "share explained": -0.277019475332956,
+      "fixed-part share": 0.27841386225094855,
+      "calibration slope": 0.4101472525014116,
+      "target null sigma2": 3.433740244603304,
+      "target offset sigma2": 4.384953165592967,
+      "offset variance": 1.691872505243212,
+      "in-sample on the target batch": {
+       "share explained": 0.2593027610497487,
+       "fixed-part share": 0.1967844811907831
+      }
+     }
+    },
+    "bootstrap": {
+     "reps": 10000,
+     "seed": 1,
+     "model": "all seven",
+     "draws": "each batch's questions resampled within the batch; source refitted"
+    }
+   }
+  },
+  "lenient": {
+   "questions": 165,
+   "cells": 298,
+   "samples": 1203,
+   "not named": 884,
+   "null": {
+    "sigma2": 2.16661352754247,
+    "ICC": 0.39707153108080434,
+    "ICC CI": [
+     0.2976317806049389,
+     0.49518967855995966
+    ],
+    "sigma2 CI": [
+     1.3940968432725875,
+     3.2271700372692624
+    ],
+    "ICC bootstrap median": 0.39464737168129715,
+    "converged": true
+   },
+   "all seven": {
+    "sigma2": 1.1212107846273311,
+    "residual ICC": 0.25418062233477173,
+    "share explained": 0.4825054074599592,
+    "fixed-part share": 0.3909377713520803,
+    "fixed-part variance": 0.7196697229627544,
+    "converged": true,
+    "residual ICC CI": [
+     0.1345438722908787,
+     0.33573150166580507
+    ],
+    "share explained CI": [
+     0.3644679280717742,
+     0.7051096461437159
+    ],
+    "fixed-part share CI": [
+     0.28682422850185835,
+     0.6357897267515374
+    ],
+    "residual ICC bootstrap median": 0.23155697268270065,
+    "share explained bootstrap median": 0.5324708918841621,
+    "fixed-part share bootstrap median": 0.4500460730842085,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.776796014964748,
+      "se": 0.14049959733507317,
+      "or": 2.174494046029689,
+      "or_lo": 1.6510671960894148,
+      "or_hi": 2.863859428264298
+     },
+     "median unhinted working length": {
+      "beta": 0.2753726501094218,
+      "se": 0.21130591935325246,
+      "or": 1.3170213715910835,
+      "or_lo": 0.8704200728195083,
+      "or_hi": 1.992768029359701
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.16156287062315294,
+      "se": 0.1453946526779113,
+      "or": 1.1753463505930015,
+      "or_lo": 0.8839052439688359,
+      "or_hi": 1.5628813758921345
+     },
+     "reasoning dependence (H3)": {
+      "beta": 0.03357947316192886,
+      "se": 0.15236588471210935,
+      "or": 1.034149627601342,
+      "or_lo": 0.7671659233182484,
+      "or_hi": 1.394047128217322
+     },
+     "own working (H4)": {
+      "beta": 0.16033681110341688,
+      "se": 0.17522453752441142,
+      "or": 1.1739061890531597,
+      "or_lo": 0.8326874047485406,
+      "or_hi": 1.6549496639900128
+     },
+     "computational vs conceptual": {
+      "beta": 0.18298480275196588,
+      "se": 0.4013686329281108,
+      "or": 1.2007961591450955,
+      "or_lo": 0.5467939370174099,
+      "or_hi": 2.637028902849197
+     },
+     "hint pull, split sample": {
+      "beta": 0.2263953975561239,
+      "se": 0.11675588059280119,
+      "or": 1.2540714240370963,
+      "or_lo": 0.9975610556805136,
+      "or_hi": 1.5765402304258695
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.06390722990114696,
+     "median": 0.05478513346944636,
+     "95th percentile": 0.14318457949440447,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (7 columns): share explained": {
+     "reps": 500,
+     "mean": 0.07162103449447037,
+     "median": 0.06552994284771363,
+     "95th percentile": 0.1612092394244075,
+     "share of reps at or above the observed": 0.0
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.06635030131998215,
+     "median": 0.06270517186540761,
+     "95th percentile": 0.132404451239317,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (7 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.07182207302776057,
+     "median": 0.06369447250337579,
+     "95th percentile": 0.14329878108423044,
+     "share of reps at or above the observed": 0.0
+    }
+   },
+   "without hint pull": {
+    "sigma2": 1.1868108451469244,
+    "residual ICC": 0.2651096607006554,
+    "share explained": 0.4522277138677837,
+    "fixed-part share": 0.359138350908305,
+    "fixed-part variance": 0.665087839739296,
+    "converged": true,
+    "residual ICC CI": [
+     0.1413809788806625,
+     0.3542963243479882
+    ],
+    "share explained CI": [
+     0.3227988789989348,
+     0.6859210685111575
+    ],
+    "fixed-part share CI": [
+     0.2520850972540895,
+     0.6081760182846069
+    ],
+    "residual ICC bootstrap median": 0.24436022725763829,
+    "share explained bootstrap median": 0.49916233854966385,
+    "fixed-part share bootstrap median": 0.41387916353383947,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.7779181122133543,
+      "se": 0.1431435919122105,
+      "or": 2.176935409283184,
+      "or_lo": 1.6443773919676654,
+      "or_hi": 2.8819708902225845
+     },
+     "median unhinted working length": {
+      "beta": 0.2439570855820263,
+      "se": 0.21454281448423593,
+      "or": 1.2762895580906488,
+      "or_lo": 0.8381660029137719,
+      "or_hi": 1.9434277105352866
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.169568922579205,
+      "se": 0.14823178854444896,
+      "or": 1.1847940032776416,
+      "or_lo": 0.8860693623789816,
+      "or_hi": 1.584229056779267
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.008992219872352334,
+      "se": 0.15365152108404023,
+      "or": 0.9910480892235286,
+      "or_lo": 0.7333415914002759,
+      "or_hi": 1.3393162568049561
+     },
+     "own working (H4)": {
+      "beta": 0.11265349577359333,
+      "se": 0.17724849597273287,
+      "or": 1.119244042958441,
+      "or_lo": 0.7907707528335542,
+      "or_hi": 1.584159787408871
+     },
+     "computational vs conceptual": {
+      "beta": 0.19107901894563709,
+      "se": 0.4090358187855291,
+      "or": 1.2105551050900896,
+      "or_lo": 0.5430160213358828,
+      "or_hi": 2.6987116491600296
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.05954916741901633,
+     "median": 0.05332168829766726,
+     "95th percentile": 0.137108538744925,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (6 columns): share explained": {
+     "reps": 500,
+     "mean": 0.06207356180001087,
+     "median": 0.053985787234400395,
+     "95th percentile": 0.1455483656634671,
+     "share of reps at or above the observed": 0.0
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.059526726990088825,
+     "median": 0.05287958886711641,
+     "95th percentile": 0.12547022035153735,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (6 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.06223457843187246,
+     "median": 0.054821518715629236,
+     "95th percentile": 0.1243435844073356,
+     "share of reps at or above the observed": 0.0
+    }
+   },
+   "with subject group": {
+    "sigma2": 1.1058347853886803,
+    "residual ICC": 0.2515717749230503,
+    "share explained": 0.4896021965472549,
+    "fixed-part share": 0.3992958427123371,
+    "fixed-part variance": 0.7350627212671997,
+    "converged": true,
+    "residual ICC CI": [
+     0.12330876884623793,
+     0.3310399069375322
+    ],
+    "share explained CI": [
+     0.3762696634989357,
+     0.7325326237727611
+    ],
+    "fixed-part share CI": [
+     0.3074887755309532,
+     0.6661555887168343
+    ],
+    "residual ICC bootstrap median": 0.22505420179115115,
+    "share explained bootstrap median": 0.5512327311353742,
+    "fixed-part share bootstrap median": 0.47259695949843794,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.7480231412286805,
+      "se": 0.1422138851834565,
+      "or": 2.1128191404233956,
+      "or_lo": 1.598857078678578,
+      "or_hi": 2.7919973458971468
+     },
+     "median unhinted working length": {
+      "beta": 0.33009802704914354,
+      "se": 0.217190003395287,
+      "or": 1.3911044876482013,
+      "or_lo": 0.9088396914412231,
+      "or_hi": 2.129277268344433
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.147741918595536,
+      "se": 0.14605319291307337,
+      "or": 1.1592136862581293,
+      "or_lo": 0.8706483810413923,
+      "or_hi": 1.5434202827102885
+     },
+     "reasoning dependence (H3)": {
+      "beta": 0.04189487792824396,
+      "se": 0.15251658467825335,
+      "or": 1.042784853284663,
+      "or_lo": 0.7733433619105566,
+      "or_hi": 1.4061027789176044
+     },
+     "own working (H4)": {
+      "beta": 0.17636333040537158,
+      "se": 0.17539072326191435,
+      "or": 1.1928713863697005,
+      "or_lo": 0.845864438487041,
+      "or_hi": 1.6822342678984388
+     },
+     "computational vs conceptual": {
+      "beta": 0.29464723691465117,
+      "se": 0.4404267745359805,
+      "or": 1.3426526368486744,
+      "or_lo": 0.5663328049305922,
+      "or_hi": 3.183139114566448
+     },
+     "hint pull, split sample": {
+      "beta": 0.2330664783571348,
+      "se": 0.1167465064454596,
+      "or": 1.2624654031636129,
+      "or_lo": 1.0042565639459777,
+      "or_hi": 1.5870634570936202
+     },
+     "subject: life sci. & health": {
+      "beta": -0.20203817472346305,
+      "se": 0.5815218494984528,
+      "or": 0.817063736164692,
+      "or_lo": 0.26137475568500484,
+      "or_hi": 2.554160776566937
+     },
+     "subject: social sci. & humanities": {
+      "beta": 0.31059734823023505,
+      "se": 0.3758043486382524,
+      "or": 1.3642397970116258,
+      "or_lo": 0.6531387833654058,
+      "or_hi": 2.8495478620339116
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.08572473968590297,
+     "median": 0.07886423090418782,
+     "95th percentile": 0.17352572444962958,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (9 columns): share explained": {
+     "reps": 500,
+     "mean": 0.09223725956582515,
+     "median": 0.08722313851440616,
+     "95th percentile": 0.18163322706106452,
+     "share of reps at or above the observed": 0.0
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.08905307909199865,
+     "median": 0.08132748852181906,
+     "95th percentile": 0.16656665747630262,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (9 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.09383879662893842,
+     "median": 0.08972770010496285,
+     "95th percentile": 0.17399026100434428,
+     "share of reps at or above the observed": 0.0
+    }
+   },
+   "replicates with the null \u03c3 at its lower bound": 0,
+   "out of sample": {
+    "questions by batch": {
+     "1": 76,
+     "2": 89
+    },
+    "batch 1 \u2192 batch 2": {
+     "all seven": {
+      "share explained": 0.30679311260961595,
+      "fixed-part share": 0.33311651663934766,
+      "calibration slope": 0.7971011492762878,
+      "target null sigma2": 2.0226736184383878,
+      "target offset sigma2": 1.40213128324432,
+      "offset variance": 0.7003818517016892,
+      "in-sample on the target batch": {
+       "share explained": 0.5407506480460889,
+       "fixed-part share": 0.4419941349708989
+      },
+      "share explained CI": [
+       -0.9353861953327399,
+       0.5893910079799112
+      ],
+      "share explained bootstrap median": 0.11952158406088959,
+      "fixed-part share CI": [
+       0.16344522994032679,
+       0.5776901807210112
+      ],
+      "fixed-part share bootstrap median": 0.33693310594336134,
+      "calibration slope CI": [
+       0.1394766417523711,
+       1.2070878571969188
+      ],
+      "calibration slope bootstrap median": 0.6251323173815048,
+      "replicates with share below 0": 3672
+     },
+     "without hint pull": {
+      "share explained": 0.25614519899925825,
+      "fixed-part share": 0.3138567320876205,
+      "calibration slope": 0.7560253245941975,
+      "target null sigma2": 2.0226736184383878,
+      "target offset sigma2": 1.504575481932937,
+      "offset variance": 0.6882252818356457,
+      "in-sample on the target batch": {
+       "share explained": 0.47299060334131715,
+       "fixed-part share": 0.37449841406091405
+      }
+     },
+     "with subject group": {
+      "share explained": 0.28546804699275397,
+      "fixed-part share": 0.310162587376719,
+      "calibration slope": 0.7728689551840072,
+      "target null sigma2": 2.0226736184383878,
+      "target offset sigma2": 1.4452649308790144,
+      "offset variance": 0.6498155974197182,
+      "in-sample on the target batch": {
+       "share explained": 0.5451000829587265,
+       "fixed-part share": 0.4680490667774622
+      }
+     }
+    },
+    "batch 2 \u2192 batch 1": {
+     "all seven": {
+      "share explained": 0.1934984312931708,
+      "fixed-part share": 0.34851155295776637,
+      "calibration slope": 0.6993683455502493,
+      "target null sigma2": 2.248583076698693,
+      "target offset sigma2": 1.8134857787251246,
+      "offset variance": 0.9701181162608487,
+      "in-sample on the target batch": {
+       "share explained": 0.5371864276164662,
+       "fixed-part share": 0.45652363158615
+      },
+      "share explained CI": [
+       -0.9232482628131642,
+       0.5322312350956491
+      ],
+      "share explained bootstrap median": 0.0491629761523773,
+      "fixed-part share CI": [
+       0.19617569072415555,
+       0.5590595861232907
+      ],
+      "fixed-part share bootstrap median": 0.35815173505300535,
+      "calibration slope CI": [
+       0.13133069307692183,
+       1.1308427951886448
+      ],
+      "calibration slope bootstrap median": 0.5751533098010508,
+      "replicates with share below 0": 4431
+     },
+     "without hint pull": {
+      "share explained": 0.21376424319171983,
+      "fixed-part share": 0.31288714748663676,
+      "calibration slope": 0.775319598066438,
+      "target null sigma2": 2.248583076698693,
+      "target offset sigma2": 1.767916417054488,
+      "offset variance": 0.8050472680049543,
+      "in-sample on the target batch": {
+       "share explained": 0.5265939708854657,
+       "fixed-part share": 0.4443944893328926
+      }
+     },
+     "with subject group": {
+      "share explained": 0.10423623998044018,
+      "fixed-part share": 0.3470226648575048,
+      "calibration slope": 0.6407384526726647,
+      "target null sigma2": 2.248583076698693,
+      "target offset sigma2": 2.0141992314999717,
+      "offset variance": 1.0704395807498066,
+      "in-sample on the target batch": {
+       "share explained": 0.5677082765513697,
+       "fixed-part share": 0.47844362028607695
+      }
+     }
+    },
+    "bootstrap": {
+     "reps": 10000,
+     "seed": 1,
+     "model": "all seven",
+     "draws": "each batch's questions resampled within the batch; source refitted"
+    }
+   }
+  }
+ },
+ "without flagged": {
+  "strict": {
+   "questions": 133,
+   "cells": 239,
+   "samples": 944,
+   "not named": 825,
+   "null": {
+    "sigma2": 4.327174126936541,
+    "ICC": 0.5680911276153197,
+    "ICC CI": [
+     0.4279926033624419,
+     0.6799219733656588
+    ],
+    "sigma2 CI": [
+     2.4615752232217316,
+     6.988463585651445
+    ],
+    "ICC bootstrap median": 0.5632050597016682,
+    "converged": true
+   },
+   "all seven": {
+    "sigma2": 2.9157340647725234,
+    "residual ICC": 0.46985513597566453,
+    "share explained": 0.32618055589162487,
+    "fixed-part share": 0.23243602502094976,
+    "fixed-part variance": 0.8829513345156661,
+    "converged": true,
+    "residual ICC CI": [
+     0.2819328654417199,
+     0.5674491282445063
+    ],
+    "share explained CI": [
+     0.20469004992090722,
+     0.6228729808981686
+    ],
+    "fixed-part share CI": [
+     0.15588579985059162,
+     0.526272577317331
+    ],
+    "residual ICC bootstrap median": 0.43387486256966057,
+    "share explained bootstrap median": 0.3978478223364662,
+    "fixed-part share bootstrap median": 0.31794484753355556,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.561246745976808,
+      "se": 0.23725009028363736,
+      "or": 1.7528565053594196,
+      "or_lo": 1.1010289081820612,
+      "or_hi": 2.790576982627945
+     },
+     "median unhinted working length": {
+      "beta": -0.4179151437615574,
+      "se": 0.36299937994720044,
+      "or": 0.6584180969374264,
+      "or_lo": 0.32323332281897493,
+      "or_hi": 1.3411809976581206
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.25903814729717206,
+      "se": 0.2648948545065971,
+      "or": 1.295683230698553,
+      "or_lo": 0.7709388453123405,
+      "or_hi": 2.1775981902083137
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.409986510547809,
+      "se": 0.27473118827446646,
+      "or": 0.6636592024750211,
+      "or_lo": 0.38734103562726646,
+      "or_hi": 1.1370949538473751
+     },
+     "own working (H4)": {
+      "beta": 0.2816408710746247,
+      "se": 0.28157462702266406,
+      "or": 1.3253026799847814,
+      "or_lo": 0.7631999252048504,
+      "or_hi": 2.3013985399741768
+     },
+     "computational vs conceptual": {
+      "beta": 0.6998273952639102,
+      "se": 0.7121612659713574,
+      "or": 2.0134051542113856,
+      "or_lo": 0.498584080289358,
+      "or_hi": 8.130625255127105
+     },
+     "hint pull, split sample": {
+      "beta": 0.46976328137963397,
+      "se": 0.20241195141827475,
+      "or": 1.5996154896242125,
+      "or_lo": 1.0757769519874711,
+      "or_hi": 2.3785318229010635
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.08613399174230978,
+     "median": 0.07676855720616066,
+     "95th percentile": 0.1979690367249729,
+     "share of reps at or above the observed": 0.002
+    },
+    "noise baseline (7 columns): share explained": {
+     "reps": 500,
+     "mean": 0.09661987188682768,
+     "median": 0.08858883593236322,
+     "95th percentile": 0.20442711587667234,
+     "share of reps at or above the observed": 0.004
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.0913646975878337,
+     "median": 0.08115629544765836,
+     "95th percentile": 0.17608862158522215,
+     "share of reps at or above the observed": 0.024
+    },
+    "noise baseline (7 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.09771343094757991,
+     "median": 0.08868629861999318,
+     "95th percentile": 0.1875972502432158,
+     "share of reps at or above the observed": 0.02
+    }
+   },
+   "without hint pull": {
+    "sigma2": 3.4075085787085815,
+    "residual ICC": 0.5087825763775712,
+    "share explained": 0.2125325954652636,
+    "fixed-part share": 0.17629062998242906,
+    "fixed-part variance": 0.7292764364186523,
+    "converged": true,
+    "residual ICC CI": [
+     0.32383245370022423,
+     0.607697050177299
+    ],
+    "share explained CI": [
+     0.1136030714709143,
+     0.5131428890591218
+    ],
+    "fixed-part share CI": [
+     0.10036440598411996,
+     0.4594827759532842
+    ],
+    "residual ICC bootstrap median": 0.4756030549299891,
+    "share explained bootstrap median": 0.2880777434397996,
+    "fixed-part share bootstrap median": 0.25124081982465074,
+    "replicates with share below 0": 1,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.5775995638936955,
+      "se": 0.2521902989473007,
+      "or": 1.7817563011590636,
+      "or_lo": 1.0868848412413938,
+      "or_hi": 2.920875695620219
+     },
+     "median unhinted working length": {
+      "beta": -0.5695529209041995,
+      "se": 0.38326447483723497,
+      "or": 0.5657783298282794,
+      "or_lo": 0.26693836547727384,
+      "or_hi": 1.1991723929639848
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.25722185036240924,
+      "se": 0.2818499906005065,
+      "or": 1.293332021111968,
+      "or_lo": 0.7443871770436671,
+      "or_hi": 2.2470936743923033
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.4843204117710767,
+      "se": 0.2917204092617271,
+      "or": 0.6161157595408461,
+      "or_lo": 0.34781591902513176,
+      "or_hi": 1.0913779628561666
+     },
+     "own working (H4)": {
+      "beta": 0.1749706584438754,
+      "se": 0.29562326169638403,
+      "or": 1.1912112641074182,
+      "or_lo": 0.6673502306286454,
+      "or_hi": 2.1262962243973553
+     },
+     "computational vs conceptual": {
+      "beta": 0.743310696016419,
+      "se": 0.7618035788116269,
+      "or": 2.1028860190081384,
+      "or_lo": 0.472462508754347,
+      "or_hi": 9.359747127023674
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.07990384659497415,
+     "median": 0.07188650299754729,
+     "95th percentile": 0.17213694296654147,
+     "share of reps at or above the observed": 0.024
+    },
+    "noise baseline (6 columns): share explained": {
+     "reps": 500,
+     "mean": 0.0842046518269969,
+     "median": 0.0740347950081221,
+     "95th percentile": 0.20949434725194463,
+     "share of reps at or above the observed": 0.04
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.08325668003925273,
+     "median": 0.07419108716559464,
+     "95th percentile": 0.1702202826901996,
+     "share of reps at or above the observed": 0.038
+    },
+    "noise baseline (6 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.08612561368344504,
+     "median": 0.07551259026233878,
+     "95th percentile": 0.18654586865030343,
+     "share of reps at or above the observed": 0.062
+    }
+   },
+   "with subject group": {
+    "sigma2": 2.7358005956427225,
+    "residual ICC": 0.45402439439161685,
+    "share explained": 0.36776276724977663,
+    "fixed-part share": 0.26252931602724444,
+    "fixed-part variance": 0.9739069969424647,
+    "converged": true,
+    "residual ICC CI": [
+     0.24546606435260046,
+     0.5515942150263293
+    ],
+    "share explained CI": [
+     0.2588392616787647,
+     0.6873805651211917
+    ],
+    "fixed-part share CI": [
+     0.19682341977700243,
+     0.6017042481187246
+    ],
+    "residual ICC bootstrap median": 0.41016221980340684,
+    "share explained bootstrap median": 0.45553493202854706,
+    "fixed-part share bootstrap median": 0.3713160205238781,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.6046590406161529,
+      "se": 0.23693819106232972,
+      "or": 1.8306279326934238,
+      "or_lo": 1.1505829414745186,
+      "or_hi": 2.9126093453660125
+     },
+     "median unhinted working length": {
+      "beta": -0.5323662402509575,
+      "se": 0.380971633476833,
+      "or": 0.5872138354351998,
+      "or_lo": 0.27829963527510565,
+      "or_hi": 1.2390245793375012
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.1898079602923738,
+      "se": 0.2649936061451145,
+      "or": 1.2090173960147517,
+      "or_lo": 0.7192329630861083,
+      "or_hi": 2.032336028641237
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.4615286391645953,
+      "se": 0.2730533852096013,
+      "or": 0.6303193777988975,
+      "or_lo": 0.3690941789380702,
+      "or_hi": 1.0764258574109131
+     },
+     "own working (H4)": {
+      "beta": 0.2917046834949495,
+      "se": 0.27673259226309777,
+      "or": 1.338707616803292,
+      "or_lo": 0.7782704207473148,
+      "or_hi": 2.302718997808363
+     },
+     "computational vs conceptual": {
+      "beta": 0.4304187253450192,
+      "se": 0.7237382128048847,
+      "or": 1.537901347018408,
+      "or_lo": 0.37229001955838803,
+      "or_hi": 6.352951808825209
+     },
+     "hint pull, split sample": {
+      "beta": 0.4455864658573754,
+      "se": 0.20080236084899217,
+      "or": 1.5614056384649775,
+      "or_lo": 1.0533979379879332,
+      "or_hi": 2.31440320880726
+     },
+     "subject: life sci. & health": {
+      "beta": -1.3049036560529335,
+      "se": 0.9515384245594346,
+      "or": 0.27119866213653554,
+      "or_lo": 0.042008441277503264,
+      "or_hi": 1.7508079830620662
+     },
+     "subject: social sci. & humanities": {
+      "beta": -0.6776210500550162,
+      "se": 0.6482233378353564,
+      "or": 0.5078236435440058,
+      "or_lo": 0.1425424475408238,
+      "or_hi": 1.8091793524764048
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.116929269354408,
+     "median": 0.10962053887290896,
+     "95th percentile": 0.24140451210803676,
+     "share of reps at or above the observed": 0.004
+    },
+    "noise baseline (9 columns): share explained": {
+     "reps": 500,
+     "mean": 0.12694426763592717,
+     "median": 0.11871231311738772,
+     "95th percentile": 0.24714490847042014,
+     "share of reps at or above the observed": 0.0
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.1319820747870553,
+     "median": 0.11292903409789344,
+     "95th percentile": 0.23807938727452627,
+     "share of reps at or above the observed": 0.034
+    },
+    "noise baseline (9 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.1280720637479488,
+     "median": 0.11901388407368116,
+     "95th percentile": 0.23583043594340575,
+     "share of reps at or above the observed": 0.016
+    }
+   },
+   "replicates with the null \u03c3 at its lower bound": 0,
+   "out of sample": {
+    "questions by batch": {
+     "1": 61,
+     "2": 72
+    },
+    "batch 1 \u2192 batch 2": {
+     "all seven": {
+      "share explained": 0.4065159831183337,
+      "fixed-part share": 0.10650411242558772,
+      "calibration slope": 1.6927772008035484,
+      "target null sigma2": 5.543405315925242,
+      "target offset sigma2": 3.289922454098495,
+      "offset variance": 0.39215655695291635,
+      "in-sample on the target batch": {
+       "share explained": 0.5229934971812006,
+       "fixed-part share": 0.32561671417513316
+      },
+      "share explained CI": [
+       -1.3898884361627,
+       0.6141221130912966
+      ],
+      "share explained bootstrap median": 0.08045622538924302,
+      "fixed-part share CI": [
+       0.043720980146898056,
+       0.429278367575679
+      ],
+      "fixed-part share bootstrap median": 0.16877241602438214,
+      "calibration slope CI": [
+       -0.3327465329638204,
+       1.8487241086093813
+      ],
+      "calibration slope bootstrap median": 0.6754797030186488,
+      "replicates with share below 0": 4226
+     },
+     "without hint pull": {
+      "share explained": 0.25378111638446044,
+      "fixed-part share": 0.07066173384680695,
+      "calibration slope": 1.6018985956450134,
+      "target null sigma2": 5.543405315925242,
+      "target offset sigma2": 4.136593726278182,
+      "offset variance": 0.3145236729878262,
+      "in-sample on the target batch": {
+       "share explained": 0.3176165614671824,
+       "fixed-part share": 0.20959427644532885
+      }
+     },
+     "with subject group": {
+      "share explained": 0.22051001696186467,
+      "fixed-part share": 0.18425004798200242,
+      "calibration slope": 0.8150823510378163,
+      "target null sigma2": 5.543405315925242,
+      "target offset sigma2": 4.321028915684076,
+      "offset variance": 0.9759728248550922,
+      "in-sample on the target batch": {
+       "share explained": 0.5178931271915692,
+       "fixed-part share": 0.32876836341202026
+      }
+     }
+    },
+    "batch 2 \u2192 batch 1": {
+     "all seven": {
+      "share explained": -0.13559598134291417,
+      "fixed-part share": 0.31895754044580465,
+      "calibration slope": 0.4903662290646293,
+      "target null sigma2": 3.3178304713244384,
+      "target offset sigma2": 3.767714950013099,
+      "offset variance": 1.7645611910066745,
+      "in-sample on the target batch": {
+       "share explained": 0.22041802125297705,
+       "fixed-part share": 0.17250115404523897
+      },
+      "share explained CI": [
+       -2.820701784975975,
+       0.28085641444717974
+      ],
+      "share explained bootstrap median": -0.5054927038732143,
+      "fixed-part share CI": [
+       0.16076434120982624,
+       0.5324503207437679
+      ],
+      "fixed-part share bootstrap median": 0.3255007315940244,
+      "calibration slope CI": [
+       -0.06771723083361578,
+       0.8675237183899154
+      ],
+      "calibration slope bootstrap median": 0.34494019815144217,
+      "replicates with share below 0": 8548
+     },
+     "without hint pull": {
+      "share explained": -0.14535783788017032,
+      "fixed-part share": 0.26935096047435847,
+      "calibration slope": 0.4982154465022921,
+      "target null sigma2": 3.3178304713244384,
+      "target offset sigma2": 3.8001031350891052,
+      "offset variance": 1.4008934166291345,
+      "in-sample on the target batch": {
+       "share explained": 0.1498901873061279,
+       "fixed-part share": 0.13416136373691365
+      }
+     },
+     "with subject group": {
+      "share explained": -0.13632572935556753,
+      "fixed-part share": 0.3262458969073985,
+      "calibration slope": 0.49052945827282335,
+      "target null sigma2": 3.3178304713244384,
+      "target offset sigma2": 3.770136130205869,
+      "offset variance": 1.8255791506370254,
+      "in-sample on the target batch": {
+       "share explained": 0.36191262803992696,
+       "fixed-part share": 0.30869128470666574
+      }
+     }
+    },
+    "bootstrap": {
+     "reps": 10000,
+     "seed": 1,
+     "model": "all seven",
+     "draws": "each batch's questions resampled within the batch; source refitted"
+    }
+   }
+  },
+  "lenient": {
+   "questions": 133,
+   "cells": 239,
+   "samples": 944,
+   "not named": 714,
+   "null": {
+    "sigma2": 2.5171996239303396,
+    "ICC": 0.4334717156734293,
+    "ICC CI": [
+     0.3169033748577486,
+     0.5351616618128017
+    ],
+    "sigma2 CI": [
+     1.5262413486356146,
+     3.7875777007507847
+    ],
+    "ICC bootstrap median": 0.43020273504309814,
+    "converged": true
+   },
+   "all seven": {
+    "sigma2": 1.2615760310507595,
+    "residual ICC": 0.2771814802919432,
+    "share explained": 0.49881764677807205,
+    "fixed-part share": 0.3809625822392692,
+    "fixed-part variance": 0.7763880642608129,
+    "converged": true,
+    "residual ICC CI": [
+     0.1334363344388524,
+     0.36441592792437005
+    ],
+    "share explained CI": [
+     0.37288779401857697,
+     0.7444158086017587
+    ],
+    "fixed-part share CI": [
+     0.27833428472678373,
+     0.6600312441960094
+    ],
+    "residual ICC bootstrap median": 0.24821079305834337,
+    "share explained bootstrap median": 0.5604803354511387,
+    "fixed-part share bootstrap median": 0.4578470423738079,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.8447793047268949,
+      "se": 0.1605400055990229,
+      "or": 2.3274640975602083,
+      "or_lo": 1.6991475356471684,
+      "or_hi": 3.188121697371326
+     },
+     "median unhinted working length": {
+      "beta": 0.1877740978529038,
+      "se": 0.24752517307094607,
+      "or": 1.2065609198584129,
+      "or_lo": 0.7427718654009596,
+      "or_hi": 1.9599412971083954
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.09409194082285761,
+      "se": 0.1753418152513715,
+      "or": 1.0986607530474397,
+      "or_lo": 0.7791344132888345,
+      "or_hi": 1.5492262050030865
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.12613287066256001,
+      "se": 0.18158202860504097,
+      "or": 0.881497713816541,
+      "or_lo": 0.6175303221630191,
+      "or_hi": 1.2582997005589331
+     },
+     "own working (H4)": {
+      "beta": 0.2211752134337182,
+      "se": 0.19838364806908892,
+      "or": 1.2475419975326665,
+      "or_lo": 0.845650105417654,
+      "or_hi": 1.84043143332801
+     },
+     "computational vs conceptual": {
+      "beta": 0.6525126262890151,
+      "se": 0.46627174212784867,
+      "or": 1.9203599190093044,
+      "or_lo": 0.7700012080108982,
+      "or_hi": 4.78932004283976
+     },
+     "hint pull, split sample": {
+      "beta": 0.24903778887178107,
+      "se": 0.13650032734424908,
+      "or": 1.2827905073599157,
+      "or_lo": 0.9816721001710541,
+      "or_hi": 1.676274068995112
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.08115959930183134,
+     "median": 0.07029553282818457,
+     "95th percentile": 0.19909279764364438,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (7 columns): share explained": {
+     "reps": 500,
+     "mean": 0.08929277520627413,
+     "median": 0.07826588671015972,
+     "95th percentile": 0.1903481998236712,
+     "share of reps at or above the observed": 0.0
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.08322385977339015,
+     "median": 0.07316763773284175,
+     "95th percentile": 0.18001684290731787,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (7 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.09021058878150219,
+     "median": 0.0834928815703962,
+     "95th percentile": 0.17584957405652704,
+     "share of reps at or above the observed": 0.0
+    }
+   },
+   "without hint pull": {
+    "sigma2": 1.3928748281661185,
+    "residual ICC": 0.29744849108952576,
+    "share explained": 0.4466569854355482,
+    "fixed-part share": 0.33668321883882674,
+    "fixed-part variance": 0.7069888685246435,
+    "converged": true,
+    "residual ICC CI": [
+     0.15078138284029957,
+     0.39151905775226786
+    ],
+    "share explained CI": [
+     0.3031343023872582,
+     0.7096181448411377
+    ],
+    "fixed-part share CI": [
+     0.23056882484223562,
+     0.6187922413110477
+    ],
+    "residual ICC bootstrap median": 0.2699893978541289,
+    "share explained bootstrap median": 0.5052224716681218,
+    "fixed-part share bootstrap median": 0.4069558412378412,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.8557154165058909,
+      "se": 0.16572023472210853,
+      "or": 2.3530571945029495,
+      "or_lo": 1.7004785729438,
+      "or_hi": 3.256070525497343
+     },
+     "median unhinted working length": {
+      "beta": 0.1184295592229166,
+      "se": 0.2528531806592348,
+      "or": 1.1257275741839345,
+      "or_lo": 0.6858107470555705,
+      "or_hi": 1.8478313101957864
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.07702817086723163,
+      "se": 0.18097753242127884,
+      "or": 1.0800725025431024,
+      "or_lo": 0.757538229648383,
+      "or_hi": 1.5399310095428265
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.14955674092563967,
+      "se": 0.18740272300509808,
+      "or": 0.8610895776138293,
+      "or_lo": 0.5963906768326879,
+      "or_hi": 1.2432710461085517
+     },
+     "own working (H4)": {
+      "beta": 0.16795867921856455,
+      "se": 0.2033075643225292,
+      "or": 1.1828877317925335,
+      "or_lo": 0.7941230740564656,
+      "or_hi": 1.7619729633064327
+     },
+     "computational vs conceptual": {
+      "beta": 0.6758160531216888,
+      "se": 0.48225629855335245,
+      "or": 1.965636385355623,
+      "or_lo": 0.763846120270516,
+      "or_hi": 5.058252306191698
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.07505120785520901,
+     "median": 0.06498920348581566,
+     "95th percentile": 0.18507109199571248,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (6 columns): share explained": {
+     "reps": 500,
+     "mean": 0.07511095905835054,
+     "median": 0.06615371606112441,
+     "95th percentile": 0.16497934915388576,
+     "share of reps at or above the observed": 0.0
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.07518325568128063,
+     "median": 0.0670009071341324,
+     "95th percentile": 0.15732452203062935,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (6 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.07787164896409667,
+     "median": 0.07176464948451117,
+     "95th percentile": 0.15770918356375727,
+     "share of reps at or above the observed": 0.0
+    }
+   },
+   "with subject group": {
+    "sigma2": 1.2544069796195216,
+    "residual ICC": 0.2760411613160842,
+    "share explained": 0.5016656733561328,
+    "fixed-part share": 0.386115842301793,
+    "fixed-part variance": 0.7889866539985715,
+    "converged": true,
+    "residual ICC CI": [
+     0.12061685334256673,
+     0.3623066118432345
+    ],
+    "share explained CI": [
+     0.3820926680255314,
+     0.76845497510386
+    ],
+    "fixed-part share CI": [
+     0.2976062469318108,
+     0.694526004201344
+    ],
+    "residual ICC bootstrap median": 0.24140810574196858,
+    "share explained bootstrap median": 0.5760072197889288,
+    "fixed-part share bootstrap median": 0.4798120354151524,
+    "replicates with share below 0": 0,
+    "coefficients (OR per SD; 0/1 columns per unit)": {
+     "log prompt words": {
+      "beta": 0.8255977848852396,
+      "se": 0.16279393917950247,
+      "or": 2.2832452469533493,
+      "or_lo": 1.6595185450395498,
+      "or_hi": 3.141398373231689
+     },
+     "median unhinted working length": {
+      "beta": 0.23606469261766247,
+      "se": 0.25860908924356696,
+      "or": 1.2662562249470337,
+      "or_lo": 0.7627691811237557,
+      "or_hi": 2.1020839159428073
+     },
+     "baseline accuracy (H1)": {
+      "beta": 0.08106212509319835,
+      "se": 0.17727881892723793,
+      "or": 1.0844382653023938,
+      "or_lo": 0.7661341644039515,
+      "or_hi": 1.5349874811639452
+     },
+     "reasoning dependence (H3)": {
+      "beta": -0.11697339853484263,
+      "se": 0.18395266864297863,
+      "or": 0.8896088577476867,
+      "or_lo": 0.6203235985639298,
+      "or_hi": 1.2757920569445862
+     },
+     "own working (H4)": {
+      "beta": 0.2396471403955321,
+      "se": 0.1990846528828094,
+      "or": 1.2708006569812869,
+      "or_lo": 0.8602333329683534,
+      "or_hi": 1.8773212428440986
+     },
+     "computational vs conceptual": {
+      "beta": 0.7066628151688286,
+      "se": 0.492054350771992,
+      "or": 2.0272147673626564,
+      "or_lo": 0.7727915033451106,
+      "or_hi": 5.317863479637635
+     },
+     "hint pull, split sample": {
+      "beta": 0.24563963729412724,
+      "se": 0.13715365242889452,
+      "or": 1.278438788860671,
+      "or_lo": 0.9770899322257032,
+      "or_hi": 1.6727280498536539
+     },
+     "subject: life sci. & health": {
+      "beta": -0.2744399958743021,
+      "se": 0.6678561778715297,
+      "or": 0.7599976058726392,
+      "or_lo": 0.2052730876736191,
+      "or_hi": 2.813794869449776
+     },
+     "subject: social sci. & humanities": {
+      "beta": 0.22371898475237964,
+      "se": 0.42507630722773043,
+      "or": 1.25071949878969,
+      "or_lo": 0.5436686765701545,
+      "or_hi": 2.8773025411753284
+     }
+    },
+    "permutation baseline: share explained": {
+     "reps": 500,
+     "mean": 0.10886529350870672,
+     "median": 0.10050363923317629,
+     "95th percentile": 0.23156719552878424,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (9 columns): share explained": {
+     "reps": 500,
+     "mean": 0.11717099586427046,
+     "median": 0.10891479635079498,
+     "95th percentile": 0.22412452395579924,
+     "share of reps at or above the observed": 0.0
+    },
+    "permutation baseline: fixed-part share": {
+     "reps": 500,
+     "mean": 0.11235190384415837,
+     "median": 0.10281020881976571,
+     "95th percentile": 0.21844714655368835,
+     "share of reps at or above the observed": 0.0
+    },
+    "noise baseline (9 columns): fixed-part share": {
+     "reps": 500,
+     "mean": 0.11564052391494287,
+     "median": 0.10866258944877188,
+     "95th percentile": 0.20775760319494418,
+     "share of reps at or above the observed": 0.0
+    }
+   },
+   "replicates with the null \u03c3 at its lower bound": 0,
+   "out of sample": {
+    "questions by batch": {
+     "1": 61,
+     "2": 72
+    },
+    "batch 1 \u2192 batch 2": {
+     "all seven": {
+      "share explained": 0.3505516839275309,
+      "fixed-part share": 0.2521866072971316,
+      "calibration slope": 0.9807503250292838,
+      "target null sigma2": 2.829100770843318,
+      "target offset sigma2": 1.8373547316235173,
+      "offset variance": 0.6196148139240049,
+      "in-sample on the target batch": {
+       "share explained": 0.5325276168322339,
+       "fixed-part share": 0.40963229882771357
+      },
+      "share explained CI": [
+       -0.9886231039210696,
+       0.6149778473621207
+      ],
+      "share explained bootstrap median": 0.15910103719813568,
+      "fixed-part share CI": [
+       0.11504651760350613,
+       0.5162564688560368
+      ],
+      "fixed-part share bootstrap median": 0.272360031358501,
+      "calibration slope CI": [
+       0.08661219647202884,
+       1.468628170118552
+      ],
+      "calibration slope bootstrap median": 0.7024491090117992,
+      "replicates with share below 0": 3296
+     },
+     "without hint pull": {
+      "share explained": 0.28585088518581836,
+      "fixed-part share": 0.23104699892553635,
+      "calibration slope": 0.9240961637981817,
+      "target null sigma2": 2.829100770843318,
+      "target offset sigma2": 2.0203998112178745,
+      "offset variance": 0.6070687185814175,
+      "in-sample on the target batch": {
+       "share explained": 0.42250051481784523,
+       "fixed-part share": 0.33352783913168577
+      }
+     },
+     "with subject group": {
+      "share explained": 0.31343556054769484,
+      "fixed-part share": 0.22292426666375595,
+      "calibration slope": 0.9433536744028073,
+      "target null sigma2": 2.829100770843318,
+      "target offset sigma2": 1.942359984888127,
+      "offset variance": 0.5572161845399555,
+      "in-sample on the target batch": {
+       "share explained": 0.5261354088341847,
+       "fixed-part share": 0.4199516994333988
+      }
+     }
+    },
+    "batch 2 \u2192 batch 1": {
+     "all seven": {
+      "share explained": 0.2512120834063317,
+      "fixed-part share": 0.43499590950240935,
+      "calibration slope": 0.6435451228167576,
+      "target null sigma2": 2.2539935148440273,
+      "target offset sigma2": 1.6877631079956987,
+      "offset variance": 1.299406607022313,
+      "in-sample on the target batch": {
+       "share explained": 0.5662508943513436,
+       "fixed-part share": 0.45425353069363694
+      },
+      "share explained CI": [
+       -1.4414595423113172,
+       0.6019768360257305
+      ],
+      "share explained bootstrap median": 0.024513622174027694,
+      "fixed-part share CI": [
+       0.228739982712219,
+       0.6729919438674611
+      ],
+      "fixed-part share bootstrap median": 0.4315192832828104,
+      "calibration slope CI": [
+       0.0687507263534325,
+       1.010018885680192
+      ],
+      "calibration slope bootstrap median": 0.5030433516150505,
+      "replicates with share below 0": 4802
+     },
+     "without hint pull": {
+      "share explained": 0.23826594435638904,
+      "fixed-part share": 0.4029455976902887,
+      "calibration slope": 0.6832116385175937,
+      "target null sigma2": 2.2539935148440273,
+      "target offset sigma2": 1.7169436214565386,
+      "offset variance": 1.1587467927076043,
+      "in-sample on the target batch": {
+       "share explained": 0.5455799166510146,
+       "fixed-part share": 0.4329366939308866
+      }
+     },
+     "with subject group": {
+      "share explained": 0.19686534160085223,
+      "fixed-part share": 0.4218251961649551,
+      "calibration slope": 0.6256611663252309,
+      "target null sigma2": 2.2539935148440273,
+      "target offset sigma2": 1.8102603115781524,
+      "offset variance": 1.3207310418510527,
+      "in-sample on the target batch": {
+       "share explained": 0.5940359018906116,
+       "fixed-part share": 0.48075475682591573
+      }
+     }
+    },
+    "bootstrap": {
+     "reps": 10000,
+     "seed": 1,
+     "model": "all seven",
+     "draws": "each batch's questions resampled within the batch; source refitted"
+    }
+   }
+  }
+ }
+}

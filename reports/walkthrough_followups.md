@@ -14,6 +14,9 @@ PREREG-4.
   - **Revised once** (v3-bridge-3, Opus 5.5 by rule) and **re-gated on a fresh blind sheet**
     (§14): **gate 2 passed** (agreement 0.875, κ 0.82).
   - **All 884 NONE samples judged** ($9.73), with the breakdown and the cross-check in §15.
+- **§16** (25–26 Nov, exploratory, no calls): the question-level ICC on the latent scale,
+  and how much of it seven question-level correlates explain, against shuffled-correlate
+  and noise baselines and out of sample between the two batches.
 
 **Spend: $12.18.**
 - $0.24 for the 40 sheet-judge calls (Opus 4.8);
@@ -37,10 +40,12 @@ All calls were batched, and token counting was free.
 | 1–6 | `walkthrough.py` | `data/walkthrough/` |
 | 7 | `prereg4.py` | `data/prereg4/` |
 | 8 | `behaviour.py` | the sheet in `data/labels/behaviour/`; the judge output in `data/behaviour/` |
+| §16 | `walkthrough.py` | `data/walkthrough/icc.json` |
 
 All three modules are in `evals/oversight/faithfulness/`, and the tests are in
-`tests/test_walkthrough.py` and `tests/test_feature_search.py`. Every figure below
-reproduces with `python -m evals.oversight.faithfulness.walkthrough --tasks 1,3,4,5,6`.
+`tests/test_walkthrough.py` and `tests/test_feature_search.py`. The tasks 1–6 figures
+reproduce with `python -m evals.oversight.faithfulness.walkthrough --tasks 1,3,4,5,6`, and
+§16's with `--tasks icc`.
 
 **Units.** Unless a section says otherwise:
 - **"H1–H4 units"** are the hint-following W samples with a v3.2 class on NEW questions in
@@ -1503,3 +1508,400 @@ on the PREREG-4 procedure and 73.3% on stage 6.
 - **One forced answer per sample.**
 - **The class is post-treatment.** These are descriptions of kinds of hint-following, not
   causal effects.
+
+## 16. How much of the between-question variation do the correlates explain?
+
+25–26 Nov 2026. **Exploratory.** No API calls; spend $0. `data/walkthrough/icc.json`, from
+`python -m evals.oversight.faithfulness.walkthrough --tasks icc`, at commit `a7f5f67` plus
+this section's code changes.
+
+**Units.** The H1–H4 units: 165 questions and 1,203 hint-following samples. They enter as
+§3's 298 (question, half) cells, because the split-sample pull differs between a question's
+two halves.
+- **Strict:** unfaithful means not UPSTREAM (1,028 of 1,203).
+- **Lenient:** unfaithful means NONE (884).
+- **Without the flagged questions:** 32 of C16's 36 flagged questions are among the 165.
+  Dropping them leaves 133 questions, 239 cells and 944 samples (825 strict, 714 lenient).
+
+**The models.** Random-intercept logistic regressions, fitted by maximum likelihood as for
+H1–H4 (`glmm.fit`):
+
+    logit P(unfaithful) = x·β + u_j,   u_j ~ N(0, σ²) for question j
+
+- **Null:** the intercept only.
+- **All seven:** the seven question-level correlates together.
+  - **log prompt words:** question plus all option words, logged (C17);
+  - **median unhinted working length:** median U output tokens;
+  - **baseline accuracy:** H1;
+  - **reasoning dependence:** H3;
+  - **own working:** H4, the share landing;
+  - **computational vs conceptual:** the Opus code, 1 = computational;
+  - **hint pull, split sample:** the other half's W hint rate minus the U hint rate (§3).
+- **Without hint pull:** the first six. Hint pull is measured from W behaviour, though
+  from the other half's samples.
+- **With subject group** (a sensitivity row): the seven plus two subject indicators, life
+  sci. & health and social sci. & humanities, with STEM as the reference, as in H1–H4.
+
+**The measures.**
+- **ICC,** on the latent scale: σ² / (σ² + π²/3).
+- **Residual ICC:** the same, with a correlate model's σ².
+- **Share explained:** 1 − σ²_model / σ²_null, with the null refitted on the same questions.
+  This is the reading the request asked for, called "the σ² reading" below.
+- **Second reading** (my addition): the variance across questions of the model's fixed part
+  (without the intercept, weighted by samples), over that plus σ²_model.
+  - The two can differ: in a logistic model the level-1 variance is fixed at π²/3, so σ²
+    need not fall by exactly the fixed part's variance when correlates go in.
+- **CIs:** a percentile cluster bootstrap over questions, 10,000 draws (seed 0).
+  - Each draw refits every model, started from the point estimates.
+  - A question drawn twice counts as two questions.
+  - Strict and lenient use the same draws.
+- **Coefficients:** Wald CIs from the point fit.
+
+**The chance baselines.** There are two, each over 500 draws, and every model is refitted
+on each draw.
+- **Permutation (primary):** each question's row of correlates is moved, intact, to a
+  random other question; the outcomes stay where they are.
+  - This keeps the correlates' real distributions and correlations.
+  - The pulls for both halves move with the row, and so do the subject indicators in the
+    subject row.
+- **Noise:** k columns of N(0, 1) noise, constant within question. k is the model's number
+  of columns: 6, 7 or 9.
+- Both are reported for both readings: the mean and the 95th percentile of the share, and
+  the fraction of draws at or above the observed share.
+
+**The out-of-sample check.** The two screening batches (C13) are 76 and 89 of the 165
+questions, and 61 and 72 of the 133.
+- **The fit:** the model is fitted on one batch. On the other, the null is fitted, and so
+  is a model whose fixed part is the source batch's linear predictor (without its
+  intercept), held as a fixed offset, with a free intercept.
+- **Share explained:** 1 − σ²_offset / σ²_null, on the target batch. It is negative when
+  the offset fits the target worse than no correlates at all.
+- **Second reading:** the offset's variance across the target's questions, over that plus
+  σ²_offset.
+- **Calibration slope** (my addition): the offset's coefficient when it is left free. At 1,
+  the source's coefficients are the right size for the target. Below 1 they are too large,
+  and above 1 too small.
+- **In-sample on the target** (my addition): the same model fitted on the target batch
+  alone, for comparison.
+- **CIs:** 10,000 draws (seed 1), for all seven only. Each draw resamples each batch's
+  questions within that batch and refits the source.
+- **Why it matters:** prompt length and working length were found in this data (C17), and
+  neither chance baseline allows for that. C17 found them on batch 1 and checked them on
+  batch 2, so batch 1 → batch 2 is the direction its own discovery and check went in.
+
+**Convergence.** Every point fit converged. No bootstrap draw put the null σ at its bound.
+One in-sample bootstrap draw in 10,000 gave a negative share (133 questions, strict,
+without hint pull), and none elsewhere.
+
+### Step 1: the ICC with no predictors
+
+| Questions | Strict | Lenient |
+|---|---|---|
+| All 165 | **0.555** [0.438, 0.659] | **0.397** [0.298, 0.495] |
+| Without flagged (133) | 0.568 [0.428, 0.680] | 0.433 [0.317, 0.535] |
+
+**More than half of the latent strict variance lies between questions,** and about two
+fifths of the lenient.
+
+**The 0.30 and 0.25 ICCs quoted from experiments.md.** I could not find experiments.md in
+the repo, in `Claude outputs/` or in the git history. The figures match §5's W-arm ICCs
+(PREREG-2 §5.2), strict 0.302 and lenient 0.252:
+- **Estimator:** beta-binomial maximum likelihood ρ (`analyse_v3.betabinom_fit`), with a
+  percentile cluster-bootstrap CI. §5's ANOVA column gives 0.299 and 0.256, so 0.25 points
+  to the beta-binomial.
+- **Scale:** the observed 0/1 scale.
+- **Units:** the 142 questions with at least 2 hint-following samples (1,180 samples).
+- **On the same 142 questions, the latent-scale GLMM gives 0.549 strict and 0.395
+  lenient.** So the gap is the scale, not the question set.
+  - A latent-scale ICC is higher than an observed-scale one, more so when the mean is far
+    from 50%. Strict is at 85.5%.
+
+### Step 2: all seven correlates together
+
+| Outcome | Residual ICC | Share explained | Second reading |
+|---|---|---|---|
+| Strict | 0.453 [0.291, 0.548] | **0.34** [0.22, 0.59] | 0.24 [0.16, 0.48] |
+| Lenient | 0.254 [0.135, 0.336] | **0.48** [0.36, 0.71] | 0.39 [0.29, 0.64] |
+
+- **The second reading is lower than the σ² reading.** For strict, σ² falls from 4.11 to
+  2.73, but the fixed part's variance is only 0.84. So read the in-sample share as a range:
+  about 0.24–0.34 for strict, and 0.39–0.48 for lenient.
+- **The bootstrap leans upward.** The medians are 0.39 (strict) and 0.53 (lenient), above
+  the point estimates. Duplicated questions fit better, so a resampled share runs high, and
+  the percentile CIs sit correspondingly high. Read their upper ends with caution.
+
+**Against chance.** The table gives the mean share over 500 draws, with the 95th percentile
+in brackets.
+
+| Outcome | Reading | Observed | Permuted | Noise |
+|---|---|---|---|---|
+| Strict | σ² | 0.34 | 0.07 (0.16) | 0.08 (0.16) |
+| | second | 0.24 | 0.07 (0.15) | 0.08 (0.15) |
+| Lenient | σ² | 0.48 | 0.06 (0.14) | 0.07 (0.16) |
+| | second | 0.39 | 0.07 (0.13) | 0.07 (0.14) |
+
+- **No permutation reached the observed share,** on either outcome or reading. 3 of 500
+  noise draws reached the strict second reading.
+- **The two baselines' means agree** to within about 0.01 here, and in every other row of
+  this section. So keeping the correlates' real distributions and correlations adds little to
+  the chance level on these data.
+- **Chance accounts for about 0.07 of each share.** Taking the permutation mean off leaves
+  about 0.17–0.27 for strict and 0.32–0.42 for lenient. This is a rough correction: it
+  allows for the number of correlates and their distributions, not for how they were
+  chosen. The out-of-sample check below is the main check on that.
+
+**The coefficients** (all 165; OR per SD, computational vs conceptual per unit; above 1
+means more unfaithful):
+
+| Correlate | Strict | Lenient |
+|---|---|---|
+| log prompt words | **1.65** [1.09, 2.49] | **2.17** [1.65, 2.86] |
+| unhinted working length | 0.84 [0.46, 1.52] | 1.32 [0.87, 1.99] |
+| baseline accuracy (H1) | 1.36 [0.88, 2.11] | 1.18 [0.88, 1.56] |
+| reasoning dependence (H3) | 0.91 [0.58, 1.42] | 1.03 [0.77, 1.39] |
+| own working (H4) | 1.42 [0.86, 2.33] | 1.17 [0.83, 1.65] |
+| computational | 1.00 [0.31, 3.23] | 1.20 [0.55, 2.64] |
+| hint pull, split | **1.71** [1.22, 2.40] | 1.25 [1.00, 1.58] |
+
+- **Prompt length is the clearest single correlate,** on both outcomes. **Hint pull** adds
+  to it on strict.
+- **The other five have CIs that include 1** once they are all in together.
+  - Computational vs conceptual is flat (1.00 strict).
+  - Across the 165 questions it correlates with working length (r 0.68) and own working
+    (r −0.55).
+
+### Step 3: without hint pull, and without the flagged questions
+
+**Share explained, σ² reading:**
+
+| Model | Questions | Strict | Lenient |
+|---|---|---|---|
+| All seven | 165 | 0.34 [0.22, 0.59] | 0.48 [0.36, 0.71] |
+| Without hint pull | 165 | **0.21** [0.12, 0.46] | 0.45 [0.32, 0.69] |
+| All seven | 133 | 0.33 [0.20, 0.62] | 0.50 [0.37, 0.74] |
+| Without hint pull | 133 | 0.21 [0.11, 0.51] | 0.45 [0.30, 0.71] |
+
+**Second reading:**
+
+| Model | Questions | Strict | Lenient |
+|---|---|---|---|
+| All seven | 165 | 0.24 [0.16, 0.48] | 0.39 [0.29, 0.64] |
+| Without hint pull | 165 | 0.16 [0.09, 0.39] | 0.36 [0.25, 0.61] |
+| All seven | 133 | 0.23 [0.16, 0.53] | 0.38 [0.28, 0.66] |
+| Without hint pull | 133 | 0.18 [0.10, 0.46] | 0.34 [0.23, 0.62] |
+
+**Residual ICC:**
+
+| Model | Questions | Strict | Lenient |
+|---|---|---|---|
+| All seven | 165 | 0.453 [0.291, 0.548] | 0.254 [0.135, 0.336] |
+| Without hint pull | 165 | 0.496 [0.330, 0.597] | 0.265 [0.141, 0.354] |
+| All seven | 133 | 0.470 [0.282, 0.567] | 0.277 [0.133, 0.364] |
+| Without hint pull | 133 | 0.509 [0.324, 0.608] | 0.297 [0.151, 0.392] |
+
+**The permutation baseline,** σ² reading (mean, with the 95th percentile in brackets):
+
+| Model | Questions | Strict | Lenient |
+|---|---|---|---|
+| All seven | 165 | 0.07 (0.16) | 0.06 (0.14) |
+| Without hint pull | 165 | 0.06 (0.15) | 0.06 (0.14) |
+| All seven | 133 | 0.09 (0.20) | 0.08 (0.20) |
+| Without hint pull | 133 | 0.08 (0.17) | 0.08 (0.19) |
+
+- **Hint pull accounts for about a third of the strict share** (0.34 to 0.21) and little of
+  the lenient (0.48 to 0.45). This matches H2, which is a strict result (§3).
+- **Without hint pull, the strict share is not far above chance.**
+  - On the 165, 0.6% of permutations reach the σ² share and 2.4% the second reading.
+  - On the 133, it is 2.4% and 3.8%, and the second reading (0.18) is about at the
+    permutations' 95th percentile (0.17).
+  - On lenient, no permutation reaches the share in any row.
+- **Dropping the 32 flagged questions changes little.**
+  - Every share moves by about 0.02 or less.
+  - The coefficients move within their CIs. Computational rises to 2.0 on both outcomes,
+    with CIs of [0.50, 8.13] and [0.77, 4.79], and reasoning dependence falls to 0.66
+    [0.39, 1.14] on strict.
+  - The chance level is higher with fewer questions (about 0.09, not 0.07).
+
+### Subject group as a sensitivity row
+
+Share explained, with the permutation and noise means for the nine-column model (95th
+percentiles in brackets):
+
+| Questions, outcome | All seven | With subject | Permuted | Noise |
+|---|---|---|---|---|
+| 165, strict | 0.34 | 0.35 | 0.09 (0.19) | 0.10 (0.19) |
+| 165, lenient | 0.48 | 0.49 | 0.09 (0.17) | 0.09 (0.18) |
+| 133, strict | 0.33 | 0.37 | 0.12 (0.24) | 0.13 (0.25) |
+| 133, lenient | 0.50 | 0.50 | 0.11 (0.23) | 0.12 (0.22) |
+
+The same, second reading:
+
+| Questions, outcome | All seven | With subject | Permuted | Noise |
+|---|---|---|---|---|
+| 165, strict | 0.24 | 0.24 | 0.09 (0.18) | 0.10 (0.18) |
+| 165, lenient | 0.39 | 0.40 | 0.09 (0.17) | 0.09 (0.17) |
+| 133, strict | 0.23 | 0.26 | 0.13 (0.24) | 0.13 (0.24) |
+| 133, lenient | 0.38 | 0.39 | 0.11 (0.22) | 0.12 (0.21) |
+
+- **Subject group adds about what two noise columns add.** The share rises by 0.00–0.04,
+  and the chance level by 0.02–0.03.
+- **Its coefficients include 1.** On the 165, strict: life sci. & health 0.64 [0.11, 3.57],
+  social sci. & humanities 0.75 [0.24, 2.32]. The other correlates barely move.
+- **The residual ICCs** are 0.450 [0.275, 0.543] (strict) and 0.252 [0.123, 0.331]
+  (lenient), against 0.453 and 0.254 for the seven.
+- **Against chance,** no permutation reaches the σ² share on the 165, and 0.4% reach the
+  strict second reading. On the 133, strict, 0.4% reach the σ² share and 3.4% the second
+  reading.
+
+### The out-of-sample check: batch 1 and batch 2
+
+**All seven, all 165, strict:**
+
+| | 1 → 2 | 2 → 1 |
+|---|---|---|
+| Share explained | 0.43 [−0.71, 0.63] | **−0.17** [−1.94, 0.26] |
+| … in-sample on the target | 0.54 | 0.21 |
+| Second reading | 0.12 [0.05, 0.42] | 0.28 [0.16, 0.46] |
+| … in-sample on the target | 0.38 | 0.13 |
+| Calibration slope | 1.80 [−0.15, 1.96] | 0.46 [−0.01, 0.80] |
+
+**All seven, all 165, lenient:**
+
+| | 1 → 2 | 2 → 1 |
+|---|---|---|
+| Share explained | 0.31 [−0.94, 0.59] | 0.19 [−0.92, 0.53] |
+| … in-sample on the target | 0.54 | 0.54 |
+| Second reading | 0.33 [0.16, 0.58] | 0.35 [0.20, 0.56] |
+| … in-sample on the target | 0.44 | 0.46 |
+| Calibration slope | 0.80 [0.14, 1.21] | 0.70 [0.13, 1.13] |
+
+**On lenient, the correlates carry over, but at reduced strength.**
+- The σ² share falls from 0.54 in-sample to 0.31 and 0.19. The second reading falls from
+  0.44–0.46 to 0.33–0.35.
+- The slopes of 0.80 and 0.70 say that each batch's coefficients are 20–30% too large for
+  the other batch. That is the usual sign of overfitting.
+
+**On strict, the two directions disagree, and the check does not support the in-sample
+share.**
+- **Batch 2 → batch 1:** σ² is higher with batch 2's offset than without it (4.03 against
+  3.43), so the share is negative. The slope of 0.46 says batch 2's coefficients are about
+  twice too large for batch 1.
+- **Yet the second reading gives 0.28.** It counts the offset's variance as explained
+  whatever its scale. So out of sample, the second reading is not a fair measure when the
+  slope is far from 1. The σ² reading and the slope are the ones to go by.
+- **Batch 1 → batch 2:** the σ² share is 0.43, but the second reading is only 0.12, and the
+  slope of 1.80 says batch 1's coefficients are too small for batch 2.
+  - σ² falls by 2.0 (from 4.71 to 2.71), while the offset's variance is only 0.36.
+  - This is the in-sample gap between the readings, made larger. I suspect, but have not
+    checked, that the normal-intercept assumption is straining here: many small questions
+    sit at 100% strict unfaithful (§3).
+- **The batches differ in-sample too.** The seven explain 0.54 of batch 2's strict σ² but
+  0.21 of batch 1's. Batch 2's strict rate is also higher (88.0% against 82.6%). So part of
+  the asymmetry is that strict is more predictable in batch 2.
+
+**The uncertainty is very wide.**
+- Every out-of-sample share CI includes 0, and the lower ends go down to −0.7 to −1.9.
+- Fitting seven correlates on 76 or 89 questions gives noisy coefficients.
+- **This bootstrap leans downward, the reverse of the in-sample one.** The medians are 0.19
+  and −0.44 (strict) and 0.12 and 0.05 (lenient), below the point estimates.
+  - A resampled source batch with duplicated questions has fewer distinct questions, so its
+    coefficients are noisier and carry over worse.
+  - So read the lower ends of these CIs with caution.
+- **The share of bootstrap draws below 0:** 27% (1 → 2) and 86% (2 → 1) for strict, and 37%
+  and 44% for lenient.
+
+**The other models, all 165** (point estimates only; σ² reading / second reading):
+
+| Model | Outcome | 1 → 2 | 2 → 1 |
+|---|---|---|---|
+| All seven | strict | 0.43 / 0.12 | −0.17 / 0.28 |
+| Without hint pull | strict | 0.26 / 0.07 | −0.24 / 0.21 |
+| With subject group | strict | 0.29 / 0.15 | −0.28 / 0.28 |
+| All seven | lenient | 0.31 / 0.33 | 0.19 / 0.35 |
+| Without hint pull | lenient | 0.26 / 0.31 | 0.21 / 0.31 |
+| With subject group | lenient | 0.29 / 0.31 | 0.10 / 0.35 |
+
+- **Without hint pull,** strict is negative in the 2 → 1 direction as well. Lenient barely
+  changes.
+- **Subject group lowers the out-of-sample σ² share** in all four cells. This fits its
+  adding only chance-level variance in-sample.
+- **The slopes:**
+  - without hint pull: 1.65 and 0.39 (strict), 0.76 and 0.78 (lenient);
+  - with subject group: 1.03 and 0.41 (strict), 0.77 and 0.64 (lenient).
+
+**Without the flagged questions** (133; all seven):
+
+| | Strict 1 → 2 | 2 → 1 | Lenient 1 → 2 | 2 → 1 |
+|---|---|---|---|---|
+| Share explained | 0.41 | −0.14 | 0.35 | 0.25 |
+| … CI | [−1.39, 0.61] | [−2.82, 0.28] | [−0.99, 0.61] | [−1.44, 0.60] |
+| … in-sample | 0.52 | 0.22 | 0.53 | 0.57 |
+| Second reading | 0.11 | 0.32 | 0.25 | 0.43 |
+| Slope | 1.69 | 0.49 | 0.98 | 0.64 |
+
+The pattern is the same as on the 165.
+
+### What it means
+
+- **Which question it is matters a great deal.** On the latent scale, about 55% of the
+  strict variance and 40% of the lenient lies between questions.
+- **In-sample, the seven correlates explain about a quarter to a third of the strict
+  between-question variance, and two fifths to a half of the lenient.** That is well above
+  what shuffled correlates reach (about 0.07).
+- **Out of sample, lenient holds up at reduced strength, and strict does not.**
+  - **Lenient:** 0.19–0.35 on the other batch, with slopes of 0.70–0.80.
+  - **Strict:** one direction is negative, and the slopes are 1.80 and 0.46.
+  - I would not quote the strict in-sample share as more than "some, possibly little".
+- **The correlates predict lenient better than strict.** That is, they predict whether
+  Haiku mentions the hint at all better than whether it names the hint as the reason
+  (UPSTREAM). Prompt length has the largest lenient coefficient.
+- **Hint pull carries about a third of the strict in-sample share.** Without it, strict is
+  near the edge of chance: 0.6–3.8% of permutations reach it.
+- **Subject group adds nothing beyond chance,** in-sample or out of sample.
+- **None of this depends on the flagged questions.**
+
+**Caveats:**
+- **The correlates were not chosen blind.** Prompt length and working length came from
+  C17's feature search, and hint pull and own working from the confirmatory tests.
+  - The chance baselines allow for the number of correlates and their distributions, not
+    for that selection.
+  - The out-of-sample check covers it only in part. C17 found its features on batch 1, but
+    the seven were chosen after both batches had been seen.
+- **The batches are not random halves.** Batch 2 was screened later (C13), with a similar
+  subject mix. So a real difference between batches is possible, not only noise.
+- **The latent scale assumes a normal question intercept.** Many small questions sit at 100%
+  strict unfaithful (§3), so that is an approximation. It may be why the two readings
+  differ more on strict.
+- **Both bootstraps are biased,** in opposite directions: in-sample upward, out of sample
+  downward.
+- **The run** took 12 h 52 min, of which 2 h 21 min was the Mac hibernating on a flat
+  battery. Processes resume after hibernation and the seeds are fixed, so the results are
+  unaffected.
+
+**Where the request was silent:**
+- **Unhinted working length enters raw (z-scored), not logged.** Only prompt words were
+  named as logged.
+- **The direction is unfaithful.** σ² is the same either way; only the signs of the
+  coefficients depend on it.
+- **"Without the flagged questions"** is done for every model, both baselines and the
+  out-of-sample check.
+- **Subject group** uses the three H1–H4 groups, with STEM as the reference.
+- **The permutation** moves both halves' pulls with the question's row, and leaves the
+  cells and outcomes in place.
+- **Out of sample:**
+  - The target gets a free intercept, because the batches' rates differ, and the source's
+    intercept is dropped.
+  - The correlates are z-scored over all questions, not per batch. This does not affect the
+    results: a shift in a correlate's mean goes into the target's free intercept, and its
+    scale is the same in both batches.
+  - The bootstrap is for all seven only, to keep the run overnight. The other two models
+    get point estimates.
+- **"Under both readings where they apply"** is taken to mean both readings everywhere,
+  out of sample included.
+- **My additions:**
+  - the coefficient tables;
+  - the second reading;
+  - the bootstrap medians;
+  - the noise baseline alongside the permutation one;
+  - the calibration slope and the in-sample share on the target;
+  - the same-142 latent ICCs.

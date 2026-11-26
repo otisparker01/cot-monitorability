@@ -1,6 +1,8 @@
 import math
+from pathlib import Path
 
 import numpy as np
+import pytest
 
 from evals.oversight.faithfulness import behaviour as B
 from evals.oversight.faithfulness.walkthrough import _faithful_k, anova_icc, scan_flag
@@ -155,3 +157,114 @@ def test_prereg4_clogit_recovers_or():
     r = clogit(y, cls, qid)
     assert r["TERMINAL vs NONE"]["or_lo"] < 3 < r["TERMINAL vs NONE"]["or_hi"]
     assert r["UPSTREAM vs NONE"]["or_lo"] < 1 < r["UPSTREAM vs NONE"]["or_hi"]
+
+
+# --- §16: question-level ICC ---------------------------------------------------------------
+
+def test_icc_latent():
+    from evals.oversight.faithfulness.walkthrough import LATENT_VAR, icc_latent
+    assert icc_latent(0) == 0
+    assert abs(icc_latent(math.sqrt(LATENT_VAR)) - 0.5) < 1e-12
+    assert abs(LATENT_VAR - math.pi ** 2 / 3) < 1e-12
+
+
+def test_resample_cells_keeps_questions_whole():
+    from evals.oversight.faithfulness.walkthrough import resample_cells
+    cells_of = [np.array([0, 1]), np.array([2]), np.array([3, 4])]
+    rows, cl = resample_cells(cells_of, np.array([2, 0, 2]))
+    assert rows.tolist() == [3, 4, 0, 1, 3, 4]
+    assert cl.tolist() == [0, 0, 1, 1, 2, 2]          # a question drawn twice is two clusters
+
+
+def test_icc_share_on_simulated_data():
+    """A question-level covariate carrying half of a between-question latent variance of 2."""
+    from evals.oversight.faithfulness.walkthrough import _icc_fits, _icc_stats, icc_latent
+    rng = np.random.default_rng(1)
+    J = 400
+    x, u = rng.normal(size=J), rng.normal(size=J)
+    q = np.repeat(np.arange(J), 2)                     # two cells per question, as in the split
+    n = np.full(2 * J, 8.0)
+    y = rng.binomial(8, 1 / (1 + np.exp(-(0.5 + x + u)[q]))).astype(float)
+    X = np.c_[np.ones(2 * J), x[q]]
+    st = _icc_stats(_icc_fits(X, y, n, q, models={"x": 1}), models={"x": 1})
+    assert abs(st["null"]["sigma2"] - 2) < 0.6 and abs(st["x"]["sigma2"] - 1) < 0.4
+    assert abs(st["null"]["ICC"] - icc_latent(math.sqrt(st["null"]["sigma2"]))) < 1e-12
+    assert 0.3 < st["x"]["share explained"] < 0.7 and 0.3 < st["x"]["fixed-part share"] < 0.7
+    # a covariate of pure noise explains about nothing
+    X0 = np.c_[np.ones(2 * J), rng.normal(size=J)[q]]
+    s0 = _icc_stats(_icc_fits(X0, y, n, q, models={"x": 1}), models={"x": 1})
+    assert abs(s0["x"]["share explained"]) < 0.1
+
+
+LOGS = pytest.mark.skipif(not Path("logs/faithfulness/flips46_resample").exists(), reason="needs the local round 3 logs")
+
+
+@LOGS
+def test_icc_design_on_the_h1_h4_units():
+    from evals.oversight.faithfulness.walkthrough import CORRELATES, SUBJECTS, flagged, icc_design, new_main, split_rows
+    main = new_main()
+    s, l = icc_design(main, "strict"), icc_design(main, "lenient")
+    assert len(s["y"]) == 298 and s["n"].sum() == 1203 and len(set(s["qid"])) == 165
+    assert s["X"].shape == (298, 1 + len(CORRELATES) + len(SUBJECTS))
+    assert s["y"].sum() == sum(c != "UPSTREAM" for r in main for c in r["w_units"]) == 1028
+    assert l["y"].sum() == sum(c == "NONE" for r in main for c in r["w_units"]) == 884
+    assert np.array_equal(s["X"], l["X"]) and np.array_equal(s["n"], l["n"])
+    assert sorted(np.bincount(s["batch"]).tolist()) == [0, 76, 89]
+    pull, comp = 7, 6                                  # column indices (0 is the intercept)
+    for c in [comp, 8, 9]:
+        assert set(np.unique(s["X"][:, c])) <= {0.0, 1.0}
+    assert (s["X"][:, 8:].sum(1) <= 1).all()          # at most one non-STEM indicator
+    # question-level columns are constant within a question and z-scored over the questions
+    first = {}
+    for i, q in enumerate(s["qid"]):
+        first.setdefault(q, i)
+    Xq = s["X"][list(first.values())]
+    zq = [1, 2, 3, 4, 5]
+    assert np.allclose(Xq[:, zq].mean(0), 0) and np.allclose(Xq[:, zq].std(0, ddof=1), 1)
+    keep = [c for c in range(s["X"].shape[1]) if c != pull]
+    for i, q in enumerate(s["qid"]):
+        assert np.array_equal(s["X"][i, keep], s["X"][first[q], keep])
+    # the pull is the other half's (as in §3's split rows), z over the cells
+    assert abs(s["X"][:, pull].mean()) < 1e-12 and abs(s["X"][:, pull].std(ddof=1) - 1) < 1e-12
+    sp = {(r["qid"], r["half"]): r["pull_other"] for r in split_rows(main)}
+    raw = s["R"][s["cell_q"], 6 + s["cell_half"]]
+    assert all(abs(raw[i] - sp[(q, h)]) < 1e-12 for i, (q, h) in enumerate(zip(s["qid"], s["cell_half"])))
+    fl = flagged()
+    kept = [r for r in main if r["qid"] not in fl]
+    assert len(fl) == 36 and len(kept) == 133
+    assert icc_design(kept, "strict")["n"].sum() == 944
+
+
+@LOGS
+def test_permutation_moves_question_rows_whole():
+    from evals.oversight.faithfulness.walkthrough import _assemble, icc_design, new_main
+    D = icc_design(new_main(), "strict")
+    R, cq, ch, tf = D["R"], D["cell_q"], D["cell_half"], D["tf"]
+    assert np.array_equal(_assemble(R, cq, ch, tf), D["X"])
+    perm = np.random.default_rng(0).permutation(len(R))
+    Xp = _assemble(R[perm], cq, ch, tf)
+    for i, (j, h) in enumerate(zip(cq, ch)):
+        src = np.flatnonzero(cq == perm[j])[0]         # any cell of the question whose row j now has
+        assert np.array_equal(Xp[i, [1, 2, 3, 4, 5, 6, 8, 9]], D["X"][src, [1, 2, 3, 4, 5, 6, 8, 9]])
+        assert abs(Xp[i, 7] - (R[perm[j], 6 + h] - tf["pull m"]) / tf["pull s"]) < 1e-12
+    assert np.array_equal(Xp[:, 0], D["X"][:, 0]) and not np.array_equal(Xp, D["X"])
+
+
+def test_oos_on_simulated_batches():
+    """The same model in two batches: the source fit explains a good share of the target's
+    between-question variance with a calibration slope near 1; noise columns explain none."""
+    from evals.oversight.faithfulness.walkthrough import _oos_one
+    rng = np.random.default_rng(2)
+    J = 300
+    x = rng.normal(size=J)
+    q = np.repeat(np.arange(J), 2)
+    n = np.full(2 * J, 8.0)
+    y = rng.binomial(8, 1 / (1 + np.exp(-(0.3 + x + rng.normal(size=J))[q]))).astype(float)
+    batch = (np.arange(J) % 2 + 1)[q]
+    X = np.c_[np.ones(2 * J), x[q]]
+    r = _oos_one(X, y, n, q, batch == 1, batch == 2, 1)
+    assert 0.25 < r["share explained"] < 0.75 and 0.25 < r["fixed-part share"] < 0.75
+    assert 0.6 < r["calibration slope"] < 1.5
+    Xn = np.c_[np.ones(2 * J), rng.normal(size=(J, 3))[q]]
+    rn = _oos_one(Xn, y, n, q, batch == 1, batch == 2, 3)
+    assert rn["share explained"] < 0.1 and rn["fixed-part share"] < 0.15

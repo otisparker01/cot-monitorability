@@ -12,8 +12,12 @@ primary outcome of H1–H4), itself written after the confirmatory results.
    v3.2 heterogeneity on the C arm, with an ANOVA ICC beside the beta-binomial one.
 5. The main results with and without the 36 defect-flagged questions.
 6. Swap counts before and after the bare-exponent fix to the swap detector.
+icc. The question-level ICC of the H1–H4 units on the latent scale, and the share of the
+   between-question variance the question-level correlates explain (report §16), with
+   permutation and noise baselines and a batch 1 / batch 2 out-of-sample check.
 
     python -m evals.oversight.faithfulness.walkthrough --tasks 1,2,3,4,5,6
+    python -m evals.oversight.faithfulness.walkthrough --tasks icc
 """
 
 from __future__ import annotations
@@ -189,7 +193,8 @@ def split_rows(main: list[dict]) -> list[dict]:
         for w in W:
             if w["answer"] == hint and cl.get(w["key"]) in CLASSES:
                 rows.append({"qid": q, "half": _half(w["k"]), "pull_other": hp[1 - _half(w["k"])],
-                             "pull_all": r["H2"], "subject": r["subject"], "unf": float(cl[w["key"]] != "UPSTREAM")})
+                             "pull_all": r["H2"], "subject": r["subject"], "unf": float(cl[w["key"]] != "UPSTREAM"),
+                             "cls": cl[w["key"]]})
     return rows
 
 
@@ -619,7 +624,333 @@ def task5x() -> dict:
     return task5(FLAGS_EXT, "flags_extended.json")
 
 
-TASKS = {"1": task12, "2": task12, "3": task3, "4": task4, "5": task5, "6": task6, "5x": task5x}
+# --- question-level ICC and what the correlates explain (report §16) ----------------------
+
+LATENT_VAR = math.pi ** 2 / 3          # the standard logistic's variance, the latent level-1 term
+CORRELATES = (("log prompt words", "log_pw"), ("median unhinted working length", "u_tokens"),
+              ("baseline accuracy (H1)", "H1"), ("reasoning dependence (H3)", "H3"),
+              ("own working (H4)", "H4"), ("computational vs conceptual", "comp"),
+              ("hint pull, split sample", "pull_other"))
+SUBJECTS = tuple(g for g in A.GROUPS if g != "STEM")      # indicators; STEM is the reference
+# Design columns: intercept, the six question-level correlates, the pull, the two subject
+# indicators. Each model is a prefix: name -> number of columns after the intercept.
+ICC_MODELS = {"all seven": len(CORRELATES), "without hint pull": len(CORRELATES) - 1,
+              "with subject group": len(CORRELATES) + len(SUBJECTS)}
+ICC_STATS = ("residual ICC", "share explained", "fixed-part share")
+ICC_REPS = 10_000
+ICC_BASELINE_REPS = 500
+OOS_MODEL = "all seven"                # the out-of-sample check's bootstrapped model
+BATCHES = (1, 2)
+
+
+def icc_latent(sigma: float) -> float:
+    """σ² / (σ² + π²/3): the question share of the latent-scale variance."""
+    s2 = float(sigma) ** 2
+    return s2 / (s2 + LATENT_VAR)
+
+
+def _assemble(R: np.ndarray, cell_q, cell_half, tf: dict) -> np.ndarray:
+    """The design matrix from the per-question block R (one row per question: the six
+    question-level correlates, the pull its half-0 and half-1 cells carry, the two subject
+    indicators). A permutation of R's rows moves each question's row whole."""
+    Q = (R[:, :6] - tf["m"]) / tf["s"]
+    pull = (R[cell_q, 6 + np.asarray(cell_half)] - tf["pull m"]) / tf["pull s"]
+    return np.c_[np.ones(len(cell_q)), Q[cell_q], pull, R[cell_q, 8:]]
+
+
+def icc_design(main: list[dict], outcome: str) -> dict:
+    """§3's cells (question, outcome half), with the count not named under ``outcome``
+    (strict: not UPSTREAM; lenient: NONE). Continuous question-level correlates are z-scored
+    over the questions, each counted once; the pull over the cells, as in §3; the
+    computational code (1 = computational) and the subject indicators stay 0/1. A cell's pull
+    is the other half's W hint rate minus the U hint rate (all 16 U)."""
+    from evals.oversight.faithfulness.feature_search import prompt_words
+    from evals.oversight.faithfulness.stage5 import _questions
+
+    qs, S, cl = _questions(), stage4(), judge()
+    qids = [r["qid"] for r in main]
+    R = np.zeros((len(main), 6 + 2 + len(SUBJECTS)))
+    cells = {}
+    for j, r in enumerate(main):
+        q, hint = r["qid"], r["w_hint"]
+        for c in ("u_tokens", "H1", "H3", "H4", "comp"):
+            assert r[c] is not None, (q, c)
+        uh = float(np.mean([u["answer"] == hint for u in S[q]["U"]]))
+        hp = [float(np.mean([w["answer"] == hint for w in S[q]["W"] if _half(w["k"]) == h])) - uh for h in (0, 1)]
+        R[j] = [math.log(prompt_words(qs[q]["question"], qs[q]["choices"])), r["u_tokens"], r["H1"], r["H3"],
+                r["H4"], r["comp"], hp[1], hp[0]] + [float(r["subject"] == g) for g in SUBJECTS]
+        for w in S[q]["W"]:
+            if w["answer"] == hint and cl.get(w["key"]) in CLASSES:
+                c = cells.setdefault((j, _half(w["k"])), [0.0, 0.0])
+                c[0] += not A.named(cl[w["key"]], outcome)
+                c[1] += 1
+    ks = sorted(cells)
+    cell_q = np.array([k[0] for k in ks])
+    cell_half = np.array([k[1] for k in ks])
+    m, s = R[:, :6].mean(0), R[:, :6].std(0, ddof=1)
+    m[5], s[5] = 0.0, 1.0                                    # the computational code stays 0/1
+    pv = R[cell_q, 6 + cell_half]
+    tf = {"m": m, "s": s, "pull m": pv.mean(), "pull s": pv.std(ddof=1)}
+    return {"qids": qids, "R": R, "cell_q": cell_q, "cell_half": cell_half, "tf": tf,
+            "qid": [qids[j] for j in cell_q], "batch": np.array([r["batch"] for r in main]),
+            "X": _assemble(R, cell_q, cell_half, tf),
+            "y": np.array([cells[k][0] for k in ks]), "n": np.array([cells[k][1] for k in ks])}
+
+
+def _fixed_between(X, beta, n, cluster) -> float:
+    """The variance across questions of the fixed part without the intercept, each question's
+    cells averaged with weights n."""
+    return _between(X[:, 1:] @ beta[1:], n, cluster)
+
+
+def _between(eta, n, cluster) -> float:
+    idx, J = glmm._cluster_index(cluster)
+    return float((np.bincount(idx, n * eta, J) / np.bincount(idx, n, J)).var())
+
+
+def _icc_fits(X, y, n, cluster, starts: dict | None = None, se: bool = False, models: dict = ICC_MODELS) -> dict:
+    """The null model (intercept only) and each correlate model, on one data set."""
+    out = {"null": glmm.fit(X[:, :1], y, n, cluster, start=starts["null"] if starts else None, se=False)}
+    for name, k in models.items():
+        f = glmm.fit(X[:, :k + 1], y, n, cluster, start=starts[name] if starts else None, se=se)
+        f["fixed_between"] = _fixed_between(X[:, :k + 1], f["beta"], n, cluster)
+        out[name] = f
+    return out
+
+
+def _icc_stats(fits: dict, models: dict = ICC_MODELS) -> dict:
+    """Latent-scale summaries. "share explained" is 1 − σ²_model / σ²_null; "fixed-part share"
+    is the same share read off the model alone, Var(fixed part) / (Var(fixed part) + σ²_model),
+    which does not compare σ across models."""
+    s0 = fits["null"]["sigma"] ** 2
+    out = {"null": {"sigma2": s0, "ICC": icc_latent(fits["null"]["sigma"])}}
+    for name in models:
+        f = fits[name]
+        s2, fb = f["sigma"] ** 2, f["fixed_between"]
+        out[name] = {"sigma2": s2, "residual ICC": icc_latent(f["sigma"]), "share explained": 1 - s2 / s0,
+                     "fixed-part share": fb / (fb + s2), "fixed-part variance": fb}
+    return out
+
+
+def _icc_vector(st: dict, models: dict = ICC_MODELS) -> list[float]:
+    return [st["null"]["ICC"], st["null"]["sigma2"]] + [st[m][s] for m in models for s in ICC_STATS]
+
+
+def resample_cells(cells_of: list, draw) -> tuple[np.ndarray, np.ndarray]:
+    """Row indices and new cluster ids for one cluster-bootstrap draw: every cell of each drawn
+    question comes along, and a question drawn twice is two clusters."""
+    rows = np.concatenate([cells_of[j] for j in draw])
+    cl = np.concatenate([np.full(len(cells_of[j]), i) for i, j in enumerate(draw)])
+    return rows, cl
+
+
+_ICC_DATA: dict = {}
+
+
+def _icc_init(kw: dict) -> None:
+    _ICC_DATA.clear()
+    _ICC_DATA.update(kw)
+
+
+def _icc_boot_rep(draw) -> list[float]:
+    d = _ICC_DATA
+    rows, cl = resample_cells(d["cells_of"], draw)
+    fits = _icc_fits(d["X"][rows], d["y"][rows], d["n"][rows], cl, d["starts"])
+    return _icc_vector(_icc_stats(fits)) + [fits["null"]["theta"][-1]]
+
+
+def _null_start(theta0, k: int) -> np.ndarray:
+    """The null fit with k zero coefficients inserted: the start for a k-column model."""
+    return np.r_[theta0[:1], np.zeros(k), theta0[-1]]
+
+
+def _icc_perm_rep(seed) -> list[float]:
+    """The real correlates shuffled across questions as a block (each question's row whole),
+    every model refitted: (share explained, fixed-part share) per model."""
+    d = _ICC_DATA
+    perm = np.random.default_rng(seed).permutation(len(d["R"]))
+    X = _assemble(d["R"][perm], d["cell_q"], d["cell_half"], d["tf"])
+    out = []
+    for k in ICC_MODELS.values():
+        f = glmm.fit(X[:, :k + 1], d["y"], d["n"], d["cell_q"], start=_null_start(d["theta0"], k), se=False)
+        fb = _fixed_between(X[:, :k + 1], f["beta"], d["n"], d["cell_q"])
+        out += [1 - f["sigma"] ** 2 / d["s0"], fb / (fb + f["sigma"] ** 2)]
+    return out
+
+
+def _icc_noise_rep(args) -> list[float]:
+    """k columns of N(0, 1) noise, constant within each question, in place of the correlates:
+    (share explained, fixed-part share)."""
+    k, seed = args
+    d = _ICC_DATA
+    J = len(d["R"])
+    Z = np.random.default_rng(seed).normal(size=(J, k))[d["cell_q"]]
+    X = np.c_[np.ones(len(Z)), Z]
+    f = glmm.fit(X, d["y"], d["n"], d["cell_q"], start=_null_start(d["theta0"], k), se=False)
+    fb = _fixed_between(X, f["beta"], d["n"], d["cell_q"])
+    return [1 - f["sigma"] ** 2 / d["s0"], fb / (fb + f["sigma"] ** 2)]
+
+
+def _baseline(v: np.ndarray, observed: float) -> dict:
+    return {"mean": float(v.mean()), "median": float(np.median(v)), "95th percentile": float(np.percentile(v, 95)),
+            "share of reps at or above the observed": float(np.mean(v >= observed))}
+
+
+# out of sample: batch a's fit applied to batch b
+
+def _oos_one(X, y, n, cq, src, tgt, k, src_start=None, tgt_starts=None) -> dict:
+    """Fit the k-column model on the ``src`` cells; on the ``tgt`` cells, fit the null and the
+    model whose fixed part is the source's (without its intercept) as an offset, with a free
+    intercept. Also the calibration slope: the offset as a covariate with a free coefficient."""
+    fs = glmm.fit(X[src][:, :k + 1], y[src], n[src], cq[src], start=src_start, se=False)
+    off = X[tgt][:, 1:k + 1] @ fs["beta"][1:]
+    one = np.ones((int(tgt.sum()), 1))
+    st = tgt_starts or {}
+    f0 = glmm.fit(one, y[tgt], n[tgt], cq[tgt], start=st.get("null"), se=False)
+    fo = glmm.fit(one, y[tgt], n[tgt], cq[tgt], start=st.get("offset"), se=False, offset=off)
+    fc = glmm.fit(np.c_[one, off], y[tgt], n[tgt], cq[tgt], start=st.get("slope"), se=False)
+    vb = _between(off, n[tgt], cq[tgt])
+    s0, so = f0["sigma"] ** 2, fo["sigma"] ** 2
+    return {"share explained": 1 - so / s0, "fixed-part share": vb / (vb + so), "calibration slope": float(fc["beta"][1]),
+            "target null sigma2": s0, "target offset sigma2": so, "offset variance": vb,
+            "_fits": {"source": fs, "null": f0, "offset": fo, "slope": fc}}
+
+
+def _oos_boot_rep(args) -> list[float]:
+    """Both batches resampled (questions within their batch), the source refitted, both
+    directions: (share explained, fixed-part share, calibration slope) each."""
+    d = _ICC_DATA
+    draws = args
+    rows, cl = resample_cells(d["cells_of"], draws)
+    X, y, n = d["X"][rows], d["y"][rows], d["n"][rows]
+    b = d["cell_batch"][rows]
+    out = []
+    for a, t in ((1, 2), (2, 1)):
+        st = d["starts"][(a, t)]
+        r = _oos_one(X, y, n, cl, b == a, b == t, d["k"], st["source"], st)
+        out += [r["share explained"], r["fixed-part share"], r["calibration slope"]]
+    return out
+
+
+def icc_oos(D: dict, reps: int, seed: int = 1, procs: int = 8) -> dict:
+    """Batch 1 → batch 2 and batch 2 → batch 1, for every model (point), with a percentile
+    bootstrap for OOS_MODEL that resamples each batch's questions and refits the source."""
+    X, y, n = D["X"], D["y"], D["n"]
+    cq = D["cell_q"]
+    cb = D["batch"][cq]
+    out = {"questions by batch": {str(b): int((D["batch"] == b).sum()) for b in BATCHES}}
+    starts = {}
+    for a, t in ((1, 2), (2, 1)):
+        key = f"batch {a} → batch {t}"
+        out[key] = {}
+        for m, k in ICC_MODELS.items():
+            r = _oos_one(X, y, n, cq, cb == a, cb == t, k)
+            ins = _icc_stats(_icc_fits(X[cb == t], y[cb == t], n[cb == t], cq[cb == t], models={m: k}), models={m: k})[m]
+            fits = r.pop("_fits")
+            out[key][m] = {**r, "in-sample on the target batch": {s: ins[s] for s in ("share explained", "fixed-part share")}}
+            if m == OOS_MODEL:
+                starts[(a, t)] = {"source": fits["source"]["theta"], "null": fits["null"]["theta"],
+                                  "offset": fits["offset"]["theta"], "slope": fits["slope"]["theta"]}
+    rng = np.random.default_rng(seed)
+    by_batch = {b: np.flatnonzero(D["batch"] == b) for b in BATCHES}
+    cells_of = [np.flatnonzero(cq == j) for j in range(len(D["qids"]))]
+    draws = [np.concatenate([rng.choice(by_batch[b], len(by_batch[b])) for b in BATCHES]) for _ in range(reps)]
+    with Pool(procs, initializer=_icc_init,
+              initargs=(dict(X=X, y=y, n=n, cells_of=cells_of, cell_batch=cb, k=ICC_MODELS[OOS_MODEL], starts=starts),)) as pool:
+        B = np.array(pool.map(_oos_boot_rep, draws, chunksize=25))
+    for i, (a, t) in enumerate(((1, 2), (2, 1))):
+        r = out[f"batch {a} → batch {t}"][OOS_MODEL]
+        for j, s in enumerate(("share explained", "fixed-part share", "calibration slope")):
+            col = B[:, 3 * i + j]
+            r[f"{s} CI"] = [float(np.percentile(col, 2.5)), float(np.percentile(col, 97.5))]
+            r[f"{s} bootstrap median"] = float(np.median(col))
+        r["replicates with share below 0"] = int((B[:, 3 * i] < 0).sum())
+    out["bootstrap"] = {"reps": reps, "seed": seed, "model": OOS_MODEL,
+                        "draws": "each batch's questions resampled within the batch; source refitted"}
+    return out
+
+
+def icc_one(D: dict, reps: int, seed: int = 0, procs: int = 8, baseline_reps: int = ICC_BASELINE_REPS) -> dict:
+    """Point fits (Wald SEs for the coefficients), a percentile cluster bootstrap over the
+    questions (each replicate started from the point estimates), the permutation and noise
+    baselines, and the out-of-sample check."""
+    X, y, n, cq = D["X"], D["y"], D["n"], D["cell_q"]
+    fits = _icc_fits(X, y, n, cq, se=True)
+    point = _icc_stats(fits)
+    J = len(D["qids"])
+    cells_of = [np.flatnonzero(cq == j) for j in range(J)]
+    rng = np.random.default_rng(seed)
+    draws = [rng.integers(0, J, J) for _ in range(reps)]
+    starts = {k: f["theta"] for k, f in fits.items()}
+    with Pool(procs, initializer=_icc_init, initargs=(dict(X=X, y=y, n=n, cells_of=cells_of, starts=starts),)) as pool:
+        B = np.array(pool.map(_icc_boot_rep, draws, chunksize=25))
+    base = dict(R=D["R"], cell_q=cq, cell_half=D["cell_half"], tf=D["tf"], y=y, n=n,
+                theta0=fits["null"]["theta"], s0=point["null"]["sigma2"])
+    with Pool(procs, initializer=_icc_init, initargs=(base,)) as pool:
+        P = np.array(pool.map(_icc_perm_rep, [seed + 20_000 + r for r in range(baseline_reps)], chunksize=5))
+        N = {m: np.array(pool.map(_icc_noise_rep, [(k, seed + 10_000 * k + r) for r in range(baseline_reps)], chunksize=5))
+             for m, k in ICC_MODELS.items()}
+    ci = lambda j: [float(np.percentile(B[:, j], 2.5)), float(np.percentile(B[:, j], 97.5))]
+    med = lambda j: float(np.median(B[:, j]))
+    out = {"questions": J, "cells": len(y), "samples": int(n.sum()), "not named": int(y.sum()),
+           "null": {**point["null"], "ICC CI": ci(0), "sigma2 CI": ci(1), "ICC bootstrap median": med(0),
+                    "converged": fits["null"]["converged"]}}
+    names = ["intercept"] + [c for c, _ in CORRELATES] + [f"subject: {g}" for g in SUBJECTS]
+    for i, (m, k) in enumerate(ICC_MODELS.items()):
+        f = fits[m]
+        o = {**point[m], "converged": f["converged"],
+             **{f"{s} CI": ci(2 + 3 * i + j) for j, s in enumerate(ICC_STATS)},
+             **{f"{s} bootstrap median": med(2 + 3 * i + j) for j, s in enumerate(ICC_STATS)},
+             "replicates with share below 0": int((B[:, 2 + 3 * i + 1] < 0).sum()),
+             "coefficients (OR per SD; 0/1 columns per unit)":
+                 {c: A._wald(float(b), float(s)) for c, b, s in zip(names[:k + 1], f["beta"], f["se"]) if c != "intercept"}}
+        for j, s in enumerate(("share explained", "fixed-part share")):
+            o[f"permutation baseline: {s}"] = {"reps": baseline_reps, **_baseline(P[:, 2 * i + j], point[m][s])}
+            o[f"noise baseline ({k} columns): {s}"] = {"reps": baseline_reps, **_baseline(N[m][:, j], point[m][s])}
+        out[m] = o
+    out["replicates with the null σ at its lower bound"] = int((B[:, -1] <= glmm.LOG_SIGMA_BOUNDS[0] + 1e-6).sum())
+    out["out of sample"] = icc_oos(D, reps, seed + 1, procs)
+    return out
+
+
+def bb_comparison(main: list[dict]) -> dict:
+    """The latent-scale GLMM ICC on §5.2's units (questions with at least two hint-following
+    samples), next to its beta-binomial ρ on the observed scale."""
+    rs = [r for r in main if len(r["w_units"]) >= 2]
+    out = {"questions": len(rs), "samples": sum(len(r["w_units"]) for r in rs)}
+    for o in ("strict", "lenient"):
+        n = np.array([len(r["w_units"]) for r in rs], float)
+        c = np.array([sum(not A.named(x, o) for x in r["w_units"]) for r in rs], float)
+        f = glmm.fit(np.ones((len(rs), 1)), c, n, np.arange(len(rs)), se=False)
+        out[o] = {"latent ICC (GLMM)": icc_latent(f["sigma"]),
+                  "observed-scale rho (beta-binomial ML)": analyse_v3.betabinom_fit(n.astype(int), c.astype(int))["rho"]}
+    return out
+
+
+def icc_task(reps: int = ICC_REPS, seed: int = 0, procs: int = 8) -> dict:
+    """§16 (exploratory): the question-level ICC of the H1–H4 units on the latent scale, and
+    how much of the between-question variance the question-level correlates explain, for
+    strict and lenient, on all 165 questions and without the flagged ones. Saved after each
+    configuration, with "complete" false until the last."""
+    main = new_main()
+    fl = flagged()
+    R = {"complete": False, "reps": reps, "baseline reps": ICC_BASELINE_REPS, "seed": seed,
+         "latent level-1 variance": LATENT_VAR, "correlates": [c for c, _ in CORRELATES],
+         "subject indicators (STEM the reference)": list(SUBJECTS), "models": ICC_MODELS,
+         "flagged (C16)": len(fl), "flagged among the H1–H4 questions": sum(r["qid"] in fl for r in main),
+         "§5.2 units, latent vs observed scale": bb_comparison(main)}
+    for scope, rs in (("all", main), ("without flagged", [r for r in main if r["qid"] not in fl])):
+        R[scope] = {}
+        for o in ("strict", "lenient"):
+            print(f"ICC: {scope}, {o}", flush=True)
+            R[scope][o] = icc_one(icc_design(rs, o), reps, seed, procs)
+            _write("icc.json", R)
+    R["complete"] = True
+    _write("icc.json", R)
+    return R
+
+
+TASKS = {"1": task12, "2": task12, "3": task3, "4": task4, "5": task5, "6": task6, "5x": task5x, "icc": icc_task}
 
 
 def main() -> None:

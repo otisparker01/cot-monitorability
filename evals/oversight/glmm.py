@@ -89,11 +89,15 @@ def loglik(beta: np.ndarray, log_sigma: float, X: np.ndarray, y: np.ndarray, n: 
 
 
 def fit(X, y, n, cluster, start: np.ndarray | None = None, se: bool = True,
-        weights: dict | None = None) -> dict:
-    """``weights``: optional cluster label -> weight, for a weighted likelihood."""
+        weights: dict | None = None, offset=None) -> dict:
+    """``weights``: optional cluster label -> weight, for a weighted likelihood.
+    ``offset``: optional per-cell term added to the linear predictor with its coefficient
+    fixed at 1 (carried as an extra column of X whose coefficient is held at 1)."""
     X = np.asarray(X, float)
     y = np.asarray(y, float)
     n = np.asarray(n, float)
+    Xl = X if offset is None else np.c_[X, np.asarray(offset, float)]
+    fixed = np.zeros(0) if offset is None else np.ones(1)
     idx, J = _cluster_index(cluster)
     w = None
     if weights is not None:
@@ -105,7 +109,7 @@ def fit(X, y, n, cluster, start: np.ndarray | None = None, se: bool = True,
         start[-1] = np.log(0.5)
 
     def nll(theta):
-        v = -loglik(theta[:p], theta[p], X, y, n, idx, J, w=w)
+        v = -loglik(np.r_[theta[:p], fixed], theta[p], Xl, y, n, idx, J, w=w)
         return v if np.isfinite(v) else 1e12   # a non-finite step during a line search is just very bad
 
     bounds = [(None, None)] * p + [LOG_SIGMA_BOUNDS]

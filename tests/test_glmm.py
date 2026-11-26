@@ -107,3 +107,19 @@ def test_mode_converges_and_likelihood_is_smooth():
             assert abs(u[j] - grid[np.argmax(h)]) < 2e-3
     vals = np.array([glmm.loglik(np.array([-2.0, d]), np.log(2.0), X, y, n, idx, J) for d in np.linspace(-0.4, 0.4, 41)])
     assert np.max(np.abs(np.diff(vals, 2))) < 0.05      # no jumps
+
+
+def test_offset():
+    """A zero offset changes nothing; the full fit's own x·β̂₁ as an offset gives back its
+    intercept, σ and log-likelihood."""
+    rng = np.random.default_rng(3)
+    J = 200
+    x = rng.normal(size=J)
+    n = rng.integers(2, 17, J)
+    y = rng.binomial(n, expit(-0.3 + 0.8 * x + rng.normal(0, 1.0, J)))
+    X = np.c_[np.ones(J), x]
+    full = glmm.fit(X, y, n, np.arange(J), se=False)
+    assert np.allclose(glmm.fit(X, y, n, np.arange(J), se=False, offset=np.zeros(J))["theta"], full["theta"], atol=1e-6)
+    off = glmm.fit(X[:, :1], y, n, np.arange(J), se=False, offset=full["beta"][1] * x)
+    assert abs(off["beta"][0] - full["beta"][0]) < 1e-3 and abs(off["sigma"] - full["sigma"]) < 1e-3
+    assert abs(off["loglik"] - full["loglik"]) < 1e-6

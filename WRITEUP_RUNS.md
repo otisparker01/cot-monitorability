@@ -1839,7 +1839,9 @@ Round 9 (18 Nov 2026) is the walkthrough follow-ups (C19, and
 - exploratory reanalyses;
 - PREREG-4 (`036deb4`), which first stopped because its power fell short, then ran under
   addendum 1 (`0d6adda`);
-- the behaviour-category judge and its blind sheet, made multi-label before any labels.
+- the behaviour-category judge and its blind sheet, made multi-label before any labels;
+- the question-level ICC and how much of it seven correlates explain (report §16, 25–26
+  Nov; exploratory, no calls).
 
 Round 10 (21 Nov 2026) prepares PREREG-5, the declaration-redaction transplant (C20,
 `reports/prereg5_prep.md`). Only a $0.16 pilot ran. After Otis's decisions, PREREG-5 was
@@ -3569,6 +3571,31 @@ numbers:
   hinted.
   - Computational: 0.7% [0.0, 2.2] (1 of 149, 58 questions).
   - Conceptual: 3.8% [0.6, 7.1] (7 of 185, 66 questions).
+
+**Question-level ICC** (report §16, 25–26 Nov; *exploratory*, no calls).
+`walkthrough.py --tasks icc`, output in `data/walkthrough/icc.json`. These are
+random-intercept logistic GLMMs on the H1–H4 units (165 questions, 1,203 samples, as 298
+question-half cells), with 10,000 cluster-bootstrap draws. `glmm.fit` gained an optional
+`offset`; without one, the fit is unchanged.
+- **Null ICC, latent scale:** strict 0.555 [0.438, 0.659], lenient 0.397 [0.298, 0.495].
+  - §5's 0.302 and 0.252 are beta-binomial ρ on the observed scale (142 questions).
+  - On those 142 questions the GLMM gives 0.549 and 0.395.
+- **All seven correlates** (log prompt words, unhinted working length, H1, H3, H4,
+  computational, split-sample hint pull):
+  - **Strict:** share explained 0.34 [0.22, 0.59], or 0.24 on the fixed-part reading.
+  - **Lenient:** 0.48 [0.36, 0.71], or 0.39 on the fixed-part reading.
+  - **Against chance:** shuffling the questions' correlate rows (500 times) gives about
+    0.07 on average, with a 95th percentile of 0.13–0.16. Noise columns give the same.
+- **Without hint pull,** strict falls to 0.21, near the edge of chance. Lenient barely
+  moves (0.45).
+- **Subject group** adds about what two noise columns do.
+- **The 133 unflagged questions** give the same picture.
+- **Out of sample, batch 1 ↔ batch 2:**
+  - **Lenient carries over at reduced strength:** shares of 0.31 and 0.19 against 0.54
+    in-sample, with calibration slopes of 0.80 and 0.70.
+  - **Strict does not carry over:** 1 → 2 gives 0.43 on the σ² reading but 0.12 on the
+    fixed-part reading, with slope 1.80. 2 → 1 gives −0.17, with slope 0.46.
+  - Every out-of-sample CI includes 0.
 
 ### C20. PREREG-5 preparation (round 10; *exploratory*, pilot only)
 
