@@ -298,3 +298,25 @@ def test_single_one_on_simulated_batches():
         assert 0.7 < t["calibration slope"] < 1.4 and t["share explained"] > 0.3
         assert t["converged"] and len(t["share explained CI"]) == 2 and t["replicates with a fit not converged"] == 0
     assert single_one(D, 1, reps=4, procs=2)["pooled"]["or_lo"] < 1.5
+
+
+def test_split_pull():
+    from evals.oversight.faithfulness.walkthrough import split_pull
+    p = np.array([1.0, 3.0, 5.0, -2.0, 0.5])
+    q = np.array([0, 0, 1, 2, 2])
+    m, d = split_pull(p, q, 3)
+    assert np.allclose(m + d, p) and np.allclose(m, [2, 2, 5, -0.75, -0.75])
+    assert d[2] == 0 and np.allclose(np.bincount(q, d), 0)
+
+
+@LOGS
+def test_pull_split_on_the_h1_h4_units():
+    """The split model has the same fit as the Mundlak form, and its within coefficient is
+    the Mundlak form's cell-pull coefficient."""
+    from evals.oversight.faithfulness.walkthrough import icc_design, new_main, pull_split_one
+    D = icc_design(new_main(), "strict")
+    r = pull_split_one(D, np.ones(len(D["y"]), bool))
+    assert (r["questions"], r["cells"], r["questions with two cells"]) == (165, 298, 133)
+    b, w, mu = r["question mean (between)"], r["within-question deviation"], r["between minus within (Mundlak)"]
+    assert abs(b["beta"] - w["beta"] - mu["beta"]) < 1e-3
+    assert abs(r["pull alone"]["or"] - 1.566) < 0.002

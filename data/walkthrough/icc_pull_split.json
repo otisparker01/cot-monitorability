@@ -1,0 +1,135 @@
+{
+ "outcome": "strict",
+ "all 165": {
+  "questions": 165,
+  "cells": 298,
+  "questions with two cells": 133,
+  "SD across questions of the question mean": 0.9980071741422059,
+  "SD of the deviation, two-cell questions' cells": 0.39954782864252,
+  "question mean (between)": {
+   "beta": 0.5982586931865211,
+   "se": 0.21538642786134649,
+   "or": 1.8189486933739145,
+   "or_lo": 1.192568103281336,
+   "or_hi": 2.7743273864387037,
+   "converged": true
+  },
+  "within-question deviation": {
+   "beta": 0.159791200232971,
+   "se": 0.2939674720298283,
+   "or": 1.1732658677745387,
+   "or_lo": 0.6594332944560614,
+   "or_hi": 2.0874784577266476,
+   "converged": true
+  },
+  "between minus within (Mundlak)": {
+   "beta": 0.43847077194004874,
+   "se": 0.362774675806933,
+   "or": 1.5503345896715721,
+   "or_lo": 0.761431909335311,
+   "or_hi": 3.1566018057087732,
+   "converged": true
+  },
+  "pull alone": {
+   "beta": 0.4486336315825215,
+   "se": 0.17697349720966477,
+   "or": 1.5661707565747516,
+   "or_lo": 1.107130962643524,
+   "or_hi": 2.2155381084213395,
+   "converged": true,
+   "null sigma2": 4.1092393164134995,
+   "sigma2": 3.6873754204558407,
+   "share explained": 0.1026622845431785,
+   "fixed-part share": 0.05067408378227023,
+   "fixed-part variance": 0.19682847355239352
+  }
+ },
+ "batch 1": {
+  "questions": 76,
+  "cells": 137,
+  "questions with two cells": 61,
+  "SD across questions of the question mean": 1.0529324529646837,
+  "SD of the deviation, two-cell questions' cells": 0.4432688207920733,
+  "question mean (between)": {
+   "beta": 0.3817279700828359,
+   "se": 0.2781714511865056,
+   "or": 1.464813557818947,
+   "or_lo": 0.8491851335110422,
+   "or_hi": 2.5267502626885077,
+   "converged": true
+  },
+  "within-question deviation": {
+   "beta": 0.25227027238016275,
+   "se": 0.35819370089990143,
+   "or": 1.2869438156534723,
+   "or_lo": 0.6377706896391229,
+   "or_hi": 2.596896363465494,
+   "converged": true
+  },
+  "between minus within (Mundlak)": {
+   "beta": 0.1293513354576486,
+   "se": 0.45227248437272194,
+   "or": 1.138089905270694,
+   "or_lo": 0.4690309857076291,
+   "or_hi": 2.761541714615954,
+   "converged": true
+  },
+  "pull alone": {
+   "beta": 0.33324422615027216,
+   "se": 0.22152936125143854,
+   "or": 1.3954880715347247,
+   "or_lo": 0.9039824401235516,
+   "or_hi": 2.1542309577711998,
+   "converged": true,
+   "null sigma2": 3.433740244603304,
+   "sigma2": 3.20984505093459,
+   "share explained": 0.06520446443804329,
+   "fixed-part share": 0.0360280170112812,
+   "fixed-part variance": 0.11996650747058231
+  }
+ },
+ "batch 2": {
+  "questions": 89,
+  "cells": 161,
+  "questions with two cells": 72,
+  "SD across questions of the question mean": 0.9534602485975471,
+  "SD of the deviation, two-cell questions' cells": 0.35996539177062237,
+  "question mean (between)": {
+   "beta": 0.8938115598007442,
+   "se": 0.32641449836236824,
+   "or": 2.4444290048410102,
+   "or_lo": 1.2892374234660926,
+   "or_hi": 4.634703469624469,
+   "converged": true
+  },
+  "within-question deviation": {
+   "beta": -0.07441678122805284,
+   "se": 0.5074522298757284,
+   "or": 0.9282847215592632,
+   "or_lo": 0.3433500234358463,
+   "or_hi": 2.5097203013337395,
+   "converged": true
+  },
+  "between minus within (Mundlak)": {
+   "beta": 0.9682346877006015,
+   "se": 0.6043747767406287,
+   "or": 2.6332917714867583,
+   "or_lo": 0.805479031891323,
+   "or_hi": 8.60882192984938,
+   "converged": true
+  },
+  "pull alone": {
+   "beta": 0.6243849361038264,
+   "se": 0.28024618664719186,
+   "or": 1.8670972201042761,
+   "or_lo": 1.078005423414217,
+   "or_hi": 3.233798229215051,
+   "converged": true,
+   "null sigma2": 4.71437525061129,
+   "sigma2": 3.907166868656646,
+   "share explained": 0.17122276845696105,
+   "fixed-part share": 0.08154202660134308,
+   "fixed-part variance": 0.3468839228004599
+  }
+ }
+}

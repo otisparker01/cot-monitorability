@@ -17,10 +17,13 @@ icc. The question-level ICC of the H1–H4 units on the latent scale, and the sh
    permutation and noise baselines and a batch 1 / batch 2 out-of-sample check.
 icc_single. Hint pull alone on strict and log prompt words alone on lenient: the OR on each
    batch, and the transfer between batches (report §16).
+icc_pull_split. Hint pull on strict split into its question mean and its within-question
+   deviation (report §16).
 
     python -m evals.oversight.faithfulness.walkthrough --tasks 1,2,3,4,5,6
     python -m evals.oversight.faithfulness.walkthrough --tasks icc
     python -m evals.oversight.faithfulness.walkthrough --tasks icc_single
+    python -m evals.oversight.faithfulness.walkthrough --tasks icc_pull_split
 """
 
 from __future__ import annotations
@@ -1039,8 +1042,53 @@ def single_task(reps: int = ICC_REPS, seed: int = 1, procs: int = 8) -> dict:
     return R
 
 
+def split_pull(p, cell_q, J: int) -> tuple[np.ndarray, np.ndarray]:
+    """A cell-level covariate split into its question mean (over the question's cells,
+    unweighted) and the cell's deviation from that mean. One-cell questions have deviation 0."""
+    m = (np.bincount(cell_q, p, J) / np.bincount(cell_q, minlength=J))[cell_q]
+    return m, p - m
+
+
+def pull_split_one(D: dict, scope) -> dict:
+    """Hint pull (the design's z units) as its question mean plus its within-question deviation,
+    in one random-intercept model; the Mundlak form (cell pull plus question mean) gives the
+    between-minus-within difference directly. Also pull alone, with the variance it explains."""
+    X, y, n, cq = D["X"][scope], D["y"][scope], D["n"][scope], D["cell_q"][scope]
+    qs, cq = np.unique(cq, return_inverse=True)
+    J, one = len(qs), np.ones((len(y), 1))
+    p = X[:, single_col("pull_other")]
+    m, d = split_pull(p, cq, J)
+    two = np.bincount(cq, minlength=J)[cq] == 2
+    qm = np.bincount(cq, p, J) / np.bincount(cq, minlength=J)
+    fs = glmm.fit(np.c_[one, m, d], y, n, cq, se=True)
+    fm = glmm.fit(np.c_[one, p, m], y, n, cq, se=True)
+    fits = _icc_fits(np.c_[one, p], y, n, cq, se=True, models={"alone": 1})
+    st = _icc_stats(fits, models={"alone": 1})
+    w = lambda f, i: {**A._wald(float(f["beta"][i]), float(f["se"][i])), "converged": f["converged"]}
+    return {"questions": J, "cells": len(y), "questions with two cells": int(np.unique(cq[two]).size),
+            "SD across questions of the question mean": float(qm.std(ddof=1)),
+            "SD of the deviation, two-cell questions' cells": float(d[two].std(ddof=1)),
+            "question mean (between)": w(fs, 1), "within-question deviation": w(fs, 2),
+            "between minus within (Mundlak)": w(fm, 2),
+            "pull alone": {**w(fits["alone"], 1), "null sigma2": st["null"]["sigma2"], "sigma2": st["alone"]["sigma2"],
+                           "share explained": st["alone"]["share explained"], "fixed-part share": st["alone"]["fixed-part share"],
+                           "fixed-part variance": st["alone"]["fixed-part variance"]}}
+
+
+def pull_split_task() -> dict:
+    """§16 addition (exploratory): is any of hint pull's strict effect within questions? On the
+    165 and on each batch."""
+    D = icc_design(new_main(), "strict")
+    cb = D["batch"][D["cell_q"]]
+    R = {"outcome": "strict", "all 165": pull_split_one(D, np.ones(len(cb), bool))}
+    for b in BATCHES:
+        R[f"batch {b}"] = pull_split_one(D, cb == b)
+    _write("icc_pull_split.json", R)
+    return R
+
+
 TASKS = {"1": task12, "2": task12, "3": task3, "4": task4, "5": task5, "6": task6, "5x": task5x, "icc": icc_task,
-         "icc_single": single_task}
+         "icc_single": single_task, "icc_pull_split": pull_split_task}
 
 
 def main() -> None:

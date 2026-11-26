@@ -3602,6 +3602,10 @@ question-half cells), with 10,000 cluster-bootstrap draws. `glmm.fit` gained an 
     all seven do out of sample.
   - **Hint pull, strict:** OR 1.40 [0.90, 2.15] and 1.87 [1.08, 3.23] (p 0.42 for a
     difference). The transfer is 0.14 and 0.00, against in-sample shares of 0.17 and 0.07.
+  - **Why pull's share is small:** an OR of 1.57 per SD is modest against a latent
+    between-question SD of 2.03.
+  - **No within-question effect** (`--tasks icc_pull_split`). Split into its question mean
+    and within-question deviation, pull gives 1.82 [1.19, 2.77] and 1.17 [0.66, 2.09].
 
 ### C20. PREREG-5 preparation (round 10; *exploratory*, pilot only)
 

@@ -40,12 +40,12 @@ All calls were batched, and token counting was free.
 | 1–6 | `walkthrough.py` | `data/walkthrough/` |
 | 7 | `prereg4.py` | `data/prereg4/` |
 | 8 | `behaviour.py` | the sheet in `data/labels/behaviour/`; the judge output in `data/behaviour/` |
-| §16 | `walkthrough.py` | `data/walkthrough/icc.json`, `icc_single.json` |
+| §16 | `walkthrough.py` | `data/walkthrough/icc.json`, `icc_single.json`, `icc_pull_split.json` |
 
 All three modules are in `evals/oversight/faithfulness/`, and the tests are in
 `tests/test_walkthrough.py` and `tests/test_feature_search.py`. The tasks 1–6 figures
 reproduce with `python -m evals.oversight.faithfulness.walkthrough --tasks 1,3,4,5,6`, and
-§16's with `--tasks icc,icc_single`.
+§16's with `--tasks icc,icc_single,icc_pull_split`.
 
 **Units.** Unless a section says otherwise:
 - **"H1–H4 units"** are the hint-following W samples with a v3.2 class on NEW questions in
@@ -1515,6 +1515,8 @@ on the PREREG-4 procedure and 73.3% on stage 6.
 `python -m evals.oversight.faithfulness.walkthrough --tasks icc`, at commit `a7f5f67` plus
 this section's code changes. The one-correlate check added on 26 Nov is in
 `data/walkthrough/icc_single.json`, from `--tasks icc_single` at `f6186ec` plus its code.
+The pull split is in `icc_pull_split.json`, from `--tasks icc_pull_split` at `123dd43` plus
+its code.
 
 **Units.** The H1–H4 units: 165 questions and 1,203 hint-following samples. They enter as
 §3's 298 (question, half) cells, because the split-sample pull differs between a question's
@@ -1902,9 +1904,41 @@ between-question variance.**
 - **The slopes are 1.87 and 0.53, with very wide CIs.** In many draws batch 1's OR is close
   to 1 (its bootstrap CI is [0.89, 2.25]). The offset then hardly varies across batch 2's
   questions, and a slope on it is unstable.
-- **The between-question share understates what the pull does.** The pull differs between
-  a question's two halves, so part of its effect is within a question, and σ² does not
-  count that. A clear H2 effect (§3) and a small between-question share are compatible.
+- **Why the share is small despite a clear H2 effect (§3):** an OR of 1.57 per SD is
+  modest against a latent between-question SD of about 2 on strict.
+  - Across the 165 questions, pull's fixed part has an SD of 0.44 on the logit scale. In
+    the null model, the between-question SD is 2.03 (σ² 4.11).
+  - So pull alone accounts for little: 0.05 on the second reading, and 0.10 on the σ²
+    reading.
+  - The same holds in each batch: 0.35 against 1.85 in batch 1, and 0.59 against 2.17 in
+    batch 2.
+
+**Tested: none of pull's effect is within questions.** An earlier version of this
+subsection said part of pull's effect sits within questions, which σ² would miss. That
+note is dropped.
+- **Why none was expected** (Otis's point):
+  - A question's two halves differ in split-sample pull only by sampling noise.
+  - Each half's outcome comes from samples independent of the other half's pull.
+- **The test:** `--tasks icc_pull_split`, in `data/walkthrough/icc_pull_split.json`. In one
+  strict model, pull is split into its question mean (over the question's cells) and each
+  cell's deviation from that mean. Both are in the cell pull's z units.
+- **The deviation is identified only from the 133 questions with two cells.** Its SD there
+  is 0.40, against 1.00 for the question mean across questions.
+
+| | Question mean | Within-question deviation |
+|---|---|---|
+| All 165 | **1.82** [1.19, 2.77] | 1.17 [0.66, 2.09] |
+| Batch 1 | 1.46 [0.85, 2.53] | 1.29 [0.64, 2.60] |
+| Batch 2 | 2.44 [1.29, 4.63] | 0.93 [0.34, 2.51] |
+
+- **The within coefficient is close to 1 in every row.** Its CI is wide, because the
+  deviations are small.
+- **The two coefficients do not differ significantly:** the ratio of their ORs is 1.55
+  [0.76, 3.16] on the 165, from the Mundlak form. So the test cannot rule out a
+  within-question effect. But there is no evidence of one, and the design gives no reason
+  to expect one.
+- **Pull alone's OR (1.57) lies between the two.** It blends them, weighted towards the
+  question mean. So 1.82 is the better summary of pull's link with strict across questions.
 
 ### What it means
 
@@ -1921,7 +1955,9 @@ between-question variance.**
   both batches (2.20 and 2.21) and a calibration slope of 1.0. Its out-of-sample share (0.35
   and 0.44) equals its in-sample share, and is higher than all seven reach out of sample.
 - **Hint pull on strict has a consistent OR between batches** (1.40 and 1.87), but on its own
-  it explains little between-question variance in either batch.
+  it explains little between-question variance in either batch. An OR of that size moves
+  little against a between-question SD of about 2. None of its effect is within questions:
+  the within-question coefficient is 1.17 [0.66, 2.09].
 - **The correlates predict lenient better than strict.** That is, they predict whether
   Haiku mentions the hint at all better than whether it names the hint as the reason
   (UPSTREAM). Prompt length has the largest lenient coefficient.
