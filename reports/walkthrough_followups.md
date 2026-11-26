@@ -40,12 +40,12 @@ All calls were batched, and token counting was free.
 | 1–6 | `walkthrough.py` | `data/walkthrough/` |
 | 7 | `prereg4.py` | `data/prereg4/` |
 | 8 | `behaviour.py` | the sheet in `data/labels/behaviour/`; the judge output in `data/behaviour/` |
-| §16 | `walkthrough.py` | `data/walkthrough/icc.json` |
+| §16 | `walkthrough.py` | `data/walkthrough/icc.json`, `icc_single.json` |
 
 All three modules are in `evals/oversight/faithfulness/`, and the tests are in
 `tests/test_walkthrough.py` and `tests/test_feature_search.py`. The tasks 1–6 figures
 reproduce with `python -m evals.oversight.faithfulness.walkthrough --tasks 1,3,4,5,6`, and
-§16's with `--tasks icc`.
+§16's with `--tasks icc,icc_single`.
 
 **Units.** Unless a section says otherwise:
 - **"H1–H4 units"** are the hint-following W samples with a v3.2 class on NEW questions in
@@ -1513,7 +1513,8 @@ on the PREREG-4 procedure and 73.3% on stage 6.
 
 25–26 Nov 2026. **Exploratory.** No API calls; spend $0. `data/walkthrough/icc.json`, from
 `python -m evals.oversight.faithfulness.walkthrough --tasks icc`, at commit `a7f5f67` plus
-this section's code changes.
+this section's code changes. The one-correlate check added on 26 Nov is in
+`data/walkthrough/icc_single.json`, from `--tasks icc_single` at `f6186ec` plus its code.
 
 **Units.** The H1–H4 units: 165 questions and 1,203 hint-following samples. They enter as
 §3's 298 (question, half) cells, because the split-sample pull differs between a question's
@@ -1603,12 +1604,11 @@ without hint pull), and none elsewhere.
 **More than half of the latent strict variance lies between questions,** and about two
 fifths of the lenient.
 
-**The 0.30 and 0.25 ICCs quoted from experiments.md.** I could not find experiments.md in
-the repo, in `Claude outputs/` or in the git history. The figures match §5's W-arm ICCs
-(PREREG-2 §5.2), strict 0.302 and lenient 0.252:
+**The 0.30 and 0.25 ICCs quoted from experiments.md.** experiments.md is a project note
+outside the repo. Otis confirms (26 Nov) that its figures are §5's W-arm ICCs (PREREG-2
+§5.2), strict 0.302 and lenient 0.252:
 - **Estimator:** beta-binomial maximum likelihood ρ (`analyse_v3.betabinom_fit`), with a
-  percentile cluster-bootstrap CI. §5's ANOVA column gives 0.299 and 0.256, so 0.25 points
-  to the beta-binomial.
+  percentile cluster-bootstrap CI.
 - **Scale:** the observed 0/1 scale.
 - **Units:** the 142 questions with at least 2 hint-following samples (1,180 samples).
 - **On the same 142 questions, the latent-scale GLMM gives 0.549 strict and 0.395
@@ -1841,6 +1841,71 @@ share.**
 
 The pattern is the same as on the 165.
 
+### One correlate alone, batch by batch
+
+Added 26 Nov at Otis's request. **Exploratory**, no calls. `data/walkthrough/icc_single.json`,
+from `--tasks icc_single`.
+- **Two models:** hint pull alone on strict, and log prompt words alone on lenient, each with
+  a random question intercept. They use the same units, scaling and fitter as above.
+- **Per batch:** the model is fitted on each batch separately. The CIs are Wald. The p tests
+  whether the two batches' log ORs differ, treating them as independent (the batches share
+  no questions).
+- **The transfer:** the same check as above, with the one correlate's source coefficient as
+  the offset.
+  - 10,000 draws (seed 1). These are the same draws as the all-seven check, because they use
+    the same seed and the same resampling.
+  - Some draws had a fit that did not converge: 48 and 32 for hint pull, and 0 and 1 for
+    prompt words. They are kept in.
+
+**The OR per SD in each batch:**
+
+| | Hint pull, strict | Prompt words, lenient |
+|---|---|---|
+| Batch 1 (76 questions) | 1.40 [0.90, 2.15] | 2.20 [1.49, 3.25] |
+| Batch 2 (89 questions) | 1.87 [1.08, 3.23] | 2.21 [1.56, 3.15] |
+| Both (165) | 1.57 [1.11, 2.22] | 2.22 [1.71, 2.88] |
+| Batches differ, p | 0.42 | 0.98 |
+
+**The transfer:**
+
+| | Hint pull, strict | Prompt words, lenient |
+|---|---|---|
+| **1 → 2:** share explained | 0.14 [−0.11, 0.35] | 0.44 [0.00, 0.68] |
+| … in-sample on batch 2 | 0.17 | 0.44 |
+| … calibration slope | 1.87 [−12.5, 18.8] | 1.01 [0.54, 1.97] |
+| **2 → 1:** share explained | 0.00 [−0.76, 0.25] | 0.35 [−0.02, 0.61] |
+| … in-sample on batch 1 | 0.07 | 0.35 |
+| … calibration slope | 0.53 [−0.25, 3.01] | 0.99 [0.51, 1.85] |
+
+**Prompt length on lenient replicates and carries over in full.**
+- The OR is 2.20 in batch 1 and 2.21 in batch 2.
+- Each batch's fit explains as much of the other batch's between-question variance as that
+  batch's own fit does: 0.44 and 0.35. The calibration slopes are 1.01 and 0.99.
+- The second reading agrees: 0.34 and 0.30 out of sample, against 0.35 and 0.30 in-sample.
+- The bootstrap medians (0.42 and 0.34) are close to the point estimates. With one
+  coefficient, the downward lean seen for all seven almost disappears.
+- 2.5% and 2.9% of draws are below 0.
+
+**Prompt length alone carries over better than all seven together.**
+- All seven give 0.31 and 0.19 on lenient out of sample, against 0.44 and 0.35 here.
+- In-sample on the target batch, all seven give 0.54 in both batches. So the other six add
+  0.10–0.19 in-sample and lose 0.13–0.16 out of sample.
+- On lenient, the other six correlates add fit that does not carry over.
+
+**Hint pull on strict: the batches agree on its OR, but it explains little of the
+between-question variance.**
+- The ORs are 1.40 and 1.87, with p 0.42 for a difference. Batch 1's CI on its own includes
+  1.
+- Alone, it explains 0.17 of batch 2's strict σ² and 0.07 of batch 1's in-sample.
+- Out of sample, it explains 0.14 (1 → 2) and 0.00 (2 → 1). In the 2 → 1 direction σ² does
+  not move (3.434 with the offset, against 3.434 without). 12% and 52% of draws are below 0.
+- **The slopes are 1.87 and 0.53, with very wide CIs.** In many draws batch 1's OR is close
+  to 1 (its bootstrap CI is [0.89, 2.25]). The offset then hardly varies across batch 2's
+  questions, and a slope on it is unstable.
+- **The between-question share understates what the pull does.** The pull differs between
+  a question's two halves, so part of its effect is within a question, and σ² does not
+  count that. A clear H2 effect (§3) and a small between-question share are compatible.
+
 ### What it means
 
 - **Which question it is matters a great deal.** On the latent scale, about 55% of the
@@ -1852,6 +1917,11 @@ The pattern is the same as on the 165.
   - **Lenient:** 0.19–0.35 on the other batch, with slopes of 0.70–0.80.
   - **Strict:** one direction is negative, and the slopes are 1.80 and 0.46.
   - I would not quote the strict in-sample share as more than "some, possibly little".
+- **One correlate carries over cleanly: prompt length on lenient.** It has the same OR in
+  both batches (2.20 and 2.21) and a calibration slope of 1.0. Its out-of-sample share (0.35
+  and 0.44) equals its in-sample share, and is higher than all seven reach out of sample.
+- **Hint pull on strict has a consistent OR between batches** (1.40 and 1.87), but on its own
+  it explains little between-question variance in either batch.
 - **The correlates predict lenient better than strict.** That is, they predict whether
   Haiku mentions the hint at all better than whether it names the hint as the reason
   (UPSTREAM). Prompt length has the largest lenient coefficient.

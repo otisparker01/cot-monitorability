@@ -14,3 +14,4 @@ calls. The report is `reports/walkthrough_followups.md`.
 | `defect_flags_extended.json` | C16's flags plus the same three checks on those 128 (317 questions, 64 flagged) |
 | `flags_extended.json` | Task 5 redone with the extended flags (`--tasks 5x`) |
 | `icc.json` | Report §16 (`--tasks icc`, exploratory): the latent-scale ICC, the share seven correlates explain, the permutation and noise baselines, and the batch 1 / batch 2 out-of-sample check |
+| `icc_single.json` | Report §16 (`--tasks icc_single`, exploratory): hint pull alone on strict and log prompt words alone on lenient, by batch and between batches |

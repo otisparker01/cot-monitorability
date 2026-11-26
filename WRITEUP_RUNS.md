@@ -3596,6 +3596,12 @@ question-half cells), with 10,000 cluster-bootstrap draws. `glmm.fit` gained an 
   - **Strict does not carry over:** 1 → 2 gives 0.43 on the σ² reading but 0.12 on the
     fixed-part reading, with slope 1.80. 2 → 1 gives −0.17, with slope 0.46.
   - Every out-of-sample CI includes 0.
+- **One correlate alone, by batch** (`--tasks icc_single`, `icc_single.json`; added 26 Nov):
+  - **Prompt words, lenient:** OR 2.20 and 2.21 in the two batches. The transfer is 0.44 and
+    0.35, equal to the in-sample shares, with slopes of 1.01 and 0.99. That is better than
+    all seven do out of sample.
+  - **Hint pull, strict:** OR 1.40 [0.90, 2.15] and 1.87 [1.08, 3.23] (p 0.42 for a
+    difference). The transfer is 0.14 and 0.00, against in-sample shares of 0.17 and 0.07.
 
 ### C20. PREREG-5 preparation (round 10; *exploratory*, pilot only)
 

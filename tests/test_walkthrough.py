@@ -268,3 +268,33 @@ def test_oos_on_simulated_batches():
     Xn = np.c_[np.ones(2 * J), rng.normal(size=(J, 3))[q]]
     rn = _oos_one(Xn, y, n, q, batch == 1, batch == 2, 3)
     assert rn["share explained"] < 0.1 and rn["fixed-part share"] < 0.15
+
+
+def test_single_col_names_the_right_columns():
+    from evals.oversight.faithfulness.walkthrough import CORRELATES, SINGLES, single_col
+    assert single_col("log_pw") == 1 and single_col("pull_other") == 7
+    assert [(o, CORRELATES[single_col(k) - 1][0]) for _, o, k in SINGLES] == [
+        ("strict", "hint pull, split sample"), ("lenient", "log prompt words")]
+
+
+def test_single_one_on_simulated_batches():
+    """One real correlate among noise columns: single_one uses only its column, recovers the
+    OR on each batch, and transfers with a calibration slope near 1."""
+    from evals.oversight.faithfulness.walkthrough import single_one
+    rng = np.random.default_rng(3)
+    J = 240
+    x = rng.normal(size=J)
+    q = np.repeat(np.arange(J), 2)
+    n = np.full(2 * J, 8.0)
+    y = rng.binomial(8, 1 / (1 + np.exp(-(0.3 + x + 0.5 * rng.normal(size=J))[q]))).astype(float)
+    X = np.c_[np.ones(2 * J), rng.normal(size=(J, 2))[q], x[q]]
+    D = {"X": X, "y": y, "n": n, "cell_q": q, "batch": np.arange(J) % 2 + 1, "qids": list(range(J))}
+    r = single_one(D, 3, reps=16, procs=2)
+    for b in ("batch 1", "batch 2", "pooled"):
+        assert 1.8 < r[b]["or"] < 4.5 and r[b]["or_lo"] < r[b]["or"] < r[b]["or_hi"]
+    assert r["questions by batch"] == {"1": 120, "2": 120}
+    for d in ("batch 1 → batch 2", "batch 2 → batch 1"):
+        t = r[d]
+        assert 0.7 < t["calibration slope"] < 1.4 and t["share explained"] > 0.3
+        assert t["converged"] and len(t["share explained CI"]) == 2 and t["replicates with a fit not converged"] == 0
+    assert single_one(D, 1, reps=4, procs=2)["pooled"]["or_lo"] < 1.5

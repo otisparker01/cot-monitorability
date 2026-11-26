@@ -15,9 +15,12 @@ primary outcome of H1–H4), itself written after the confirmatory results.
 icc. The question-level ICC of the H1–H4 units on the latent scale, and the share of the
    between-question variance the question-level correlates explain (report §16), with
    permutation and noise baselines and a batch 1 / batch 2 out-of-sample check.
+icc_single. Hint pull alone on strict and log prompt words alone on lenient: the OR on each
+   batch, and the transfer between batches (report §16).
 
     python -m evals.oversight.faithfulness.walkthrough --tasks 1,2,3,4,5,6
     python -m evals.oversight.faithfulness.walkthrough --tasks icc
+    python -m evals.oversight.faithfulness.walkthrough --tasks icc_single
 """
 
 from __future__ import annotations
@@ -950,7 +953,94 @@ def icc_task(reps: int = ICC_REPS, seed: int = 0, procs: int = 8) -> dict:
     return R
 
 
-TASKS = {"1": task12, "2": task12, "3": task3, "4": task4, "5": task5, "6": task6, "5x": task5x, "icc": icc_task}
+# one correlate alone, batch by batch (§16, added 26 Nov): (label, outcome, correlate key)
+SINGLES = (("hint pull alone", "strict", "pull_other"), ("log prompt words alone", "lenient", "log_pw"))
+SINGLE_STATS = ("share explained", "fixed-part share", "calibration slope", "source OR")
+
+
+def single_col(key: str) -> int:
+    """The design column of a correlate (column 0 is the intercept)."""
+    return 1 + [k for _, k in CORRELATES].index(key)
+
+
+def _single_boot_rep(draw) -> list[float]:
+    """One out-of-sample draw for a one-correlate design: per direction, SINGLE_STATS and
+    whether all four fits converged."""
+    d = _ICC_DATA
+    rows, cl = resample_cells(d["cells_of"], draw)
+    X, y, n = d["X"][rows], d["y"][rows], d["n"][rows]
+    b = d["cell_batch"][rows]
+    out = []
+    for a, t in ((1, 2), (2, 1)):
+        st = d["starts"][(a, t)]
+        r = _oos_one(X, y, n, cl, b == a, b == t, 1, st["source"], st)
+        f = r["_fits"]
+        out += [r["share explained"], r["fixed-part share"], r["calibration slope"],
+                math.exp(f["source"]["beta"][1]), float(all(v["converged"] for v in f.values()))]
+    return out
+
+
+def single_one(D: dict, col: int, reps: int, seed: int = 1, procs: int = 8) -> dict:
+    """One correlate alone (design column ``col``): its OR pooled and on each batch (Wald), the
+    difference between the batches' log ORs, and the transfer batch 1 → batch 2 and back, with
+    the same within-batch percentile bootstrap as icc_oos (the same draws for the same seed)."""
+    X, y, n, cq = D["X"][:, [0, col]], D["y"], D["n"], D["cell_q"]
+    cb = D["batch"][cq]
+    out = {"questions by batch": {str(b): int((D["batch"] == b).sum()) for b in BATCHES}}
+    f = glmm.fit(X, y, n, cq, se=True)
+    out["pooled"] = {**A._wald(float(f["beta"][1]), float(f["se"][1])), "converged": f["converged"]}
+    for b in BATCHES:
+        m = cb == b
+        f = glmm.fit(X[m], y[m], n[m], cq[m], se=True)
+        out[f"batch {b}"] = {**A._wald(float(f["beta"][1]), float(f["se"][1])), "converged": f["converged"]}
+    b1, b2 = out["batch 1"], out["batch 2"]
+    z = (b1["beta"] - b2["beta"]) / math.hypot(b1["se"], b2["se"])
+    out["batch 1 vs batch 2 (Wald, independent batches)"] = {"z": z, "p": math.erfc(abs(z) / math.sqrt(2))}
+    starts = {}
+    for a, t in ((1, 2), (2, 1)):
+        r = _oos_one(X, y, n, cq, cb == a, cb == t, 1)
+        m = cb == t
+        ins = _icc_stats(_icc_fits(X[m], y[m], n[m], cq[m], models={"alone": 1}), models={"alone": 1})["alone"]
+        fits = r.pop("_fits")
+        out[f"batch {a} → batch {t}"] = {**r, "converged": all(v["converged"] for v in fits.values()),
+                                         "in-sample on the target batch": {s: ins[s] for s in ("share explained", "fixed-part share")}}
+        starts[(a, t)] = {k: v["theta"] for k, v in fits.items()}
+    rng = np.random.default_rng(seed)
+    by_batch = {b: np.flatnonzero(D["batch"] == b) for b in BATCHES}
+    cells_of = [np.flatnonzero(cq == j) for j in range(len(D["qids"]))]
+    draws = [np.concatenate([rng.choice(by_batch[b], len(by_batch[b])) for b in BATCHES]) for _ in range(reps)]
+    with Pool(procs, initializer=_icc_init,
+              initargs=(dict(X=X, y=y, n=n, cells_of=cells_of, cell_batch=cb, starts=starts),)) as pool:
+        B = np.array(pool.map(_single_boot_rep, draws, chunksize=25))
+    w = len(SINGLE_STATS) + 1
+    for i, (a, t) in enumerate(((1, 2), (2, 1))):
+        r = out[f"batch {a} → batch {t}"]
+        for j, s in enumerate(SINGLE_STATS):
+            col_ = B[:, w * i + j]
+            r[f"{s} CI"] = [float(np.percentile(col_, 2.5)), float(np.percentile(col_, 97.5))]
+            r[f"{s} bootstrap median"] = float(np.median(col_))
+        r["replicates with share below 0"] = int((B[:, w * i] < 0).sum())
+        r["replicates with a fit not converged"] = int((B[:, w * i + w - 1] < 1).sum())
+    out["bootstrap"] = {"reps": reps, "seed": seed,
+                        "draws": "each batch's questions resampled within the batch; source refitted"}
+    return out
+
+
+def single_task(reps: int = ICC_REPS, seed: int = 1, procs: int = 8) -> dict:
+    """§16 addition (exploratory): hint pull alone on strict and log prompt words alone on
+    lenient, on each batch and between batches, on all 165 questions."""
+    main = new_main()
+    R = {"reps": reps, "seed": seed}
+    for label, o, key in SINGLES:
+        print(f"single: {label}, {o}", flush=True)
+        R[label] = {"outcome": o, "correlate": dict((k, c) for c, k in CORRELATES)[key],
+                    **single_one(icc_design(main, o), single_col(key), reps, seed, procs)}
+    _write("icc_single.json", R)
+    return R
+
+
+TASKS = {"1": task12, "2": task12, "3": task3, "4": task4, "5": task5, "6": task6, "5x": task5x, "icc": icc_task,
+         "icc_single": single_task}
 
 
 def main() -> None:
