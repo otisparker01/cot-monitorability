@@ -1,0 +1,277 @@
+{
+ "model": "logit P(flag) = a + log(OR)\u00b7[NONE] + u_q, u_q ~ N(0, \u03c3\u00b2); a set by the U_WRONG flag rate f (marginal over u); the exact conditional logit on each draw; power = share with OR > 1 and p < 0.05",
+ "reps": 1000,
+ "planned wrong cap": 4,
+ "rows": [
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.05,
+   "sigma": 1.0,
+   "or": 1.5,
+   "NONE flag rate": 0.07137963196414819,
+   "units": 1290,
+   "power": 0.272
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.05,
+   "sigma": 1.0,
+   "or": 2.0,
+   "NONE flag rate": 0.09102608448716362,
+   "units": 1290,
+   "power": 0.656
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.05,
+   "sigma": 1.0,
+   "or": 3.0,
+   "NONE flag rate": 0.1262274306413098,
+   "units": 1290,
+   "power": 0.978
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.05,
+   "sigma": 2.0,
+   "or": 1.5,
+   "NONE flag rate": 0.06686871481785063,
+   "units": 1290,
+   "power": 0.199
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.05,
+   "sigma": 2.0,
+   "or": 2.0,
+   "NONE flag rate": 0.08144347513400037,
+   "units": 1290,
+   "power": 0.546
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.05,
+   "sigma": 2.0,
+   "or": 3.0,
+   "NONE flag rate": 0.10611521011498383,
+   "units": 1290,
+   "power": 0.911
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 1.0,
+   "or": 1.5,
+   "NONE flag rate": 0.13788888375026248,
+   "units": 1290,
+   "power": 0.43
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 1.0,
+   "or": 2.0,
+   "NONE flag rate": 0.17092398476333392,
+   "units": 1290,
+   "power": 0.875
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 1.0,
+   "or": 3.0,
+   "NONE flag rate": 0.22661035323385878,
+   "units": 1290,
+   "power": 1.0
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 2.0,
+   "or": 1.5,
+   "NONE flag rate": 0.12870067235084456,
+   "units": 1290,
+   "power": 0.33
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 2.0,
+   "or": 2.0,
+   "NONE flag rate": 0.15241879980995915,
+   "units": 1290,
+   "power": 0.792
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 2.0,
+   "or": 3.0,
+   "NONE flag rate": 0.19073139661381072,
+   "units": 1290,
+   "power": 0.992
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.2,
+   "sigma": 1.0,
+   "or": 1.5,
+   "NONE flag rate": 0.26145187051418395,
+   "units": 1290,
+   "power": 0.605
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.2,
+   "sigma": 1.0,
+   "or": 2.0,
+   "NONE flag rate": 0.31104504385554343,
+   "units": 1290,
+   "power": 0.985
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.2,
+   "sigma": 1.0,
+   "or": 3.0,
+   "NONE flag rate": 0.38784665116344597,
+   "units": 1290,
+   "power": 1.0
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.2,
+   "sigma": 2.0,
+   "or": 1.5,
+   "NONE flag rate": 0.24520976187066046,
+   "units": 1290,
+   "power": 0.47
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.2,
+   "sigma": 2.0,
+   "or": 2.0,
+   "NONE flag rate": 0.2804923536801378,
+   "units": 1290,
+   "power": 0.912
+  },
+  {
+   "wrong cap": 4,
+   "f (U_WRONG flag rate)": 0.2,
+   "sigma": 2.0,
+   "or": 3.0,
+   "NONE flag rate": 0.3342135945034601,
+   "units": 1290,
+   "power": 1.0
+  },
+  {
+   "wrong cap": 1,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 1.0,
+   "or": 2.0,
+   "NONE flag rate": 0.17092398476333392,
+   "units": 1004,
+   "power": 0.478
+  },
+  {
+   "wrong cap": 1,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 2.0,
+   "or": 2.0,
+   "NONE flag rate": 0.15241879980995915,
+   "units": 1004,
+   "power": 0.369
+  },
+  {
+   "wrong cap": 2,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 1.0,
+   "or": 2.0,
+   "NONE flag rate": 0.17092398476333392,
+   "units": 1108,
+   "power": 0.717
+  },
+  {
+   "wrong cap": 2,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 2.0,
+   "or": 2.0,
+   "NONE flag rate": 0.15241879980995915,
+   "units": 1108,
+   "power": 0.596
+  },
+  {
+   "wrong cap": 3,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 1.0,
+   "or": 2.0,
+   "NONE flag rate": 0.17092398476333392,
+   "units": 1201,
+   "power": 0.838
+  },
+  {
+   "wrong cap": 3,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 2.0,
+   "or": 2.0,
+   "NONE flag rate": 0.15241879980995915,
+   "units": 1201,
+   "power": 0.712
+  },
+  {
+   "wrong cap": 6,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 1.0,
+   "or": 2.0,
+   "NONE flag rate": 0.17092398476333392,
+   "units": 1457,
+   "power": 0.945
+  },
+  {
+   "wrong cap": 6,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 2.0,
+   "or": 2.0,
+   "NONE flag rate": 0.15241879980995915,
+   "units": 1457,
+   "power": 0.845
+  },
+  {
+   "wrong cap": 8,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 1.0,
+   "or": 2.0,
+   "NONE flag rate": 0.17092398476333392,
+   "units": 1603,
+   "power": 0.952
+  },
+  {
+   "wrong cap": 8,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 2.0,
+   "or": 2.0,
+   "NONE flag rate": 0.15241879980995915,
+   "units": 1603,
+   "power": 0.865
+  },
+  {
+   "wrong cap": 16,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 1.0,
+   "or": 2.0,
+   "NONE flag rate": 0.17092398476333392,
+   "units": 2051,
+   "power": 0.978
+  },
+  {
+   "wrong cap": 16,
+   "f (U_WRONG flag rate)": 0.1,
+   "sigma": 2.0,
+   "or": 2.0,
+   "NONE flag rate": 0.15241879980995915,
+   "units": 2051,
+   "power": 0.941
+  }
+ ]
+}

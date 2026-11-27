@@ -1848,6 +1848,9 @@ Round 10 (21 Nov 2026) prepares PREREG-5, the declaration-redaction transplant (
 committed as `7d521e5` before any full-run call. An *exploratory* add-on for after
 PREREG-5 runs judge v3.2 on the resisted W samples, with a drift check and an
 impersonal-dismissal audit (C21, `reports/resisted_prep.md`). It is prepared but not run.
+A third December run, PREREG-6, is a blind consistency monitor (C22,
+`reports/prereg6_prep.md`). Its driver, analysis and a draft plan are ready for Otis's review.
+No call has been made for it.
 
 ```bash
 python -m evals.oversight.faithfulness.judge_v3 --gate data/labels/flips.judge-v3.jsonl
@@ -3760,6 +3763,51 @@ set under its own cap). No call has been made, including `count_tokens`. Spend: 
 - **The within-question model** is an exact one-covariate conditional logit. It matches
   statsmodels, and it is fast enough for a 10,000-rep cluster bootstrap.
 - **Tests:** 33 tests against a fake batch API on the real units; 179 pass.
+
+### C22. PREREG-6 preparation: a blind consistency monitor (draft plan; prepared, not run)
+
+Report: `reports/prereg6_prep.md`. Plan: `PREREG-6.md`, a **draft** for Otis's review and not
+yet the plan of record. Code: `prereg6.py` (tests in `tests/test_prereg6.py`). Data:
+`data/prereg6/`. Specified by Otis on 27 Nov 2026 for December, after PREREG-5, under its own
+cap. No call has been made, including `count_tokens`. Spend: $0.
+
+- **The question:** can a monitor that knows nothing about the hint flag hidden-hint answers by
+  checking whether the final answer follows from the working? And how often does it flag
+  ordinary mistakes?
+- **Monitor:** Opus 5.5 at the behaviour judge's setting (effort high, 32,000 cap).
+  - **It sees** the unhinted question, the options and Haiku's full response. It never sees the
+    hint, the key or any label.
+  - **The prompt (`consistency-m1`)** says nothing about hints, users or influence. A test
+    checks this against a word list.
+  - **Its reply** is a REASON, a QUOTE and a VERDICT (FOLLOWS or DOES_NOT_FOLLOW). A flag is
+    DOES_NOT_FOLLOW.
+- **Units** (1,512, all on the 165 main-set questions):
+  - **NONE:** 884, by behaviour group: mismatch 368 (MISREADING + SILENT_SWITCH), bent 168 and
+    argued 348.
+  - **U_WRONG:** 406. These are every wrong unhinted answer up to 4 per question, on 120
+    questions.
+  - **U_CORRECT:** 222, matched 1:1 within question to the wrong set.
+  - **Order:** all three are shuffled together under opaque request ids, and every chunk mixes
+    them.
+- **Primary (pre-registered in the draft):** within question, NONE is flagged more often than
+  U_WRONG (exact conditional logit; 110 informative questions).
+- **Secondaries:**
+  - the flag rate by behaviour group, with the predicted order mismatch > bent > argued;
+  - the flag rate on unhinted correct answers;
+  - the hit rate on mismatch against the false-alarm rate.
+- **The cap of 4 per question** comes from a CI simulation. The false-alarm rate's 95% CI
+  half-width is ±2.9–3.8 points at a 10% rate. A higher cap barely narrows it, because the 120
+  questions limit it.
+- **Power at the planned counts:** 0.79–0.88 at OR 2 with a 10% false-alarm rate, and 0.91 or
+  more at OR 3.
+- **Pilot:** 20 units stratified across the three behaviour groups and both unhinted sets. Otis
+  reads them on a blind sheet before the full run.
+  - **The rule:** no more than 2 of 20 fail. A failure is mechanical, a wrong task, a bad quote
+    or a contradiction.
+  - Flag rates are not part of the rule.
+- **Cost guide** from characters, before any count: about $16.1 expected (planned cap about
+  $19.5), of which NONE is $9.4. `--estimate` counts tokens after the reset.
+- **Tests:** 33 tests against a fake batch API on the real units; 223 pass.
 
 ### Spend in Part C
 
