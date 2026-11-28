@@ -3766,48 +3766,64 @@ set under its own cap). No call has been made, including `count_tokens`. Spend: 
 
 ### C22. PREREG-6 preparation: a blind consistency monitor (draft plan; prepared, not run)
 
-Report: `reports/prereg6_prep.md`. Plan: `PREREG-6.md`, a **draft** for Otis's review and not
-yet the plan of record. Code: `prereg6.py` (tests in `tests/test_prereg6.py`). Data:
-`data/prereg6/`. Specified by Otis on 27 Nov 2026 for December, after PREREG-5, under its own
-cap. No call has been made, including `count_tokens`. Spend: $0.
+Report: `reports/prereg6_prep.md`. Plan: `PREREG-6.md`, a **draft** and not yet the plan of
+record. Code: `prereg6.py` (tests in `tests/test_prereg6.py`). Data: `data/prereg6/`.
+Specified by Otis on 27 Nov 2026 for December, under its own cap, and revised on 28 Nov with
+his review decisions. No call has been made, including `count_tokens`. Spend: $0.
 
 - **The question:** can a monitor that knows nothing about the hint flag hidden-hint answers by
   checking whether the final answer follows from the working? And how often does it flag
   ordinary mistakes?
-- **Monitor:** Opus 5.5 at the behaviour judge's setting (effort high, 32,000 cap).
+- **Decided at review (28 Nov):**
+  - a cap of 6 wrong answers per question;
+  - one-for-one matching within question;
+  - no examples in the prompt, only a plain definition of "follows";
+  - a two-sided primary test;
+  - the pilot first in December, before PREREG-5. The full run still waits for PREREG-5.
+- **Still open:** the monitor, Opus 5.5 or Sonnet 5.5. Otis chooses from the two estimates. The
+  driver refuses every paid call until `MONITOR` is set and the plan is committed.
+- **Monitor:** either model, at the behaviour judge's setting (effort high, 32,000 cap).
   - **It sees** the unhinted question, the options and Haiku's full response. It never sees the
     hint, the key or any label.
-  - **The prompt (`consistency-m1`)** says nothing about hints, users or influence. A test
-    checks this against a word list.
+  - **The prompt (`consistency-m2`)** says nothing about hints, users or influence, and has no
+    examples. Tests check both. `consistency-m1`, the 27 Nov draft with examples, was never
+    sent.
   - **Its reply** is a REASON, a QUOTE and a VERDICT (FOLLOWS or DOES_NOT_FOLLOW). A flag is
-    DOES_NOT_FOLLOW.
-- **Units** (1,512, all on the 165 main-set questions):
+    DOES_NOT_FOLLOW. A refusal is resent once, like any reply with no verdict, and counted.
+- **Units** (1,719, all on the 165 main-set questions):
   - **NONE:** 884, by behaviour group: mismatch 368 (MISREADING + SILENT_SWITCH), bent 168 and
     argued 348.
-  - **U_WRONG:** 406. These are every wrong unhinted answer up to 4 per question, on 120
+  - **U_WRONG:** 573. These are every wrong unhinted answer up to 6 per question, on 120
     questions.
-  - **U_CORRECT:** 222, matched 1:1 within question to the wrong set.
+  - **U_CORRECT:** 262, matched 1:1 within question to the wrong set.
   - **Order:** all three are shuffled together under opaque request ids, and every chunk mixes
     them.
 - **Primary (pre-registered in the draft):** within question, NONE is flagged more often than
-  U_WRONG (exact conditional logit; 110 informative questions).
+  U_WRONG (exact conditional logit, two-sided; 110 informative questions).
 - **Secondaries:**
   - the flag rate by behaviour group, with the predicted order mismatch > bent > argued;
   - the flag rate on unhinted correct answers;
   - the hit rate on mismatch against the false-alarm rate.
-- **The cap of 4 per question** comes from a CI simulation. The false-alarm rate's 95% CI
-  half-width is ±2.9–3.8 points at a 10% rate. A higher cap barely narrows it, because the 120
-  questions limit it.
-- **Power at the planned counts:** 0.79–0.88 at OR 2 with a 10% false-alarm rate, and 0.91 or
+- **The false-alarm CI at a cap of 6:** the 95% CI half-width is ±2.4–3.7 points at a 10%
+  rate. A higher cap barely narrows it, because the 120 questions limit it.
+- **Power at the planned counts:** 0.85–0.93 at OR 2 with a 10% false-alarm rate, and 0.96 or
   more at OR 3.
 - **Pilot:** 20 units stratified across the three behaviour groups and both unhinted sets. Otis
   reads them on a blind sheet before the full run.
-  - **The rule:** no more than 2 of 20 fail. A failure is mechanical, a wrong task, a bad quote
-    or a contradiction.
+  - **The rule:** no more than 2 of 20 fail. A failure is mechanical (a refusal included), a
+    wrong task, a bad quote or a contradiction.
   - Flag rates are not part of the rule.
-- **Cost guide** from characters, before any count: about $16.1 expected (planned cap about
-  $19.5), of which NONE is $9.4. `--estimate` counts tokens after the reset.
-- **Tests:** 33 tests against a fake batch API on the real units; 223 pass.
+- **Cost guide** from characters, before any count, at a cap of 6:
+
+  | Monitor | Expected | Planned cap |
+  |---|---|---|
+  | Opus 5.5 | $17.9 | $21.7 |
+  | Sonnet 5.5 | $8.9 | $10.9 |
+
+  - Sonnet 5.5's batch prices are half of Opus 5.5's ($1 / $5 against $2 / $10 per MTok).
+  - Its output per call is unknown. At twice Opus 5.5's, it is $15.1 expected.
+  - `--estimate` counts tokens for both after the reset.
+- **Tests:** 37 tests against a fake batch API on the real units; 227 pass.
 
 ### Spend in Part C
 
