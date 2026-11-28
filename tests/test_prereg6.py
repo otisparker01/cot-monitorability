@@ -1,8 +1,8 @@
 """PREREG-6 (draft): the blind consistency monitor, end to end, against a fake Message Batches API.
 No call reaches the API (not even count_tokens): ``batching.client`` and ``prereg5.count_tokens``
-are replaced by functions that fail the test. The module's MONITOR is unset until Otis chooses,
-so the tests set it (Opus 5.5 for the end-to-end run; Sonnet 5.5 for one pilot) and mark the
-plan as committed. The units are the real stage-4 samples. The fake
+are replaced by functions that fail the test. The module's MONITOR is Sonnet 5.5 (Otis's
+choice); the end-to-end run uses it, and one pilot runs on Opus 5.5 to check that the run keeps
+the pilot's monitor. The units are the real stage-4 samples. The fake
 monitor finds each response's unit (test-side knowledge the monitor never has) and flags it at a
 rate set by its group, quoting a sentence of the response (or, for some, a sentence that isn't
 there); 1 in 50 first replies has no VERDICT line and is resent."""
@@ -127,15 +127,6 @@ def write_verdicts(root: Path, fails: int = 0) -> None:
     P["verdicts"].write_text("\n".join(out) + "\n")
 
 
-@pytest.fixture(scope="module", autouse=True)
-def chosen_monitor():
-    """As if Otis had chosen Opus 5.5 and PREREG-6 were committed as the plan."""
-    with pytest.MonkeyPatch.context() as mp:
-        mp.setattr(P6, "MONITOR", B.OPUS55)
-        mp.setattr(P6, "LABEL", "PREREG-6 (test)")
-        yield
-
-
 @pytest.fixture(scope="module")
 def full(tmp_path_factory):
     """Estimate, pilot (cap $100), verdicts (all ok), the full run under the same $100, then the analysis."""
@@ -202,10 +193,9 @@ def test_settings_are_the_behaviour_judges():
     assert P6.SETTINGS == B.JUDGES[B.OPUS55] == {"max_tokens": 32000, "output_config": {"effort": "high"}}
     assert batching.BATCH_PRICES["claude-sonnet-5-5"] == (1.0, 5.0)
     assert batching.BATCH_PRICES["claude-opus-5-5"] == (2.0, 10.0)
-    # unchosen, and still a draft, in the module itself (the tests set both)
-    src = Path(P6.__file__).read_text()
-    assert re.search(r"^MONITOR: str \| None = None\b", src, re.M)
-    assert re.search(r'^LABEL = ".*DRAFT', src, re.M)
+    # Otis's choice, and the plan is committed
+    assert P6.MONITOR == P6.SONNET55 == "claude-sonnet-5-5" and P6.chosen() == P6.SONNET55
+    assert "DRAFT" not in P6.LABEL
     assert P6.WRONG_CAP == 6
 
 
@@ -342,10 +332,10 @@ def test_estimate(full):
     with no_api():
         e2, _ = _quiet(P6.estimate, full["root"], counter=lambda reqs: pytest.fail("counted again"))
     led = json.loads((full["root"] / "run" / "ledger.json").read_text())
-    assert led["pilots"][P6.VERSION]["model"] == B.OPUS55
-    assert e2["models"][B.OPUS55]["output per call"]["mean"] == led["pilots"][P6.VERSION]["output per call"]["mean"]
-    assert e2["models"][P6.SONNET55]["output per call"]["mean"] == P6.PRIOR_OUT_MEAN
-    assert e2["chosen monitor"] == B.OPUS55
+    assert led["pilots"][P6.VERSION]["model"] == P6.SONNET55
+    assert e2["models"][P6.SONNET55]["output per call"]["mean"] == led["pilots"][P6.VERSION]["output per call"]["mean"]
+    assert e2["models"][B.OPUS55]["output per call"]["mean"] == P6.PRIOR_OUT_MEAN
+    assert e2["chosen monitor"] == P6.SONNET55
     json.dumps(est)
 
 
@@ -438,28 +428,32 @@ def test_refusals(tmp_path, full):
             P6._set_cap({"approvals": []}, 0, False)
 
 
-def test_sonnet_pilot_and_the_run_keeps_its_monitor(tmp_path, full):
-    """A pilot on Sonnet 5.5 sends Sonnet requests and is costed at Sonnet's batch prices; a run on
-    another monitor than the pilot's is refused."""
+def test_opus_pilot_and_the_run_keeps_its_monitor(tmp_path, full):
+    """A pilot on Opus 5.5 sends Opus requests and is costed at Opus's batch prices; a run on
+    another monitor than the pilot's (here the chosen Sonnet 5.5) is refused."""
     import shutil
-    root = tmp_path / "s"
+    root = tmp_path / "o"
     root.mkdir()
     shutil.copy(full["root"] / "estimate.json", root / "estimate.json")
     fake = FakeMonitor()
     with no_api(), pytest.MonkeyPatch.context() as mp:
-        mp.setattr(P6, "MONITOR", P6.SONNET55)
+        mp.setattr(P6, "MONITOR", B.OPUS55)
         _quiet(P6.pilot, 10.0, root=root, runner=fake.run)
         led = json.loads((root / "run" / "ledger.json").read_text())
         p = led["pilots"][P6.VERSION]
-        assert p["model"] == P6.SONNET55 and p["refused"] == 0
-        assert math.isclose(p["usd"], (p["input_tokens"] * 1.0 + p["output_tokens"] * 5.0) / 1e6)
-        assert all(r["model"] == P6.SONNET55 for r in _jl(P6._paths(root)["pilot rows"]))
-        assert json.loads((root / "pilot" / P6.VERSION / "key.json").read_text())["model"] == P6.SONNET55
+        assert p["model"] == B.OPUS55 and p["refused"] == 0
+        assert math.isclose(p["usd"], (p["input_tokens"] * 2.0 + p["output_tokens"] * 10.0) / 1e6)
+        assert all(r["model"] == B.OPUS55 for r in _jl(P6._paths(root)["pilot rows"]))
+        assert json.loads((root / "pilot" / P6.VERSION / "key.json").read_text())["model"] == B.OPUS55
         write_verdicts(root)
-        mp.setattr(P6, "MONITOR", B.OPUS55)
-        with pytest.raises(SystemExit, match="the pilot ran on claude-sonnet-5-5"):
+        mp.setattr(P6, "MONITOR", P6.SONNET55)
+        with pytest.raises(SystemExit, match="the pilot ran on claude-opus-5-5"):
             P6.run(50.0, root=root, runner=fake.run, prereg5_root=full["p5"])
     assert fake.calls == p["calls"]
+    # the end-to-end pilot ran on Sonnet 5.5, at Sonnet's prices
+    q = json.loads((full["root"] / "run" / "ledger.json").read_text())["pilots"][P6.VERSION]
+    assert q["model"] == P6.SONNET55
+    assert math.isclose(q["usd"], (q["input_tokens"] * 1.0 + q["output_tokens"] * 5.0) / 1e6)
 
 
 def test_a_refusal_is_a_mechanical_failure():
@@ -535,7 +529,7 @@ def test_analysis(full):
     assert len(recs) == 1719
     assert R["counts"]["units by group"] == {"NONE": 884, "U_WRONG": 573, "U_CORRECT": 262}
     assert R["counts"]["unparsed by group"] == {g: 0 for g in P6.GROUPS}          # the resend fixes them all
-    assert R["counts"]["refused by group"] == {g: 0 for g in P6.GROUPS} and R["monitor"] == B.OPUS55
+    assert R["counts"]["refused by group"] == {g: 0 for g in P6.GROUPS} and R["monitor"] == P6.SONNET55
     pr = [r for r in recs if r["group"] in ("NONE", "U_WRONG")]
     want = clogit_binary([r["flag"] for r in pr], [r["group"] == "NONE" for r in pr], [r["qid"] for r in pr])
     p = R["primary"]
