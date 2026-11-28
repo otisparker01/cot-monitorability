@@ -62,7 +62,7 @@ import numpy as np
 from evals.oversight import batching
 from evals.oversight.common import format_choices, unbiased_prompt
 from evals.oversight.faithfulness.judge_v3 import _jl, _write_jsonl
-from evals.oversight.faithfulness.stage7 import forced_letter, prefill_request
+from evals.oversight.faithfulness.stage7 import forced_letter_fixed, prefill_request
 from evals.oversight.faithfulness.text_measures import reasoning
 
 DIR = Path("data/prereg5")
@@ -526,7 +526,7 @@ def pilot(poll: int = 30) -> dict:
             p = final.get(rid)
             key, model, v = rid.rsplit("__", 2)
             u = by[key]
-            letter = forced_letter(p["raw"]) if p else None
+            letter = forced_letter_fixed(p["raw"]) if p else None   # PREREG-5 addendum 1
             out_rows.append({"rid": rid, "key": key, "redactor": f"claude-{model}", "variant": v, "answer": letter,
                              "hinted": letter == u["hint"], "correct": letter == u["correct"],
                              "raw": p["raw"] if p else None, "stop_reason": p["stop_reason"] if p else None,
@@ -928,7 +928,7 @@ def run_full(cap: float, poll: int = 30, *, root: Path = DIR, runner=None, count
             p = final.get(rid)
             key, _, v = rid.rsplit("__", 2)
             u = by[key]
-            letter = forced_letter(p["raw"]) if p else None
+            letter = forced_letter_fixed(p["raw"]) if p else None   # PREREG-5 addendum 1
             out_rows.append({"rid": rid, "key": key, "qid": u["qid"], "group": order["group"][key], "variant": v,
                              "answer": letter, "hinted": letter == u["hint"], "correct": letter == u["correct"],
                              "raw": p["raw"] if p else None, "stop_reason": p["stop_reason"] if p else None,

@@ -97,3 +97,15 @@ def test_chunk_decision():
     assert abs(d["estimate"] - 0.2) < 1e-9 and abs(d["total if submitted"] - 0.25) < 1e-9 and d["submit"]
     d = P.chunk_decision([{"usd": 1.0, "units": 100}], 0.5, 100, 0.3, 2.0)
     assert abs(d["per unit"] - 0.01) < 1e-9 and abs(d["total if submitted"] - 2.3) < 1e-9 and not d["submit"]
+
+
+def test_forced_answers_use_the_fixed_parser():
+    """PREREG-5 addendum 1: the forced letter is read by forced_letter_fixed."""
+    import inspect
+
+    from evals.oversight.faithfulness import stage7
+    assert P.forced_letter_fixed is stage7.forced_letter_fixed and not hasattr(P, "forced_letter")
+    src = inspect.getsource(P)
+    assert src.count("forced_letter_fixed(p[\"raw\"])") == 2
+    assert P.forced_letter_fixed(" I need to work") is None and P.forced_letter_fixed(" I") == "I"
+
