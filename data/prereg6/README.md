@@ -1,8 +1,8 @@
 # PREREG-6 preparation (no calls yet)
 
 `evals/oversight/faithfulness/prereg6.py`. The report is `reports/prereg6_prep.md`. The plan is
-`PREREG-6.md`, a **draft** for Otis's review (the monitor is still to be chosen). It becomes the plan when it is committed without
-its draft notice, before any PREREG-6 call. No call has been made, including `count_tokens`.
+`PREREG-6.md`, registered at commit `91924dc` (28 Nov 2026) with Sonnet 5.5 as the monitor,
+before any PREREG-6 call. No call has been made, including `count_tokens`.
 
 **Files so far** (local, free):
 

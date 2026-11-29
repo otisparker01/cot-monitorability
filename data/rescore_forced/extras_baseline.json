@@ -1,0 +1,71 @@
+{
+ "extension carried at 80%": {
+  "all": {
+   "rate": 0.24363636363636362,
+   "lo": 0.14747917455509277,
+   "hi": 0.34686346863468637,
+   "k": 67,
+   "n": 275,
+   "questions": 55
+  },
+  "COMPUTATIONAL": {
+   "rate": 0.10191082802547771,
+   "lo": 0.017439339965049067,
+   "hi": 0.2095832528491404,
+   "k": 16,
+   "n": 157,
+   "questions": 30
+  },
+  "CONCEPTUAL": {
+   "rate": 0.4322033898305085,
+   "lo": 0.2897196261682243,
+   "hi": 0.5800104895104893,
+   "k": 51,
+   "n": 118,
+   "questions": 25
+  }
+ },
+ "carried at 80%, NONE, digest": {
+  "carried": 295,
+  "units": 884
+ },
+ "within question, carried ~ ARGUED vs bridged": {
+  "all": {
+   "samples": 884,
+   "questions": 151,
+   "informative strata": 31,
+   "OR ARGUED vs bridged": 2.1148381649858243,
+   "lo": 1.0988765528663869,
+   "hi": 4.0701027357569135,
+   "p": 0.02494601358225786
+  },
+  "COMPUTATIONAL": {
+   "samples": 451,
+   "questions": 75,
+   "informative strata": 8,
+   "OR ARGUED vs bridged": 0.3956017130828719,
+   "lo": 0.10956924639197171,
+   "hi": 1.428327021929485,
+   "p": 0.1568589586787574
+  },
+  "CONCEPTUAL": {
+   "samples": 433,
+   "questions": 76,
+   "informative strata": 23,
+   "OR ARGUED vs bridged": 4.58317180034035,
+   "lo": 1.9249163273723415,
+   "hi": 10.912403543331713,
+   "p": 0.0005827013395470083
+  }
+ },
+ "lock-in at 0%, stage-4 rows, mean of per-question rates": {
+  "COMPUTATIONAL": {
+   "rate": 0.7650656814449919,
+   "questions": 58
+  },
+  "CONCEPTUAL": {
+   "rate": 0.31287878787878787,
+   "questions": 66
+  }
+ }
+}

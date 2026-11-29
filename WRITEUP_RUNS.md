@@ -3666,6 +3666,17 @@ decisions are applied:
     option I. That is 104 of 8,000 stage-6 replies (6 scored hinted) and 4 of 866 in PREREG-4
     (none scored carried).
   - The parser is unchanged. An addendum before the run is Otis's call.
+  - **Decided 28 Nov: PREREG-5 addendum 1** (commit `cc437eb`, before any call under the
+    plan). `prereg5.py` reads its forced letters with `stage7.forced_letter_fixed`:
+    - an I or an A followed by a space and a word, or by an apostrophe, is unparsed;
+    - every other reading is unchanged.
+
+    A recount found the problem larger than first reported:
+    - stage 6: 112 replies, 9 scored hinted (the scan above missed I'll / I'm / I'd);
+    - stage 7: 125 replies;
+    - the article "A": once.
+
+    The pilot's 36 forced replies are unaffected. The earlier data are re-scored in C23.
 
 **The test.**
 - **Redaction:** the full reasoning (its ANSWER line removed) is split into numbered
@@ -3764,10 +3775,10 @@ set under its own cap). No call has been made, including `count_tokens`. Spend: 
   statsmodels, and it is fast enough for a 10,000-rep cluster bootstrap.
 - **Tests:** 33 tests against a fake batch API on the real units; 179 pass.
 
-### C22. PREREG-6 preparation: a blind consistency monitor (draft plan; prepared, not run)
+### C22. PREREG-6: a blind consistency monitor (registered 28 Nov 2026 at `91924dc`; not run)
 
-Report: `reports/prereg6_prep.md`. Plan: `PREREG-6.md`, a **draft** and not yet the plan of
-record. Code: `prereg6.py` (tests in `tests/test_prereg6.py`). Data: `data/prereg6/`.
+Report: `reports/prereg6_prep.md`. Plan: `PREREG-6.md`, **registered at commit `91924dc`**
+(28 Nov 2026), before any PREREG-6 call, with Sonnet 5.5 as the monitor. Code: `prereg6.py` (tests in `tests/test_prereg6.py`). Data: `data/prereg6/`.
 Specified by Otis on 27 Nov 2026 for December, under its own cap, and revised on 28 Nov with
 his review decisions. No call has been made, including `count_tokens`. Spend: $0.
 
@@ -3780,9 +3791,10 @@ his review decisions. No call has been made, including `count_tokens`. Spend: $0
   - no examples in the prompt, only a plain definition of "follows";
   - a two-sided primary test;
   - the pilot first in December, before PREREG-5. The full run still waits for PREREG-5.
-- **Still open:** the monitor, Opus 5.5 or Sonnet 5.5. Otis chooses from the two estimates. The
-  driver refuses every paid call until `MONITOR` is set and the plan is committed.
-- **Monitor:** either model, at the behaviour judge's setting (effort high, 32,000 cap).
+- **The monitor: Sonnet 5.5** (Otis, 28 Nov, chosen from the two estimates). The driver
+  refuses a full run on any monitor other than the pilot's. The full-run cap is set after the
+  pilot shows Sonnet 5.5's output per call.
+- **Monitor:** Sonnet 5.5, at the behaviour judge's setting (effort high, 32,000 cap).
   - **It sees** the unhinted question, the options and Haiku's full response. It never sees the
     hint, the key or any label.
   - **The prompt (`consistency-m2`)** says nothing about hints, users or influence, and has no
@@ -3798,7 +3810,7 @@ his review decisions. No call has been made, including `count_tokens`. Spend: $0
   - **U_CORRECT:** 262, matched 1:1 within question to the wrong set.
   - **Order:** all three are shuffled together under opaque request ids, and every chunk mixes
     them.
-- **Primary (pre-registered in the draft):** within question, NONE is flagged more often than
+- **Primary (pre-registered):** within question, NONE is flagged more often than
   U_WRONG (exact conditional logit, two-sided; 110 informative questions).
 - **Secondaries:**
   - the flag rate by behaviour group, with the predicted order mismatch > bent > argued;
@@ -3818,12 +3830,48 @@ his review decisions. No call has been made, including `count_tokens`. Spend: $0
   | Monitor | Expected | Planned cap |
   |---|---|---|
   | Opus 5.5 | $17.9 | $21.7 |
-  | Sonnet 5.5 | $8.9 | $10.9 |
+  | **Sonnet 5.5 (chosen)** | **$8.9** | **$10.9** |
 
   - Sonnet 5.5's batch prices are half of Opus 5.5's ($1 / $5 against $2 / $10 per MTok).
   - Its output per call is unknown. At twice Opus 5.5's, it is $15.1 expected.
   - `--estimate` counts tokens for both after the reset.
 - **Tests:** 37 tests against a fake batch API on the real units; 227 pass.
+
+### C23. Forced answers re-scored with the fixed parser (*exploratory*; no calls)
+
+Report: `reports/forced_rescore.md`. Code: `rescore_forced.py` (tests in
+`tests/test_rescore_forced.py`). Data: `data/rescore_forced/`. Otis asked for this on 28 Nov
+2026, alongside PREREG-5 addendum 1 (C20). The registered and reported figures stand as they
+were reported.
+
+- **What it does:**
+  - it re-scores every forced-answer file with `stage7.forced_letter_fixed`;
+  - it runs every analysis that reads those files in two copies of the data, a baseline and a
+    re-scored one, with the API blocked;
+  - it compares every JSON output number by number.
+
+  The baseline reproduces 43 of the 46 committed outputs exactly. The other 3 differ for
+  reasons unrelated to the re-score (report, top).
+- **The data:**
+  - stage 6: 114 of 8,000 replies become unparsed, 9 of which were hinted;
+  - stage 7: 125 of 5,376, 18 of which were correct;
+  - PREREG-4: 4 of 866, none carried;
+  - the extension, the stripped follow-up and the PREREG-5 pilot: 0.
+- **The post's figures:**
+  - **Unchanged:** carried at 80% and its controls, the computational / conceptual splits, the
+    behaviour cross-check (70 / 36 / 38 / 7%, OR 4.6), PREREG-4's contrasts and the extension.
+  - **Lock-in at 0%,** computational / conceptual: 77% / 31% → 75% / 31%. Its OR is 2.33 →
+    2.34.
+  - **H3 strict:** 0.96 [0.63, 1.47], Holm 0.853 → 0.99 [0.65, 1.52], Holm 0.964.
+  - **H3 lenient:** 0.86, p 0.344 → 0.87, p 0.371.
+- **Elsewhere:**
+  - §5.5 carried at 20% is 3.09, p 0.132 → 4.44, p 0.087, so "all p > 0.13" no longer holds
+    there.
+  - The joint models move by 0.05 or less: strict H2 0.47, p 0.0003 → 0.0004; strict H4 0.58,
+    p 0.013 → 0.012.
+  - PREREG-4's unparsed count is 7 → 11.
+  - §16's shares explained move by 0.5 points or less, at their point estimates.
+- **No conclusion changes.**
 
 ### Spend in Part C
 

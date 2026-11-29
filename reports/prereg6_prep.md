@@ -1,14 +1,13 @@
-# PREREG-6 preparation: a blind consistency monitor (draft plan; no calls)
+# PREREG-6 preparation: a blind consistency monitor (registered; no calls)
 
 Specified by Otis on 27 Nov 2026 for the December run, under its own cap. Revised on 28 Nov
-with his §11 decisions and a second monitor to choose from.
+with his §11 decisions and a second monitor to choose from. **Registered on 28 Nov at commit
+`91924dc`, with Sonnet 5.5 as the monitor** (§11 below records the choice).
 
 - **Status:** prepared but not run. No API call has been made, including `count_tokens`.
   Spend: $0.
-- **The plan:** `PREREG-6.md`, still a **draft**. One choice is left: the monitor model,
-  Opus 5.5 or Sonnet 5.5. It becomes the plan when it is committed with that choice made and
-  without the draft notice and §11, before any PREREG-6 call (the pilot included). That hash
-  then goes in WRITEUP_RUNS C22.
+- **The plan:** `PREREG-6.md`, registered at `91924dc` before any PREREG-6 call (the pilot
+  included). The hash is in WRITEUP_RUNS C22.
 - **Files:**
   - code: `evals/oversight/faithfulness/prereg6.py`;
   - tests: `tests/test_prereg6.py`;
@@ -216,7 +215,7 @@ At a cap of 6, 1,719 units:
 - **Flag rates are not part of the rule,** since they are what the study measures.
 - **If it fails:** there is no full run. A revised prompt and a fresh draw need an addendum.
 
-## 7. Open points for you (also PREREG-6 §11)
+## 7. Open points for you (resolved 28 Nov: Sonnet 5.5; see §11)
 
 1. **The monitor:** Opus 5.5 or Sonnet 5.5.
    - **Sonnet 5.5:** about half the cost at the same output per call. It makes secondary 1
@@ -297,3 +296,19 @@ The tests cover:
 4. **After PREREG-5 completes, if the pilot passed:**
    `.venv/bin/pytest && .venv/bin/python -m evals.oversight.faithfulness.prereg6 --run --cap X`.
    Then `--analyse`, written up under PREREG-6.
+
+## 11. Registration (28 Nov 2026)
+
+- **Your choice: Sonnet 5.5.** `prereg6.MONITOR` is set to it, and §3 of the plan says so.
+- **The nearest-option sentence stays** in the FOLLOWS definition. It defines "follows" for
+  estimates and is not tuned to the categories.
+- **The caps:**
+  - the pilot's cap is set after `--estimate`;
+  - the full-run cap is set after the pilot has shown Sonnet 5.5's output per call. Raising it
+    needs `--new-approval`, which is recorded.
+- **The plan was committed at `91924dc`,** without the draft notice and §11. The tests now
+  check that the module's monitor is Sonnet 5.5 and that the plan is no longer a draft. One
+  pilot is run on Opus 5.5, to check that the run refuses a monitor other than the pilot's.
+- **Next, after the reset:** `--estimate`, then `--pilot --cap X` (first in December), then your
+  reading of the sheet. `--run` comes after PREREG-5 and a passed pilot.
+

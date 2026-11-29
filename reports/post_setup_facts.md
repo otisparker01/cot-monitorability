@@ -210,3 +210,17 @@ So 134 have 10 options and 31 have fewer.
 3. **Whether to re-score the stored runs as a sensitivity analysis:** stage 6, stage 7 (H3),
    PREREG-4 and the 2 stage-4 cases. This is local and free. It would be labelled exploratory,
    with the registered results left as they were reported.
+
+**Decided (Otis, 28 Nov):**
+1. **The addendum: yes.** It was committed as PREREG-5 addendum 1 (`cc437eb`) before any PREREG-5
+   call under the plan.
+2. **The wording:** an I counts as option I only when it stands alone or is followed by
+   punctuation, a closing bracket or a line break. Followed by a space and a word, or by an
+   apostrophe, it is unparsed.
+   - **The article "A" has the same problem,** once in all the forced-answer data ("A rough
+     calculation…", stage 6). One other stage 6 reply, "A is incorrect…", rejects A rather than
+     choosing it. So the same rule applies to A.
+   - Other letters followed by a word ("C is the standard rule", "F and H") are real answers.
+     They are read as before.
+3. **The re-score: yes, exploratory.** It is in `reports/forced_rescore.md`.
+4. **"Hint-driven":** Otis is changing the wording in the post, so the repo is unchanged.

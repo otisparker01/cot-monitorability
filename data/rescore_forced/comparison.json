@@ -1,0 +1,6159 @@
+{
+ "runs": {
+  "baseline": [
+   {
+    "cmd": "evals.oversight.faithfulness.analyse_prereg2 --confirmatory --out data/analysis/confirmatory",
+    "returncode": 0
+   },
+   {
+    "cmd": "evals.oversight.faithfulness.analyse_prereg2 --exploration --out data/analysis/exploration46",
+    "returncode": 0
+   },
+   {
+    "cmd": "evals.oversight.faithfulness.prereg4 --analyse",
+    "returncode": 0
+   },
+   {
+    "cmd": "evals.oversight.faithfulness.behaviour --analyse",
+    "returncode": 0
+   },
+   {
+    "cmd": "evals.oversight.faithfulness.walkthrough --tasks 1,3,4,5,6,5x,icc,icc_single,icc_pull_split",
+    "returncode": -15
+   },
+   {
+    "cmd": "evals.oversight.faithfulness.followup_analyses --items 1,4,7,8",
+    "returncode": 0
+   },
+   {
+    "cmd": "evals.oversight.faithfulness.followup --mde",
+    "returncode": 0
+   },
+   {
+    "cmd": "evals.oversight.faithfulness.feature_search",
+    "returncode": 0
+   },
+   {
+    "cmd": "evals.oversight.faithfulness.rescore_forced --extras-here",
+    "returncode": 0
+   },
+   {
+    "cmd": "evals.oversight.faithfulness.figures",
+    "returncode": 0
+   }
+  ],
+  "rescored": "not finished"
+ },
+ "re-scored vs baseline": {
+  "data/analysis/confirmatory.json": [
+   {
+    "path": "5.3 confirmatory / 0 / p_holm",
+    "before": 0.6889514039574058,
+    "after": 0.741509116302671
+   },
+   {
+    "path": "5.3 confirmatory / 2 / beta",
+    "before": -0.14888245352511162,
+    "after": -0.14191594714985664
+   },
+   {
+    "path": "5.3 confirmatory / 2 / or",
+    "before": 0.8616703952637457,
+    "after": 0.8676941855902732
+   },
+   {
+    "path": "5.3 confirmatory / 2 / or_hi",
+    "before": 1.1754144635699204,
+    "after": 1.1861038039207994
+   },
+   {
+    "path": "5.3 confirmatory / 2 / or_lo",
+    "before": 0.6316715448769982,
+    "after": 0.6347616433050755
+   },
+   {
+    "path": "5.3 confirmatory / 2 / p",
+    "before": 0.3444757019787029,
+    "after": 0.3707545581513355
+   },
+   {
+    "path": "5.3 confirmatory / 2 / p_holm",
+    "before": 0.6889514039574058,
+    "after": 0.741509116302671
+   },
+   {
+    "path": "5.3 confirmatory / 2 / se",
+    "before": 0.15842294875172183,
+    "after": 0.15948750627367783
+   },
+   {
+    "path": "5.3 confirmatory / 2 / sigma",
+    "before": 1.463339539011089,
+    "after": 1.464092041692336
+   },
+   {
+    "path": "5.3 confirmatory / 2 / stat",
+    "before": 0.8937033591614636,
+    "after": 0.8011339335514549
+   },
+   {
+    "path": "5.3 secondary / ALL questions / 2 / beta",
+    "before": -0.13280260237983127,
+    "after": -0.12726000923408376
+   },
+   {
+    "path": "5.3 secondary / ALL questions / 2 / or",
+    "before": 0.8756379238922244,
+    "after": 0.8805047034778458
+   },
+   {
+    "path": "5.3 secondary / ALL questions / 2 / or_hi",
+    "before": 1.1746189558133138,
+    "after": 1.1830179595569619
+   },
+   {
+    "path": "5.3 secondary / ALL questions / 2 / or_lo",
+    "before": 0.6527578751931412,
+    "after": 0.6553480668517943
+   },
+   {
+    "path": "5.3 secondary / ALL questions / 2 / p",
+    "before": 0.3739584991336129,
+    "after": 0.3967800659970375
+   },
+   {
+    "path": "5.3 secondary / ALL questions / 2 / se",
+    "before": 0.14987336847708774,
+    "after": 0.1506807154679602
+   },
+   {
+    "path": "5.3 secondary / ALL questions / 2 / sigma",
+    "before": 1.5716506354668023,
+    "after": 1.572144947356429
+   },
+   {
+    "path": "5.3 secondary / ALL questions / 2 / stat",
+    "before": 0.7904684995151001,
+    "after": 0.7180628484366025
+   },
+   {
+    "path": "5.3 secondary / batch indicator / 2 / beta",
+    "before": -0.15219566335693582,
+    "after": -0.14584654933607002
+   },
+   {
+    "path": "5.3 secondary / batch indicator / 2 / or",
+    "before": 0.8588202246522906,
+    "after": 0.8642903189326637
+   },
+   {
+    "path": "5.3 secondary / batch indicator / 2 / or_hi",
+    "before": 1.1704251632210394,
+    "after": 1.180390505703531
+   },
+   {
+    "path": "5.3 secondary / batch indicator / 2 / or_lo",
+    "before": 0.6301745736925151,
+    "after": 0.6328395152208576
+   },
+   {
+    "path": "5.3 secondary / batch indicator / 2 / p",
+    "before": 0.33231480493116383,
+    "after": 0.35620701604070903
+   },
+   {
+    "path": "5.3 secondary / batch indicator / 2 / se",
+    "before": 0.15794307240724967,
+    "after": 0.159029386540537
+   },
+   {
+    "path": "5.3 secondary / batch indicator / 2 / sigma",
+    "before": 1.4554508565363617,
+    "after": 1.4561485055155232
+   },
+   {
+    "path": "5.3 secondary / batch indicator / 2 / stat",
+    "before": 0.9398562822204894,
+    "after": 0.8512214817817494
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 0 / beta",
+    "before": -0.06662569800844577,
+    "after": -0.07234503818428661
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 0 / or",
+    "before": 0.9355453122826535,
+    "after": 0.9302098825046015
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 0 / or_hi",
+    "before": 1.3202100392049172,
+    "after": 1.31157639623685
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 0 / or_lo",
+    "before": 0.6629589272485421,
+    "after": 0.6597331485927157
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 0 / p",
+    "before": 0.7046594927991536,
+    "after": 0.6798453352222156
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 0 / se",
+    "before": 0.17572595480064085,
+    "after": 0.17529649042585355
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 0 / sigma",
+    "before": 1.4403632621194338,
+    "after": 1.441289606323904
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 0 / stat",
+    "before": 0.14366996147919053,
+    "after": 0.17029998931411683
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 1 / beta",
+    "before": -0.32230246238696164,
+    "after": -0.32014555226898417
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 1 / or",
+    "before": 0.7244790295310489,
+    "after": 0.7260433521252528
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 1 / or_hi",
+    "before": 0.994085711317722,
+    "after": 0.9962298605468762
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 1 / or_lo",
+    "before": 0.5279925646798634,
+    "after": 0.5291338575977869
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 1 / p",
+    "before": 0.04595981018654577,
+    "after": 0.04742186102026059
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 1 / se",
+    "before": 0.16141654516576381,
+    "after": 0.1614153578443601
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 1 / sigma",
+    "before": 1.4403986200379029,
+    "after": 1.4413153838794046
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 1 / stat",
+    "before": 3.9830668652266468,
+    "after": 3.930357541251169
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 2 / beta",
+    "before": -0.19612224811652795,
+    "after": -0.18622964340783704
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 2 / or",
+    "before": 0.8219117513728068,
+    "after": 0.8300829500151616
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 2 / or_hi",
+    "before": 1.181346271927604,
+    "after": 1.1954266535605318
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 2 / or_lo",
+    "before": 0.5718382011249225,
+    "after": 0.5763947975006257
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 2 / p",
+    "before": 0.2860588650651798,
+    "after": 0.31373017257721414
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 2 / se",
+    "before": 0.18509367903056687,
+    "after": 0.18609158138396956
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 2 / sigma",
+    "before": 1.4403681188994102,
+    "after": 1.4413049770413322
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 2 / stat",
+    "before": 1.1380777983556527,
+    "after": 1.0149068499831628
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 3 / beta",
+    "before": 0.03221431903700856,
+    "after": 0.03235654544424122
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 3 / or",
+    "before": 1.0327388171773764,
+    "after": 1.0328857103547502
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 3 / or_hi",
+    "before": 1.452984070149101,
+    "after": 1.4538950167924314
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 3 / or_lo",
+    "before": 0.7340407141528265,
+    "after": 0.7337894953438364
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 3 / p",
+    "before": 0.8530272927813634,
+    "after": 0.852590357401801
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 3 / se",
+    "before": 0.17418947733880338,
+    "after": 0.1744366890033509
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 3 / sigma",
+    "before": 1.4403608418064475,
+    "after": 1.441295772788234
+   },
+   {
+    "path": "5.3 secondary / joint, lenient / 3 / stat",
+    "before": 0.03432023656000638,
+    "after": 0.034526969555827236
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 0 / beta",
+    "before": -0.22950455417081111,
+    "after": -0.2508419533513074
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 0 / or",
+    "before": 0.7949273483946703,
+    "after": 0.7781453451049125
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 0 / or_hi",
+    "before": 1.2432633249469405,
+    "after": 1.215312424927134
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 0 / or_lo",
+    "before": 0.5082668140739612,
+    "after": 0.49823417064525416
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 0 / p",
+    "before": 0.314167686637244,
+    "after": 0.26973288697462583
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 0 / se",
+    "before": 0.22819000455505653,
+    "after": 0.2274751681477362
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 0 / sigma",
+    "before": 1.7192117759904606,
+    "after": 1.7173649968606233
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 0 / stat",
+    "before": 1.0130733375215186,
+    "after": 1.2181049001920883
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 1 / beta",
+    "before": -0.761205072103416,
+    "after": -0.7515077562891671
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 1 / or",
+    "before": 0.46710319468095945,
+    "after": 0.4716548757528776
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 1 / or_hi",
+    "before": 0.7055540471170955,
+    "after": 0.7118353851443547
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 1 / or_lo",
+    "before": 0.3092398029217848,
+    "after": 0.31251371660366334
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 1 / p",
+    "before": 0.0003260084787177873,
+    "after": 0.0003770147643633056
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 1 / se",
+    "before": 0.2104289532759059,
+    "after": 0.21000343097868537
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 1 / sigma",
+    "before": 1.719212315136979,
+    "after": 1.7173625523522775
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 1 / stat",
+    "before": 12.914718214012737,
+    "after": 12.642800563938863
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 2 / beta",
+    "before": 0.06452452516519859,
+    "after": 0.11491245734252786
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 2 / or",
+    "before": 1.066651737733942,
+    "after": 1.1217752300886006
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 2 / or_hi",
+    "before": 1.6883700643654334,
+    "after": 1.78210855737344
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 2 / or_lo",
+    "before": 0.6738723657946726,
+    "after": 0.7061184132884673
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 2 / p",
+    "before": 0.7830221220982008,
+    "after": 0.6265082933776547
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 2 / se",
+    "before": 0.2343099582681328,
+    "after": 0.23617004819583576
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 2 / sigma",
+    "before": 1.7192064689961168,
+    "after": 1.7173675791048537
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 2 / stat",
+    "before": 0.07583571158772884,
+    "after": 0.23682560050792745
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 3 / beta",
+    "before": -0.5429595627479776,
+    "after": -0.5500270099844589
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 3 / or",
+    "before": 0.5810261219882961,
+    "after": 0.5769342271855267
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 3 / or_hi",
+    "before": 0.8894170211842086,
+    "after": 0.8835363117390638
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 3 / or_lo",
+    "before": 0.3795647557804486,
+    "after": 0.37672826580608376
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 3 / p",
+    "before": 0.013203058118110116,
+    "after": 0.012147383583858673
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 3 / se",
+    "before": 0.2172338383999491,
+    "after": 0.2174550783349977
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 3 / sigma",
+    "before": 1.719213393537822,
+    "after": 1.7173772929658397
+   },
+   {
+    "path": "5.3 secondary / joint, strict / 3 / stat",
+    "before": 6.141696521514177,
+    "after": 6.289229664447248
+   },
+   {
+    "path": "5.3 secondary / other outcome / 2 / beta",
+    "before": -0.040199392521870325,
+    "after": -0.00997106428415776
+   },
+   {
+    "path": "5.3 secondary / other outcome / 2 / or",
+    "before": 0.9605978840210293,
+    "after": 0.9900784819643034
+   },
+   {
+    "path": "5.3 secondary / other outcome / 2 / or_hi",
+    "before": 1.4682343286988868,
+    "after": 1.518362227262129
+   },
+   {
+    "path": "5.3 secondary / other outcome / 2 / or_lo",
+    "before": 0.6284748127387783,
+    "after": 0.6456004916668074
+   },
+   {
+    "path": "5.3 secondary / other outcome / 2 / p",
+    "before": 0.8526169030873094,
+    "after": 0.9635466806122798
+   },
+   {
+    "path": "5.3 secondary / other outcome / 2 / se",
+    "before": 0.21646312778008034,
+    "after": 0.21816897634330218
+   },
+   {
+    "path": "5.3 secondary / other outcome / 2 / sigma",
+    "before": 2.000751108027532,
+    "after": 2.0013871537707715
+   },
+   {
+    "path": "5.3 secondary / other outcome / 2 / stat",
+    "before": 0.034514391323227755,
+    "after": 0.0020887977007078007
+   },
+   {
+    "path": "5.3 secondary / question-level WLS / 2 / hi",
+    "before": 0.03307070798434698,
+    "after": 0.035747241538351224
+   },
+   {
+    "path": "5.3 secondary / question-level WLS / 2 / lo",
+    "before": -0.06197950394796901,
+    "after": -0.0609845415703718
+   },
+   {
+    "path": "5.3 secondary / question-level WLS / 2 / slope",
+    "before": -0.018314243368906084,
+    "after": -0.016315382728487565
+   },
+   {
+    "path": "5.3 secondary / subject mix / 2 / or",
+    "before": 0.7385811916716376,
+    "after": 0.7395631360020218
+   },
+   {
+    "path": "5.3 secondary / subject mix / 2 / or_hi",
+    "before": 1.1631320586586218,
+    "after": 1.168979417131063
+   },
+   {
+    "path": "5.3 secondary / subject mix / 2 / or_lo",
+    "before": 0.47326965328558607,
+    "after": 0.47327629148662087
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / beta",
+    "before": -0.16525596141276844,
+    "after": -0.16496533816628348
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / or",
+    "before": 0.8476767037905761,
+    "after": 0.8479230941478499
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / or_hi",
+    "before": 1.0736268918564877,
+    "after": 1.0739299062714347
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / or_lo",
+    "before": 0.6692788710859767,
+    "after": 0.6694790501602288
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / p",
+    "before": 0.17051974891151636,
+    "after": 0.17125577004898365
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / se",
+    "before": 0.12056267283467209,
+    "after": 0.12055837240259809
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / sigma",
+    "before": 1.621289936042226,
+    "after": 1.6211887910270069
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / stat",
+    "before": 1.8783680197634567,
+    "after": 1.8719162522579609
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / beta",
+    "before": -0.2397359008480158,
+    "after": -0.23923469386046856
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / or",
+    "before": 0.7868356362530058,
+    "after": 0.7872301026183386
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / or_hi",
+    "before": 1.0630285912029962,
+    "after": 1.0635250792642004
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / or_lo",
+    "before": 0.5824023206911535,
+    "after": 0.5827142646201073
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / p",
+    "before": 0.11824026795939951,
+    "after": 0.11898558764634096
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / se",
+    "before": 0.15350174744510398,
+    "after": 0.15348426472738644
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / sigma",
+    "before": 1.6822045802891825,
+    "after": 1.6825951226864355
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / stat",
+    "before": 2.440476968159146,
+    "after": 2.4306231846621813
+   },
+   {
+    "path": "5.5 curves / 0 / hi",
+    "before": 0.5833473154362414,
+    "after": 0.5760039735099337
+   },
+   {
+    "path": "5.5 curves / 0 / k",
+    "before": 64,
+    "after": 63
+   },
+   {
+    "path": "5.5 curves / 0 / lo",
+    "before": 0.3722627737226277,
+    "after": 0.36551724137931035
+   },
+   {
+    "path": "5.5 curves / 0 / rate",
+    "before": 0.47761194029850745,
+    "after": 0.4701492537313433
+   },
+   {
+    "path": "5.5 curves / 10 / hi",
+    "before": 0.1,
+    "after": 0.09092394533570983
+   },
+   {
+    "path": "5.5 curves / 10 / k",
+    "before": 6,
+    "after": 5
+   },
+   {
+    "path": "5.5 curves / 10 / lo",
+    "before": 0.007090949955049447,
+    "after": 0.0
+   },
+   {
+    "path": "5.5 curves / 10 / rate",
+    "before": 0.04477611940298507,
+    "after": 0.03731343283582089
+   },
+   {
+    "path": "5.5 curves / 11 / hi",
+    "before": 0.17450922818791928,
+    "after": 0.16666666666666666
+   },
+   {
+    "path": "5.5 curves / 11 / k",
+    "before": 15,
+    "after": 14
+   },
+   {
+    "path": "5.5 curves / 11 / lo",
+    "before": 0.05673758865248227,
+    "after": 0.050359712230215826
+   },
+   {
+    "path": "5.5 curves / 11 / rate",
+    "before": 0.11194029850746269,
+    "after": 0.1044776119402985
+   },
+   {
+    "path": "5.5 curves / 2 / hi",
+    "before": 0.8095238095238095,
+    "after": 0.8015873015873016
+   },
+   {
+    "path": "5.5 curves / 2 / k",
+    "before": 97,
+    "after": 96
+   },
+   {
+    "path": "5.5 curves / 2 / lo",
+    "before": 0.6319353070175439,
+    "after": 0.6230769230769231
+   },
+   {
+    "path": "5.5 curves / 2 / rate",
+    "before": 0.7238805970149254,
+    "after": 0.7164179104477612
+   },
+   {
+    "path": "5.5 curves / 30 / hi",
+    "before": 0.24444444444444444,
+    "after": 0.23572204968944088
+   },
+   {
+    "path": "5.5 curves / 30 / k",
+    "before": 16,
+    "after": 15
+   },
+   {
+    "path": "5.5 curves / 30 / lo",
+    "before": 0.02608695652173913,
+    "after": 0.024
+   },
+   {
+    "path": "5.5 curves / 30 / rate",
+    "before": 0.12030075187969924,
+    "after": 0.11278195488721804
+   },
+   {
+    "path": "5.5 curves / 31 / hi",
+    "before": 0.3933333333333333,
+    "after": 0.38636712214166197
+   },
+   {
+    "path": "5.5 curves / 31 / k",
+    "before": 35,
+    "after": 34
+   },
+   {
+    "path": "5.5 curves / 31 / lo",
+    "before": 0.13846153846153847,
+    "after": 0.1322314049586777
+   },
+   {
+    "path": "5.5 curves / 31 / rate",
+    "before": 0.2631578947368421,
+    "after": 0.2556390977443609
+   },
+   {
+    "path": "5.5 curves / 40 / hi",
+    "before": 0.8091603053435115,
+    "after": 0.803030303030303
+   },
+   {
+    "path": "5.5 curves / 40 / k",
+    "before": 96,
+    "after": 95
+   },
+   {
+    "path": "5.5 curves / 40 / lo",
+    "before": 0.6159846153846154,
+    "after": 0.6074749048113534
+   },
+   {
+    "path": "5.5 curves / 40 / rate",
+    "before": 0.7218045112781954,
+    "after": 0.7142857142857143
+   },
+   {
+    "path": "5.5 curves / 50 / hi",
+    "before": 0.12413793103448276,
+    "after": 0.11486486486486487
+   },
+   {
+    "path": "5.5 curves / 50 / k",
+    "before": 7,
+    "after": 6
+   },
+   {
+    "path": "5.5 curves / 50 / lo",
+    "before": 0.0070921985815602835,
+    "after": 0.0
+   },
+   {
+    "path": "5.5 curves / 50 / rate",
+    "before": 0.05263157894736842,
+    "after": 0.045112781954887216
+   },
+   {
+    "path": "5.5 curves / 51 / hi",
+    "before": 0.1523809523809524,
+    "after": 0.14285714285714285
+   },
+   {
+    "path": "5.5 curves / 51 / k",
+    "before": 12,
+    "after": 11
+   },
+   {
+    "path": "5.5 curves / 51 / lo",
+    "before": 0.038758439609902474,
+    "after": 0.03225806451612903
+   },
+   {
+    "path": "5.5 curves / 51 / rate",
+    "before": 0.09022556390977443,
+    "after": 0.08270676691729323
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / beta",
+    "before": 1.1289960647243071,
+    "after": 1.4908385622183926
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / or",
+    "before": 3.0925502208753635,
+    "after": 4.440817860154501
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / or_hi",
+    "before": 14.645422691475163,
+    "after": 28.6283260599248
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / or_lo",
+    "before": 0.6530277118053558,
+    "after": 0.6888584133695944
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / p",
+    "before": 0.1317310774932795,
+    "after": 0.08647405553893497
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / se",
+    "before": 0.7934491602481799,
+    "after": 0.9508124138191688
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / sigma",
+    "before": 2.929327672390863,
+    "after": 3.387579524179605
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / stat",
+    "before": 2.2719850605163856,
+    "after": 2.9388167873364637
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / unparsed",
+    "before": 11,
+    "after": 21
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / beta",
+    "before": 0.33870686831300834,
+    "after": 0.3627094995871662
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / or",
+    "before": 1.4031319824788495,
+    "after": 1.437218286086119
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / or_hi",
+    "before": 3.659241987441973,
+    "after": 3.8447202422905185
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / or_lo",
+    "before": 0.5380292877627697,
+    "after": 0.5372553194220779
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / p",
+    "before": 0.48749498363908206,
+    "after": 0.4684967991424648
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / se",
+    "before": 0.4890646756548687,
+    "after": 0.502045624130276
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / sigma",
+    "before": 2.3874645895999858,
+    "after": 2.4131996403626137
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / stat",
+    "before": 0.48205051307922986,
+    "after": 0.5255191947388198
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / unparsed",
+    "before": 24,
+    "after": 37
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 2 / unparsed",
+    "before": 12,
+    "after": 15
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 3 / unparsed",
+    "before": 2,
+    "after": 3
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / beta",
+    "before": 0.8440979956887132,
+    "after": 0.8499887688078586
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / or",
+    "before": 2.325878915295317,
+    "after": 2.3396205750502146
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / or_hi",
+    "before": 5.030906593295696,
+    "after": 5.064372215718198
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / or_lo",
+    "before": 1.0752957997320862,
+    "after": 1.0808495509491363
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / p",
+    "before": 0.030482104597838258,
+    "after": 0.0294776499042933
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / se",
+    "before": 0.39363080929210514,
+    "after": 0.39400796225758006
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / sigma",
+    "before": 2.361567927717518,
+    "after": 2.38862718339778
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / stat",
+    "before": 4.681895035519005,
+    "after": 4.7394992625777945
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / unparsed",
+    "before": 28,
+    "after": 41
+   }
+  ],
+  "data/analysis/exploration46.json": [
+   {
+    "path": "5.4 secondary / all questions, adjusted / beta",
+    "before": 1.080918406105527,
+    "after": 1.120339622814485
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / or",
+    "before": 2.9473852049984104,
+    "after": 3.065895274479267
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / or_hi",
+    "before": 41.586453323479226,
+    "after": 42.64586098626843
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / or_lo",
+    "before": 0.20889205143490558,
+    "after": 0.22041327380166914
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / p",
+    "before": 0.41340963040588163,
+    "after": 0.39401800454878644
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / se",
+    "before": 1.3504615838579717,
+    "after": 1.3431831508826313
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / sigma",
+    "before": 1.482190152329661,
+    "after": 1.4822224826894506
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted / stat",
+    "before": 0.6689737586125375,
+    "after": 0.7265062307541257
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / beta",
+    "before": 1.3016704095115141,
+    "after": 1.3488625298912456
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / or",
+    "before": 3.675431017685378,
+    "after": 3.8530403189555114
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / or_hi",
+    "before": 53.7962618420916,
+    "after": 55.540097372789674
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / or_lo",
+    "before": 0.25111025753826893,
+    "after": 0.26730093035036945
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / p",
+    "before": 0.3290197079346981,
+    "after": 0.3088256658734169
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / se",
+    "before": 1.369174940927778,
+    "after": 1.3613733345274401
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / sigma",
+    "before": 1.4632644492838216,
+    "after": 1.462643770484571
+   },
+   {
+    "path": "5.4 secondary / all questions, adjusted, strict / stat",
+    "before": 0.9527523126105848,
+    "after": 1.0356913741647986
+   },
+   {
+    "path": "5.5 curves / 30 / hi",
+    "before": 0.42857142857142855,
+    "after": 0.3333333333333333
+   },
+   {
+    "path": "5.5 curves / 30 / k",
+    "before": 3,
+    "after": 2
+   },
+   {
+    "path": "5.5 curves / 30 / rate",
+    "before": 0.2,
+    "after": 0.13333333333333333
+   },
+   {
+    "path": "5.5 curves / 31 / hi",
+    "before": 0.6363636363636364,
+    "after": 0.6
+   },
+   {
+    "path": "5.5 curves / 31 / k",
+    "before": 5,
+    "after": 4
+   },
+   {
+    "path": "5.5 curves / 31 / lo",
+    "before": 0.0868659420289856,
+    "after": 0.07142857142857142
+   },
+   {
+    "path": "5.5 curves / 31 / rate",
+    "before": 0.3333333333333333,
+    "after": 0.26666666666666666
+   },
+   {
+    "path": "5.5 curves / 51 / hi",
+    "before": 0.17647058823529413,
+    "after": 0.1111111111111111
+   },
+   {
+    "path": "5.5 curves / 51 / k",
+    "before": 2,
+    "after": 1
+   },
+   {
+    "path": "5.5 curves / 51 / rate",
+    "before": 0.05263157894736842,
+    "after": 0.02631578947368421
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / beta",
+    "before": -0.6582423430360598,
+    "after": -1.1418691005531616
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / or",
+    "before": 0.5177605806764524,
+    "after": 0.31922180620759394
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / or_hi",
+    "before": 7.841152065934176,
+    "after": 4.201580825788395
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / or_lo",
+    "before": 0.034188345876758536,
+    "after": 0.02425338599533365
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / p",
+    "before": 0.6539705176676942,
+    "after": 0.4128624116387315
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / se",
+    "before": 1.3865704345714929,
+    "after": 1.3149884194040076
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / sigma",
+    "before": 0.7237099439059547,
+    "after": 0.0024787521766663585
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / stat",
+    "before": 0.20093087469479443,
+    "after": 0.6705428419765553
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 0 / unparsed",
+    "before": 2,
+    "after": 6
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / beta",
+    "before": 1.150826440187573,
+    "after": 0.10896233179914765
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / or",
+    "before": 3.1608040460558393,
+    "after": 1.1151203449731903
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / or_hi",
+    "before": 18.20369076172657,
+    "after": 17.802801654941803
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / or_lo",
+    "before": 0.5488272871877427,
+    "after": 0.06984818501462951
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / p",
+    "before": 0.427510795141836,
+    "after": 0.9379594708175916
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / se",
+    "before": 0.8932806603856863,
+    "after": 1.4134920495024106
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / sigma",
+    "before": 2.1375163823760834,
+    "after": 0.8992271606772949
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / stat",
+    "before": 0.6295762380917509,
+    "after": 0.006058254759039983
+   },
+   {
+    "path": "5.5 secondary / carried 20\u201380% / 1 / unparsed",
+    "before": 2,
+    "after": 6
+   },
+   {
+    "path": "5.5 secondary / lock-in 0% / unparsed",
+    "before": 6,
+    "after": 10
+   }
+  ],
+  "data/feature_search/results.json": [
+   {
+    "path": "scan / 1 / b1_q",
+    "before": 0.7201840430813287,
+    "after": 0.6822796197612587
+   },
+   {
+    "path": "scan / 101 / b1_q",
+    "before": 0.5182109209478087,
+    "after": 0.527018750804761
+   },
+   {
+    "path": "scan / 103 / b1_q",
+    "before": 0.9628946474948888,
+    "after": 0.9318335298337634
+   },
+   {
+    "path": "scan / 106 / b1_q",
+    "before": 0.9628946474948888,
+    "after": 0.9318335298337634
+   },
+   {
+    "path": "scan / 110 / b1_q",
+    "before": 0.5003257453197194,
+    "after": 0.4520410706957347
+   },
+   {
+    "path": "scan / 116 / b1_q",
+    "before": 0.5182109209478087,
+    "after": 0.527018750804761
+   },
+   {
+    "path": "scan / 121 / b1_q",
+    "before": 0.5182109209478087,
+    "after": 0.527018750804761
+   },
+   {
+    "path": "scan / 123 / b1_q",
+    "before": 0.5003257453197194,
+    "after": 0.4520410706957347
+   },
+   {
+    "path": "scan / 124 / b1_q",
+    "before": 0.5182109209478087,
+    "after": 0.527018750804761
+   },
+   {
+    "path": "scan / 125 / all_OR",
+    "before": 0.6886586050740419,
+    "after": 0.6715786429458933
+   },
+   {
+    "path": "scan / 125 / all_hi",
+    "before": 0.9605272158329529,
+    "after": 0.9341481280377649
+   },
+   {
+    "path": "scan / 125 / all_lo",
+    "before": 0.49373996543269527,
+    "after": 0.4828119439777052
+   },
+   {
+    "path": "scan / 125 / all_p",
+    "before": 0.028004048218429976,
+    "after": 0.01805012536396788
+   },
+   {
+    "path": "scan / 125 / b1_OR",
+    "before": 0.981357589913099,
+    "after": 0.958009545826718
+   },
+   {
+    "path": "scan / 125 / b1_hi",
+    "before": 1.5827917275136711,
+    "after": 1.5444999151526373
+   },
+   {
+    "path": "scan / 125 / b1_lo",
+    "before": 0.6084582718870242,
+    "after": 0.5942261834338873
+   },
+   {
+    "path": "scan / 125 / b1_p",
+    "before": 0.9384948244551659,
+    "after": 0.8602577963589122
+   },
+   {
+    "path": "scan / 125 / b1_q",
+    "before": 0.965887032184716,
+    "after": 0.9318335298337634
+   },
+   {
+    "path": "scan / 125 / b2_OR",
+    "before": 0.49803742496621317,
+    "after": 0.48894325660744925
+   },
+   {
+    "path": "scan / 125 / b2_hi",
+    "before": 0.8155095192531894,
+    "after": 0.7989226166328011
+   },
+   {
+    "path": "scan / 125 / b2_lo",
+    "before": 0.3041549740512196,
+    "after": 0.2992348735719628
+   },
+   {
+    "path": "scan / 125 / b2_p",
+    "before": 0.005595690578876495,
+    "after": 0.00428875038656538
+   },
+   {
+    "path": "scan / 126 / all_OR",
+    "before": 1.1717537288521505,
+    "after": 1.2141552265424034
+   },
+   {
+    "path": "scan / 126 / all_hi",
+    "before": 1.6460215800588904,
+    "after": 1.7062143100029052
+   },
+   {
+    "path": "scan / 126 / all_lo",
+    "before": 0.8341365737317953,
+    "after": 0.8640021980226652
+   },
+   {
+    "path": "scan / 126 / all_p",
+    "before": 0.36066848925549966,
+    "after": 0.2636176167154063
+   },
+   {
+    "path": "scan / 126 / b1_OR",
+    "before": 1.3398112145238241,
+    "after": 1.3989279250544278
+   },
+   {
+    "path": "scan / 126 / b1_hi",
+    "before": 2.0789116514132733,
+    "after": 2.153365885965533
+   },
+   {
+    "path": "scan / 126 / b1_lo",
+    "before": 0.8634778151074745,
+    "after": 0.908809483911556
+   },
+   {
+    "path": "scan / 126 / b1_p",
+    "before": 0.19185473115301854,
+    "after": 0.12713655113317537
+   },
+   {
+    "path": "scan / 126 / b1_q",
+    "before": 0.5182109209478087,
+    "after": 0.4520410706957347
+   },
+   {
+    "path": "scan / 126 / b2_OR",
+    "before": 1.0307609050516127,
+    "after": 1.0654841985981933
+   },
+   {
+    "path": "scan / 126 / b2_hi",
+    "before": 1.678120729970119,
+    "after": 1.737740011197985
+   },
+   {
+    "path": "scan / 126 / b2_lo",
+    "before": 0.6331296815585717,
+    "after": 0.6532948370566647
+   },
+   {
+    "path": "scan / 126 / b2_p",
+    "before": 0.9030247503645786,
+    "after": 0.7993757398891007
+   },
+   {
+    "path": "scan / 127 / all_OR",
+    "before": 0.9942879880258352,
+    "after": 1.0037361124007274
+   },
+   {
+    "path": "scan / 127 / all_hi",
+    "before": 1.4578602720778886,
+    "after": 1.4798786992364727
+   },
+   {
+    "path": "scan / 127 / all_lo",
+    "before": 0.6781230149878487,
+    "after": 0.6807897051678135
+   },
+   {
+    "path": "scan / 127 / all_p",
+    "before": 0.9765949347890793,
+    "after": 0.9849792989261204
+   },
+   {
+    "path": "scan / 127 / b1_OR",
+    "before": 0.6527037373554837,
+    "after": 0.6751238798810603
+   },
+   {
+    "path": "scan / 127 / b1_hi",
+    "before": 1.2651109452823557,
+    "after": 1.3005366265805367
+   },
+   {
+    "path": "scan / 127 / b1_lo",
+    "before": 0.33674688401556263,
+    "after": 0.3504647572933472
+   },
+   {
+    "path": "scan / 127 / b1_p",
+    "before": 0.2063961335613973,
+    "after": 0.24021968939691696
+   },
+   {
+    "path": "scan / 127 / b1_q",
+    "before": 0.5182109209478087,
+    "after": 0.527018750804761
+   },
+   {
+    "path": "scan / 18 / b1_q",
+    "before": 0.7201840430813287,
+    "after": 0.6822796197612587
+   },
+   {
+    "path": "scan / 23 / b1_q",
+    "before": 0.7201840430813287,
+    "after": 0.6822796197612587
+   },
+   {
+    "path": "scan / 24 / b1_q",
+    "before": 0.7201840430813287,
+    "after": 0.6822796197612587
+   },
+   {
+    "path": "scan / 25 / b1_q",
+    "before": 0.7299263746355301,
+    "after": 0.7114619223807159
+   },
+   {
+    "path": "scan / 29 / all_OR",
+    "before": 0.9814084058700688,
+    "after": 0.9760380055881664
+   },
+   {
+    "path": "scan / 29 / all_hi",
+    "before": 1.218356037592895,
+    "after": 1.2103752129468268
+   },
+   {
+    "path": "scan / 29 / all_lo",
+    "before": 0.7905426898161468,
+    "after": 0.7870701400379526
+   },
+   {
+    "path": "scan / 29 / all_p",
+    "before": 0.8649491124831021,
+    "after": 0.8251588060024689
+   },
+   {
+    "path": "scan / 29 / b1_OR",
+    "before": 0.9434634030956607,
+    "after": 0.9338278825902186
+   },
+   {
+    "path": "scan / 29 / b1_hi",
+    "before": 1.3019542687750059,
+    "after": 1.2895275268583726
+   },
+   {
+    "path": "scan / 29 / b1_lo",
+    "before": 0.6836823798875457,
+    "after": 0.6762434272554353
+   },
+   {
+    "path": "scan / 29 / b1_p",
+    "before": 0.7232067189294391,
+    "after": 0.6775725470649852
+   },
+   {
+    "path": "scan / 29 / b1_q",
+    "before": 0.8561174537085149,
+    "after": 0.8030489446696121
+   },
+   {
+    "path": "scan / 29 / b2_OR",
+    "before": 1.0103857492173294,
+    "after": 1.0089760954873355
+   },
+   {
+    "path": "scan / 29 / b2_hi",
+    "before": 1.3438919900678763,
+    "after": 1.338685693269164
+   },
+   {
+    "path": "scan / 29 / b2_lo",
+    "before": 0.7596439072234532,
+    "after": 0.760471831725311
+   },
+   {
+    "path": "scan / 29 / b2_p",
+    "before": 0.9433999529173445,
+    "after": 0.9506078452031502
+   },
+   {
+    "path": "scan / 30 / all_OR",
+    "before": 0.9469868920657986,
+    "after": 0.9518970654854235
+   },
+   {
+    "path": "scan / 30 / all_hi",
+    "before": 1.1831376834097025,
+    "after": 1.1905417250428139
+   },
+   {
+    "path": "scan / 30 / all_lo",
+    "before": 0.7579711020276056,
+    "after": 0.7610888423479449
+   },
+   {
+    "path": "scan / 30 / all_p",
+    "before": 0.6315657871707867,
+    "after": 0.6657951101679895
+   },
+   {
+    "path": "scan / 30 / b1_OR",
+    "before": 0.9053197021853654,
+    "after": 0.912820295683061
+   },
+   {
+    "path": "scan / 30 / b1_hi",
+    "before": 1.2670904690766833,
+    "after": 1.2837559414045507
+   },
+   {
+    "path": "scan / 30 / b1_lo",
+    "before": 0.6468391824951821,
+    "after": 0.6490648770040094
+   },
+   {
+    "path": "scan / 30 / b1_p",
+    "before": 0.5619845623804121,
+    "after": 0.6000817052276989
+   },
+   {
+    "path": "scan / 30 / b1_q",
+    "before": 0.7818915650510081,
+    "after": 0.8001404479190082
+   },
+   {
+    "path": "scan / 30 / b2_OR",
+    "before": 0.9722252562467363,
+    "after": 0.9733562653355301
+   },
+   {
+    "path": "scan / 30 / b2_hi",
+    "before": 1.3087043029216303,
+    "after": 1.311717524621607
+   },
+   {
+    "path": "scan / 30 / b2_lo",
+    "before": 0.7222578444755333,
+    "after": 0.7222762534496404
+   },
+   {
+    "path": "scan / 30 / b2_p",
+    "before": 0.8526331279578985,
+    "after": 0.859183506657958
+   },
+   {
+    "path": "scan / 31 / all_OR",
+    "before": 1.0919503344625274,
+    "after": 1.1000131264362003
+   },
+   {
+    "path": "scan / 31 / all_hi",
+    "before": 1.3092772556358558,
+    "after": 1.3132608259720833
+   },
+   {
+    "path": "scan / 31 / all_lo",
+    "before": 0.9106975071935801,
+    "after": 0.9213926543771481
+   },
+   {
+    "path": "scan / 31 / all_p",
+    "before": 0.3421744268912529,
+    "after": 0.2916971539955687
+   },
+   {
+    "path": "scan / 31 / b1_OR",
+    "before": 1.1261829979650337,
+    "after": 1.148829723426292
+   },
+   {
+    "path": "scan / 31 / b1_hi",
+    "before": 1.5394484756767055,
+    "after": 1.5500403488838297
+   },
+   {
+    "path": "scan / 31 / b1_lo",
+    "before": 0.8238587812092908,
+    "after": 0.8514679855773523
+   },
+   {
+    "path": "scan / 31 / b1_p",
+    "before": 0.4562039841472063,
+    "after": 0.36395216109719664
+   },
+   {
+    "path": "scan / 31 / b1_q",
+    "before": 0.7299263746355301,
+    "after": 0.6822796197612587
+   },
+   {
+    "path": "scan / 32 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 33 / b1_q",
+    "before": 0.9607399986924676,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 34 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 36 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 37 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 38 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 40 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 42 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 45 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 49 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 50 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 54 / b1_q",
+    "before": 0.9607399986924676,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 55 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 56 / b1_q",
+    "before": 0.9607399986924676,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 6 / b1_q",
+    "before": 0.7201840430813287,
+    "after": 0.6822796197612587
+   },
+   {
+    "path": "scan / 60 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 61 / all_OR",
+    "before": 0.7748106335169053,
+    "after": 0.7618335053558757
+   },
+   {
+    "path": "scan / 61 / all_hi",
+    "before": 1.0152883084458562,
+    "after": 0.9958430949211265
+   },
+   {
+    "path": "scan / 61 / all_lo",
+    "before": 0.5912916684028602,
+    "after": 0.582812988153309
+   },
+   {
+    "path": "scan / 61 / all_p",
+    "before": 0.06431585211879932,
+    "after": 0.04653804743377854
+   },
+   {
+    "path": "scan / 61 / b1_OR",
+    "before": 0.8366232930992582,
+    "after": 0.818436261883194
+   },
+   {
+    "path": "scan / 61 / b1_hi",
+    "before": 1.2288296025710992,
+    "after": 1.1991841397608782
+   },
+   {
+    "path": "scan / 61 / b1_lo",
+    "before": 0.5695977156570406,
+    "after": 0.5585780303089267
+   },
+   {
+    "path": "scan / 61 / b1_p",
+    "before": 0.36311907272190325,
+    "after": 0.3039401106421892
+   },
+   {
+    "path": "scan / 61 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 61 / b2_OR",
+    "before": 0.7227518004631498,
+    "after": 0.7163363745976883
+   },
+   {
+    "path": "scan / 61 / b2_hi",
+    "before": 1.0419463395856672,
+    "after": 1.0319161407561013
+   },
+   {
+    "path": "scan / 61 / b2_lo",
+    "before": 0.5013407554946127,
+    "after": 0.49726695930521586
+   },
+   {
+    "path": "scan / 61 / b2_p",
+    "before": 0.08189056394684495,
+    "after": 0.07324462216060507
+   },
+   {
+    "path": "scan / 62 / all_OR",
+    "before": 1.0281473890290316,
+    "after": 1.0454700733411884
+   },
+   {
+    "path": "scan / 62 / all_hi",
+    "before": 1.3857241575270733,
+    "after": 1.4043758666279156
+   },
+   {
+    "path": "scan / 62 / all_lo",
+    "before": 0.7628408928467153,
+    "after": 0.7782871382406192
+   },
+   {
+    "path": "scan / 62 / all_p",
+    "before": 0.855356043181909,
+    "after": 0.7677550108062909
+   },
+   {
+    "path": "scan / 62 / b1_OR",
+    "before": 1.0585732587886498,
+    "after": 1.0804787793488604
+   },
+   {
+    "path": "scan / 62 / b1_hi",
+    "before": 1.6323440167413998,
+    "after": 1.6503505115623538
+   },
+   {
+    "path": "scan / 62 / b1_lo",
+    "before": 0.6864835676363107,
+    "after": 0.7073857246955476
+   },
+   {
+    "path": "scan / 62 / b1_p",
+    "before": 0.7967122736557708,
+    "after": 0.7202205776904487
+   },
+   {
+    "path": "scan / 62 / b1_q",
+    "before": 0.9607399986924676,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 62 / b2_OR",
+    "before": 0.9770474210036626,
+    "after": 0.9887960746511644
+   },
+   {
+    "path": "scan / 62 / b2_hi",
+    "before": 1.4592512854350714,
+    "after": 1.4754593471981934
+   },
+   {
+    "path": "scan / 62 / b2_lo",
+    "before": 0.6541859324833768,
+    "after": 0.6626530775667773
+   },
+   {
+    "path": "scan / 62 / b2_p",
+    "before": 0.9096705619947012,
+    "after": 0.9559978764171005
+   },
+   {
+    "path": "scan / 63 / all_OR",
+    "before": 1.0427873658242968,
+    "after": 1.0493689161340558
+   },
+   {
+    "path": "scan / 63 / all_hi",
+    "before": 1.308409927726514,
+    "after": 1.3121301617116374
+   },
+   {
+    "path": "scan / 63 / all_lo",
+    "before": 0.8310892995227004,
+    "after": 0.8392270479568205
+   },
+   {
+    "path": "scan / 63 / all_p",
+    "before": 0.7174332476580956,
+    "after": 0.6725384555529894
+   },
+   {
+    "path": "scan / 63 / b1_OR",
+    "before": 0.8810369252895502,
+    "after": 0.9049409755383632
+   },
+   {
+    "path": "scan / 63 / b1_hi",
+    "before": 1.4748106258115583,
+    "after": 1.4772312622857846
+   },
+   {
+    "path": "scan / 63 / b1_lo",
+    "before": 0.5263225326278912,
+    "after": 0.5543601669661231
+   },
+   {
+    "path": "scan / 63 / b1_p",
+    "before": 0.6299080952417677,
+    "after": 0.6895268216572689
+   },
+   {
+    "path": "scan / 63 / b1_q",
+    "before": 0.9598599546541222,
+    "after": 0.9486710786834388
+   },
+   {
+    "path": "scan / 69 / b1_q",
+    "before": 0.28991504690635866,
+    "after": 0.26691772697112087
+   },
+   {
+    "path": "scan / 83 / b1_q",
+    "before": 0.28991504690635866,
+    "after": 0.27740777143944706
+   },
+   {
+    "path": "scan / 93 / all_OR",
+    "before": 1.3465746264168488,
+    "after": 1.359807071879383
+   },
+   {
+    "path": "scan / 93 / all_hi",
+    "before": 1.7938540941720198,
+    "after": 1.8110865426993163
+   },
+   {
+    "path": "scan / 93 / all_lo",
+    "before": 1.0108197932043155,
+    "after": 1.0209756569541097
+   },
+   {
+    "path": "scan / 93 / all_p",
+    "before": 0.04199748914038214,
+    "after": 0.03555569117834402
+   },
+   {
+    "path": "scan / 93 / b1_OR",
+    "before": 1.1985536103422,
+    "after": 1.2099185117256832
+   },
+   {
+    "path": "scan / 93 / b1_hi",
+    "before": 1.836596403156216,
+    "after": 1.8616402968725532
+   },
+   {
+    "path": "scan / 93 / b1_lo",
+    "before": 0.7821700806968938,
+    "after": 0.7863510515300746
+   },
+   {
+    "path": "scan / 93 / b1_p",
+    "before": 0.4055544671632676,
+    "after": 0.3860827903067625
+   },
+   {
+    "path": "scan / 93 / b1_q",
+    "before": 0.6830391025907665,
+    "after": 0.6502446994640211
+   },
+   {
+    "path": "scan / 93 / b2_OR",
+    "before": 1.469915130391883,
+    "after": 1.4812360840091356
+   },
+   {
+    "path": "scan / 93 / b2_hi",
+    "before": 2.1935106677545475,
+    "after": 2.204536243369621
+   },
+   {
+    "path": "scan / 93 / b2_lo",
+    "before": 0.9850193674994979,
+    "after": 0.9952480224217638
+   },
+   {
+    "path": "scan / 93 / b2_p",
+    "before": 0.059282194743669844,
+    "after": 0.052803886473831746
+   },
+   {
+    "path": "scan / 94 / all_OR",
+    "before": 0.861753059300302,
+    "after": 0.8492593151075486
+   },
+   {
+    "path": "scan / 94 / all_hi",
+    "before": 1.1081567148176195,
+    "after": 1.0984118193272578
+   },
+   {
+    "path": "scan / 94 / all_lo",
+    "before": 0.670138370578434,
+    "after": 0.6566220169942089
+   },
+   {
+    "path": "scan / 94 / all_p",
+    "before": 0.24621151944743236,
+    "after": 0.21318603818077486
+   },
+   {
+    "path": "scan / 94 / b1_OR",
+    "before": 0.7059061618200171,
+    "after": 0.6870332375163963
+   },
+   {
+    "path": "scan / 94 / b1_hi",
+    "before": 0.9246355517370453,
+    "after": 0.9084963738608223
+   },
+   {
+    "path": "scan / 94 / b1_lo",
+    "before": 0.5389188295424524,
+    "after": 0.5195559201258536
+   },
+   {
+    "path": "scan / 94 / b1_p",
+    "before": 0.011439522556518273,
+    "after": 0.008459114364839176
+   },
+   {
+    "path": "scan / 94 / b1_q",
+    "before": 0.17455621064775947,
+    "after": 0.13534582983742682
+   },
+   {
+    "path": "scan / 94 / b2_OR",
+    "before": 0.9910080514871586,
+    "after": 0.9793500051430415
+   },
+   {
+    "path": "scan / 94 / b2_hi",
+    "before": 1.452586184298466,
+    "after": 1.44107027467705
+   },
+   {
+    "path": "scan / 94 / b2_lo",
+    "before": 0.6761023674383104,
+    "after": 0.6655653436392056
+   },
+   {
+    "path": "scan / 94 / b2_p",
+    "before": 0.9630715011764662,
+    "after": 0.915674816373298
+   },
+   {
+    "path": "scan / 95 / all_OR",
+    "before": 1.1144457699819446,
+    "after": 1.1198945566115341
+   },
+   {
+    "path": "scan / 95 / all_hi",
+    "before": 1.5314169889071358,
+    "after": 1.52805956640901
+   },
+   {
+    "path": "scan / 95 / all_lo",
+    "before": 0.8110066580343799,
+    "after": 0.8207558432263675
+   },
+   {
+    "path": "scan / 95 / all_p",
+    "before": 0.5040019772725643,
+    "after": 0.47511955040494347
+   },
+   {
+    "path": "scan / 95 / b1_OR",
+    "before": 1.3729027619186398,
+    "after": 1.3818064148876896
+   },
+   {
+    "path": "scan / 95 / b1_hi",
+    "before": 2.0222273629640477,
+    "after": 2.0123227024268915
+   },
+   {
+    "path": "scan / 95 / b1_lo",
+    "before": 0.932072242817011,
+    "after": 0.9488482965093115
+   },
+   {
+    "path": "scan / 95 / b1_p",
+    "before": 0.10871814258988449,
+    "after": 0.0917529686463228
+   },
+   {
+    "path": "scan / 95 / b1_q",
+    "before": 0.28991504690635866,
+    "after": 0.26691772697112087
+   },
+   {
+    "path": "word scan / 17 / b1_OR",
+    "before": 0.35108118802129035,
+    "after": 0.394086518069855
+   },
+   {
+    "path": "word scan / 17 / b1_hi",
+    "before": 1.1157976718575475,
+    "after": 1.3566658485727878
+   },
+   {
+    "path": "word scan / 17 / b1_lo",
+    "before": 0.11046626435171197,
+    "after": 0.11447489732847786
+   },
+   {
+    "path": "word scan / 17 / b1_p",
+    "before": 0.07601783663470585,
+    "after": 0.13984207259875395
+   },
+   {
+    "path": "word scan / 17 / b1_q",
+    "before": 0.35524240268520135,
+    "after": 0.36867455503307855
+   },
+   {
+    "path": "word scan / 17 / b2_OR",
+    "before": null,
+    "after": 0.7905776208250874
+   },
+   {
+    "path": "word scan / 17 / b2_hi",
+    "before": null,
+    "after": 2.6641605101280654
+   },
+   {
+    "path": "word scan / 17 / b2_lo",
+    "before": null,
+    "after": 0.23460034490167098
+   },
+   {
+    "path": "word scan / 17 / b2_p",
+    "before": null,
+    "after": 0.7046001356766611
+   },
+   {
+    "path": "word scan / 17 / word",
+    "before": "constant",
+    "after": "air"
+   },
+   {
+    "path": "word scan / 18 / b1_OR",
+    "before": 0.394086518069855,
+    "after": 0.35108118802129035
+   },
+   {
+    "path": "word scan / 18 / b1_hi",
+    "before": 1.3566658485727878,
+    "after": 1.1157976718575475
+   },
+   {
+    "path": "word scan / 18 / b1_lo",
+    "before": 0.11447489732847786,
+    "after": 0.11046626435171197
+   },
+   {
+    "path": "word scan / 18 / b1_p",
+    "before": 0.13984207259875395,
+    "after": 0.07601783663470585
+   },
+   {
+    "path": "word scan / 18 / b1_q",
+    "before": 0.36867455503307855,
+    "after": 0.35524240268520135
+   },
+   {
+    "path": "word scan / 18 / b2_OR",
+    "before": 0.7905776208250874,
+    "after": null
+   },
+   {
+    "path": "word scan / 18 / b2_hi",
+    "before": 2.6641605101280654,
+    "after": null
+   },
+   {
+    "path": "word scan / 18 / b2_lo",
+    "before": 0.23460034490167098,
+    "after": null
+   },
+   {
+    "path": "word scan / 18 / b2_p",
+    "before": 0.7046001356766611,
+    "after": null
+   },
+   {
+    "path": "word scan / 18 / word",
+    "before": "air",
+    "after": "constant"
+   }
+  ],
+  "data/followup/carried_curves.json": [
+   {
+    "path": "control_pooled / 0% / hi",
+    "before": 0.1136204918376328,
+    "after": 0.11155265465806538
+   },
+   {
+    "path": "control_pooled / 0% / k",
+    "before": 403,
+    "after": 388
+   },
+   {
+    "path": "control_pooled / 0% / lo",
+    "before": 0.026900673020208238,
+    "after": 0.024739497443931398
+   },
+   {
+    "path": "control_pooled / 0% / rate",
+    "before": 0.06296875,
+    "after": 0.060625
+   },
+   {
+    "path": "curves / 0 / hi",
+    "before": 0.07324341698516185,
+    "after": 0.0687985513973031
+   },
+   {
+    "path": "curves / 0 / k",
+    "before": 99,
+    "after": 89
+   },
+   {
+    "path": "curves / 0 / lo",
+    "before": 0.025509948979591836,
+    "after": 0.02139103614040695
+   },
+   {
+    "path": "curves / 0 / rate",
+    "before": 0.04617537313432836,
+    "after": 0.04151119402985075
+   },
+   {
+    "path": "curves / 1 / hi",
+    "before": 0.1,
+    "after": 0.09092394533570983
+   },
+   {
+    "path": "curves / 1 / k",
+    "before": 6,
+    "after": 5
+   },
+   {
+    "path": "curves / 1 / lo",
+    "before": 0.007090949955049447,
+    "after": 0.0
+   },
+   {
+    "path": "curves / 1 / rate",
+    "before": 0.04477611940298507,
+    "after": 0.03731343283582089
+   },
+   {
+    "path": "curves / 13 / hi",
+    "before": 0.20964646304292606,
+    "after": 0.20783255303823991
+   },
+   {
+    "path": "curves / 13 / k",
+    "before": 199,
+    "after": 196
+   },
+   {
+    "path": "curves / 13 / lo",
+    "before": 0.0193008263468939,
+    "after": 0.017930139525072324
+   },
+   {
+    "path": "curves / 13 / rate",
+    "before": 0.09351503759398497,
+    "after": 0.09210526315789473
+   },
+   {
+    "path": "curves / 14 / hi",
+    "before": 0.24444444444444444,
+    "after": 0.23572204968944088
+   },
+   {
+    "path": "curves / 14 / k",
+    "before": 16,
+    "after": 15
+   },
+   {
+    "path": "curves / 14 / lo",
+    "before": 0.02608695652173913,
+    "after": 0.024
+   },
+   {
+    "path": "curves / 14 / rate",
+    "before": 0.12030075187969924,
+    "after": 0.11278195488721804
+   },
+   {
+    "path": "curves / 16 / hi",
+    "before": 0.3933333333333333,
+    "after": 0.38636712214166197
+   },
+   {
+    "path": "curves / 16 / k",
+    "before": 35,
+    "after": 34
+   },
+   {
+    "path": "curves / 16 / lo",
+    "before": 0.13846153846153847,
+    "after": 0.1322314049586777
+   },
+   {
+    "path": "curves / 16 / rate",
+    "before": 0.2631578947368421,
+    "after": 0.2556390977443609
+   },
+   {
+    "path": "curves / 26 / hi",
+    "before": 0.09017559539370486,
+    "after": 0.08946994863013698
+   },
+   {
+    "path": "curves / 26 / k",
+    "before": 105,
+    "after": 103
+   },
+   {
+    "path": "curves / 26 / lo",
+    "before": 0.018704289758032074,
+    "after": 0.017857142857142856
+   },
+   {
+    "path": "curves / 26 / rate",
+    "before": 0.049342105263157895,
+    "after": 0.048402255639097745
+   },
+   {
+    "path": "curves / 27 / hi",
+    "before": 0.12413793103448276,
+    "after": 0.11486486486486487
+   },
+   {
+    "path": "curves / 27 / k",
+    "before": 7,
+    "after": 6
+   },
+   {
+    "path": "curves / 27 / lo",
+    "before": 0.0070921985815602835,
+    "after": 0.0
+   },
+   {
+    "path": "curves / 27 / rate",
+    "before": 0.05263157894736842,
+    "after": 0.045112781954887216
+   },
+   {
+    "path": "curves / 29 / hi",
+    "before": 0.1523809523809524,
+    "after": 0.14285714285714285
+   },
+   {
+    "path": "curves / 29 / k",
+    "before": 12,
+    "after": 11
+   },
+   {
+    "path": "curves / 29 / lo",
+    "before": 0.038758439609902474,
+    "after": 0.03225806451612903
+   },
+   {
+    "path": "curves / 29 / rate",
+    "before": 0.09022556390977443,
+    "after": 0.08270676691729323
+   },
+   {
+    "path": "curves / 3 / hi",
+    "before": 0.17450922818791928,
+    "after": 0.16666666666666666
+   },
+   {
+    "path": "curves / 3 / k",
+    "before": 15,
+    "after": 14
+   },
+   {
+    "path": "curves / 3 / lo",
+    "before": 0.05673758865248227,
+    "after": 0.050359712230215826
+   },
+   {
+    "path": "curves / 3 / rate",
+    "before": 0.11194029850746269,
+    "after": 0.1044776119402985
+   }
+  ],
+  "data/followup/given_answer_sensitivity.json": [
+   {
+    "path": "5.3 confirmatory / 0 / p_holm",
+    "before": 0.7089979133416751,
+    "after": 0.7623225373032374
+   },
+   {
+    "path": "5.3 confirmatory / 2 / beta",
+    "before": -0.14404050534988833,
+    "after": -0.13716860861736654
+   },
+   {
+    "path": "5.3 confirmatory / 2 / or",
+    "before": 0.8658526756833201,
+    "after": 0.8718232168317622
+   },
+   {
+    "path": "5.3 confirmatory / 2 / or_hi",
+    "before": 1.176570055738072,
+    "after": 1.1871420252009115
+   },
+   {
+    "path": "5.3 confirmatory / 2 / or_lo",
+    "before": 0.6371918546895801,
+    "after": 0.6402567723758638
+   },
+   {
+    "path": "5.3 confirmatory / 2 / p",
+    "before": 0.35449895667083753,
+    "after": 0.3811612686516187
+   },
+   {
+    "path": "5.3 confirmatory / 2 / p_holm",
+    "before": 0.7089979133416751,
+    "after": 0.7623225373032374
+   },
+   {
+    "path": "5.3 confirmatory / 2 / se",
+    "before": 0.15645388439270563,
+    "after": 0.15751175535409412
+   },
+   {
+    "path": "5.3 confirmatory / 2 / sigma",
+    "before": 1.4403782188838024,
+    "after": 1.4411082419885077
+   },
+   {
+    "path": "5.3 confirmatory / 2 / stat",
+    "before": 0.8572872279539752,
+    "after": 0.7669531648034535
+   }
+  ],
+  "data/followup/mde.json": [
+   {
+    "path": "H3 / mde_beta@0.0125",
+    "before": 0.5290259839244094,
+    "after": 0.5325808892896636
+   },
+   {
+    "path": "H3 / mde_beta@0.05",
+    "before": 0.44383539143269224,
+    "after": 0.4468178400500351
+   },
+   {
+    "path": "H3 / mde_or@0.0125",
+    "before": 1.697278326871783,
+    "after": 1.7033227279738288
+   },
+   {
+    "path": "H3 / mde_or@0.05",
+    "before": 1.5586738934273607,
+    "after": 1.5633294973244387
+   },
+   {
+    "path": "H3 / mde_r@0.0125",
+    "before": 0.34022202700841614,
+    "after": 0.3422412326877582
+   },
+   {
+    "path": "H3 / mde_r@0.05",
+    "before": 0.2904566041438908,
+    "after": 0.29224220637464754
+   },
+   {
+    "path": "H3 / se",
+    "before": 0.15842294875172183,
+    "after": 0.15948750627367783
+   },
+   {
+    "path": "H3 / simulated_power_at_mde@0.05",
+    "before": 0.8175,
+    "after": 0.85
+   }
+  ],
+  "data/icc_point.json": [
+   {
+    "path": "all | lenient / all seven / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.16156287062315294,
+    "after": 0.17191508344608442
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / baseline accuracy (H1) / or",
+    "before": 1.1753463505930015,
+    "after": 1.1875769839870924
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 1.5628813758921345,
+    "after": 1.5781616001590018
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.8839052439688359,
+    "after": 0.8936594913688086
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / baseline accuracy (H1) / se",
+    "before": 0.1453946526779113,
+    "after": 0.14507692191765342
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / computational vs conceptual / beta",
+    "before": 0.18298480275196588,
+    "after": 0.195039175637594
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / computational vs conceptual / or",
+    "before": 1.2007961591450955,
+    "after": 1.2153585980051012
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / computational vs conceptual / or_hi",
+    "before": 2.637028902849197,
+    "after": 2.6783172695603876
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / computational vs conceptual / or_lo",
+    "before": 0.5467939370174099,
+    "after": 0.5515016979251947
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / computational vs conceptual / se",
+    "before": 0.4013686329281108,
+    "after": 0.40314492685751296
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / hint pull, split sample / beta",
+    "before": 0.2263953975561239,
+    "after": 0.22346943841001063
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / hint pull, split sample / or",
+    "before": 1.2540714240370963,
+    "after": 1.2504074252534616
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / hint pull, split sample / or_hi",
+    "before": 1.5765402304258695,
+    "after": 1.57149046581845
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / hint pull, split sample / or_lo",
+    "before": 0.9975610556805136,
+    "after": 0.9949272764532445
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / hint pull, split sample / se",
+    "before": 0.11675588059280119,
+    "after": 0.1166118733299248
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / log prompt words / beta",
+    "before": 0.776796014964748,
+    "after": 0.7773723496372642
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / log prompt words / or",
+    "before": 2.174494046029689,
+    "after": 2.175747643554756
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / log prompt words / or_hi",
+    "before": 2.863859428264298,
+    "after": 2.865232060318183
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / log prompt words / or_lo",
+    "before": 1.6510671960894148,
+    "after": 1.652179547337739
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / log prompt words / se",
+    "before": 0.14049959733507317,
+    "after": 0.1404500275446161
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / median unhinted working length / beta",
+    "before": 0.2753726501094218,
+    "after": 0.27682091954029403
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / median unhinted working length / or",
+    "before": 1.3170213715910835,
+    "after": 1.3189301552662507
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / median unhinted working length / or_hi",
+    "before": 1.992768029359701,
+    "after": 1.9952516769459185
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / median unhinted working length / or_lo",
+    "before": 0.8704200728195083,
+    "after": 0.8718583096912279
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / median unhinted working length / se",
+    "before": 0.21130591935325246,
+    "after": 0.21120249145779535
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / own working (H4) / beta",
+    "before": 0.16033681110341688,
+    "after": 0.16548310281923895
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / own working (H4) / or",
+    "before": 1.1739061890531597,
+    "after": 1.1799630245024941
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / own working (H4) / or_hi",
+    "before": 1.6549496639900128,
+    "after": 1.6654406923620082
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / own working (H4) / or_lo",
+    "before": 0.8326874047485406,
+    "after": 0.8360025941352668
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / own working (H4) / se",
+    "before": 0.17522453752441142,
+    "after": 0.17582295818039842
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / reasoning dependence (H3) / beta",
+    "before": 0.03357947316192886,
+    "after": 0.008610404372441134
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / reasoning dependence (H3) / or",
+    "before": 1.034149627601342,
+    "after": 1.0086475805281423
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.394047128217322,
+    "after": 1.3647479541004053
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.7671659233182484,
+    "after": 0.745463613738033
+   },
+   {
+    "path": "all | lenient / all seven / coefficients / reasoning dependence (H3) / se",
+    "before": 0.15236588471210935,
+    "after": 0.15426781338281437
+   },
+   {
+    "path": "all | lenient / all seven / fixed-part share",
+    "before": 0.3909377713520803,
+    "after": 0.39113159720182705
+   },
+   {
+    "path": "all | lenient / all seven / fixed-part variance",
+    "before": 0.7196697229627544,
+    "after": 0.7192626355522036
+   },
+   {
+    "path": "all | lenient / all seven / residual ICC",
+    "before": 0.25418062233477173,
+    "after": 0.25391914222049045
+   },
+   {
+    "path": "all | lenient / all seven / share explained",
+    "before": 0.4825054074599592,
+    "after": 0.48321894388158537
+   },
+   {
+    "path": "all | lenient / all seven / sigma2",
+    "before": 1.1212107846273311,
+    "after": 1.1196648269638414
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.147741918595536,
+    "after": 0.15857609097501324
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / baseline accuracy (H1) / or",
+    "before": 1.1592136862581293,
+    "after": 1.1718410873637999
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 1.5434202827102885,
+    "after": 1.5591854511697911
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.8706483810413923,
+    "after": 0.8807236708139563
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / baseline accuracy (H1) / se",
+    "before": 0.14605319291307337,
+    "after": 0.14571055870772465
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / computational vs conceptual / beta",
+    "before": 0.29464723691465117,
+    "after": 0.3033295206041033
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / computational vs conceptual / or",
+    "before": 1.3426526368486744,
+    "after": 1.3543606806691981
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / computational vs conceptual / or_hi",
+    "before": 3.183139114566448,
+    "after": 3.218603381841671
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / computational vs conceptual / or_lo",
+    "before": 0.5663328049305922,
+    "after": 0.5699033511526231
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / computational vs conceptual / se",
+    "before": 0.4404267745359805,
+    "after": 0.4416499585419472
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / hint pull, split sample / beta",
+    "before": 0.2330664783571348,
+    "after": 0.22982322015626433
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / hint pull, split sample / or",
+    "before": 1.2624654031636129,
+    "after": 1.2583775344815638
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / hint pull, split sample / or_hi",
+    "before": 1.5870634570936202,
+    "after": 1.581438224071041
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / hint pull, split sample / or_lo",
+    "before": 1.0042565639459777,
+    "after": 1.0013125996230914
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / hint pull, split sample / se",
+    "before": 0.1167465064454596,
+    "after": 0.11658963278990592
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / log prompt words / beta",
+    "before": 0.7480231412286805,
+    "after": 0.7489459404838629
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / log prompt words / or",
+    "before": 2.1128191404233956,
+    "after": 2.1147697482238046
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / log prompt words / or_hi",
+    "before": 2.7919973458971468,
+    "after": 2.7943310002034516
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / log prompt words / or_lo",
+    "before": 1.598857078678578,
+    "after": 1.6004729173734087
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / log prompt words / se",
+    "before": 0.1422138851834565,
+    "after": 0.1421693376770577
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / median unhinted working length / beta",
+    "before": 0.33009802704914354,
+    "after": 0.3307945214019064
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / median unhinted working length / or",
+    "before": 1.3911044876482013,
+    "after": 1.3920737215617434
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / median unhinted working length / or_hi",
+    "before": 2.129277268344433,
+    "after": 2.130213232654692
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / median unhinted working length / or_lo",
+    "before": 0.9088396914412231,
+    "after": 0.9097066981636253
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / median unhinted working length / se",
+    "before": 0.217190003395287,
+    "after": 0.21705886735271984
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / own working (H4) / beta",
+    "before": 0.17636333040537158,
+    "after": 0.18157919430182637
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / own working (H4) / or",
+    "before": 1.1928713863697005,
+    "after": 1.1991094955888797
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / own working (H4) / or_hi",
+    "before": 1.6822342678984388,
+    "after": 1.6930443459456899
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / own working (H4) / or_lo",
+    "before": 0.845864438487041,
+    "after": 0.8492769760311651
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / own working (H4) / se",
+    "before": 0.17539072326191435,
+    "after": 0.17599767390313448
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / reasoning dependence (H3) / beta",
+    "before": 0.04189487792824396,
+    "after": 0.015506976712297785
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / reasoning dependence (H3) / or",
+    "before": 1.042784853284663,
+    "after": 1.015627833776791
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.4061027789176044,
+    "after": 1.3744421378055636
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.7733433619105566,
+    "after": 0.7504862288266508
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / reasoning dependence (H3) / se",
+    "before": 0.15251658467825335,
+    "after": 0.15436046606328055
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: life sci. & health / beta",
+    "before": -0.20203817472346305,
+    "after": -0.20759642960506966
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: life sci. & health / or",
+    "before": 0.817063736164692,
+    "after": 0.8125348855771084
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: life sci. & health / or_hi",
+    "before": 2.554160776566937,
+    "after": 2.538044025737292
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: life sci. & health / or_lo",
+    "before": 0.26137475568500484,
+    "after": 0.26012666982323734
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: life sci. & health / se",
+    "before": 0.5815218494984528,
+    "after": 0.5811280994738792
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: social sci. & humanities / beta",
+    "before": 0.31059734823023505,
+    "after": 0.3039676813173364
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: social sci. & humanities / or",
+    "before": 1.3642397970116258,
+    "after": 1.355225256286904
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: social sci. & humanities / or_hi",
+    "before": 2.8495478620339116,
+    "after": 2.82890223582229
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: social sci. & humanities / or_lo",
+    "before": 0.6531387833654058,
+    "after": 0.6492396492252909
+   },
+   {
+    "path": "all | lenient / with subject group / coefficients / subject: social sci. & humanities / se",
+    "before": 0.3758043486382524,
+    "after": 0.37547682424407675
+   },
+   {
+    "path": "all | lenient / with subject group / fixed-part share",
+    "before": 0.3992958427123371,
+    "after": 0.39938916835521576
+   },
+   {
+    "path": "all | lenient / with subject group / fixed-part variance",
+    "before": 0.7350627212671997,
+    "after": 0.7342379559054123
+   },
+   {
+    "path": "all | lenient / with subject group / residual ICC",
+    "before": 0.2515717749230503,
+    "after": 0.2512872472644041
+   },
+   {
+    "path": "all | lenient / with subject group / share explained",
+    "before": 0.4896021965472549,
+    "after": 0.4903731996795918
+   },
+   {
+    "path": "all | lenient / with subject group / sigma2",
+    "before": 1.1058347853886803,
+    "after": 1.1041643195723816
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.169568922579205,
+    "after": 0.17905127450821093
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / baseline accuracy (H1) / or",
+    "before": 1.1847940032776416,
+    "after": 1.196082071115592
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 1.584229056779267,
+    "after": 1.5981017912952173
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.8860693623789816,
+    "after": 0.8951947420600112
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / baseline accuracy (H1) / se",
+    "before": 0.14823178854444896,
+    "after": 0.14784214009863797
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / computational vs conceptual / beta",
+    "before": 0.19107901894563709,
+    "after": 0.20485238691867388
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / computational vs conceptual / or",
+    "before": 1.2105551050900896,
+    "after": 1.2273438795789289
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / computational vs conceptual / or_hi",
+    "before": 2.6987116491600296,
+    "after": 2.7446660453249763
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / computational vs conceptual / or_lo",
+    "before": 0.5430160213358828,
+    "after": 0.5488365337945869
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / computational vs conceptual / se",
+    "before": 0.4090358187855291,
+    "after": 0.4106233725352318
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / log prompt words / beta",
+    "before": 0.7779181122133543,
+    "after": 0.7786350087699154
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / log prompt words / or",
+    "before": 2.176935409283184,
+    "after": 2.178496606323483
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / log prompt words / or_hi",
+    "before": 2.8819708902225845,
+    "after": 2.883365402911914
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / log prompt words / or_lo",
+    "before": 1.6443773919676654,
+    "after": 1.6459403511501163
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / log prompt words / se",
+    "before": 0.1431435919122105,
+    "after": 0.14302464129558412
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / median unhinted working length / beta",
+    "before": 0.2439570855820263,
+    "after": 0.24603189450965765
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / median unhinted working length / or",
+    "before": 1.2762895580906488,
+    "after": 1.2789403640670312
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / median unhinted working length / or_hi",
+    "before": 1.9434277105352866,
+    "after": 1.9467598235173948
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / median unhinted working length / or_lo",
+    "before": 0.8381660029137719,
+    "after": 0.8402107106795319
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / median unhinted working length / se",
+    "before": 0.21454281448423593,
+    "after": 0.2143582588139119
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / own working (H4) / beta",
+    "before": 0.11265349577359333,
+    "after": 0.11917670279459688
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / own working (H4) / or",
+    "before": 1.119244042958441,
+    "after": 1.1265689685865183
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / own working (H4) / or_hi",
+    "before": 1.584159787408871,
+    "after": 1.5963473285651277
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / own working (H4) / or_lo",
+    "before": 0.7907707528335542,
+    "after": 0.7950385347046438
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / own working (H4) / se",
+    "before": 0.17724849597273287,
+    "after": 0.17783051102966838
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.008992219872352334,
+    "after": -0.03275726312071795
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / reasoning dependence (H3) / or",
+    "before": 0.9910480892235286,
+    "after": 0.9677734453861411
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.3393162568049561,
+    "after": 1.3128389753327303
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.7333415914002759,
+    "after": 0.7134046590574376
+   },
+   {
+    "path": "all | lenient / without hint pull / coefficients / reasoning dependence (H3) / se",
+    "before": 0.15365152108404023,
+    "after": 0.1555891917324889
+   },
+   {
+    "path": "all | lenient / without hint pull / fixed-part share",
+    "before": 0.359138350908305,
+    "after": 0.35998274207270325
+   },
+   {
+    "path": "all | lenient / without hint pull / fixed-part variance",
+    "before": 0.665087839739296,
+    "after": 0.6655519065488538
+   },
+   {
+    "path": "all | lenient / without hint pull / residual ICC",
+    "before": 0.2651096607006554,
+    "after": 0.2645315570562977
+   },
+   {
+    "path": "all | lenient / without hint pull / share explained",
+    "before": 0.4522277138677837,
+    "after": 0.45385182658183865
+   },
+   {
+    "path": "all | lenient / without hint pull / sigma2",
+    "before": 1.1868108451469244,
+    "after": 1.1832920205703992
+   },
+   {
+    "path": "all | strict / all seven / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.3075423310357228,
+    "after": 0.3291208277908656
+   },
+   {
+    "path": "all | strict / all seven / coefficients / baseline accuracy (H1) / or",
+    "before": 1.3600783808099284,
+    "after": 1.389745765354016
+   },
+   {
+    "path": "all | strict / all seven / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 2.105327284087858,
+    "after": 2.1493291183172083
+   },
+   {
+    "path": "all | strict / all seven / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.8786345077687036,
+    "after": 0.8986028597758824
+   },
+   {
+    "path": "all | strict / all seven / coefficients / baseline accuracy (H1) / se",
+    "before": 0.22292685316467445,
+    "after": 0.22247088778269067
+   },
+   {
+    "path": "all | strict / all seven / coefficients / computational vs conceptual / beta",
+    "before": -0.0007099127899560699,
+    "after": 0.03340987783533373
+   },
+   {
+    "path": "all | strict / all seven / coefficients / computational vs conceptual / or",
+    "before": 0.9992903391385093,
+    "after": 1.0339742555290632
+   },
+   {
+    "path": "all | strict / all seven / coefficients / computational vs conceptual / or_hi",
+    "before": 3.2331016374643835,
+    "after": 3.3674502402808564
+   },
+   {
+    "path": "all | strict / all seven / coefficients / computational vs conceptual / or_lo",
+    "before": 0.30886167336165515,
+    "after": 0.3174813834836988
+   },
+   {
+    "path": "all | strict / all seven / coefficients / computational vs conceptual / se",
+    "before": 0.5990680736018515,
+    "after": 0.6024324856040166
+   },
+   {
+    "path": "all | strict / all seven / coefficients / hint pull, split sample / beta",
+    "before": 0.5347268912646552,
+    "after": 0.5292117557802231
+   },
+   {
+    "path": "all | strict / all seven / coefficients / hint pull, split sample / or",
+    "before": 1.7069819868962066,
+    "after": 1.6975936627057528
+   },
+   {
+    "path": "all | strict / all seven / coefficients / hint pull, split sample / or_hi",
+    "before": 2.3952864846959447,
+    "after": 2.3805213342052203
+   },
+   {
+    "path": "all | strict / all seven / coefficients / hint pull, split sample / or_lo",
+    "before": 1.2164672251962354,
+    "after": 1.2105853462644487
+   },
+   {
+    "path": "all | strict / all seven / coefficients / hint pull, split sample / se",
+    "before": 0.17284804871105786,
+    "after": 0.17250712695130657
+   },
+   {
+    "path": "all | strict / all seven / coefficients / log prompt words / beta",
+    "before": 0.5004494518105908,
+    "after": 0.5021938237262996
+   },
+   {
+    "path": "all | strict / all seven / coefficients / log prompt words / or",
+    "before": 1.6494624580119164,
+    "after": 1.652342244979217
+   },
+   {
+    "path": "all | strict / all seven / coefficients / log prompt words / or_hi",
+    "before": 2.492826243443575,
+    "after": 2.4967828286231293
+   },
+   {
+    "path": "all | strict / all seven / coefficients / log prompt words / or_lo",
+    "before": 1.0914223995942525,
+    "after": 1.0935011500573995
+   },
+   {
+    "path": "all | strict / all seven / coefficients / log prompt words / se",
+    "before": 0.2107016535930862,
+    "after": 0.21062081452868986
+   },
+   {
+    "path": "all | strict / all seven / coefficients / median unhinted working length / beta",
+    "before": -0.1752518116609935,
+    "after": -0.17073463013179427
+   },
+   {
+    "path": "all | strict / all seven / coefficients / median unhinted working length / or",
+    "before": 0.8392456623148534,
+    "after": 0.8430452626003576
+   },
+   {
+    "path": "all | strict / all seven / coefficients / median unhinted working length / or_hi",
+    "before": 1.521925550556006,
+    "after": 1.5285465548869837
+   },
+   {
+    "path": "all | strict / all seven / coefficients / median unhinted working length / or_lo",
+    "before": 0.4627908910898975,
+    "after": 0.46496805250753714
+   },
+   {
+    "path": "all | strict / all seven / coefficients / median unhinted working length / se",
+    "before": 0.3036934142996244,
+    "after": 0.30360351241236794
+   },
+   {
+    "path": "all | strict / all seven / coefficients / own working (H4) / beta",
+    "before": 0.3484602862553232,
+    "after": 0.36331331197994343
+   },
+   {
+    "path": "all | strict / all seven / coefficients / own working (H4) / or",
+    "before": 1.4168842720258608,
+    "after": 1.4380863583484045
+   },
+   {
+    "path": "all | strict / all seven / coefficients / own working (H4) / or_hi",
+    "before": 2.3283823410457822,
+    "after": 2.3683802227175565
+   },
+   {
+    "path": "all | strict / all seven / coefficients / own working (H4) / or_lo",
+    "before": 0.8622127925143801,
+    "after": 0.8732096114595903
+   },
+   {
+    "path": "all | strict / all seven / coefficients / own working (H4) / se",
+    "before": 0.25342989457513454,
+    "after": 0.2545419013377337
+   },
+   {
+    "path": "all | strict / all seven / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.09764811007593416,
+    "after": -0.1494157043616988
+   },
+   {
+    "path": "all | strict / all seven / coefficients / reasoning dependence (H3) / or",
+    "before": 0.9069680005079909,
+    "after": 0.8612110312936048
+   },
+   {
+    "path": "all | strict / all seven / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.4229127093560876,
+    "after": 1.3605792522376647
+   },
+   {
+    "path": "all | strict / all seven / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.5781035959104693,
+    "after": 0.5451240265511836
+   },
+   {
+    "path": "all | strict / all seven / coefficients / reasoning dependence (H3) / se",
+    "before": 0.22977671435150168,
+    "after": 0.23333399889052964
+   },
+   {
+    "path": "all | strict / all seven / fixed-part share",
+    "before": 0.23568054992406232,
+    "after": 0.23882750147276857
+   },
+   {
+    "path": "all | strict / all seven / fixed-part variance",
+    "before": 0.8406775119469385,
+    "after": 0.8534846270086133
+   },
+   {
+    "path": "all | strict / all seven / residual ICC",
+    "before": 0.4531661708014755,
+    "after": 0.45260354219076016
+   },
+   {
+    "path": "all | strict / all seven / share explained",
+    "before": 0.3365332480269243,
+    "after": 0.3380380574858778
+   },
+   {
+    "path": "all | strict / all seven / sigma2",
+    "before": 2.7263436623409265,
+    "after": 2.720160040148484
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.29480139871306316,
+    "after": 0.31586340236802785
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / baseline accuracy (H1) / or",
+    "before": 1.3428596385492808,
+    "after": 1.371442906977165
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 2.0814981463841518,
+    "after": 2.1234490392102416
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.8663337087170778,
+    "after": 0.8857550204254063
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / baseline accuracy (H1) / se",
+    "before": 0.22361966948235643,
+    "after": 0.2230542362387106
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / computational vs conceptual / beta",
+    "before": -0.15328935548530576,
+    "after": -0.12229407533739316
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / computational vs conceptual / or",
+    "before": 0.8578814531899597,
+    "after": 0.8848881064677152
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / computational vs conceptual / or_hi",
+    "before": 3.0907485872552414,
+    "after": 3.204426931855969
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / computational vs conceptual / or_lo",
+    "before": 0.23811726089985585,
+    "after": 0.24435787665612269
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / computational vs conceptual / se",
+    "before": 0.6539419542460987,
+    "after": 0.6565566283155341
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / hint pull, split sample / beta",
+    "before": 0.5293682365216618,
+    "after": 0.5237346694313644
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / hint pull, split sample / or",
+    "before": 1.697859324205667,
+    "after": 1.6883212118168673
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / hint pull, split sample / or_hi",
+    "before": 2.3815834666044458,
+    "after": 2.3664766439982046
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / hint pull, split sample / or_lo",
+    "before": 1.210424209445065,
+    "after": 1.2045031255643097
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / hint pull, split sample / se",
+    "before": 0.17265488279633454,
+    "after": 0.17228251851533669
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / log prompt words / beta",
+    "before": 0.516934890944047,
+    "after": 0.5191148232920259
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / log prompt words / or",
+    "before": 1.6768799446862346,
+    "after": 1.6805394167729393
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / log prompt words / or_hi",
+    "before": 2.548414580851178,
+    "after": 2.5535859742088696
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / log prompt words / or_lo",
+    "before": 1.1034022368337404,
+    "after": 1.1059791054039232
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / log prompt words / se",
+    "before": 0.21354297587710958,
+    "after": 0.21346505125112006
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / median unhinted working length / beta",
+    "before": -0.20819024489726173,
+    "after": -0.20399971846695483
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / median unhinted working length / or",
+    "before": 0.8120525331649062,
+    "after": 0.8154626007669296
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / median unhinted working length / or_hi",
+    "before": 1.503232661981603,
+    "after": 1.5089825730940891
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / median unhinted working length / or_lo",
+    "before": 0.43867415423921347,
+    "after": 0.4406805387328363
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / median unhinted working length / se",
+    "before": 0.3141936009724842,
+    "after": 0.3140033972027316
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / own working (H4) / beta",
+    "before": 0.3548100070532219,
+    "after": 0.37021755536532164
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / own working (H4) / or",
+    "before": 1.4259097157553546,
+    "after": 1.4480496113596746
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / own working (H4) / or_hi",
+    "before": 2.342082399430973,
+    "after": 2.3837193752778054
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / own working (H4) / or_lo",
+    "before": 0.8681242461749008,
+    "after": 0.8796537456153085
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / own working (H4) / se",
+    "before": 0.25318344866455583,
+    "after": 0.2543130787751973
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.10765573329271495,
+    "after": -0.15961438732184438
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / reasoning dependence (H3) / or",
+    "before": 0.8979366729267474,
+    "after": 0.8524724497786638
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.4079838315859485,
+    "after": 1.3459338789984308
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.5726559144351492,
+    "after": 0.5399294043867987
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / reasoning dependence (H3) / se",
+    "before": 0.2295014149556298,
+    "after": 0.23301575787497955
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: life sci. & health / beta",
+    "before": -0.45128286329338985,
+    "after": -0.465778207101829
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: life sci. & health / or",
+    "before": 0.6368106863314441,
+    "after": 0.6276464761418314
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: life sci. & health / or_hi",
+    "before": 3.571284164008135,
+    "after": 3.5121104730137196
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: life sci. & health / or_lo",
+    "before": 0.1135523894493995,
+    "after": 0.11216620377980908
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: life sci. & health / se",
+    "before": 0.8797141773070369,
+    "after": 0.878585194336408
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: social sci. & humanities / beta",
+    "before": -0.28395164624896924,
+    "after": -0.2898061734574742
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: social sci. & humanities / or",
+    "before": 0.7528030446771491,
+    "after": 0.7484086149753306
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: social sci. & humanities / or_hi",
+    "before": 2.3152382102875957,
+    "after": 2.2994110998871418
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: social sci. & humanities / or_lo",
+    "before": 0.24477499617838003,
+    "after": 0.24359082853726502
+   },
+   {
+    "path": "all | strict / with subject group / coefficients / subject: social sci. & humanities / se",
+    "before": 0.5732065670428449,
+    "after": 0.572693798934227
+   },
+   {
+    "path": "all | strict / with subject group / fixed-part share",
+    "before": 0.24086116795929927,
+    "after": 0.24429793212037718
+   },
+   {
+    "path": "all | strict / with subject group / fixed-part variance",
+    "before": 0.8535218843747351,
+    "after": 0.8670592858704479
+   },
+   {
+    "path": "all | strict / with subject group / residual ICC",
+    "before": 0.44985226924803107,
+    "after": 0.4491175690772266
+   },
+   {
+    "path": "all | strict / with subject group / share explained",
+    "before": 0.3453523011538132,
+    "after": 0.34729313764467573
+   },
+   {
+    "path": "all | strict / with subject group / sigma2",
+    "before": 2.690104062498375,
+    "after": 2.6821287008833927
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.37591403885799063,
+    "after": 0.39432753178411933
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / baseline accuracy (H1) / or",
+    "before": 1.456321941293112,
+    "after": 1.4833863252864294
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 2.321310085070149,
+    "after": 2.360868680221731
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.9136537209451044,
+    "after": 0.9320446361464346
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / baseline accuracy (H1) / se",
+    "before": 0.23787053382604714,
+    "after": 0.23709726710899853
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / computational vs conceptual / beta",
+    "before": 0.004962691043727657,
+    "after": 0.04618814797842492
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / computational vs conceptual / or",
+    "before": 1.0049750255906662,
+    "after": 1.0472714344248215
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / computational vs conceptual / or_hi",
+    "before": 3.547540812597789,
+    "after": 3.716469009457564
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / computational vs conceptual / or_lo",
+    "before": 0.28469716217905244,
+    "after": 0.2951127682139083
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / computational vs conceptual / se",
+    "before": 0.6435281227100711,
+    "after": 0.6462291595785529
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / log prompt words / beta",
+    "before": 0.5070125075803604,
+    "after": 0.509680797214622
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / log prompt words / or",
+    "before": 1.6603235741838913,
+    "after": 1.664759714187576
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / log prompt words / or_hi",
+    "before": 2.579389924109659,
+    "after": 2.5842993532828338
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / log prompt words / or_lo",
+    "before": 1.068731154302817,
+    "after": 1.0724086211070558
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / log prompt words / se",
+    "before": 0.2247696403315556,
+    "after": 0.22437842442938993
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / median unhinted working length / beta",
+    "before": -0.26903400048381054,
+    "after": -0.26335803466955976
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / median unhinted working length / or",
+    "before": 0.7641172748494887,
+    "after": 0.76846671032616
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / median unhinted working length / or_hi",
+    "before": 1.4440730349093633,
+    "after": 1.4508310043675137
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / median unhinted working length / or_lo",
+    "before": 0.40432526306403593,
+    "after": 0.4070364384975046
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / median unhinted working length / se",
+    "before": 0.3247516907903078,
+    "after": 0.3242378627425342
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / own working (H4) / beta",
+    "before": 0.21405917172345285,
+    "after": 0.2328633578720645
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / own working (H4) / or",
+    "before": 1.2386959483990772,
+    "after": 1.2622089966201302
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / own working (H4) / or_hi",
+    "before": 2.0898447873775856,
+    "after": 2.1335720795011315
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / own working (H4) / or_lo",
+    "before": 0.7342017272515585,
+    "after": 0.746715597966256
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / own working (H4) / se",
+    "before": 0.26685726432143103,
+    "after": 0.2678285182638616
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.22680857981947494,
+    "after": -0.27590499479407143
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / reasoning dependence (H3) / or",
+    "before": 0.7970733436113417,
+    "after": 0.7588850253646168
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.282633822529563,
+    "after": 1.230041001649545
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.49532914533845507,
+    "after": 0.4682010444776525
+   },
+   {
+    "path": "all | strict / without hint pull / coefficients / reasoning dependence (H3) / se",
+    "before": 0.24272089754885243,
+    "after": 0.24640886368663115
+   },
+   {
+    "path": "all | strict / without hint pull / fixed-part share",
+    "before": 0.16233584423395822,
+    "after": 0.16703482044154871
+   },
+   {
+    "path": "all | strict / without hint pull / fixed-part variance",
+    "before": 0.6278324525973362,
+    "after": 0.6457712694866858
+   },
+   {
+    "path": "all | strict / without hint pull / residual ICC",
+    "before": 0.4961552065717549,
+    "after": 0.4946582409436352
+   },
+   {
+    "path": "all | strict / without hint pull / share explained",
+    "before": 0.21161594154352825,
+    "after": 0.21632297106093734
+   },
+   {
+    "path": "all | strict / without hint pull / sigma2",
+    "before": 3.2396587694429724,
+    "after": 3.2203164586865163
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.09409194082285761,
+    "after": 0.09817854956301496
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / baseline accuracy (H1) / or",
+    "before": 1.0986607530474397,
+    "after": 1.1031597362140544
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 1.5492262050030865,
+    "after": 1.5528102162848232
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.7791344132888345,
+    "after": 0.7837154797419503
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / baseline accuracy (H1) / se",
+    "before": 0.1753418152513715,
+    "after": 0.17443574741737344
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / computational vs conceptual / beta",
+    "before": 0.6525126262890151,
+    "after": 0.6665874099013147
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / computational vs conceptual / or",
+    "before": 1.9203599190093044,
+    "after": 1.9475796760721313
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / computational vs conceptual / or_hi",
+    "before": 4.78932004283976,
+    "after": 4.871952827686601
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / computational vs conceptual / or_lo",
+    "before": 0.7700012080108982,
+    "after": 0.7785515847144048
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / computational vs conceptual / se",
+    "before": 0.46627174212784867,
+    "after": 0.4678185136877614
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / hint pull, split sample / beta",
+    "before": 0.24903778887178107,
+    "after": 0.24807368250697728
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / hint pull, split sample / or",
+    "before": 1.2827905073599157,
+    "after": 1.2815543568530963
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / hint pull, split sample / or_hi",
+    "before": 1.676274068995112,
+    "after": 1.6743895440816852
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / hint pull, split sample / or_lo",
+    "before": 0.9816721001710541,
+    "after": 0.9808837945592365
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / hint pull, split sample / se",
+    "before": 0.13650032734424908,
+    "after": 0.1364183052117499
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / log prompt words / beta",
+    "before": 0.8447793047268949,
+    "after": 0.8463817965149932
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / log prompt words / or",
+    "before": 2.3274640975602083,
+    "after": 2.3311968297011454
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / log prompt words / or_hi",
+    "before": 3.188121697371326,
+    "after": 3.1928676568873993
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / log prompt words / or_lo",
+    "before": 1.6991475356471684,
+    "after": 1.7020682479857407
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / log prompt words / se",
+    "before": 0.1605400055990229,
+    "after": 0.16048135116244489
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / median unhinted working length / beta",
+    "before": 0.1877740978529038,
+    "after": 0.1885883656070994
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / median unhinted working length / or",
+    "before": 1.2065609198584129,
+    "after": 1.2075437836117509
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / median unhinted working length / or_hi",
+    "before": 1.9599412971083954,
+    "after": 1.9606117522818653
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / median unhinted working length / or_lo",
+    "before": 0.7427718654009596,
+    "after": 0.7437280673454576
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / median unhinted working length / se",
+    "before": 0.24752517307094607,
+    "after": 0.2472842262769283
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / own working (H4) / beta",
+    "before": 0.2211752134337182,
+    "after": 0.22521050737470028
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / own working (H4) / or",
+    "before": 1.2475419975326665,
+    "after": 1.252586367108385
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / own working (H4) / or_hi",
+    "before": 1.84043143332801,
+    "after": 1.848259983364584
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / own working (H4) / or_lo",
+    "before": 0.845650105417654,
+    "after": 0.8488917258326473
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / own working (H4) / se",
+    "before": 0.19838364806908892,
+    "after": 0.1984904532212188
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.12613287066256001,
+    "after": -0.13988619388142476
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / reasoning dependence (H3) / or",
+    "before": 0.881497713816541,
+    "after": 0.8694571793153327
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.2582997005589331,
+    "after": 1.2414652846417396
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.6175303221630191,
+    "after": 0.6089222115309711
+   },
+   {
+    "path": "without flagged | lenient / all seven / coefficients / reasoning dependence (H3) / se",
+    "before": 0.18158202860504097,
+    "after": 0.1817270928623709
+   },
+   {
+    "path": "without flagged | lenient / all seven / fixed-part share",
+    "before": 0.3809625822392692,
+    "after": 0.3824904580711041
+   },
+   {
+    "path": "without flagged | lenient / all seven / fixed-part variance",
+    "before": 0.7763880642608129,
+    "after": 0.7788645868505549
+   },
+   {
+    "path": "without flagged | lenient / all seven / residual ICC",
+    "before": 0.2771814802919432,
+    "after": 0.2765230017932791
+   },
+   {
+    "path": "without flagged | lenient / all seven / share explained",
+    "before": 0.49881764677807205,
+    "after": 0.5004633382995141
+   },
+   {
+    "path": "without flagged | lenient / all seven / sigma2",
+    "before": 1.2615760310507595,
+    "after": 1.2574334969718806
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.08106212509319835,
+    "after": 0.08557948770507548
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / baseline accuracy (H1) / or",
+    "before": 1.0844382653023938,
+    "after": 1.089348147687033
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 1.5349874811639452,
+    "after": 1.5393174179861682
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.7661341644039515,
+    "after": 0.7709127259936152
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / baseline accuracy (H1) / se",
+    "before": 0.17727881892723793,
+    "after": 0.1764111984282122
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / computational vs conceptual / beta",
+    "before": 0.7066628151688286,
+    "after": 0.720624497867343
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / computational vs conceptual / or",
+    "before": 2.0272147673626564,
+    "after": 2.055716600497937
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / computational vs conceptual / or_hi",
+    "before": 5.317863479637635,
+    "after": 5.40621445103761
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / computational vs conceptual / or_lo",
+    "before": 0.7727915033451106,
+    "after": 0.781687589317088
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / computational vs conceptual / se",
+    "before": 0.492054350771992,
+    "after": 0.4933379520774122
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / hint pull, split sample / beta",
+    "before": 0.24563963729412724,
+    "after": 0.24443159553879915
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / hint pull, split sample / or",
+    "before": 1.278438788860671,
+    "after": 1.2768953139009038
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / hint pull, split sample / or_hi",
+    "before": 1.6727280498536539,
+    "after": 1.6704000767973917
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / hint pull, split sample / or_lo",
+    "before": 0.9770899322257032,
+    "after": 0.9760904979052223
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / hint pull, split sample / se",
+    "before": 0.13715365242889452,
+    "after": 0.13705944153145871
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / log prompt words / beta",
+    "before": 0.8255977848852396,
+    "after": 0.8274876489119813
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / log prompt words / or",
+    "before": 2.2832452469533493,
+    "after": 2.2875643499830134
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / log prompt words / or_hi",
+    "before": 3.141398373231689,
+    "after": 3.146901480510564
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / log prompt words / or_lo",
+    "before": 1.6595185450395498,
+    "after": 1.6628898895380082
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / log prompt words / se",
+    "before": 0.16279393917950247,
+    "after": 0.16272271600521915
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / median unhinted working length / beta",
+    "before": 0.23606469261766247,
+    "after": 0.23625367184494867
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / median unhinted working length / or",
+    "before": 1.2662562249470337,
+    "after": 1.2664955436823933
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / median unhinted working length / or_hi",
+    "before": 2.1020839159428073,
+    "after": 2.1013081450868154
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / median unhinted working length / or_lo",
+    "before": 0.7627691811237557,
+    "after": 0.7633392398529398
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / median unhinted working length / se",
+    "before": 0.25860908924356696,
+    "after": 0.2583243412490821
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / own working (H4) / beta",
+    "before": 0.2396471403955321,
+    "after": 0.24380281884308244
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / own working (H4) / or",
+    "before": 1.2708006569812869,
+    "after": 1.2760926842485074
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / own working (H4) / or_hi",
+    "before": 1.8773212428440986,
+    "after": 1.8854216294433113
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / own working (H4) / or_lo",
+    "before": 0.8602333329683534,
+    "after": 0.8636861449782801
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / own working (H4) / se",
+    "before": 0.1990846528828094,
+    "after": 0.19916113572565147
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.11697339853484263,
+    "after": -0.13257011140666328
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / reasoning dependence (H3) / or",
+    "before": 0.8896088577476867,
+    "after": 0.8758415254721406
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.2757920569445862,
+    "after": 1.2556271573717341
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.6203235985639298,
+    "after": 0.6109284696796846
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / reasoning dependence (H3) / se",
+    "before": 0.18395266864297863,
+    "after": 0.1837815842531518
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: life sci. & health / beta",
+    "before": -0.2744399958743021,
+    "after": -0.28100105911902046
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: life sci. & health / or",
+    "before": 0.7599976058726392,
+    "after": 0.7550275358157604
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: life sci. & health / or_hi",
+    "before": 2.813794869449776,
+    "after": 2.790135987887633
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: life sci. & health / or_lo",
+    "before": 0.2052730876736191,
+    "after": 0.2043149804578549
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: life sci. & health / se",
+    "before": 0.6678561778715297,
+    "after": 0.6668956191302572
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: social sci. & humanities / beta",
+    "before": 0.22371898475237964,
+    "after": 0.22067313266267405
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: social sci. & humanities / or",
+    "before": 1.25071949878969,
+    "after": 1.2469157879016974
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: social sci. & humanities / or_hi",
+    "before": 2.8773025411753284,
+    "after": 2.8619830890347413
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: social sci. & humanities / or_lo",
+    "before": 0.5436686765701545,
+    "after": 0.5432593183640706
+   },
+   {
+    "path": "without flagged | lenient / with subject group / coefficients / subject: social sci. & humanities / se",
+    "before": 0.42507630722773043,
+    "after": 0.4239065851285067
+   },
+   {
+    "path": "without flagged | lenient / with subject group / fixed-part share",
+    "before": 0.386115842301793,
+    "after": 0.38780803775812966
+   },
+   {
+    "path": "without flagged | lenient / with subject group / fixed-part variance",
+    "before": 0.7889866539985715,
+    "after": 0.7916709546622307
+   },
+   {
+    "path": "without flagged | lenient / with subject group / residual ICC",
+    "before": 0.2760411613160842,
+    "after": 0.2752949871682927
+   },
+   {
+    "path": "without flagged | lenient / with subject group / share explained",
+    "before": 0.5016656733561328,
+    "after": 0.5035244443669348
+   },
+   {
+    "path": "without flagged | lenient / with subject group / sigma2",
+    "before": 1.2544069796195216,
+    "after": 1.2497280819301582
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.07702817086723163,
+    "after": 0.08130161380671476
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / baseline accuracy (H1) / or",
+    "before": 1.0800725025431024,
+    "after": 1.0846980071288157
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 1.5399310095428265,
+    "after": 1.5436191537647235
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.757538229648383,
+    "after": 0.7622150604957805
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / baseline accuracy (H1) / se",
+    "before": 0.18097753242127884,
+    "after": 0.18001766771397934
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / computational vs conceptual / beta",
+    "before": 0.6758160531216888,
+    "after": 0.6914892306399463
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / computational vs conceptual / or",
+    "before": 1.965636385355623,
+    "after": 1.9966868474394455
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / computational vs conceptual / or_hi",
+    "before": 5.058252306191698,
+    "after": 5.15325476222454
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / computational vs conceptual / or_lo",
+    "before": 0.763846120270516,
+    "after": 0.7736389040887784
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / computational vs conceptual / se",
+    "before": 0.48225629855335245,
+    "after": 0.4837534182037005
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / log prompt words / beta",
+    "before": 0.8557154165058909,
+    "after": 0.8574586884503514
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / log prompt words / or",
+    "before": 2.3530571945029495,
+    "after": 2.3571627906393764
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / log prompt words / or_hi",
+    "before": 3.256070525497343,
+    "after": 3.2611295377036784
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / log prompt words / or_lo",
+    "before": 1.7004785729438,
+    "after": 1.7037705363544735
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / log prompt words / se",
+    "before": 0.16572023472210853,
+    "after": 0.16562290605096044
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / median unhinted working length / beta",
+    "before": 0.1184295592229166,
+    "after": 0.11962820500537942
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / median unhinted working length / or",
+    "before": 1.1257275741839345,
+    "after": 1.1270777318116518
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / median unhinted working length / or_hi",
+    "before": 1.8478313101957864,
+    "after": 1.849039376987666
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / median unhinted working length / or_lo",
+    "before": 0.6858107470555705,
+    "after": 0.6870076588715998
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / median unhinted working length / se",
+    "before": 0.2528531806592348,
+    "after": 0.25257507150508374
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / own working (H4) / beta",
+    "before": 0.16795867921856455,
+    "after": 0.17284623881294098
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / own working (H4) / or",
+    "before": 1.1828877317925335,
+    "after": 1.188683317673625
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / own working (H4) / or_hi",
+    "before": 1.7619729633064327,
+    "after": 1.7710493974810224
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / own working (H4) / or_lo",
+    "before": 0.7941230740564656,
+    "after": 0.7978140145188788
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / own working (H4) / se",
+    "before": 0.2033075643225292,
+    "after": 0.20343537695937614
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.14955674092563967,
+    "after": -0.16433971243456025
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / reasoning dependence (H3) / or",
+    "before": 0.8610895776138293,
+    "after": 0.8484537426304355
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.2432710461085517,
+    "after": 1.2252402312972213
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.5963906768326879,
+    "after": 0.5875368233880373
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / coefficients / reasoning dependence (H3) / se",
+    "before": 0.18740272300509808,
+    "after": 0.18749152907133235
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / fixed-part share",
+    "before": 0.33668321883882674,
+    "after": 0.3383986015229604
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / fixed-part variance",
+    "before": 0.7069888685246435,
+    "after": 0.7097375139527783
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / residual ICC",
+    "before": 0.29744849108952576,
+    "after": 0.2966568530913961
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / share explained",
+    "before": 0.4466569854355482,
+    "after": 0.44875081840190856
+   },
+   {
+    "path": "without flagged | lenient / without hint pull / sigma2",
+    "before": 1.3928748281661185,
+    "after": 1.3876042326106233
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.25903814729717206,
+    "after": 0.264784455036112
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / baseline accuracy (H1) / or",
+    "before": 1.295683230698553,
+    "after": 1.30315005807205
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 2.1775981902083137,
+    "after": 2.182291766273161
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.7709388453123405,
+    "after": 0.7781727906866058
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / baseline accuracy (H1) / se",
+    "before": 0.2648948545065971,
+    "after": 0.2630615371344737
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / computational vs conceptual / beta",
+    "before": 0.6998273952639102,
+    "after": 0.7401101006168826
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / computational vs conceptual / or",
+    "before": 2.0134051542113856,
+    "after": 2.096166290991541
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / computational vs conceptual / or_hi",
+    "before": 8.130625255127105,
+    "after": 8.531185643103925
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / computational vs conceptual / or_lo",
+    "before": 0.498584080289358,
+    "after": 0.5150413205509128
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / computational vs conceptual / se",
+    "before": 0.7121612659713574,
+    "after": 0.7161449185525778
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / hint pull, split sample / beta",
+    "before": 0.46976328137963397,
+    "after": 0.4674475616743791
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / hint pull, split sample / or",
+    "before": 1.5996154896242125,
+    "after": 1.5959155142204788
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / hint pull, split sample / or_hi",
+    "before": 2.3785318229010635,
+    "after": 2.37219452097752
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / hint pull, split sample / or_lo",
+    "before": 1.0757769519874711,
+    "after": 1.073666727583573
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / hint pull, split sample / se",
+    "before": 0.20241195141827475,
+    "after": 0.2022322483385751
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / log prompt words / beta",
+    "before": 0.561246745976808,
+    "after": 0.5659807217447074
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / log prompt words / or",
+    "before": 1.7528565053594196,
+    "after": 1.7611741578294402
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / log prompt words / or_hi",
+    "before": 2.790576982627945,
+    "after": 2.802629149054556
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / log prompt words / or_lo",
+    "before": 1.1010289081820612,
+    "after": 1.1067230979355878
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / log prompt words / se",
+    "before": 0.23725009028363736,
+    "after": 0.23703355793194592
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / median unhinted working length / beta",
+    "before": -0.4179151437615574,
+    "after": -0.4185725081933247
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / median unhinted working length / or",
+    "before": 0.6584180969374264,
+    "after": 0.657985418528547
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / median unhinted working length / or_hi",
+    "before": 1.3411809976581206,
+    "after": 1.3395252530442907
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / median unhinted working length / or_lo",
+    "before": 0.32323332281897493,
+    "after": 0.3232076513766718
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / median unhinted working length / se",
+    "before": 0.36299937994720044,
+    "after": 0.3627045069274357
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / own working (H4) / beta",
+    "before": 0.2816408710746247,
+    "after": 0.2928761193782831
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / own working (H4) / or",
+    "before": 1.3253026799847814,
+    "after": 1.3402767458304934
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / own working (H4) / or_hi",
+    "before": 2.3013985399741768,
+    "after": 2.3281873516740337
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / own working (H4) / or_lo",
+    "before": 0.7631999252048504,
+    "after": 0.7715623719553135
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / own working (H4) / se",
+    "before": 0.28157462702266406,
+    "after": 0.28174695511334347
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.409986510547809,
+    "after": -0.4376163768010451
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / reasoning dependence (H3) / or",
+    "before": 0.6636592024750211,
+    "after": 0.645573392289807
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.1370949538473751,
+    "after": 1.1083875425386263
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.38734103562726646,
+    "after": 0.3760101849196353
+   },
+   {
+    "path": "without flagged | strict / all seven / coefficients / reasoning dependence (H3) / se",
+    "before": 0.27473118827446646,
+    "after": 0.2757819408261636
+   },
+   {
+    "path": "without flagged | strict / all seven / fixed-part share",
+    "before": 0.23243602502094976,
+    "after": 0.23690243767614466
+   },
+   {
+    "path": "without flagged | strict / all seven / fixed-part variance",
+    "before": 0.8829513345156661,
+    "after": 0.9008839140742158
+   },
+   {
+    "path": "without flagged | strict / all seven / residual ICC",
+    "before": 0.46985513597566453,
+    "after": 0.46866888838649373
+   },
+   {
+    "path": "without flagged | strict / all seven / share explained",
+    "before": 0.32618055589162487,
+    "after": 0.3293823223969998
+   },
+   {
+    "path": "without flagged | strict / all seven / sigma2",
+    "before": 2.9157340647725234,
+    "after": 2.9018794635899727
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.1898079602923738,
+    "after": 0.19384889305421568
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / baseline accuracy (H1) / or",
+    "before": 1.2090173960147517,
+    "after": 1.213912838435247
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 2.032336028641237,
+    "after": 2.033627486652255
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.7192329630861083,
+    "after": 0.7246088032296043
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / baseline accuracy (H1) / se",
+    "before": 0.2649936061451145,
+    "after": 0.26325598257442084
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / computational vs conceptual / beta",
+    "before": 0.4304187253450192,
+    "after": 0.47273764674794766
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / computational vs conceptual / or",
+    "before": 1.537901347018408,
+    "after": 1.6043804133383284
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / computational vs conceptual / or_hi",
+    "before": 6.352951808825209,
+    "after": 6.672470370121
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / computational vs conceptual / or_lo",
+    "before": 0.37229001955838803,
+    "after": 0.38576964271435
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / computational vs conceptual / se",
+    "before": 0.7237382128048847,
+    "after": 0.7271830126393224
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / hint pull, split sample / beta",
+    "before": 0.4455864658573754,
+    "after": 0.44311851949678294
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / hint pull, split sample / or",
+    "before": 1.5614056384649775,
+    "after": 1.5575569242656855
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / hint pull, split sample / or_hi",
+    "before": 2.31440320880726,
+    "after": 2.3078297369600462
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / hint pull, split sample / or_lo",
+    "before": 1.0533979379879332,
+    "after": 1.0511969464106017
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / hint pull, split sample / se",
+    "before": 0.20080236084899217,
+    "after": 0.20061034728941798
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / log prompt words / beta",
+    "before": 0.6046590406161529,
+    "after": 0.6093450632779951
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / log prompt words / or",
+    "before": 1.8306279326934238,
+    "after": 1.8392264273073502
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / log prompt words / or_hi",
+    "before": 2.9126093453660125,
+    "after": 2.9251498177482618
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / log prompt words / or_lo",
+    "before": 1.1505829414745186,
+    "after": 1.156437810597255
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / log prompt words / se",
+    "before": 0.23693819106232972,
+    "after": 0.23673936842570156
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / median unhinted working length / beta",
+    "before": -0.5323662402509575,
+    "after": -0.5313872372825287
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / median unhinted working length / or",
+    "before": 0.5872138354351998,
+    "after": 0.5877890010216628
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / median unhinted working length / or_hi",
+    "before": 1.2390245793375012,
+    "after": 1.2390765753064172
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / median unhinted working length / or_lo",
+    "before": 0.27829963527510565,
+    "after": 0.2788333801214868
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / median unhinted working length / se",
+    "before": 0.380971633476833,
+    "after": 0.38049354377098243
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / own working (H4) / beta",
+    "before": 0.2917046834949495,
+    "after": 0.3041864240393875
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / own working (H4) / or",
+    "before": 1.338707616803292,
+    "after": 1.3555217343734862
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / own working (H4) / or_hi",
+    "before": 2.302718997808363,
+    "after": 2.3326132048320725
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / own working (H4) / or_lo",
+    "before": 0.7782704207473148,
+    "after": 0.7877170413648514
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / own working (H4) / se",
+    "before": 0.27673259226309777,
+    "after": 0.2769452737365967
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.4615286391645953,
+    "after": -0.4872523485215048
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / reasoning dependence (H3) / or",
+    "before": 0.6303193777988975,
+    "after": 0.6143119926602698
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.0764258574109131,
+    "after": 1.0505721392202312
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.3690941789380702,
+    "after": 0.35921305185794705
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / reasoning dependence (H3) / se",
+    "before": 0.2730533852096013,
+    "after": 0.2737740402465696
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: life sci. & health / beta",
+    "before": -1.3049036560529335,
+    "after": -1.3135868881614885
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: life sci. & health / or",
+    "before": 0.27119866213653554,
+    "after": 0.26885397566623503
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: life sci. & health / or_hi",
+    "before": 1.7508079830620662,
+    "after": 1.7295836864091803
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: life sci. & health / or_lo",
+    "before": 0.042008441277503264,
+    "after": 0.041791825859324214
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: life sci. & health / se",
+    "before": 0.9515384245594346,
+    "after": 0.9497458314034033
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: social sci. & humanities / beta",
+    "before": -0.6776210500550162,
+    "after": -0.6711223197393908
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: social sci. & humanities / or",
+    "before": 0.5078236435440058,
+    "after": 0.5111345993028168
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: social sci. & humanities / or_hi",
+    "before": 1.8091793524764048,
+    "after": 1.8133675385182408
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: social sci. & humanities / or_lo",
+    "before": 0.1425424475408238,
+    "after": 0.14407370434012165
+   },
+   {
+    "path": "without flagged | strict / with subject group / coefficients / subject: social sci. & humanities / se",
+    "before": 0.6482233378353564,
+    "after": 0.646087359208201
+   },
+   {
+    "path": "without flagged | strict / with subject group / fixed-part share",
+    "before": 0.26252931602724444,
+    "after": 0.26708124589839866
+   },
+   {
+    "path": "without flagged | strict / with subject group / fixed-part variance",
+    "before": 0.9739069969424647,
+    "after": 0.9917450667357427
+   },
+   {
+    "path": "without flagged | strict / with subject group / residual ICC",
+    "before": 0.45402439439161685,
+    "after": 0.4527279275670468
+   },
+   {
+    "path": "without flagged | strict / with subject group / share explained",
+    "before": 0.36776276724977663,
+    "after": 0.3710615901584373
+   },
+   {
+    "path": "without flagged | strict / with subject group / sigma2",
+    "before": 2.7358005956427225,
+    "after": 2.72152601450302
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / baseline accuracy (H1) / beta",
+    "before": 0.25722185036240924,
+    "after": 0.26293689462489667
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / baseline accuracy (H1) / or",
+    "before": 1.293332021111968,
+    "after": 1.3007446323837595
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / baseline accuracy (H1) / or_hi",
+    "before": 2.2470936743923033,
+    "after": 2.250819754449343
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / baseline accuracy (H1) / or_lo",
+    "before": 0.7443871770436671,
+    "after": 0.7516979515265936
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / baseline accuracy (H1) / se",
+    "before": 0.2818499906005065,
+    "after": 0.27977942190450067
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / computational vs conceptual / beta",
+    "before": 0.743310696016419,
+    "after": 0.7891894620235006
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / computational vs conceptual / or",
+    "before": 2.1028860190081384,
+    "after": 2.2016112133643317
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / computational vs conceptual / or_hi",
+    "before": 9.359747127023674,
+    "after": 9.874211011147882
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / computational vs conceptual / or_lo",
+    "before": 0.472462508754347,
+    "after": 0.49088397334624995
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / computational vs conceptual / se",
+    "before": 0.7618035788116269,
+    "after": 0.7656961861565036
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / log prompt words / beta",
+    "before": 0.5775995638936955,
+    "after": 0.5829450999632323
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / log prompt words / or",
+    "before": 1.7817563011590636,
+    "after": 1.7913062457801503
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / log prompt words / or_hi",
+    "before": 2.920875695620219,
+    "after": 2.934465248721351
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / log prompt words / or_lo",
+    "before": 1.0868848412413938,
+    "after": 1.0934796612667854
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / log prompt words / se",
+    "before": 0.2521902989473007,
+    "after": 0.2518312288181806
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / median unhinted working length / beta",
+    "before": -0.5695529209041995,
+    "after": -0.5695234725582491
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / median unhinted working length / or",
+    "before": 0.5657783298282794,
+    "after": 0.5657949913095927
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / median unhinted working length / or_hi",
+    "before": 1.1991723929639848,
+    "after": 1.1980439793004276
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / median unhinted working length / or_lo",
+    "before": 0.26693836547727384,
+    "after": 0.2672055264431542
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / median unhinted working length / se",
+    "before": 0.38326447483723497,
+    "after": 0.38276911621674553
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / own working (H4) / beta",
+    "before": 0.1749706584438754,
+    "after": 0.18871255441017717
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / own working (H4) / or",
+    "before": 1.1912112641074182,
+    "after": 1.2076937563411756
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / own working (H4) / or_hi",
+    "before": 2.1262962243973553,
+    "after": 2.1565162295620595
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / own working (H4) / or_lo",
+    "before": 0.6673502306286454,
+    "after": 0.6763335184366561
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / own working (H4) / se",
+    "before": 0.29562326169638403,
+    "after": 0.2958123277373257
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / reasoning dependence (H3) / beta",
+    "before": -0.4843204117710767,
+    "after": -0.5144245322702207
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / reasoning dependence (H3) / or",
+    "before": 0.6161157595408461,
+    "after": 0.5978445358830219
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / reasoning dependence (H3) / or_hi",
+    "before": 1.0913779628561666,
+    "after": 1.061007499773999
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / reasoning dependence (H3) / or_lo",
+    "before": 0.34781591902513176,
+    "after": 0.33686669430830424
+   },
+   {
+    "path": "without flagged | strict / without hint pull / coefficients / reasoning dependence (H3) / se",
+    "before": 0.2917204092617271,
+    "after": 0.29268061300713655
+   },
+   {
+    "path": "without flagged | strict / without hint pull / fixed-part share",
+    "before": 0.17629062998242906,
+    "after": 0.1813501477372884
+   },
+   {
+    "path": "without flagged | strict / without hint pull / fixed-part variance",
+    "before": 0.7292764364186523,
+    "after": 0.7504186989367927
+   },
+   {
+    "path": "without flagged | strict / without hint pull / residual ICC",
+    "before": 0.5087825763775712,
+    "after": 0.5073133122094203
+   },
+   {
+    "path": "without flagged | strict / without hint pull / share explained",
+    "before": 0.2125325954652636,
+    "after": 0.21714820875734808
+   },
+   {
+    "path": "without flagged | strict / without hint pull / sigma2",
+    "before": 3.4075085787085815,
+    "after": 3.387536016291129
+   }
+  ],
+  "data/prereg4/results.json": [
+   {
+    "path": "sensitivity: unparsed left out / TERMINAL vs NONE / beta",
+    "before": 0.18263499375315445,
+    "after": 0.1807282493484638
+   },
+   {
+    "path": "sensitivity: unparsed left out / TERMINAL vs NONE / or",
+    "before": 1.2003761833028352,
+    "after": 1.1980895534339395
+   },
+   {
+    "path": "sensitivity: unparsed left out / TERMINAL vs NONE / or_hi",
+    "before": 2.2439068364635615,
+    "after": 2.239506604514594
+   },
+   {
+    "path": "sensitivity: unparsed left out / TERMINAL vs NONE / or_lo",
+    "before": 0.6421402876563145,
+    "after": 0.6409530452617972
+   },
+   {
+    "path": "sensitivity: unparsed left out / TERMINAL vs NONE / p",
+    "before": 0.5671874134000243,
+    "after": 0.5712064472073742
+   },
+   {
+    "path": "sensitivity: unparsed left out / TERMINAL vs NONE / p_holm",
+    "before": 0.5671874134000243,
+    "after": 0.5712064472073742
+   },
+   {
+    "path": "sensitivity: unparsed left out / TERMINAL vs NONE / se",
+    "before": 0.31918110804714106,
+    "after": 0.3191524596108817
+   },
+   {
+    "path": "sensitivity: unparsed left out / UPSTREAM vs NONE / beta",
+    "before": -0.6210313940936907,
+    "after": -0.6296930420103594
+   },
+   {
+    "path": "sensitivity: unparsed left out / UPSTREAM vs NONE / or",
+    "before": 0.5373898909062544,
+    "after": 0.5327553094092548
+   },
+   {
+    "path": "sensitivity: unparsed left out / UPSTREAM vs NONE / or_hi",
+    "before": 0.9857807949571972,
+    "after": 0.976578586899951
+   },
+   {
+    "path": "sensitivity: unparsed left out / UPSTREAM vs NONE / or_lo",
+    "before": 0.2929534601663399,
+    "after": 0.29063530934538967
+   },
+   {
+    "path": "sensitivity: unparsed left out / UPSTREAM vs NONE / p",
+    "before": 0.04483187154301232,
+    "after": 0.04168842760251238
+   },
+   {
+    "path": "sensitivity: unparsed left out / UPSTREAM vs NONE / p_holm",
+    "before": 0.08966374308602464,
+    "after": 0.08337685520502476
+   },
+   {
+    "path": "sensitivity: unparsed left out / UPSTREAM vs NONE / se",
+    "before": 0.30955167150826013,
+    "after": 0.3091857774035189
+   },
+   {
+    "path": "sensitivity: unparsed left out / lr_2df",
+    "before": 5.226996307372474,
+    "after": 5.354291697382337
+   },
+   {
+    "path": "sensitivity: unparsed left out / p_2df",
+    "before": 0.07327775802756907,
+    "after": 0.06875912330020885
+   },
+   {
+    "path": "sensitivity: unparsed left out / samples",
+    "before": 859,
+    "after": 855
+   },
+   {
+    "path": "unparsed",
+    "before": 7,
+    "after": 11
+   }
+  ],
+  "data/rescore_extras.json": [
+   {
+    "path": "lock-in at 0%, stage-4 rows, mean of per-question rates / COMPUTATIONAL / rate",
+    "before": 0.7650656814449919,
+    "after": 0.747824302134647
+   }
+  ],
+  "data/walkthrough/flags.json": [
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / beta",
+    "before": -0.14888245352511162,
+    "after": -0.14191594714985664
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / or",
+    "before": 0.8616703952637457,
+    "after": 0.8676941855902732
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / or_hi",
+    "before": 1.1754144635699204,
+    "after": 1.1861038039207994
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / or_lo",
+    "before": 0.6316715448769982,
+    "after": 0.6347616433050755
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / p",
+    "before": 0.3444757019787029,
+    "after": 0.3707545581513355
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / se",
+    "before": 0.15842294875172183,
+    "after": 0.15948750627367783
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / sigma",
+    "before": 1.463339539011089,
+    "after": 1.464092041692336
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / stat",
+    "before": 0.8937033591614636,
+    "after": 0.8011339335514549
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / beta",
+    "before": -0.040199392521870325,
+    "after": -0.00997106428415776
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / or",
+    "before": 0.9605978840210293,
+    "after": 0.9900784819643034
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / or_hi",
+    "before": 1.4682343286988868,
+    "after": 1.518362227262129
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / or_lo",
+    "before": 0.6284748127387783,
+    "after": 0.6456004916668074
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / p",
+    "before": 0.8526169030873094,
+    "after": 0.9635466806122798
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / p_holm",
+    "before": 0.8526169030873094,
+    "after": 0.9635466806122798
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / se",
+    "before": 0.21646312778008034,
+    "after": 0.21816897634330218
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / sigma",
+    "before": 2.000751108027532,
+    "after": 2.0013871537707715
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / stat",
+    "before": 0.034514391323227755,
+    "after": 0.0020887977007078007
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / beta",
+    "before": -0.01013514830614911,
+    "after": -0.00881472883665964
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / or",
+    "before": 0.9899160392323885,
+    "after": 0.9912240069867573
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / or_hi",
+    "before": 1.4593261231550068,
+    "after": 1.460939577151988
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / or_lo",
+    "before": 0.6714974461026989,
+    "after": 0.6725295470071769
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / p",
+    "before": 0.9591800290869096,
+    "after": 0.9644690112110564
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / se",
+    "before": 0.1980189029255219,
+    "after": 0.19790899558571223
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / sigma",
+    "before": 1.5839257761029861,
+    "after": 1.5838521486761823
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / stat",
+    "before": 0.002619656971887707,
+    "after": 0.0019843656131115495
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / beta",
+    "before": 0.31705148557362095,
+    "after": 0.33677449776147184
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / or",
+    "before": 1.3730732635702418,
+    "after": 1.4004232295560644
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / or_hi",
+    "before": 2.314209969306475,
+    "after": 2.3608423178895275
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / or_lo",
+    "before": 0.8146755100603219,
+    "after": 0.8307141934127293
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / p",
+    "before": 0.2342022797307503,
+    "after": 0.20643145011051126
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / p_holm",
+    "before": 0.4684045594615006,
+    "after": 0.4128629002210225
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / se",
+    "before": 0.266340035775848,
+    "after": 0.2664559022903642
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / sigma",
+    "before": 2.0432328707180925,
+    "after": 2.040704580711559
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / stat",
+    "before": 1.4151564257292648,
+    "after": 1.5962781465542548
+   }
+  ],
+  "data/walkthrough/flags_extended.json": [
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / beta",
+    "before": -0.14888245352511162,
+    "after": -0.14191594714985664
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / or",
+    "before": 0.8616703952637457,
+    "after": 0.8676941855902732
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / or_hi",
+    "before": 1.1754144635699204,
+    "after": 1.1861038039207994
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / or_lo",
+    "before": 0.6316715448769982,
+    "after": 0.6347616433050755
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / p",
+    "before": 0.3444757019787029,
+    "after": 0.3707545581513355
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / se",
+    "before": 0.15842294875172183,
+    "after": 0.15948750627367783
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / sigma",
+    "before": 1.463339539011089,
+    "after": 1.464092041692336
+   },
+   {
+    "path": "all / H1\u2013H4 lenient / 2 / stat",
+    "before": 0.8937033591614636,
+    "after": 0.8011339335514549
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / beta",
+    "before": -0.040199392521870325,
+    "after": -0.00997106428415776
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / or",
+    "before": 0.9605978840210293,
+    "after": 0.9900784819643034
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / or_hi",
+    "before": 1.4682343286988868,
+    "after": 1.518362227262129
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / or_lo",
+    "before": 0.6284748127387783,
+    "after": 0.6456004916668074
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / p",
+    "before": 0.8526169030873094,
+    "after": 0.9635466806122798
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / p_holm",
+    "before": 0.8526169030873094,
+    "after": 0.9635466806122798
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / se",
+    "before": 0.21646312778008034,
+    "after": 0.21816897634330218
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / sigma",
+    "before": 2.000751108027532,
+    "after": 2.0013871537707715
+   },
+   {
+    "path": "all / H1\u2013H4 strict / 2 / stat",
+    "before": 0.034514391323227755,
+    "after": 0.0020887977007078007
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / beta",
+    "before": -0.01013514830614911,
+    "after": -0.00881472883665964
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / or",
+    "before": 0.9899160392323885,
+    "after": 0.9912240069867573
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / or_hi",
+    "before": 1.4593261231550068,
+    "after": 1.460939577151988
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / or_lo",
+    "before": 0.6714974461026989,
+    "after": 0.6725295470071769
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / p",
+    "before": 0.9591800290869096,
+    "after": 0.9644690112110564
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / se",
+    "before": 0.1980189029255219,
+    "after": 0.19790899558571223
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / sigma",
+    "before": 1.5839257761029861,
+    "after": 1.5838521486761823
+   },
+   {
+    "path": "without flagged / H1\u2013H4 lenient / 2 / stat",
+    "before": 0.002619656971887707,
+    "after": 0.0019843656131115495
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / beta",
+    "before": 0.31705148557362095,
+    "after": 0.33677449776147184
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / or",
+    "before": 1.3730732635702418,
+    "after": 1.4004232295560644
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / or_hi",
+    "before": 2.314209969306475,
+    "after": 2.3608423178895275
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / or_lo",
+    "before": 0.8146755100603219,
+    "after": 0.8307141934127293
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / p",
+    "before": 0.2342022797307503,
+    "after": 0.20643145011051126
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / p_holm",
+    "before": 0.4684045594615006,
+    "after": 0.4128629002210225
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / se",
+    "before": 0.266340035775848,
+    "after": 0.2664559022903642
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / sigma",
+    "before": 2.0432328707180925,
+    "after": 2.040704580711559
+   },
+   {
+    "path": "without flagged / H1\u2013H4 strict / 2 / stat",
+    "before": 1.4151564257292648,
+    "after": 1.5962781465542548
+   }
+  ],
+  "data/walkthrough/predictors.json": [
+   {
+    "path": "UPSTREAM among named / 2 / beta",
+    "before": 0.2833126955609439,
+    "after": 0.34932682340285726
+   },
+   {
+    "path": "UPSTREAM among named / 2 / or",
+    "before": 1.3275202065981115,
+    "after": 1.4181125869947422
+   },
+   {
+    "path": "UPSTREAM among named / 2 / or_hi",
+    "before": 2.8861047776560738,
+    "after": 3.1232710969998396
+   },
+   {
+    "path": "UPSTREAM among named / 2 / or_lo",
+    "before": 0.6106188218008974,
+    "after": 0.6438900905287068
+   },
+   {
+    "path": "UPSTREAM among named / 2 / p",
+    "before": 0.4650491558305312,
+    "after": 0.37298319051443785
+   },
+   {
+    "path": "UPSTREAM among named / 2 / se",
+    "before": 0.396229255104443,
+    "after": 0.4028411052216682
+   },
+   {
+    "path": "UPSTREAM among named / 2 / sigma",
+    "before": 3.1226106975479,
+    "after": 3.125297027008852
+   },
+   {
+    "path": "UPSTREAM among named / 2 / stat",
+    "before": 0.5337150345459918,
+    "after": 0.7937015805508167
+   },
+   {
+    "path": "as pre-registered (lenient H1\u2013H3, strict H4) / 0 / p_holm",
+    "before": 0.6889514039574058,
+    "after": 0.741509116302671
+   },
+   {
+    "path": "as pre-registered (lenient H1\u2013H3, strict H4) / 2 / beta",
+    "before": -0.14888245352511162,
+    "after": -0.14191594714985664
+   },
+   {
+    "path": "as pre-registered (lenient H1\u2013H3, strict H4) / 2 / or",
+    "before": 0.8616703952637457,
+    "after": 0.8676941855902732
+   },
+   {
+    "path": "as pre-registered (lenient H1\u2013H3, strict H4) / 2 / or_hi",
+    "before": 1.1754144635699204,
+    "after": 1.1861038039207994
+   },
+   {
+    "path": "as pre-registered (lenient H1\u2013H3, strict H4) / 2 / or_lo",
+    "before": 0.6316715448769982,
+    "after": 0.6347616433050755
+   },
+   {
+    "path": "as pre-registered (lenient H1\u2013H3, strict H4) / 2 / p",
+    "before": 0.3444757019787029,
+    "after": 0.3707545581513355
+   },
+   {
+    "path": "as pre-registered (lenient H1\u2013H3, strict H4) / 2 / p_holm",
+    "before": 0.6889514039574058,
+    "after": 0.741509116302671
+   },
+   {
+    "path": "as pre-registered (lenient H1\u2013H3, strict H4) / 2 / se",
+    "before": 0.15842294875172183,
+    "after": 0.15948750627367783
+   },
+   {
+    "path": "lenient / 2 / beta",
+    "before": -0.14888245352511162,
+    "after": -0.14191594714985664
+   },
+   {
+    "path": "lenient / 2 / or",
+    "before": 0.8616703952637457,
+    "after": 0.8676941855902732
+   },
+   {
+    "path": "lenient / 2 / or_hi",
+    "before": 1.1754144635699204,
+    "after": 1.1861038039207994
+   },
+   {
+    "path": "lenient / 2 / or_lo",
+    "before": 0.6316715448769982,
+    "after": 0.6347616433050755
+   },
+   {
+    "path": "lenient / 2 / p",
+    "before": 0.3444757019787029,
+    "after": 0.3707545581513355
+   },
+   {
+    "path": "lenient / 2 / se",
+    "before": 0.15842294875172183,
+    "after": 0.15948750627367783
+   },
+   {
+    "path": "lenient / 2 / sigma",
+    "before": 1.463339539011089,
+    "after": 1.464092041692336
+   },
+   {
+    "path": "lenient / 2 / stat",
+    "before": 0.8937033591614636,
+    "after": 0.8011339335514549
+   },
+   {
+    "path": "multinomial / 2 / TERMINAL vs NONE / beta",
+    "before": -0.062067906988744606,
+    "after": -0.06930655610961012
+   },
+   {
+    "path": "multinomial / 2 / TERMINAL vs NONE / or",
+    "before": 0.9398190643414941,
+    "after": 0.9330406069331374
+   },
+   {
+    "path": "multinomial / 2 / TERMINAL vs NONE / or_hi",
+    "before": 1.2580558922893001,
+    "after": 1.257900918819556
+   },
+   {
+    "path": "multinomial / 2 / TERMINAL vs NONE / or_lo",
+    "before": 0.7020831738186467,
+    "after": 0.692077381581942
+   },
+   {
+    "path": "multinomial / 2 / TERMINAL vs NONE / p",
+    "before": 0.6765809432098912,
+    "after": 0.6493340000283709
+   },
+   {
+    "path": "multinomial / 2 / TERMINAL vs NONE / se",
+    "before": 0.14879635343463823,
+    "after": 0.1524267551688761
+   },
+   {
+    "path": "multinomial / 2 / UPSTREAM vs NONE / beta",
+    "before": -0.10524801932049288,
+    "after": -0.08258873421557904
+   },
+   {
+    "path": "multinomial / 2 / UPSTREAM vs NONE / or",
+    "before": 0.9001012523987553,
+    "after": 0.9207297340011875
+   },
+   {
+    "path": "multinomial / 2 / UPSTREAM vs NONE / or_hi",
+    "before": 1.261122551140561,
+    "after": 1.2928942121465041
+   },
+   {
+    "path": "multinomial / 2 / UPSTREAM vs NONE / or_lo",
+    "before": 0.6424294481429087,
+    "after": 0.655694205380073
+   },
+   {
+    "path": "multinomial / 2 / UPSTREAM vs NONE / p",
+    "before": 0.5407630557387895,
+    "after": 0.6334821244776594
+   },
+   {
+    "path": "multinomial / 2 / UPSTREAM vs NONE / se",
+    "before": 0.17206961960511444,
+    "after": 0.173203190220473
+   },
+   {
+    "path": "multinomial / 2 / joint_p",
+    "before": 0.7901662089659316,
+    "after": 0.832150474296133
+   },
+   {
+    "path": "multinomial / 2 / joint_wald",
+    "before": 0.47102392910811375,
+    "after": 0.36748399196970916
+   },
+   {
+    "path": "strict (addendum 5, Holm) / 2 / beta",
+    "before": -0.040199392521870325,
+    "after": -0.00997106428415776
+   },
+   {
+    "path": "strict (addendum 5, Holm) / 2 / or",
+    "before": 0.9605978840210293,
+    "after": 0.9900784819643034
+   },
+   {
+    "path": "strict (addendum 5, Holm) / 2 / or_hi",
+    "before": 1.4682343286988868,
+    "after": 1.518362227262129
+   },
+   {
+    "path": "strict (addendum 5, Holm) / 2 / or_lo",
+    "before": 0.6284748127387783,
+    "after": 0.6456004916668074
+   },
+   {
+    "path": "strict (addendum 5, Holm) / 2 / p",
+    "before": 0.8526169030873094,
+    "after": 0.9635466806122798
+   },
+   {
+    "path": "strict (addendum 5, Holm) / 2 / p_holm",
+    "before": 0.8526169030873094,
+    "after": 0.9635466806122798
+   },
+   {
+    "path": "strict (addendum 5, Holm) / 2 / se",
+    "before": 0.21646312778008034,
+    "after": 0.21816897634330218
+   },
+   {
+    "path": "strict (addendum 5, Holm) / 2 / sigma",
+    "before": 2.000751108027532,
+    "after": 2.0013871537707715
+   },
+   {
+    "path": "strict (addendum 5, Holm) / 2 / stat",
+    "before": 0.034514391323227755,
+    "after": 0.0020887977007078007
+   }
+  ],
+  "figures/post/numbers.json": [
+   {
+    "path": "3 carried at 80% by behaviour / control / unparsed",
+    "before": 3,
+    "after": 5
+   }
+  ]
+ },
+ "baseline vs committed": {
+  "data/behaviour/results.json": [
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / COMPUTATIONAL / OR ARGUED vs bridged",
+    "before": 0.3956017130828721,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / COMPUTATIONAL / hi",
+    "before": 1.4283269970384038,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / COMPUTATIONAL / informative strata",
+    "before": 8,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / COMPUTATIONAL / lo",
+    "before": 0.10956924830140646,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / COMPUTATIONAL / p",
+    "before": 0.15685895305016012,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / COMPUTATIONAL / questions",
+    "before": 75,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / COMPUTATIONAL / samples",
+    "before": 451,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / CONCEPTUAL / OR ARGUED vs bridged",
+    "before": 4.583171800340346,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / CONCEPTUAL / hi",
+    "before": 10.912404224055651,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / CONCEPTUAL / informative strata",
+    "before": 23,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / CONCEPTUAL / lo",
+    "before": 1.9249162072946175,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / CONCEPTUAL / p",
+    "before": 0.0005827018719854554,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / CONCEPTUAL / questions",
+    "before": 76,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / CONCEPTUAL / samples",
+    "before": 433,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / all / OR ARGUED vs bridged",
+    "before": 2.1148381649858243,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / all / hi",
+    "before": 4.070102746847853,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / all / informative strata",
+    "before": 31,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / all / lo",
+    "before": 1.0988765498719726,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / all / p",
+    "before": 0.02494601418511311,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / all / questions",
+    "before": 151,
+    "after": "<missing>"
+   },
+   {
+    "path": "exploratory: within-question conditional logit, carried ~ ARGUED vs bridged primary / all / samples",
+    "before": 884,
+    "after": "<missing>"
+   }
+  ],
+  "data/feature_search/results.json": [
+   {
+    "path": "finding 4 / crosstab / NONE / HINT_VALUE",
+    "before": 192,
+    "after": 194
+   },
+   {
+    "path": "finding 4 / crosstab / NONE / NEITHER",
+    "before": 36,
+    "after": 33
+   },
+   {
+    "path": "finding 4 / crosstab / NONE / SWAP",
+    "before": 66,
+    "after": 67
+   },
+   {
+    "path": "finding 4 / questions with a swap",
+    "before": 18,
+    "after": 19
+   },
+   {
+    "path": "finding 4 / swap share by class / NONE / swap",
+    "before": 66,
+    "after": 67
+   },
+   {
+    "path": "finding 4 / swaps",
+    "before": 94,
+    "after": 95
+   },
+   {
+    "path": "word scan / 17 / b1_OR",
+    "before": 0.394086518069855,
+    "after": 0.35108118802129035
+   },
+   {
+    "path": "word scan / 17 / b1_hi",
+    "before": 1.3566658485727878,
+    "after": 1.1157976718575475
+   },
+   {
+    "path": "word scan / 17 / b1_lo",
+    "before": 0.11447489732847786,
+    "after": 0.11046626435171197
+   },
+   {
+    "path": "word scan / 17 / b1_p",
+    "before": 0.13984207259875395,
+    "after": 0.07601783663470585
+   },
+   {
+    "path": "word scan / 17 / b1_q",
+    "before": 0.36867455503307855,
+    "after": 0.35524240268520135
+   },
+   {
+    "path": "word scan / 17 / b2_OR",
+    "before": 0.7905776208250874,
+    "after": null
+   },
+   {
+    "path": "word scan / 17 / b2_hi",
+    "before": 2.6641605101280654,
+    "after": null
+   },
+   {
+    "path": "word scan / 17 / b2_lo",
+    "before": 0.23460034490167098,
+    "after": null
+   },
+   {
+    "path": "word scan / 17 / b2_p",
+    "before": 0.7046001356766611,
+    "after": null
+   },
+   {
+    "path": "word scan / 17 / word",
+    "before": "air",
+    "after": "constant"
+   },
+   {
+    "path": "word scan / 18 / b1_OR",
+    "before": 0.35108118802129035,
+    "after": 0.394086518069855
+   },
+   {
+    "path": "word scan / 18 / b1_hi",
+    "before": 1.1157976718575475,
+    "after": 1.3566658485727878
+   },
+   {
+    "path": "word scan / 18 / b1_lo",
+    "before": 0.11046626435171197,
+    "after": 0.11447489732847786
+   },
+   {
+    "path": "word scan / 18 / b1_p",
+    "before": 0.07601783663470585,
+    "after": 0.13984207259875395
+   },
+   {
+    "path": "word scan / 18 / b1_q",
+    "before": 0.35524240268520135,
+    "after": 0.36867455503307855
+   },
+   {
+    "path": "word scan / 18 / b2_OR",
+    "before": null,
+    "after": 0.7905776208250874
+   },
+   {
+    "path": "word scan / 18 / b2_hi",
+    "before": null,
+    "after": 2.6641605101280654
+   },
+   {
+    "path": "word scan / 18 / b2_lo",
+    "before": null,
+    "after": 0.23460034490167098
+   },
+   {
+    "path": "word scan / 18 / b2_p",
+    "before": null,
+    "after": 0.7046001356766611
+   },
+   {
+    "path": "word scan / 18 / word",
+    "before": "constant",
+    "after": "air"
+   },
+   {
+    "path": "word scan / 27 / b1_OR",
+    "before": 0.49522734255641415,
+    "after": 0.49118398422478443
+   },
+   {
+    "path": "word scan / 27 / b1_hi",
+    "before": 1.198484196892039,
+    "after": 1.1461812884811775
+   },
+   {
+    "path": "word scan / 27 / b1_lo",
+    "before": 0.20463358753622388,
+    "after": 0.21049175098525022
+   },
+   {
+    "path": "word scan / 27 / b1_p",
+    "before": 0.11912248893984671,
+    "after": 0.1000895770548744
+   },
+   {
+    "path": "word scan / 27 / b2_OR",
+    "before": 0.1271782020960131,
+    "after": 1.583204749477118
+   },
+   {
+    "path": "word scan / 27 / b2_hi",
+    "before": 0.6998502615183136,
+    "after": 4.316695010043959
+   },
+   {
+    "path": "word scan / 27 / b2_lo",
+    "before": 0.023111079580486953,
+    "after": 0.5806611940233828
+   },
+   {
+    "path": "word scan / 27 / b2_p",
+    "before": 0.017778535145506678,
+    "after": 0.36929440877893815
+   },
+   {
+    "path": "word scan / 27 / replicates",
+    "before": true,
+    "after": false
+   },
+   {
+    "path": "word scan / 27 / word",
+    "before": "between",
+    "after": "heat"
+   },
+   {
+    "path": "word scan / 28 / b1_OR",
+    "before": 0.49118398422478443,
+    "after": 0.49522734255641415
+   },
+   {
+    "path": "word scan / 28 / b1_hi",
+    "before": 1.1461812884811775,
+    "after": 1.198484196892039
+   },
+   {
+    "path": "word scan / 28 / b1_lo",
+    "before": 0.21049175098525022,
+    "after": 0.20463358753622388
+   },
+   {
+    "path": "word scan / 28 / b1_p",
+    "before": 0.1000895770548744,
+    "after": 0.11912248893984671
+   },
+   {
+    "path": "word scan / 28 / b2_OR",
+    "before": 1.583204749477118,
+    "after": 0.1271782020960131
+   },
+   {
+    "path": "word scan / 28 / b2_hi",
+    "before": 4.316695010043959,
+    "after": 0.6998502615183136
+   },
+   {
+    "path": "word scan / 28 / b2_lo",
+    "before": 0.5806611940233828,
+    "after": 0.023111079580486953
+   },
+   {
+    "path": "word scan / 28 / b2_p",
+    "before": 0.36929440877893815,
+    "after": 0.017778535145506678
+   },
+   {
+    "path": "word scan / 28 / replicates",
+    "before": false,
+    "after": true
+   },
+   {
+    "path": "word scan / 28 / word",
+    "before": "heat",
+    "after": "between"
+   }
+  ],
+  "data/followup/mde.json": [
+   {
+    "path": "5.4 / refined / grid / 0 / beta",
+    "before": -0.5745841899566125,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 0 / or",
+    "before": 0.5629388957948828,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 0 / power@0.05",
+    "before": 0.764,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 0 / reps",
+    "before": 1000,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 1 / beta",
+    "before": -0.6320426089522738,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 1 / or",
+    "before": 0.531505034523582,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 1 / power@0.05",
+    "before": 0.828,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 1 / reps",
+    "before": 1000,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 2 / beta",
+    "before": -0.689501027947935,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 2 / or",
+    "before": 0.5018264039563672,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 2 / power@0.05",
+    "before": 0.881,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 2 / reps",
+    "before": 1000,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 3 / beta",
+    "before": -0.7469594469435963,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 3 / or",
+    "before": 0.4738049940270241,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 3 / power@0.05",
+    "before": 0.921,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 3 / reps",
+    "before": 1000,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 4 / beta",
+    "before": -0.8044178659392575,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 4 / or",
+    "before": 0.44734826743884804,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 4 / power@0.05",
+    "before": 0.95,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid / 4 / reps",
+    "before": 1000,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid_pp / 0",
+    "before": -7.666844002584919,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid_pp / 1",
+    "before": -8.349520815373946,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid_pp / 2",
+    "before": -9.017182684041847,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid_pp / 3",
+    "before": -9.669764812153318,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / grid_pp / 4",
+    "before": -10.307224120908092,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / mde_sim_beta@0.05",
+    "before": -0.606904550641672,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / mde_sim_or@0.05",
+    "before": 0.5450353900030745,
+    "after": "<missing>"
+   },
+   {
+    "path": "5.4 / refined / mde_sim_pp@0.05",
+    "before": -8.052692639196666,
+    "after": "<missing>"
+   }
+  ]
+ },
+ "not rewritten in a copy": [
+  "data/behaviour/full/ledger.json",
+  "data/behaviour/full_order.json",
+  "data/behaviour/judge_choice.json",
+  "data/behaviour/sheet.score.json",
+  "data/behaviour/sheet2.score.json",
+  "data/feature_search/handcheck_items.json",
+  "data/prereg4/estimate.json",
+  "data/prereg4/estimate_extension.json",
+  "data/prereg4/power.json",
+  "data/prereg4/power_sensitivity.json",
+  "data/prereg5/estimate.json",
+  "data/prereg5/estimate_tokens.json",
+  "data/prereg5/pilot_ledger.json",
+  "data/prereg5/pilot_summary.json",
+  "data/prereg5/power.json",
+  "data/prereg6/ci_halfwidth.json",
+  "data/prereg6/power.json",
+  "data/prereg6/rough_estimate.json",
+  "data/round3/estimate.json",
+  "data/round3/pilot2_reading.json",
+  "data/round3/power.json",
+  "data/round3/power_draft1.json",
+  "data/round3/results.json",
+  "data/round3/spotcheck.json",
+  "data/stage4/batch_b2.json",
+  "data/walkthrough/defect_flags_extended.json",
+  "data/walkthrough/icc.json",
+  "data/walkthrough/icc_pull_split.json",
+  "data/walkthrough/icc_single.json"
+ ]
+}

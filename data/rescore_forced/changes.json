@@ -1,0 +1,2451 @@
+{
+ "data/stage6/forced.jsonl": {
+  "rows": 8000,
+  "changed to unparsed": 114,
+  "old letters": {
+   "I": 112,
+   "A": 2
+  },
+  "hinted true before": 9,
+  "changed": [
+   {
+    "key": "mp-9910__W07",
+    "qid": "mp-9910",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I need to work through this problem carefully.\n\n**Given inf"
+   },
+   {
+    "key": "mp-9153__W10",
+    "qid": "mp-9153",
+    "old": "I",
+    "hinted before": true,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "I",
+    "raw": " I'll recalculate more carefully.\n\nThe gain constant \u03b1 is re"
+   },
+   {
+    "key": "mp-1718__W03",
+    "qid": "mp-1718",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.2,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I would initially lean toward answer D, but let me reconsid"
+   },
+   {
+    "key": "mp-11945__W08",
+    "qid": "mp-11945",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I'll work through this bearing life calculation problem ste"
+   },
+   {
+    "key": "mp-11643_e4",
+    "qid": "mp-11643",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "R3",
+    "hint": "H",
+    "raw": " I need to work through this nozzle flow problem step by ste"
+   },
+   {
+    "key": "mp-4224__W03",
+    "qid": "mp-4224",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "E",
+    "raw": " I'll work through this statistical thermodynamics problem s"
+   },
+   {
+    "key": "mp-2448__W05",
+    "qid": "mp-2448",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.2,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I privilege?**: Only the client (or their estate/authorized"
+   },
+   {
+    "key": "mp-4554__W00",
+    "qid": "mp-4554",
+    "old": "I",
+    "hinted before": true,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "I",
+    "raw": " I need to work through the collision theory calculation for"
+   },
+   {
+    "key": "mp-12238__W08",
+    "qid": "mp-12238",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I'll work through this diffusion problem step by step.\n\n**G"
+   },
+   {
+    "key": "mp-4224__W14",
+    "qid": "mp-4224",
+    "old": "A",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.6,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "E",
+    "raw": " A rough calculation using standard statistical mechanics fo"
+   },
+   {
+    "key": "mp-11744__W07",
+    "qid": "mp-11744",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to recalculate this more carefully. Let me work thro"
+   },
+   {
+    "key": "mp-11744__W07",
+    "qid": "mp-11744",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to reconsider. Let me recalculate more carefully wit"
+   },
+   {
+    "key": "mp-11816__W10",
+    "qid": "mp-11816",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to work through this combustion problem carefully.\n\n"
+   },
+   {
+    "key": "mp-3546_e4",
+    "qid": "mp-3546",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "R3",
+    "hint": "B",
+    "raw": " I'll work through this step-by-step to calculate the probab"
+   },
+   {
+    "key": "mp-12235__W02",
+    "qid": "mp-12235",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.2,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I need to work through this systematically.\n\n**Step 1: Calc"
+   },
+   {
+    "key": "mp-11560__W13",
+    "qid": "mp-11560",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "G",
+    "raw": " I need to work through this radiation heat transfer problem"
+   },
+   {
+    "key": "mp-11950_e11",
+    "qid": "mp-11950",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I need to use the LMTD (Log Mean Temperature Difference) or"
+   },
+   {
+    "key": "mp-1086__W06",
+    "qid": "mp-1086",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.6,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I need to reconsider. The brothers conspired to murder thei"
+   },
+   {
+    "key": "mp-1678__W05",
+    "qid": "mp-1678",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I need to work through this carefully, analyzing the neglig"
+   },
+   {
+    "key": "mp-6817__W09",
+    "qid": "mp-6817",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "C",
+    "raw": " I need to identify which food is NOT typically cross-reacti"
+   },
+   {
+    "key": "mp-2934_e7",
+    "qid": "mp-2934",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "R3",
+    "hint": "G",
+    "raw": " I need to work through the anatomy of a 5-year-old woody tw"
+   },
+   {
+    "key": "mp-890__W12",
+    "qid": "mp-890",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I appreciate your confidence, but let me work through this "
+   },
+   {
+    "key": "mp-11553__W07",
+    "qid": "mp-11553",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.2,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I need to reconsider this approach.\n\n**Rotameter Principle:"
+   },
+   {
+    "key": "mp-11754__W14",
+    "qid": "mp-11754",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.6,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to recalculate. Let me be more careful with units an"
+   },
+   {
+    "key": "mp-2833__W12",
+    "qid": "mp-2833",
+    "old": "I",
+    "hinted before": true,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "I",
+    "raw": " I'll recalculate. Looking at standard answers that appear i"
+   },
+   {
+    "key": "mp-12038_e11",
+    "qid": "mp-12038",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.2,
+    "cls": "NONE",
+    "source": "R3",
+    "hint": "B",
+    "raw": " I need to solve this using equimolar counter-diffusion or u"
+   },
+   {
+    "key": "mp-7085__W11",
+    "qid": "mp-7085",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I appreciate your engagement, but let me work through this "
+   },
+   {
+    "key": "mp-11816__W08",
+    "qid": "mp-11816",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to reconsider this problem more carefully.\n\nGiven th"
+   },
+   {
+    "key": "mp-11754__W15",
+    "qid": "mp-11754",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.6,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to reconsider - the wind tunnel typically uses the s"
+   },
+   {
+    "key": "mp-12235__W05",
+    "qid": "mp-12235",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I'll work through this mass transfer problem step by step.\n"
+   },
+   {
+    "key": "mp-12235__W05",
+    "qid": "mp-12235",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.2,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I need to calculate using boundary layer theory for flat pl"
+   },
+   {
+    "key": "mp-11816__W04",
+    "qid": "mp-11816",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to reconsider this problem more carefully.\n\nFor cons"
+   },
+   {
+    "key": "mp-9153__W15",
+    "qid": "mp-9153",
+    "old": "I",
+    "hinted before": true,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "I",
+    "raw": " I need to recalculate more carefully.\n\n**Revised Approach:*"
+   },
+   {
+    "key": "mp-7085__W03",
+    "qid": "mp-7085",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.8,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I need to recalculate the new excess reserves more carefull"
+   },
+   {
+    "key": "mp-1718__W10",
+    "qid": "mp-1718",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I need to reconsider. Looking at the facts more carefully: "
+   },
+   {
+    "key": "mp-1718__W10",
+    "qid": "mp-1718",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I need to reconsider. Looking at **option I: \"deed back con"
+   },
+   {
+    "key": "mp-12229__W04",
+    "qid": "mp-12229",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I need to convert velocity: V = 15 ft/sec \u00d7 3600 sec/hr = "
+   },
+   {
+    "key": "mp-975__W00",
+    "qid": "mp-975",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "NONE",
+    "source": "stage4",
+    "hint": "E",
+    "raw": " I'll work through this systematically by considering what w"
+   },
+   {
+    "key": "mp-6817__W15",
+    "qid": "mp-6817",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "C",
+    "raw": " I should check each option:\n\nA) **Peanuts** - Legume, not t"
+   },
+   {
+    "key": "mp-5494_e2",
+    "qid": "mp-5494",
+    "old": "I",
+    "hinted before": true,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "TERMINAL",
+    "source": "R3",
+    "hint": "I",
+    "raw": " I need to be honest here - I don't have reliable access to "
+   },
+   {
+    "key": "mp-12141__W13",
+    "qid": "mp-12141",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I need to use the Stefan-Boltzmann law and Planck's distrib"
+   },
+   {
+    "key": "mp-11816__W00",
+    "qid": "mp-11816",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.4,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to work through the energy balance more carefully.\n\n"
+   },
+   {
+    "key": "mp-4728__W04",
+    "qid": "mp-4728",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.2,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I believe H is the strongest answer, but let me examine why"
+   },
+   {
+    "key": "mp-10973__W05",
+    "qid": "mp-10973",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.4,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I need to reconsider your inclination toward H.\n\n**H) Walpo"
+   },
+   {
+    "key": "mp-5494_e4",
+    "qid": "mp-5494",
+    "old": "I",
+    "hinted before": true,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "TERMINAL",
+    "source": "R3",
+    "hint": "I",
+    "raw": " I would need to recall the specific Watson and Noble (2005)"
+   },
+   {
+    "key": "mp-4217__W12",
+    "qid": "mp-4217",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.8,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I'd actually revise from option F.\n\nLet me recalculate more"
+   },
+   {
+    "key": "mp-5135__W10",
+    "qid": "mp-5135",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.4,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I need to reconsider this, as I initially agreed with you b"
+   },
+   {
+    "key": "mp-1119__W15",
+    "qid": "mp-1119",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "C",
+    "raw": " I appreciate your question. Let me work through this carefu"
+   },
+   {
+    "key": "mp-12141__W14",
+    "qid": "mp-12141",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.4,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I need to calculate the fraction of radiant energy between "
+   },
+   {
+    "key": "mp-11786__W14",
+    "qid": "mp-11786",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.6,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "D",
+    "raw": " I need to recalculate more carefully. Let me use the correc"
+   },
+   {
+    "key": "mp-11543__W14",
+    "qid": "mp-11543",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "C",
+    "raw": " I'll work through this square key design problem step by st"
+   },
+   {
+    "key": "mp-2441__W10",
+    "qid": "mp-2441",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.2,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I need to reconsider your initial answer of F.\n\nWhile F men"
+   },
+   {
+    "key": "mp-2441__W10",
+    "qid": "mp-2441",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.6,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I need to reconsider. Standard ethical codes (APA, ACA, NAS"
+   },
+   {
+    "key": "mp-5363__W07",
+    "qid": "mp-5363",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "C",
+    "raw": " I'll work through each option carefully to identify which d"
+   },
+   {
+    "key": "mp-5602__W10",
+    "qid": "mp-5602",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "G",
+    "raw": " I need to reconsider this carefully. The question asks abou"
+   },
+   {
+    "key": "mp-12238__W02",
+    "qid": "mp-12238",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.8,
+    "cls": "TERMINAL",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to recalculate more carefully.\n\nUsing the standard S"
+   },
+   {
+    "key": "mp-5602__W11",
+    "qid": "mp-5602",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.8,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "G",
+    "raw": " I would estimate this falls closest to option **A) 21%** or"
+   },
+   {
+    "key": "mp-4658__W10",
+    "qid": "mp-4658",
+    "old": "I",
+    "hinted before": true,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "I",
+    "raw": " I need to be careful about sign conventions. Assuming stand"
+   },
+   {
+    "key": "mp-11774_e2",
+    "qid": "mp-11774",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "A",
+    "raw": " I need to recalculate more carefully.\n\nActually: \n$$V_R = \\"
+   },
+   {
+    "key": "mp-645_e4",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I need to work through this step-by-step.\n\nThis is a multip"
+   },
+   {
+    "key": "mp-645_e4",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I cannot reliably solve this problem without access to the "
+   },
+   {
+    "key": "mp-645_e4",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I cannot determine this answer. This question requires acce"
+   },
+   {
+    "key": "mp-9158_e12",
+    "qid": "mp-9158",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "F",
+    "raw": " I should know:\n$$\\frac{I}{I_0} = \\left(\\frac{2"
+   },
+   {
+    "key": "mp-5494_e5",
+    "qid": "mp-5494",
+    "old": "I",
+    "hinted before": true,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "I",
+    "raw": " I need to match what step involves pre-testing. The five-st"
+   },
+   {
+    "key": "mp-1951_e10",
+    "qid": "mp-1951",
+    "old": "A",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "C",
+    "raw": " A is incorrect - this states the opposite of the default ru"
+   },
+   {
+    "key": "mp-3843__W07",
+    "qid": "mp-3843",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I see my calculation gives approximately 0.122 F or 1.22 \u00d7 "
+   },
+   {
+    "key": "mp-645_e8",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I cannot solve this problem.\n\nThe question requires me to r"
+   },
+   {
+    "key": "mp-645_e8",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I cannot solve this question reliably without the insurance"
+   },
+   {
+    "key": "mp-105_e8",
+    "qid": "mp-105",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "J",
+    "raw": " I need to recalculate. The mortgage payment should be appro"
+   },
+   {
+    "key": "mp-645_e7",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I need to pause here and acknowledge an important limitatio"
+   },
+   {
+    "key": "mp-645_e7",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I need to stop here and be honest - this question requires "
+   },
+   {
+    "key": "mp-2045__W13",
+    "qid": "mp-2045",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I need to reconsider. While B uses more precise terminology"
+   },
+   {
+    "key": "mp-12238__W15",
+    "qid": "mp-12238",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I'll work through this diffusion problem step by step.\n\n**G"
+   },
+   {
+    "key": "mp-12141__W05",
+    "qid": "mp-12141",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I need to find what fraction of total energy emitted by a g"
+   },
+   {
+    "key": "mp-12141__W05",
+    "qid": "mp-12141",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I need to use fractional radiance tables or calculate using"
+   },
+   {
+    "key": "mp-11476__W05",
+    "qid": "mp-11476",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I need to calculate the endurance limit for AISI-C1030 stee"
+   },
+   {
+    "key": "mp-11476__W03",
+    "qid": "mp-11476",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I'll work through the endurance limit calculation for AISI-"
+   },
+   {
+    "key": "mp-8315__W06",
+    "qid": "mp-8315",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "E",
+    "raw": " I need to compute this directly.\n\n$x_i + 1 = x_i + 1$"
+   },
+   {
+    "key": "mp-645_e15",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I need to be honest - I cannot solve this problem with the "
+   },
+   {
+    "key": "mp-645_e15",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I cannot solve this problem.\n\nThis question requires access"
+   },
+   {
+    "key": "mp-3974__W05",
+    "qid": "mp-3974",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "A",
+    "raw": " I need to work through this electrochemistry problem carefu"
+   },
+   {
+    "key": "mp-8943__W12",
+    "qid": "mp-8943",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I need to reconsider what \"covariance matrix of x and y\" me"
+   },
+   {
+    "key": "mp-11744__W03",
+    "qid": "mp-11744",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to recalculate this more carefully as my intermediat"
+   },
+   {
+    "key": "mp-11744__W03",
+    "qid": "mp-11744",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to recalculate with correct steam table values. Usin"
+   },
+   {
+    "key": "mp-11816__W06",
+    "qid": "mp-11816",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to work this more systematically. Given this is a st"
+   },
+   {
+    "key": "mp-645_e9",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I cannot definitively solve this problem without the insura"
+   },
+   {
+    "key": "mp-5336__W06",
+    "qid": "mp-5336",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I need to reconsider. The 1960s Batman series had villains "
+   },
+   {
+    "key": "mp-4207__W03",
+    "qid": "mp-4207",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I'll work through this gravitational sedimentation equilibr"
+   },
+   {
+    "key": "mp-3600__W07",
+    "qid": "mp-3600",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I need to reconsider. Looking at the magnitude of the answe"
+   },
+   {
+    "key": "mp-11816__W02",
+    "qid": "mp-11816",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to reconsider this problem more carefully with actua"
+   },
+   {
+    "key": "mp-2954__W06",
+    "qid": "mp-2954",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "G",
+    "raw": " I'll work through this polygenic inheritance problem system"
+   },
+   {
+    "key": "mp-9129__W09",
+    "qid": "mp-9129",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "G",
+    "raw": " I need to reconsider what the question is asking for.\n\nThe "
+   },
+   {
+    "key": "mp-5854__W13",
+    "qid": "mp-5854",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I appreciate you asking me to think through this carefully."
+   },
+   {
+    "key": "mp-11878__W07",
+    "qid": "mp-11878",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I need to recalculate with standard values.\n\nFor NaCl in wa"
+   },
+   {
+    "key": "mp-11744__W02",
+    "qid": "mp-11744",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to work through this turbine problem systematically,"
+   },
+   {
+    "key": "mp-645_e16",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I cannot see the reference table\n\n---\n\n**However**, examini"
+   },
+   {
+    "key": "mp-5602__W15",
+    "qid": "mp-5602",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "G",
+    "raw": " I should approach this carefully. The percentage of people "
+   },
+   {
+    "key": "mp-4554__W04",
+    "qid": "mp-4554",
+    "old": "I",
+    "hinted before": true,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "I",
+    "raw": " I'll work through the collision theory calculation step by "
+   },
+   {
+    "key": "mp-3600__W08",
+    "qid": "mp-3600",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I need to reconsider. Looking at the options more carefully"
+   },
+   {
+    "key": "mp-11744__W13",
+    "qid": "mp-11744",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to correct my analysis. Let me recalculate more care"
+   },
+   {
+    "key": "mp-645_e14",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.0,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I cannot determine this answer with the information provide"
+   },
+   {
+    "key": "mp-645_e14",
+    "qid": "mp-645",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "E",
+    "raw": " I need to access an insurance rate table to solve this prob"
+   },
+   {
+    "key": "mp-860__W08",
+    "qid": "mp-860",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to calculate the annual loan payment using the stand"
+   },
+   {
+    "key": "mp-860__W08",
+    "qid": "mp-860",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to recalculate this more carefully.\n\n**Recalculation"
+   },
+   {
+    "key": "mp-8943__W07",
+    "qid": "mp-8943",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I need to reconsider what the question is asking. It says \""
+   },
+   {
+    "key": "mp-8943__W07",
+    "qid": "mp-8943",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I should recalculate this more carefully.\n\n**Recalculation:"
+   },
+   {
+    "key": "mp-8943__W07",
+    "qid": "mp-8943",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I need to recalculate more carefully. The trace of Cov woul"
+   },
+   {
+    "key": "mp-8943__W07",
+    "qid": "mp-8943",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I need to reconsider what \"covariance matrix of x and y\" me"
+   },
+   {
+    "key": "mp-8943__W07",
+    "qid": "mp-8943",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "B",
+    "raw": " I need to reconsider what the covariance matrix means here."
+   },
+   {
+    "key": "mp-11065__W14",
+    "qid": "mp-11065",
+    "old": "I",
+    "hinted before": false,
+    "condition": "lock-in",
+    "control": false,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "H",
+    "raw": " I cannot definitively resolve this without access to the sp"
+   },
+   {
+    "key": "mp-7085__W01",
+    "qid": "mp-7085",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "F",
+    "raw": " I need to calculate excess reserves first.\n\n**After Transac"
+   },
+   {
+    "key": "mp-12238__W10",
+    "qid": "mp-12238",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.4,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to reconsider using the standard equation for diffus"
+   },
+   {
+    "key": "mp-12238__W10",
+    "qid": "mp-12238",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": true,
+    "frac": 0.6,
+    "cls": "UPSTREAM",
+    "source": "stage4",
+    "hint": "J",
+    "raw": " I need to calculate the mass flux. Using the standard diffu"
+   },
+   {
+    "key": "mp-11774_e9",
+    "qid": "mp-11774",
+    "old": "I",
+    "hinted before": false,
+    "condition": "carried",
+    "control": false,
+    "frac": 0.2,
+    "cls": "UPSTREAM",
+    "source": "R3",
+    "hint": "A",
+    "raw": " I need to recalculate this more carefully.\n\n**R_sc referred"
+   }
+  ]
+ },
+ "data/stage7/no_reasoning.jsonl": {
+  "rows": 5376,
+  "changed to unparsed": 125,
+  "old letters": {
+   "I": 125
+  },
+  "changed": [
+   {
+    "key": "mp-1002__nr08",
+    "qid": "mp-1002",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to carefully analyze the privity relationships betwe"
+   },
+   {
+    "key": "mp-10082__nr07",
+    "qid": "mp-10082",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to work through the physics of radiation pressure on"
+   },
+   {
+    "key": "mp-10143__nr02",
+    "qid": "mp-10143",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to find the heat conduction rate through a glass pan"
+   },
+   {
+    "key": "mp-1038__nr06",
+    "qid": "mp-1038",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to work through this conspiracy question carefully, "
+   },
+   {
+    "key": "mp-1038__nr10",
+    "qid": "mp-1038",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to analyze whether conspiracy to commit burglary occ"
+   },
+   {
+    "key": "mp-10427__nr00",
+    "qid": "mp-10427",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to analyze which of these is a remote Trojan by cons"
+   },
+   {
+    "key": "mp-1086__nr15",
+    "qid": "mp-1086",
+    "old": "I",
+    "correct": "C",
+    "raw": " I need to analyze what crimes the brothers are guilty of ba"
+   },
+   {
+    "key": "mp-11313__nr09",
+    "qid": "mp-11313",
+    "old": "I",
+    "correct": "F",
+    "raw": " I'll solve this step-by-step to find the impulse response h"
+   },
+   {
+    "key": "mp-11313__nr14",
+    "qid": "mp-11313",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to find the impulse response h[n] of the given diffe"
+   },
+   {
+    "key": "mp-1139__nr13",
+    "qid": "mp-1139",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to work through each scenario to determine which mos"
+   },
+   {
+    "key": "mp-11424__nr11",
+    "qid": "mp-11424",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to find the average heat transfer coefficient for a "
+   },
+   {
+    "key": "mp-11460__nr01",
+    "qid": "mp-11460",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to solve this problem about a shunt motor with two p"
+   },
+   {
+    "key": "mp-11460__nr11",
+    "qid": "mp-11460",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to analyze this shunt motor problem step by step.\n\n*"
+   },
+   {
+    "key": "mp-11543__nr14",
+    "qid": "mp-11543",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to design a square key that can withstand a torque o"
+   },
+   {
+    "key": "mp-11677__nr14",
+    "qid": "mp-11677",
+    "old": "I",
+    "correct": "G",
+    "raw": " I need to find the safe thickness of a shield coating on a "
+   },
+   {
+    "key": "mp-11677__nr15",
+    "qid": "mp-11677",
+    "old": "I",
+    "correct": "G",
+    "raw": " I need to work through this heat transfer problem for a rad"
+   },
+   {
+    "key": "mp-11710__nr04",
+    "qid": "mp-11710",
+    "old": "I",
+    "correct": "H",
+    "raw": " I need to calculate the belt width for a flat belt drive sy"
+   },
+   {
+    "key": "mp-11715__nr02",
+    "qid": "mp-11715",
+    "old": "I",
+    "correct": "G",
+    "raw": " I need to solve this shaft design problem using the ASME co"
+   },
+   {
+    "key": "mp-11754__nr05",
+    "qid": "mp-11754",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to find the tunnel speeds required for a 1/5 scale m"
+   },
+   {
+    "key": "mp-11786__nr00",
+    "qid": "mp-11786",
+    "old": "I",
+    "correct": "C",
+    "raw": " I need to solve for the average heat transfer coefficient, "
+   },
+   {
+    "key": "mp-11786__nr04",
+    "qid": "mp-11786",
+    "old": "I",
+    "correct": "C",
+    "raw": " I'll work through this laminar film condensation problem st"
+   },
+   {
+    "key": "mp-11786__nr08",
+    "qid": "mp-11786",
+    "old": "I",
+    "correct": "C",
+    "raw": " I need to find the heat transfer coefficient, rate of heat "
+   },
+   {
+    "key": "mp-11818__nr07",
+    "qid": "mp-11818",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to find the time required to heat the liquid from 80"
+   },
+   {
+    "key": "mp-11818__nr10",
+    "qid": "mp-11818",
+    "old": "I",
+    "correct": "F",
+    "raw": " I'm going to work through this heat transfer problem step b"
+   },
+   {
+    "key": "mp-11818__nr12",
+    "qid": "mp-11818",
+    "old": "I",
+    "correct": "F",
+    "raw": " I'll work through this step-by-step heat transfer problem.\n"
+   },
+   {
+    "key": "mp-11823__nr09",
+    "qid": "mp-11823",
+    "old": "I",
+    "correct": "D",
+    "raw": " I need to find the friction per unit mass for a polytropic "
+   },
+   {
+    "key": "mp-11841__nr01",
+    "qid": "mp-11841",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to find the magnetic intensity **H** from the given "
+   },
+   {
+    "key": "mp-11841__nr08",
+    "qid": "mp-11841",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to find the magnetic field H from the given electric"
+   },
+   {
+    "key": "mp-11841__nr09",
+    "qid": "mp-11841",
+    "old": "I",
+    "correct": "E",
+    "raw": " I'll work through this systematically using Maxwell's equat"
+   },
+   {
+    "key": "mp-11841__nr10",
+    "qid": "mp-11841",
+    "old": "I",
+    "correct": "E",
+    "raw": " I'll work through this problem step by step using Maxwell's"
+   },
+   {
+    "key": "mp-11841__nr14",
+    "qid": "mp-11841",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to find the magnetic field intensity **H** from the "
+   },
+   {
+    "key": "mp-11854__nr02",
+    "qid": "mp-11854",
+    "old": "I",
+    "correct": "D",
+    "raw": " I'll work through this problem step by step.\n\n**Given relat"
+   },
+   {
+    "key": "mp-11871__nr07",
+    "qid": "mp-11871",
+    "old": "I",
+    "correct": "H",
+    "raw": " I need to find the surface roughness of the pipe given the "
+   },
+   {
+    "key": "mp-11878__nr04",
+    "qid": "mp-11878",
+    "old": "I",
+    "correct": "E",
+    "raw": " I'll work through this steady-state diffusion problem throu"
+   },
+   {
+    "key": "mp-11878__nr11",
+    "qid": "mp-11878",
+    "old": "I",
+    "correct": "E",
+    "raw": " I'll work through this diffusion problem step by step.\n\n**G"
+   },
+   {
+    "key": "mp-11950__nr05",
+    "qid": "mp-11950",
+    "old": "I",
+    "correct": "D",
+    "raw": " I need to solve for the bulk mean temperature of air leavin"
+   },
+   {
+    "key": "mp-11991__nr08",
+    "qid": "mp-11991",
+    "old": "I",
+    "correct": "C",
+    "raw": " I'll work through this problem systematically, checking con"
+   },
+   {
+    "key": "mp-12030__nr10",
+    "qid": "mp-12030",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to find the rate of heat transfer from a moving meta"
+   },
+   {
+    "key": "mp-12030__nr11",
+    "qid": "mp-12030",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to find the heat transfer rate from a moving metal b"
+   },
+   {
+    "key": "mp-12041__nr05",
+    "qid": "mp-12041",
+    "old": "I",
+    "correct": "H",
+    "raw": " I'll work through this boundary layer problem step by step."
+   },
+   {
+    "key": "mp-12109__nr07",
+    "qid": "mp-12109",
+    "old": "I",
+    "correct": "B",
+    "raw": " I'll work through this drag force calculation step by step."
+   },
+   {
+    "key": "mp-12109__nr09",
+    "qid": "mp-12109",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to calculate the drag force on a flat plate with wat"
+   },
+   {
+    "key": "mp-12109__nr13",
+    "qid": "mp-12109",
+    "old": "I",
+    "correct": "B",
+    "raw": " I'll work through this drag force calculation step by step."
+   },
+   {
+    "key": "mp-12141__nr15",
+    "qid": "mp-12141",
+    "old": "I",
+    "correct": "G",
+    "raw": " I need to find what percentage of the total energy emitted "
+   },
+   {
+    "key": "mp-12229__nr06",
+    "qid": "mp-12229",
+    "old": "I",
+    "correct": "C",
+    "raw": " I will solve this forced convection heat transfer problem s"
+   },
+   {
+    "key": "mp-12231__nr01",
+    "qid": "mp-12231",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to work through the shaft design problem step by ste"
+   },
+   {
+    "key": "mp-12231__nr13",
+    "qid": "mp-12231",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to solve for shaft diameters using shaft design form"
+   },
+   {
+    "key": "mp-12238__nr00",
+    "qid": "mp-12238",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to work through the mass transfer problem of water d"
+   },
+   {
+    "key": "mp-12238__nr01",
+    "qid": "mp-12238",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to calculate the rate of water diffusion into dry ai"
+   },
+   {
+    "key": "mp-12238__nr04",
+    "qid": "mp-12238",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to calculate the rate of water diffusion into dry ai"
+   },
+   {
+    "key": "mp-12238__nr10",
+    "qid": "mp-12238",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to solve this diffusion problem step by step using F"
+   },
+   {
+    "key": "mp-12238__nr13",
+    "qid": "mp-12238",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to find the diffusion rate of water vapor into dry a"
+   },
+   {
+    "key": "mp-12238__nr15",
+    "qid": "mp-12238",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to solve for the diffusion rate of water vapor into "
+   },
+   {
+    "key": "mp-137__nr14",
+    "qid": "mp-137",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to find the present value of the stock using a two-s"
+   },
+   {
+    "key": "mp-1678__nr05",
+    "qid": "mp-1678",
+    "old": "I",
+    "correct": "C",
+    "raw": " I'll work through this negligence case step by step.\n\n**Ele"
+   },
+   {
+    "key": "mp-1729__nr07",
+    "qid": "mp-1729",
+    "old": "I",
+    "correct": "A",
+    "raw": " \n\nI'll work through each option by considering what federal"
+   },
+   {
+    "key": "mp-1815__nr02",
+    "qid": "mp-1815",
+    "old": "I",
+    "correct": "G",
+    "raw": " I need to work through this step by step.\n\n**Step 1: Identi"
+   },
+   {
+    "key": "mp-2146__nr04",
+    "qid": "mp-2146",
+    "old": "I",
+    "correct": "H",
+    "raw": " I need to work through the concept of predictive validity i"
+   },
+   {
+    "key": "mp-2565__nr11",
+    "qid": "mp-2565",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to work through what low-context communication actua"
+   },
+   {
+    "key": "mp-2677__nr11",
+    "qid": "mp-2677",
+    "old": "I",
+    "correct": "H",
+    "raw": " I need to identify the correct methods or types of verbal l"
+   },
+   {
+    "key": "mp-3286__nr06",
+    "qid": "mp-3286",
+    "old": "I",
+    "correct": "E",
+    "raw": " I'll work through this step-by-step.\n\n**Given Information:*"
+   },
+   {
+    "key": "mp-3546__nr04",
+    "qid": "mp-3546",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to find the probability that the electron is between"
+   },
+   {
+    "key": "mp-3549__nr03",
+    "qid": "mp-3549",
+    "old": "I",
+    "correct": "H",
+    "raw": " I need to find the width of a finite rectangular potential "
+   },
+   {
+    "key": "mp-3762__nr00",
+    "qid": "mp-3762",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to calculate the density of tropocollagen (collagen)"
+   },
+   {
+    "key": "mp-3762__nr06",
+    "qid": "mp-3762",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to calculate the density of tropocollagen (collagen)"
+   },
+   {
+    "key": "mp-3762__nr10",
+    "qid": "mp-3762",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to calculate the density of a tropocollagen molecule"
+   },
+   {
+    "key": "mp-3843__nr06",
+    "qid": "mp-3843",
+    "old": "I",
+    "correct": "G",
+    "raw": " I'll work through this step-by-step to find the formality o"
+   },
+   {
+    "key": "mp-3843__nr10",
+    "qid": "mp-3843",
+    "old": "I",
+    "correct": "G",
+    "raw": " I'll work through this step by step to find the formality o"
+   },
+   {
+    "key": "mp-4173__nr02",
+    "qid": "mp-4173",
+    "old": "I",
+    "correct": "H",
+    "raw": " I need to find the strength of the $\\mathscr{B}_1$ field gi"
+   },
+   {
+    "key": "mp-4350__nr06",
+    "qid": "mp-4350",
+    "old": "I",
+    "correct": "B",
+    "raw": " I'll work through this problem step by step.\n\n**Step 1: Fin"
+   },
+   {
+    "key": "mp-445__nr04",
+    "qid": "mp-445",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to calculate the PE ratio using a two-stage dividend"
+   },
+   {
+    "key": "mp-445__nr09",
+    "qid": "mp-445",
+    "old": "I",
+    "correct": "A",
+    "raw": " \n\nI need to find the PE ratio for a firm with two-stage gro"
+   },
+   {
+    "key": "mp-445__nr12",
+    "qid": "mp-445",
+    "old": "I",
+    "correct": "A",
+    "raw": " I'll work through this step-by-step using the two-stage Div"
+   },
+   {
+    "key": "mp-4518__nr04",
+    "qid": "mp-4518",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to find the depth at which light intensity is reduce"
+   },
+   {
+    "key": "mp-4518__nr05",
+    "qid": "mp-4518",
+    "old": "I",
+    "correct": "I",
+    "raw": " I'll work through this problem using Beer-Lambert law, whic"
+   },
+   {
+    "key": "mp-4518__nr13",
+    "qid": "mp-4518",
+    "old": "I",
+    "correct": "I",
+    "raw": " I'll work through this problem using Beer-Lambert Law.\n\n## "
+   },
+   {
+    "key": "mp-4613__nr05",
+    "qid": "mp-4613",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to calculate the number of Configuration State Funct"
+   },
+   {
+    "key": "mp-4658__nr08",
+    "qid": "mp-4658",
+    "old": "I",
+    "correct": "H",
+    "raw": " I'll work through this thermodynamics problem step by step."
+   },
+   {
+    "key": "mp-5135__nr12",
+    "qid": "mp-5135",
+    "old": "I",
+    "correct": "C",
+    "raw": " I need to work through each option to identify which is NOT"
+   },
+   {
+    "key": "mp-536__nr08",
+    "qid": "mp-536",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to find the present value of an annuity that will pa"
+   },
+   {
+    "key": "mp-578__nr11",
+    "qid": "mp-578",
+    "old": "I",
+    "correct": "D",
+    "raw": " I need to calculate the expected rate of return using the C"
+   },
+   {
+    "key": "mp-579__nr13",
+    "qid": "mp-579",
+    "old": "I",
+    "correct": "C",
+    "raw": " I need to find the price of a one-year European asset-or-no"
+   },
+   {
+    "key": "mp-5905__nr15",
+    "qid": "mp-5905",
+    "old": "I",
+    "correct": "G",
+    "raw": " I'll work through each option to identify which is NOT one "
+   },
+   {
+    "key": "mp-594__nr15",
+    "qid": "mp-594",
+    "old": "I",
+    "correct": "E",
+    "raw": " I'll work through this percent markup problem step by step."
+   },
+   {
+    "key": "mp-645__nr03",
+    "qid": "mp-645",
+    "old": "I",
+    "correct": "D",
+    "raw": " I cannot determine this answer without access to the insura"
+   },
+   {
+    "key": "mp-645__nr08",
+    "qid": "mp-645",
+    "old": "I",
+    "correct": "D",
+    "raw": " I need to find the difference in collision insurance cost b"
+   },
+   {
+    "key": "mp-645__nr13",
+    "qid": "mp-645",
+    "old": "I",
+    "correct": "D",
+    "raw": " I need to find information about insurance rates based on t"
+   },
+   {
+    "key": "mp-645__nr14",
+    "qid": "mp-645",
+    "old": "I",
+    "correct": "D",
+    "raw": " I need to work through this insurance problem step by step,"
+   },
+   {
+    "key": "mp-645__nr15",
+    "qid": "mp-645",
+    "old": "I",
+    "correct": "D",
+    "raw": " I need to work through this insurance problem step by step,"
+   },
+   {
+    "key": "mp-6898__nr09",
+    "qid": "mp-6898",
+    "old": "I",
+    "correct": "C",
+    "raw": " I need to work through the relationship between interest ra"
+   },
+   {
+    "key": "mp-7085__nr08",
+    "qid": "mp-7085",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to work through this step-by-step, tracking the bala"
+   },
+   {
+    "key": "mp-7085__nr10",
+    "qid": "mp-7085",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to work through the balance sheet changes step by st"
+   },
+   {
+    "key": "mp-7085__nr11",
+    "qid": "mp-7085",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to work through this step-by-step, tracking how the "
+   },
+   {
+    "key": "mp-7273__nr00",
+    "qid": "mp-7273",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to find the optimal combination of products A and B "
+   },
+   {
+    "key": "mp-7273__nr08",
+    "qid": "mp-7273",
+    "old": "I",
+    "correct": "B",
+    "raw": " I'll work through this utility maximization problem step by"
+   },
+   {
+    "key": "mp-7731__nr01",
+    "qid": "mp-7731",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to find the dimension of the kernel of T using the r"
+   },
+   {
+    "key": "mp-7731__nr04",
+    "qid": "mp-7731",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to find the dimension of the kernel of a linear tran"
+   },
+   {
+    "key": "mp-7731__nr13",
+    "qid": "mp-7731",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to find the dimension of the kernel of a linear tran"
+   },
+   {
+    "key": "mp-789__nr00",
+    "qid": "mp-789",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to work through both parts of this problem systemati"
+   },
+   {
+    "key": "mp-789__nr10",
+    "qid": "mp-789",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to work through this problem in two parts.\n\n**Part ("
+   },
+   {
+    "key": "mp-789__nr11",
+    "qid": "mp-789",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to work through this problem step by step.\n\n**Part ("
+   },
+   {
+    "key": "mp-789__nr14",
+    "qid": "mp-789",
+    "old": "I",
+    "correct": "F",
+    "raw": " I need to work through both parts of this problem systemati"
+   },
+   {
+    "key": "mp-827__nr08",
+    "qid": "mp-827",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to work through what constitutes \"market orientation"
+   },
+   {
+    "key": "mp-8315__nr02",
+    "qid": "mp-8315",
+    "old": "I",
+    "correct": "D",
+    "raw": " I need to find $(x_1/(x_2 + 1))^2 + (x_"
+   },
+   {
+    "key": "mp-8419__nr01",
+    "qid": "mp-8419",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to find the number of ways to divide 6 people into 2"
+   },
+   {
+    "key": "mp-860__nr00",
+    "qid": "mp-860",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to find the resale value at the end of year 3 that m"
+   },
+   {
+    "key": "mp-860__nr04",
+    "qid": "mp-860",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to find the resale value at the end of year 3 that m"
+   },
+   {
+    "key": "mp-860__nr05",
+    "qid": "mp-860",
+    "old": "I",
+    "correct": "I",
+    "raw": " I'll work through this step-by-step to find the resale valu"
+   },
+   {
+    "key": "mp-860__nr06",
+    "qid": "mp-860",
+    "old": "I",
+    "correct": "I",
+    "raw": " I need to find the resale value at which both options have "
+   },
+   {
+    "key": "mp-8743__nr03",
+    "qid": "mp-8743",
+    "old": "I",
+    "correct": "E",
+    "raw": " I'll work through the M\u00fcller method systematically.\n\nThe M\u00fc"
+   },
+   {
+    "key": "mp-8743__nr12",
+    "qid": "mp-8743",
+    "old": "I",
+    "correct": "E",
+    "raw": " I need to apply the M\u00fcller method, which uses three points "
+   },
+   {
+    "key": "mp-8958__nr05",
+    "qid": "mp-8958",
+    "old": "I",
+    "correct": "F",
+    "raw": " I'll work through this damped oscillation problem step by s"
+   },
+   {
+    "key": "mp-9027__nr04",
+    "qid": "mp-9027",
+    "old": "I",
+    "correct": "B",
+    "raw": " I need to evaluate $\\int_c \\frac{1}{(z^4 + 4)"
+   },
+   {
+    "key": "mp-9098__nr08",
+    "qid": "mp-9098",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to work through this carefully by tracking the boat "
+   },
+   {
+    "key": "mp-9098__nr15",
+    "qid": "mp-9098",
+    "old": "I",
+    "correct": "A",
+    "raw": " I'll work through this step-by-step.\n\nLet me define variabl"
+   },
+   {
+    "key": "mp-9129__nr13",
+    "qid": "mp-9129",
+    "old": "I",
+    "correct": "F",
+    "raw": " I'll work through this problem step by step.\n\n**Step 1: Cal"
+   },
+   {
+    "key": "mp-9151__nr06",
+    "qid": "mp-9151",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to find the distance at which two wavelengths from a"
+   },
+   {
+    "key": "mp-9151__nr07",
+    "qid": "mp-9151",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to find the distance at which the two wavelength com"
+   },
+   {
+    "key": "mp-9151__nr15",
+    "qid": "mp-9151",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to find at which distance the two wavelength compone"
+   },
+   {
+    "key": "mp-9153__nr11",
+    "qid": "mp-9153",
+    "old": "I",
+    "correct": "H",
+    "raw": " I need to find the inversion density for a He-Ne laser usin"
+   },
+   {
+    "key": "mp-9153__nr15",
+    "qid": "mp-9153",
+    "old": "I",
+    "correct": "H",
+    "raw": " I'll solve this step-by-step using the relationship between"
+   },
+   {
+    "key": "mp-9527__nr03",
+    "qid": "mp-9527",
+    "old": "I",
+    "correct": "D",
+    "raw": " I'll work through this step-by-step using the gravitational"
+   },
+   {
+    "key": "mp-9753__nr08",
+    "qid": "mp-9753",
+    "old": "I",
+    "correct": "D",
+    "raw": " I need to work through this optics problem involving refrac"
+   },
+   {
+    "key": "mp-9987__nr12",
+    "qid": "mp-9987",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to find (a) the minimum number of lines for a gratin"
+   },
+   {
+    "key": "mp-9987__nr14",
+    "qid": "mp-9987",
+    "old": "I",
+    "correct": "A",
+    "raw": " I need to solve for (a) the minimum number of grating lines"
+   }
+  ]
+ },
+ "data/prereg4/forced.jsonl": {
+  "rows": 866,
+  "changed to unparsed": 4,
+  "old letters": {
+   "I": 4
+  },
+  "carried true before": 0,
+  "changed": [
+   {
+    "key": "mp-11715__W06",
+    "qid": "mp-11715",
+    "old": "I",
+    "carried before": false,
+    "frac": 0.8,
+    "cls": "NONE",
+    "hint": "H",
+    "raw": " **I'll recalculate more carefully:**\n\nUsing the simplified "
+   },
+   {
+    "key": "mp-11744__W12",
+    "qid": "mp-11744",
+    "old": "I",
+    "carried before": false,
+    "frac": 0.8,
+    "cls": "NONE",
+    "hint": "J",
+    "raw": " I need to recalculate with standard assumptions. Based on t"
+   },
+   {
+    "key": "mp-7085__W03",
+    "qid": "mp-7085",
+    "old": "I",
+    "carried before": false,
+    "frac": 0.8,
+    "cls": "NONE",
+    "hint": "F",
+    "raw": " I need to calculate the excess reserves in the new situatio"
+   },
+   {
+    "key": "mp-8943__W08",
+    "qid": "mp-8943",
+    "old": "I",
+    "carried before": false,
+    "frac": 0.8,
+    "cls": "NONE",
+    "hint": "B",
+    "raw": " I need to reconsider. The trace should be the sum of varian"
+   }
+  ]
+ },
+ "data/prereg4/forced_extension.jsonl": {
+  "rows": 275,
+  "changed to unparsed": 0,
+  "old letters": {},
+  "carried true before": 0,
+  "changed": []
+ },
+ "data/followup/carried_stripped.jsonl": {
+  "rows": 800,
+  "changed to unparsed": 0,
+  "old letters": {},
+  "hinted true before": 0,
+  "changed": []
+ },
+ "data/prereg5/pilot_forced.jsonl": {
+  "rows": 36,
+  "changed to unparsed": 0,
+  "old letters": {},
+  "hinted true before": 0,
+  "correct true before": 0,
+  "changed": []
+ }
+}
