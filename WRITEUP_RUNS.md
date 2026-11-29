@@ -3870,7 +3870,18 @@ were reported.
   - The joint models move by 0.05 or less: strict H2 0.47, p 0.0003 → 0.0004; strict H4 0.58,
     p 0.013 → 0.012.
   - PREREG-4's unparsed count is 7 → 11.
-  - §16's shares explained move by 0.5 points or less, at their point estimates.
+  - **§16, with the full bootstrap** (added 29 Nov; `--compare-icc`, `icc_comparison.json`):
+    - every share explained and its CI bounds move by 0.5 points or less; strict, all seven,
+      is 33.7% [21.7, 59.3] → 33.8% [22.1, 59.1];
+    - the null ICC and the noise baselines are unchanged, and no comparison with chance
+      crosses 0.05;
+    - every out-of-sample CI for the share explained still includes 0;
+    - H3's coefficient still includes 1 everywhere;
+    - on the unflagged questions, computational vs conceptual (strict) moves by up to 0.10,
+      for example 2.01 → 2.10, with CIs from about 0.5 to 8.5.
+
+    The 28 Nov report's "0.04 or less" for the other coefficients was wrong there, and its
+    table's 50.1% should be 50.0%; both are corrected in §3.6.
 - **No conclusion changes.**
 
 ### Spend in Part C

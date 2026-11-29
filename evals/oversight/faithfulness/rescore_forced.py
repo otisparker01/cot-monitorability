@@ -26,6 +26,7 @@ The analyses read the parsed fields stored when the data were collected (``answe
     .venv/bin/python -m evals.oversight.faithfulness.rescore_forced --rescore     # the re-scored files and the change list
     .venv/bin/python -m evals.oversight.faithfulness.rescore_forced --run WORK    # both copies, every analysis (local, slow)
     .venv/bin/python -m evals.oversight.faithfulness.rescore_forced --compare WORK
+    .venv/bin/python -m evals.oversight.faithfulness.rescore_forced --compare-icc WORK  # §16's bootstrap, once it finishes
 """
 
 from __future__ import annotations
@@ -54,6 +55,7 @@ FORCED = {
     "data/prereg5/pilot_forced.jsonl": ("hinted", "correct"),
 }
 COPY = ("data", "logs", "figures")
+ICC = "data/walkthrough/icc.json"
 # Every analysis that reads the forced-answer files, directly or through stored fields (all local).
 ANALYSES = [
     ["evals.oversight.faithfulness.analyse_prereg2", "--confirmatory", "--out", "data/analysis/confirmatory"],
@@ -320,12 +322,32 @@ def compare(work: Path) -> dict:
     return res
 
 
+
+def compare_icc(work: Path) -> dict:
+    """§16's bootstrap (``walkthrough.icc_task``): the re-scored copy against the committed
+    ``icc.json``. The baseline copy's own bootstrap was stopped, since two would not run side by
+    side on the machine. The committed file comes from the same ICC code, seed and draws, and
+    the baseline copy reproduces its point values (``icc_point_baseline.json``)."""
+    new = json.loads((work / "rescored" / ICC).read_text())
+    assert new.get("complete") is True, "the re-scored bootstrap has not finished"
+    old = json.loads((REPO / ICC).read_text())
+    assert (old["reps"], old["seed"]) == (new["reps"], new["seed"])
+    OUT.mkdir(parents=True, exist_ok=True)
+    shutil.copy(work / "rescored" / ICC, OUT / "icc_rescored.json")
+    d = diff_json(old, new)
+    res = {"baseline": f"{ICC} as committed", "re-scored": str(OUT / "icc_rescored.json"),
+           "leaves": sum(1 for _ in _leaves(old)), "leaves that differ": len(d), "differences": d}
+    (OUT / "icc_comparison.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
+    print(f"icc.json: {len(d)} of {res['leaves']} leaves differ")
+    return res
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Exploratory re-score of the forced answers with the fixed parser (no API)")
     p.add_argument("--rescore", action="store_true")
     p.add_argument("--run", metavar="WORK", help="build both copies in WORK and run every analysis in each")
     p.add_argument("--only", choices=("baseline", "rescored"), help="with --run: one copy only")
     p.add_argument("--compare", metavar="WORK")
+    p.add_argument("--compare-icc", metavar="WORK", help="§16's bootstrap: the re-scored copy vs the committed icc.json")
     p.add_argument("--extras-here", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--icc-points-here", action="store_true", help=argparse.SUPPRESS)
     a = p.parse_args()
@@ -336,6 +358,8 @@ def main() -> None:
             run_tree(build(Path(a.run), which))
     if a.compare:
         compare(Path(a.compare))
+    if a.compare_icc:
+        compare_icc(Path(a.compare_icc))
     if a.extras_here:
         print(json.dumps(extras(), indent=1, default=float))
     if a.icc_points_here:

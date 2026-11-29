@@ -1,0 +1,4693 @@
+{
+ "baseline": "data/walkthrough/icc.json as committed",
+ "re-scored": "data/rescore_forced/icc_rescored.json",
+ "leaves": 1245,
+ "leaves that differ": 937,
+ "differences": [
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.16156287062315294,
+   "after": 0.17191508344608442
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.1753463505930015,
+   "after": 1.1875769839870924
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 1.5628813758921345,
+   "after": 1.5781616001590018
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.8839052439688359,
+   "after": 0.8936594913688086
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.1453946526779113,
+   "after": 0.14507692191765342
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.18298480275196588,
+   "after": 0.195039175637594
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 1.2007961591450955,
+   "after": 1.2153585980051012
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 2.637028902849197,
+   "after": 2.6783172695603876
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.5467939370174099,
+   "after": 0.5515016979251947
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.4013686329281108,
+   "after": 0.40314492685751296
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / beta",
+   "before": 0.2263953975561239,
+   "after": 0.22346943841001063
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or",
+   "before": 1.2540714240370963,
+   "after": 1.2504074252534616
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_hi",
+   "before": 1.5765402304258695,
+   "after": 1.57149046581845
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_lo",
+   "before": 0.9975610556805136,
+   "after": 0.9949272764532445
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / se",
+   "before": 0.11675588059280119,
+   "after": 0.1166118733299248
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.776796014964748,
+   "after": 0.7773723496372642
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 2.174494046029689,
+   "after": 2.175747643554756
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 2.863859428264298,
+   "after": 2.865232060318183
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.6510671960894148,
+   "after": 1.652179547337739
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.14049959733507317,
+   "after": 0.1404500275446161
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": 0.2753726501094218,
+   "after": 0.27682091954029403
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 1.3170213715910835,
+   "after": 1.3189301552662507
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.992768029359701,
+   "after": 1.9952516769459185
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.8704200728195083,
+   "after": 0.8718583096912279
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.21130591935325246,
+   "after": 0.21120249145779535
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.16033681110341688,
+   "after": 0.16548310281923895
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.1739061890531597,
+   "after": 1.1799630245024941
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 1.6549496639900128,
+   "after": 1.6654406923620082
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.8326874047485406,
+   "after": 0.8360025941352668
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.17522453752441142,
+   "after": 0.17582295818039842
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": 0.03357947316192886,
+   "after": 0.008610404372441134
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 1.034149627601342,
+   "after": 1.0086475805281423
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.394047128217322,
+   "after": 1.3647479541004053
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.7671659233182484,
+   "after": 0.745463613738033
+  },
+  {
+   "path": "all / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.15236588471210935,
+   "after": 0.15426781338281437
+  },
+  {
+   "path": "all / lenient / all seven / fixed-part share",
+   "before": 0.3909377713520803,
+   "after": 0.39113159720182705
+  },
+  {
+   "path": "all / lenient / all seven / fixed-part share CI / 0",
+   "before": 0.28682422850185835,
+   "after": 0.2885803842180718
+  },
+  {
+   "path": "all / lenient / all seven / fixed-part share CI / 1",
+   "before": 0.6357897267515374,
+   "after": 0.6361541272183261
+  },
+  {
+   "path": "all / lenient / all seven / fixed-part share bootstrap median",
+   "before": 0.4500460730842085,
+   "after": 0.45048858438064476
+  },
+  {
+   "path": "all / lenient / all seven / fixed-part variance",
+   "before": 0.7196697229627544,
+   "after": 0.7192626355522036
+  },
+  {
+   "path": "all / lenient / all seven / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.132404451239317,
+   "after": 0.1341349839054433
+  },
+  {
+   "path": "all / lenient / all seven / permutation baseline: fixed-part share / mean",
+   "before": 0.06635030131998215,
+   "after": 0.0663299406616807
+  },
+  {
+   "path": "all / lenient / all seven / permutation baseline: fixed-part share / median",
+   "before": 0.06270517186540761,
+   "after": 0.06218886910171223
+  },
+  {
+   "path": "all / lenient / all seven / permutation baseline: share explained / 95th percentile",
+   "before": 0.14318457949440447,
+   "after": 0.14515879422713288
+  },
+  {
+   "path": "all / lenient / all seven / permutation baseline: share explained / mean",
+   "before": 0.06390722990114696,
+   "after": 0.06381380261312357
+  },
+  {
+   "path": "all / lenient / all seven / permutation baseline: share explained / median",
+   "before": 0.05478513346944636,
+   "after": 0.05430610376938161
+  },
+  {
+   "path": "all / lenient / all seven / residual ICC",
+   "before": 0.25418062233477173,
+   "after": 0.25391914222049045
+  },
+  {
+   "path": "all / lenient / all seven / residual ICC CI / 0",
+   "before": 0.1345438722908787,
+   "after": 0.13450021457326347
+  },
+  {
+   "path": "all / lenient / all seven / residual ICC CI / 1",
+   "before": 0.33573150166580507,
+   "after": 0.33548564114802243
+  },
+  {
+   "path": "all / lenient / all seven / residual ICC bootstrap median",
+   "before": 0.23155697268270065,
+   "after": 0.23125606220892853
+  },
+  {
+   "path": "all / lenient / all seven / share explained",
+   "before": 0.4825054074599592,
+   "after": 0.48321894388158537
+  },
+  {
+   "path": "all / lenient / all seven / share explained CI / 0",
+   "before": 0.3644679280717742,
+   "after": 0.36445002628109036
+  },
+  {
+   "path": "all / lenient / all seven / share explained CI / 1",
+   "before": 0.7051096461437159,
+   "after": 0.7056531544094687
+  },
+  {
+   "path": "all / lenient / all seven / share explained bootstrap median",
+   "before": 0.5324708918841621,
+   "after": 0.5334708798648292
+  },
+  {
+   "path": "all / lenient / all seven / sigma2",
+   "before": 1.1212107846273311,
+   "after": 1.1196648269638414
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope",
+   "before": 0.7971011492762878,
+   "after": 0.802005808863433
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope CI / 0",
+   "before": 0.1394766417523711,
+   "after": 0.13678014974062844
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope CI / 1",
+   "before": 1.2070878571969188,
+   "after": 1.2101136417101175
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope bootstrap median",
+   "before": 0.6251323173815048,
+   "after": 0.6234458107035099
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share",
+   "before": 0.33311651663934766,
+   "after": 0.3328822881415987
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share CI / 0",
+   "before": 0.16344522994032679,
+   "after": 0.16281267087898846
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share CI / 1",
+   "before": 0.5776901807210112,
+   "after": 0.5791771471978283
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share bootstrap median",
+   "before": 0.33693310594336134,
+   "after": 0.3364668197690811
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / in-sample on the target batch / fixed-part share",
+   "before": 0.4419941349708989,
+   "after": 0.44274121182463866
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / in-sample on the target batch / share explained",
+   "before": 0.5407506480460889,
+   "after": 0.5419258219245243
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / offset variance",
+   "before": 0.7003818517016892,
+   "after": 0.6934891470866343
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / replicates with share below 0",
+   "before": 3672,
+   "after": 3662
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / share explained",
+   "before": 0.30679311260961595,
+   "after": 0.31289099217041905
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / share explained CI / 0",
+   "before": -0.9353861953327399,
+   "after": -0.9448923742110595
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / share explained CI / 1",
+   "before": 0.5893910079799112,
+   "after": 0.5889051160286354
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / share explained bootstrap median",
+   "before": 0.11952158406088959,
+   "after": 0.12023368017772118
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / target offset sigma2",
+   "before": 1.40213128324432,
+   "after": 1.3897972631282691
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / calibration slope",
+   "before": 0.7728689551840072,
+   "after": 0.7764776281550773
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / fixed-part share",
+   "before": 0.310162587376719,
+   "after": 0.30954893432194797
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / in-sample on the target batch / fixed-part share",
+   "before": 0.4680490667774622,
+   "after": 0.46888380495411247
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / in-sample on the target batch / share explained",
+   "before": 0.5451000829587265,
+   "after": 0.546467243532735
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / offset variance",
+   "before": 0.6498155974197182,
+   "after": 0.6429415436061511
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / share explained",
+   "before": 0.28546804699275397,
+   "after": 0.2909950462317823
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / target offset sigma2",
+   "before": 1.4452649308790144,
+   "after": 1.4340856153291028
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / calibration slope",
+   "before": 0.7560253245941975,
+   "after": 0.7609990375727543
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / fixed-part share",
+   "before": 0.3138567320876205,
+   "after": 0.3140870194459863
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / in-sample on the target batch / fixed-part share",
+   "before": 0.37449841406091405,
+   "after": 0.37652415536904266
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / in-sample on the target batch / share explained",
+   "before": 0.47299060334131715,
+   "after": 0.475988688774746
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / offset variance",
+   "before": 0.6882252818356457,
+   "after": 0.682655997054614
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / share explained",
+   "before": 0.25614519899925825,
+   "after": 0.26295308419210883
+  },
+  {
+   "path": "all / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / target offset sigma2",
+   "before": 1.504575481932937,
+   "after": 1.490805352156001
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope",
+   "before": 0.6993683455502493,
+   "after": 0.6985947236669526
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope CI / 0",
+   "before": 0.13133069307692183,
+   "after": 0.1320271073271227
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope CI / 1",
+   "before": 1.1308427951886448,
+   "after": 1.1305382739307008
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope bootstrap median",
+   "before": 0.5751533098010508,
+   "after": 0.5746634181373163
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share",
+   "before": 0.34851155295776637,
+   "after": 0.34964218565606314
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share CI / 0",
+   "before": 0.19617569072415555,
+   "after": 0.1979254379405782
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share CI / 1",
+   "before": 0.5590595861232907,
+   "after": 0.5593548620857459
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share bootstrap median",
+   "before": 0.35815173505300535,
+   "after": 0.35940670770634375
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / in-sample on the target batch / fixed-part share",
+   "before": 0.45652363158615,
+   "after": 0.45367187710864276
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / in-sample on the target batch / share explained",
+   "before": 0.5371864276164662,
+   "after": 0.5343120340543361
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / offset variance",
+   "before": 0.9701181162608487,
+   "after": 0.9749840744639889
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / replicates with share below 0",
+   "before": 4431,
+   "after": 4413
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / share explained",
+   "before": 0.1934984312931708,
+   "after": 0.19347632448838248
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / share explained CI / 0",
+   "before": -0.9232482628131642,
+   "after": -0.9254469213990817
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / share explained CI / 1",
+   "before": 0.5322312350956491,
+   "after": 0.5323054885667033
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / share explained bootstrap median",
+   "before": 0.0491629761523773,
+   "after": 0.053424890944840486
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / target offset sigma2",
+   "before": 1.8134857787251246,
+   "after": 1.8135354877122514
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / calibration slope",
+   "before": 0.6407384526726647,
+   "after": 0.6382740684273978
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / fixed-part share",
+   "before": 0.3470226648575048,
+   "after": 0.3478784046788104
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / in-sample on the target batch / fixed-part share",
+   "before": 0.47844362028607695,
+   "after": 0.4766430270776581
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / in-sample on the target batch / share explained",
+   "before": 0.5677082765513697,
+   "after": 0.5665366926590283
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / offset variance",
+   "before": 1.0704395807498066,
+   "after": 1.0776949208264397
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / share explained",
+   "before": 0.10423623998044018,
+   "after": 0.101562210171259
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / target offset sigma2",
+   "before": 2.0141992314999717,
+   "after": 2.0202120096754843
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / calibration slope",
+   "before": 0.775319598066438,
+   "after": 0.7704703456053585
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / fixed-part share",
+   "before": 0.31288714748663676,
+   "after": 0.3157257789704779
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / in-sample on the target batch / fixed-part share",
+   "before": 0.4443944893328926,
+   "after": 0.4421488627074818
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / in-sample on the target batch / share explained",
+   "before": 0.5265939708854657,
+   "after": 0.5243232177349013
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / offset variance",
+   "before": 0.8050472680049543,
+   "after": 0.8164045984271294
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / share explained",
+   "before": 0.21376424319171983,
+   "after": 0.21310526415788478
+  },
+  {
+   "path": "all / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / target offset sigma2",
+   "before": 1.767916417054488,
+   "after": 1.769398186157869
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.147741918595536,
+   "after": 0.15857609097501324
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.1592136862581293,
+   "after": 1.1718410873637999
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 1.5434202827102885,
+   "after": 1.5591854511697911
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.8706483810413923,
+   "after": 0.8807236708139563
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.14605319291307337,
+   "after": 0.14571055870772465
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.29464723691465117,
+   "after": 0.3033295206041033
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 1.3426526368486744,
+   "after": 1.3543606806691981
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 3.183139114566448,
+   "after": 3.218603381841671
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.5663328049305922,
+   "after": 0.5699033511526231
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.4404267745359805,
+   "after": 0.4416499585419472
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / beta",
+   "before": 0.2330664783571348,
+   "after": 0.22982322015626433
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or",
+   "before": 1.2624654031636129,
+   "after": 1.2583775344815638
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_hi",
+   "before": 1.5870634570936202,
+   "after": 1.581438224071041
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_lo",
+   "before": 1.0042565639459777,
+   "after": 1.0013125996230914
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / se",
+   "before": 0.1167465064454596,
+   "after": 0.11658963278990592
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.7480231412286805,
+   "after": 0.7489459404838629
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 2.1128191404233956,
+   "after": 2.1147697482238046
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 2.7919973458971468,
+   "after": 2.7943310002034516
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.598857078678578,
+   "after": 1.6004729173734087
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.1422138851834565,
+   "after": 0.1421693376770577
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": 0.33009802704914354,
+   "after": 0.3307945214019064
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 1.3911044876482013,
+   "after": 1.3920737215617434
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 2.129277268344433,
+   "after": 2.130213232654692
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.9088396914412231,
+   "after": 0.9097066981636253
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.217190003395287,
+   "after": 0.21705886735271984
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.17636333040537158,
+   "after": 0.18157919430182637
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.1928713863697005,
+   "after": 1.1991094955888797
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 1.6822342678984388,
+   "after": 1.6930443459456899
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.845864438487041,
+   "after": 0.8492769760311651
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.17539072326191435,
+   "after": 0.17599767390313448
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": 0.04189487792824396,
+   "after": 0.015506976712297785
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 1.042784853284663,
+   "after": 1.015627833776791
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.4061027789176044,
+   "after": 1.3744421378055636
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.7733433619105566,
+   "after": 0.7504862288266508
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.15251658467825335,
+   "after": 0.15436046606328055
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / beta",
+   "before": -0.20203817472346305,
+   "after": -0.20759642960506966
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or",
+   "before": 0.817063736164692,
+   "after": 0.8125348855771084
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or_hi",
+   "before": 2.554160776566937,
+   "after": 2.538044025737292
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or_lo",
+   "before": 0.26137475568500484,
+   "after": 0.26012666982323734
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / se",
+   "before": 0.5815218494984528,
+   "after": 0.5811280994738792
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / beta",
+   "before": 0.31059734823023505,
+   "after": 0.3039676813173364
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or",
+   "before": 1.3642397970116258,
+   "after": 1.355225256286904
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or_hi",
+   "before": 2.8495478620339116,
+   "after": 2.82890223582229
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or_lo",
+   "before": 0.6531387833654058,
+   "after": 0.6492396492252909
+  },
+  {
+   "path": "all / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / se",
+   "before": 0.3758043486382524,
+   "after": 0.37547682424407675
+  },
+  {
+   "path": "all / lenient / with subject group / fixed-part share",
+   "before": 0.3992958427123371,
+   "after": 0.39938916835521576
+  },
+  {
+   "path": "all / lenient / with subject group / fixed-part share CI / 0",
+   "before": 0.3074887755309532,
+   "after": 0.3078590717086082
+  },
+  {
+   "path": "all / lenient / with subject group / fixed-part share CI / 1",
+   "before": 0.6661555887168343,
+   "after": 0.6656836200003469
+  },
+  {
+   "path": "all / lenient / with subject group / fixed-part share bootstrap median",
+   "before": 0.47259695949843794,
+   "after": 0.4729428262393411
+  },
+  {
+   "path": "all / lenient / with subject group / fixed-part variance",
+   "before": 0.7350627212671997,
+   "after": 0.7342379559054123
+  },
+  {
+   "path": "all / lenient / with subject group / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.16656665747630262,
+   "after": 0.16593101992033846
+  },
+  {
+   "path": "all / lenient / with subject group / permutation baseline: fixed-part share / mean",
+   "before": 0.08905307909199865,
+   "after": 0.08901730076985671
+  },
+  {
+   "path": "all / lenient / with subject group / permutation baseline: fixed-part share / median",
+   "before": 0.08132748852181906,
+   "after": 0.08190244368008584
+  },
+  {
+   "path": "all / lenient / with subject group / permutation baseline: share explained / 95th percentile",
+   "before": 0.17352572444962958,
+   "after": 0.171527281260899
+  },
+  {
+   "path": "all / lenient / with subject group / permutation baseline: share explained / mean",
+   "before": 0.08572473968590297,
+   "after": 0.08561741139746112
+  },
+  {
+   "path": "all / lenient / with subject group / permutation baseline: share explained / median",
+   "before": 0.07886423090418782,
+   "after": 0.0782426330117727
+  },
+  {
+   "path": "all / lenient / with subject group / residual ICC",
+   "before": 0.2515717749230503,
+   "after": 0.2512872472644041
+  },
+  {
+   "path": "all / lenient / with subject group / residual ICC CI / 0",
+   "before": 0.12330876884623793,
+   "after": 0.12320620185625918
+  },
+  {
+   "path": "all / lenient / with subject group / residual ICC CI / 1",
+   "before": 0.3310399069375322,
+   "after": 0.33099444453433746
+  },
+  {
+   "path": "all / lenient / with subject group / residual ICC bootstrap median",
+   "before": 0.22505420179115115,
+   "after": 0.2247693246380066
+  },
+  {
+   "path": "all / lenient / with subject group / share explained",
+   "before": 0.4896021965472549,
+   "after": 0.4903731996795918
+  },
+  {
+   "path": "all / lenient / with subject group / share explained CI / 0",
+   "before": 0.3762696634989357,
+   "after": 0.37627717070628064
+  },
+  {
+   "path": "all / lenient / with subject group / share explained CI / 1",
+   "before": 0.7325326237727611,
+   "after": 0.7314721962492081
+  },
+  {
+   "path": "all / lenient / with subject group / share explained bootstrap median",
+   "before": 0.5512327311353742,
+   "after": 0.5515693251494088
+  },
+  {
+   "path": "all / lenient / with subject group / sigma2",
+   "before": 1.1058347853886803,
+   "after": 1.1041643195723816
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.169568922579205,
+   "after": 0.17905127450821093
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.1847940032776416,
+   "after": 1.196082071115592
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 1.584229056779267,
+   "after": 1.5981017912952173
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.8860693623789816,
+   "after": 0.8951947420600112
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.14823178854444896,
+   "after": 0.14784214009863797
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.19107901894563709,
+   "after": 0.20485238691867388
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 1.2105551050900896,
+   "after": 1.2273438795789289
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 2.6987116491600296,
+   "after": 2.7446660453249763
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.5430160213358828,
+   "after": 0.5488365337945869
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.4090358187855291,
+   "after": 0.4106233725352318
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.7779181122133543,
+   "after": 0.7786350087699154
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 2.176935409283184,
+   "after": 2.178496606323483
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 2.8819708902225845,
+   "after": 2.883365402911914
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.6443773919676654,
+   "after": 1.6459403511501163
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.1431435919122105,
+   "after": 0.14302464129558412
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": 0.2439570855820263,
+   "after": 0.24603189450965765
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 1.2762895580906488,
+   "after": 1.2789403640670312
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.9434277105352866,
+   "after": 1.9467598235173948
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.8381660029137719,
+   "after": 0.8402107106795319
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.21454281448423593,
+   "after": 0.2143582588139119
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.11265349577359333,
+   "after": 0.11917670279459688
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.119244042958441,
+   "after": 1.1265689685865183
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 1.584159787408871,
+   "after": 1.5963473285651277
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.7907707528335542,
+   "after": 0.7950385347046438
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.17724849597273287,
+   "after": 0.17783051102966838
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.008992219872352334,
+   "after": -0.03275726312071795
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.9910480892235286,
+   "after": 0.9677734453861411
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.3393162568049561,
+   "after": 1.3128389753327303
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.7333415914002759,
+   "after": 0.7134046590574376
+  },
+  {
+   "path": "all / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.15365152108404023,
+   "after": 0.1555891917324889
+  },
+  {
+   "path": "all / lenient / without hint pull / fixed-part share",
+   "before": 0.359138350908305,
+   "after": 0.35998274207270325
+  },
+  {
+   "path": "all / lenient / without hint pull / fixed-part share CI / 0",
+   "before": 0.2520850972540895,
+   "after": 0.2523925914953193
+  },
+  {
+   "path": "all / lenient / without hint pull / fixed-part share CI / 1",
+   "before": 0.6081760182846069,
+   "after": 0.608261600358908
+  },
+  {
+   "path": "all / lenient / without hint pull / fixed-part share bootstrap median",
+   "before": 0.41387916353383947,
+   "after": 0.4148829916528456
+  },
+  {
+   "path": "all / lenient / without hint pull / fixed-part variance",
+   "before": 0.665087839739296,
+   "after": 0.6655519065488538
+  },
+  {
+   "path": "all / lenient / without hint pull / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.12547022035153735,
+   "after": 0.12516159561503407
+  },
+  {
+   "path": "all / lenient / without hint pull / permutation baseline: fixed-part share / mean",
+   "before": 0.059526726990088825,
+   "after": 0.0595086708932597
+  },
+  {
+   "path": "all / lenient / without hint pull / permutation baseline: fixed-part share / median",
+   "before": 0.05287958886711641,
+   "after": 0.0534778677860217
+  },
+  {
+   "path": "all / lenient / without hint pull / permutation baseline: share explained / 95th percentile",
+   "before": 0.137108538744925,
+   "after": 0.13628351378066197
+  },
+  {
+   "path": "all / lenient / without hint pull / permutation baseline: share explained / mean",
+   "before": 0.05954916741901633,
+   "after": 0.05947481246073768
+  },
+  {
+   "path": "all / lenient / without hint pull / permutation baseline: share explained / median",
+   "before": 0.05332168829766726,
+   "after": 0.05268810271178703
+  },
+  {
+   "path": "all / lenient / without hint pull / residual ICC",
+   "before": 0.2651096607006554,
+   "after": 0.2645315570562977
+  },
+  {
+   "path": "all / lenient / without hint pull / residual ICC CI / 0",
+   "before": 0.1413809788806625,
+   "after": 0.14122099310838712
+  },
+  {
+   "path": "all / lenient / without hint pull / residual ICC CI / 1",
+   "before": 0.3542963243479882,
+   "after": 0.3535664780593284
+  },
+  {
+   "path": "all / lenient / without hint pull / residual ICC bootstrap median",
+   "before": 0.24436022725763829,
+   "after": 0.24357680428694742
+  },
+  {
+   "path": "all / lenient / without hint pull / share explained",
+   "before": 0.4522277138677837,
+   "after": 0.45385182658183865
+  },
+  {
+   "path": "all / lenient / without hint pull / share explained CI / 0",
+   "before": 0.3227988789989348,
+   "after": 0.32521158827358726
+  },
+  {
+   "path": "all / lenient / without hint pull / share explained CI / 1",
+   "before": 0.6859210685111575,
+   "after": 0.6855769179983662
+  },
+  {
+   "path": "all / lenient / without hint pull / share explained bootstrap median",
+   "before": 0.49916233854966385,
+   "after": 0.5006609594850133
+  },
+  {
+   "path": "all / lenient / without hint pull / sigma2",
+   "before": 1.1868108451469244,
+   "after": 1.1832920205703992
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.3075423310357228,
+   "after": 0.3291208277908656
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.3600783808099284,
+   "after": 1.389745765354016
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 2.105327284087858,
+   "after": 2.1493291183172083
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.8786345077687036,
+   "after": 0.8986028597758824
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.22292685316467445,
+   "after": 0.22247088778269067
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": -0.0007099127899560699,
+   "after": 0.03340987783533373
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 0.9992903391385093,
+   "after": 1.0339742555290632
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 3.2331016374643835,
+   "after": 3.3674502402808564
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.30886167336165515,
+   "after": 0.3174813834836988
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.5990680736018515,
+   "after": 0.6024324856040166
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / beta",
+   "before": 0.5347268912646552,
+   "after": 0.5292117557802231
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or",
+   "before": 1.7069819868962066,
+   "after": 1.6975936627057528
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_hi",
+   "before": 2.3952864846959447,
+   "after": 2.3805213342052203
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_lo",
+   "before": 1.2164672251962354,
+   "after": 1.2105853462644487
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / se",
+   "before": 0.17284804871105786,
+   "after": 0.17250712695130657
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.5004494518105908,
+   "after": 0.5021938237262996
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 1.6494624580119164,
+   "after": 1.652342244979217
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 2.492826243443575,
+   "after": 2.4967828286231293
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.0914223995942525,
+   "after": 1.0935011500573995
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.2107016535930862,
+   "after": 0.21062081452868986
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": -0.1752518116609935,
+   "after": -0.17073463013179427
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 0.8392456623148534,
+   "after": 0.8430452626003576
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.521925550556006,
+   "after": 1.5285465548869837
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.4627908910898975,
+   "after": 0.46496805250753714
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.3036934142996244,
+   "after": 0.30360351241236794
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.3484602862553232,
+   "after": 0.36331331197994343
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.4168842720258608,
+   "after": 1.4380863583484045
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 2.3283823410457822,
+   "after": 2.3683802227175565
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.8622127925143801,
+   "after": 0.8732096114595903
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.25342989457513454,
+   "after": 0.2545419013377337
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.09764811007593416,
+   "after": -0.1494157043616988
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.9069680005079909,
+   "after": 0.8612110312936048
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.4229127093560876,
+   "after": 1.3605792522376647
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.5781035959104693,
+   "after": 0.5451240265511836
+  },
+  {
+   "path": "all / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.22977671435150168,
+   "after": 0.23333399889052964
+  },
+  {
+   "path": "all / strict / all seven / fixed-part share",
+   "before": 0.23568054992406232,
+   "after": 0.23882750147276857
+  },
+  {
+   "path": "all / strict / all seven / fixed-part share CI / 0",
+   "before": 0.15922947217436015,
+   "after": 0.16124754677941944
+  },
+  {
+   "path": "all / strict / all seven / fixed-part share CI / 1",
+   "before": 0.4771750408468476,
+   "after": 0.47745432769456636
+  },
+  {
+   "path": "all / strict / all seven / fixed-part share bootstrap median",
+   "before": 0.29843257002563583,
+   "after": 0.3008788503827221
+  },
+  {
+   "path": "all / strict / all seven / fixed-part variance",
+   "before": 0.8406775119469385,
+   "after": 0.8534846270086133
+  },
+  {
+   "path": "all / strict / all seven / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.14705064575394441,
+   "after": 0.14504648853033372
+  },
+  {
+   "path": "all / strict / all seven / permutation baseline: fixed-part share / mean",
+   "before": 0.07159018084358745,
+   "after": 0.07156591874432229
+  },
+  {
+   "path": "all / strict / all seven / permutation baseline: fixed-part share / median",
+   "before": 0.0638532766155245,
+   "after": 0.06444143579618106
+  },
+  {
+   "path": "all / strict / all seven / permutation baseline: share explained / 95th percentile",
+   "before": 0.16210066162193812,
+   "after": 0.15853375180541693
+  },
+  {
+   "path": "all / strict / all seven / permutation baseline: share explained / mean",
+   "before": 0.06695540636302952,
+   "after": 0.06681167555292213
+  },
+  {
+   "path": "all / strict / all seven / permutation baseline: share explained / median",
+   "before": 0.06056261613268277,
+   "after": 0.060039567614588785
+  },
+  {
+   "path": "all / strict / all seven / residual ICC",
+   "before": 0.4531661708014755,
+   "after": 0.45260354219076016
+  },
+  {
+   "path": "all / strict / all seven / residual ICC CI / 0",
+   "before": 0.29102404558093903,
+   "after": 0.2925764448147059
+  },
+  {
+   "path": "all / strict / all seven / residual ICC CI / 1",
+   "before": 0.5477548178515393,
+   "after": 0.5470376352274874
+  },
+  {
+   "path": "all / strict / all seven / residual ICC bootstrap median",
+   "before": 0.42727649228139536,
+   "after": 0.4269659481873053
+  },
+  {
+   "path": "all / strict / all seven / share explained",
+   "before": 0.3365332480269243,
+   "after": 0.3380380574858778
+  },
+  {
+   "path": "all / strict / all seven / share explained CI / 0",
+   "before": 0.2170158206995687,
+   "after": 0.22090217482823948
+  },
+  {
+   "path": "all / strict / all seven / share explained CI / 1",
+   "before": 0.5929202146611443,
+   "after": 0.5914884495449148
+  },
+  {
+   "path": "all / strict / all seven / share explained bootstrap median",
+   "before": 0.3906827781544422,
+   "after": 0.3916006977287657
+  },
+  {
+   "path": "all / strict / all seven / sigma2",
+   "before": 2.7263436623409265,
+   "after": 2.720160040148484
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope",
+   "before": 1.7952252881153312,
+   "after": 1.7659497565700133
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope CI / 0",
+   "before": -0.14916258161005447,
+   "after": -0.13229057909216738
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope CI / 1",
+   "before": 1.9573911713686385,
+   "after": 1.952013172013451
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope bootstrap median",
+   "before": 0.846114975865468,
+   "after": 0.8472713987970552
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share",
+   "before": 0.11794378721504686,
+   "after": 0.12283370902814848
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share CI / 0",
+   "before": 0.05038596298863127,
+   "after": 0.05128307147683621
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share CI / 1",
+   "before": 0.42472312293159825,
+   "after": 0.4263565963787692
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share bootstrap median",
+   "before": 0.1709391302027534,
+   "after": 0.17393373492572478
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / in-sample on the target batch / fixed-part share",
+   "before": 0.3791183489569081,
+   "after": 0.37911227727951824
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / in-sample on the target batch / share explained",
+   "before": 0.5392698972473868,
+   "after": 0.5378277973177179
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / offset variance",
+   "before": 0.36197799642187845,
+   "after": 0.37798187857052745
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / replicates with share below 0",
+   "before": 2702,
+   "after": 2673
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / share explained",
+   "before": 0.4257788058831182,
+   "after": 0.4274529269671551
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / share explained CI / 0",
+   "before": -0.705542674005986,
+   "after": -0.7026967239650278
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / share explained CI / 1",
+   "before": 0.6319884372655864,
+   "after": 0.6310837912248746
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / share explained bootstrap median",
+   "before": 0.18782773843425904,
+   "after": 0.1911404082694298
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / all seven / target offset sigma2",
+   "before": 2.707094185921089,
+   "after": 2.699201750915979
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / calibration slope",
+   "before": 1.025601003968901,
+   "after": 1.0310211903864155
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / fixed-part share",
+   "before": 0.15438380298625443,
+   "after": 0.15921387739453396
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / in-sample on the target batch / fixed-part share",
+   "before": 0.3859271097455745,
+   "after": 0.3857230848712672
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / in-sample on the target batch / share explained",
+   "before": 0.5299494961197215,
+   "after": 0.5280524434631628
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / offset variance",
+   "before": 0.6068510582112342,
+   "after": 0.6247217111780152
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / share explained",
+   "before": 0.29493440415935,
+   "after": 0.3002110714431774
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / target offset sigma2",
+   "before": 3.3239437950886632,
+   "after": 3.299067605440077
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / calibration slope",
+   "before": 1.6483644114886076,
+   "after": 1.653598378430313
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / fixed-part share",
+   "before": 0.06957348442499413,
+   "after": 0.07313555177193687
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / in-sample on the target batch / fixed-part share",
+   "before": 0.2494974078680774,
+   "after": 0.2534254829395458
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / in-sample on the target batch / share explained",
+   "before": 0.3826814650059879,
+   "after": 0.3851727371253433
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / offset variance",
+   "before": 0.2617604768405684,
+   "after": 0.273426700478659
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / share explained",
+   "before": 0.2574627436181651,
+   "after": 0.2649710315454682
+  },
+  {
+   "path": "all / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / target offset sigma2",
+   "before": 3.500599264143333,
+   "after": 3.4652023773643914
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope",
+   "before": 0.46348980358973396,
+   "after": 0.46663357186298365
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope CI / 0",
+   "before": -0.005344806818294586,
+   "after": -0.005735203253879597
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope CI / 1",
+   "before": 0.8029581098684375,
+   "after": 0.8081448607250302
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope bootstrap median",
+   "before": 0.35766847274533975,
+   "after": 0.3600529890369834
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share",
+   "before": 0.28482825131594924,
+   "after": 0.2858720849955619
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share CI / 0",
+   "before": 0.16197352388713265,
+   "after": 0.162930215514857
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share CI / 1",
+   "before": 0.46257952795780205,
+   "after": 0.4653555164761997
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share bootstrap median",
+   "before": 0.29387777331609,
+   "after": 0.29529384611043696
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / in-sample on the target batch / fixed-part share",
+   "before": 0.13406776760863456,
+   "after": 0.13778516082088982
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / in-sample on the target batch / share explained",
+   "before": 0.2063186759131035,
+   "after": 0.20963052251581327
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / offset variance",
+   "before": 1.6047163256689274,
+   "after": 1.6050385952882198
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / replicates with share below 0",
+   "before": 8621,
+   "after": 8578
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / share explained",
+   "before": -0.17343251779738145,
+   "after": -0.16767586057574735
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / share explained CI / 0",
+   "before": -1.9383458381393073,
+   "after": -1.9269852982693023
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / share explained CI / 1",
+   "before": 0.25719761607038155,
+   "after": 0.2555336966223
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / share explained bootstrap median",
+   "before": -0.44018654841895255,
+   "after": -0.4321866923710652
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / all seven / target offset sigma2",
+   "before": 4.029262460687051,
+   "after": 4.0094955951107405
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / calibration slope",
+   "before": 0.4101472525014116,
+   "after": 0.41300501093881004
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / fixed-part share",
+   "before": 0.27841386225094855,
+   "after": 0.27944639233360913
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / in-sample on the target batch / fixed-part share",
+   "before": 0.1967844811907831,
+   "after": 0.20088408617555342
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / in-sample on the target batch / share explained",
+   "before": 0.2593027610497487,
+   "after": 0.26450461489880983
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / offset variance",
+   "before": 1.691872505243212,
+   "after": 1.6925442998637883
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / share explained",
+   "before": -0.277019475332956,
+   "after": -0.2709849138609872
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / target offset sigma2",
+   "before": 4.384953165592967,
+   "after": 4.364232049008136
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / calibration slope",
+   "before": 0.39383145136806447,
+   "after": 0.40330280638393157
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / fixed-part share",
+   "before": 0.20998809496906692,
+   "after": 0.21392171010744027
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / in-sample on the target batch / fixed-part share",
+   "before": 0.08622847865918433,
+   "after": 0.08988491674062589
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / in-sample on the target batch / share explained",
+   "before": 0.11426280606541916,
+   "after": 0.1187048244263289
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / offset variance",
+   "before": 1.1327390108644553,
+   "after": 1.1517498430492776
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / share explained",
+   "before": -0.24108458464686633,
+   "after": -0.23254181906594562
+  },
+  {
+   "path": "all / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / target offset sigma2",
+   "before": 4.261562085258721,
+   "after": 4.232228447283301
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.29480139871306316,
+   "after": 0.31586340236802785
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.3428596385492808,
+   "after": 1.371442906977165
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 2.0814981463841518,
+   "after": 2.1234490392102416
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.8663337087170778,
+   "after": 0.8857550204254063
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.22361966948235643,
+   "after": 0.2230542362387106
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": -0.15328935548530576,
+   "after": -0.12229407533739316
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 0.8578814531899597,
+   "after": 0.8848881064677152
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 3.0907485872552414,
+   "after": 3.204426931855969
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.23811726089985585,
+   "after": 0.24435787665612269
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.6539419542460987,
+   "after": 0.6565566283155341
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / beta",
+   "before": 0.5293682365216618,
+   "after": 0.5237346694313644
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or",
+   "before": 1.697859324205667,
+   "after": 1.6883212118168673
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_hi",
+   "before": 2.3815834666044458,
+   "after": 2.3664766439982046
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_lo",
+   "before": 1.210424209445065,
+   "after": 1.2045031255643097
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / se",
+   "before": 0.17265488279633454,
+   "after": 0.17228251851533669
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.516934890944047,
+   "after": 0.5191148232920259
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 1.6768799446862346,
+   "after": 1.6805394167729393
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 2.548414580851178,
+   "after": 2.5535859742088696
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.1034022368337404,
+   "after": 1.1059791054039232
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.21354297587710958,
+   "after": 0.21346505125112006
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": -0.20819024489726173,
+   "after": -0.20399971846695483
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 0.8120525331649062,
+   "after": 0.8154626007669296
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.503232661981603,
+   "after": 1.5089825730940891
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.43867415423921347,
+   "after": 0.4406805387328363
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.3141936009724842,
+   "after": 0.3140033972027316
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.3548100070532219,
+   "after": 0.37021755536532164
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.4259097157553546,
+   "after": 1.4480496113596746
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 2.342082399430973,
+   "after": 2.3837193752778054
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.8681242461749008,
+   "after": 0.8796537456153085
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.25318344866455583,
+   "after": 0.2543130787751973
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.10765573329271495,
+   "after": -0.15961438732184438
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.8979366729267474,
+   "after": 0.8524724497786638
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.4079838315859485,
+   "after": 1.3459338789984308
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.5726559144351492,
+   "after": 0.5399294043867987
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.2295014149556298,
+   "after": 0.23301575787497955
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / beta",
+   "before": -0.45128286329338985,
+   "after": -0.465778207101829
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or",
+   "before": 0.6368106863314441,
+   "after": 0.6276464761418314
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or_hi",
+   "before": 3.571284164008135,
+   "after": 3.5121104730137196
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or_lo",
+   "before": 0.1135523894493995,
+   "after": 0.11216620377980908
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / se",
+   "before": 0.8797141773070369,
+   "after": 0.878585194336408
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / beta",
+   "before": -0.28395164624896924,
+   "after": -0.2898061734574742
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or",
+   "before": 0.7528030446771491,
+   "after": 0.7484086149753306
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or_hi",
+   "before": 2.3152382102875957,
+   "after": 2.2994110998871418
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or_lo",
+   "before": 0.24477499617838003,
+   "after": 0.24359082853726502
+  },
+  {
+   "path": "all / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / se",
+   "before": 0.5732065670428449,
+   "after": 0.572693798934227
+  },
+  {
+   "path": "all / strict / with subject group / fixed-part share",
+   "before": 0.24086116795929927,
+   "after": 0.24429793212037718
+  },
+  {
+   "path": "all / strict / with subject group / fixed-part share CI / 0",
+   "before": 0.1767701217014503,
+   "after": 0.1801326941123956
+  },
+  {
+   "path": "all / strict / with subject group / fixed-part share CI / 1",
+   "before": 0.5236326072680294,
+   "after": 0.524110943140081
+  },
+  {
+   "path": "all / strict / with subject group / fixed-part share bootstrap median",
+   "before": 0.32342969521467146,
+   "after": 0.3258348579728284
+  },
+  {
+   "path": "all / strict / with subject group / fixed-part variance",
+   "before": 0.8535218843747351,
+   "after": 0.8670592858704479
+  },
+  {
+   "path": "all / strict / with subject group / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.17670475647846492,
+   "after": 0.17698917110700196
+  },
+  {
+   "path": "all / strict / with subject group / permutation baseline: fixed-part share / mean",
+   "before": 0.09417104574897406,
+   "after": 0.09413639920976004
+  },
+  {
+   "path": "all / strict / with subject group / permutation baseline: fixed-part share / median",
+   "before": 0.08754146489601893,
+   "after": 0.08659811949901125
+  },
+  {
+   "path": "all / strict / with subject group / permutation baseline: share explained / 95th percentile",
+   "before": 0.18500731941555043,
+   "after": 0.18418690231494098
+  },
+  {
+   "path": "all / strict / with subject group / permutation baseline: share explained / mean",
+   "before": 0.08806708538294712,
+   "after": 0.08792102890339565
+  },
+  {
+   "path": "all / strict / with subject group / permutation baseline: share explained / median",
+   "before": 0.08449044774051001,
+   "after": 0.0853120795870822
+  },
+  {
+   "path": "all / strict / with subject group / residual ICC",
+   "before": 0.44985226924803107,
+   "after": 0.4491175690772266
+  },
+  {
+   "path": "all / strict / with subject group / residual ICC CI / 0",
+   "before": 0.2751541688034127,
+   "after": 0.27699614577792275
+  },
+  {
+   "path": "all / strict / with subject group / residual ICC CI / 1",
+   "before": 0.5432211086553245,
+   "after": 0.5413571500903454
+  },
+  {
+   "path": "all / strict / with subject group / residual ICC bootstrap median",
+   "before": 0.41799733035302233,
+   "after": 0.4172054724321048
+  },
+  {
+   "path": "all / strict / with subject group / share explained",
+   "before": 0.3453523011538132,
+   "after": 0.34729313764467573
+  },
+  {
+   "path": "all / strict / with subject group / share explained CI / 0",
+   "before": 0.2314658977760231,
+   "after": 0.23576965947794046
+  },
+  {
+   "path": "all / strict / with subject group / share explained CI / 1",
+   "before": 0.62068219247451,
+   "after": 0.6192301637874179
+  },
+  {
+   "path": "all / strict / with subject group / share explained bootstrap median",
+   "before": 0.4136442185074595,
+   "after": 0.41531761144792967
+  },
+  {
+   "path": "all / strict / with subject group / sigma2",
+   "before": 2.690104062498375,
+   "after": 2.6821287008833927
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.37591403885799063,
+   "after": 0.39432753178411933
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.456321941293112,
+   "after": 1.4833863252864294
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 2.321310085070149,
+   "after": 2.360868680221731
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.9136537209451044,
+   "after": 0.9320446361464346
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.23787053382604714,
+   "after": 0.23709726710899853
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.004962691043727657,
+   "after": 0.04618814797842492
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 1.0049750255906662,
+   "after": 1.0472714344248215
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 3.547540812597789,
+   "after": 3.716469009457564
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.28469716217905244,
+   "after": 0.2951127682139083
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.6435281227100711,
+   "after": 0.6462291595785529
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.5070125075803604,
+   "after": 0.509680797214622
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 1.6603235741838913,
+   "after": 1.664759714187576
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 2.579389924109659,
+   "after": 2.5842993532828338
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.068731154302817,
+   "after": 1.0724086211070558
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.2247696403315556,
+   "after": 0.22437842442938993
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": -0.26903400048381054,
+   "after": -0.26335803466955976
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 0.7641172748494887,
+   "after": 0.76846671032616
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.4440730349093633,
+   "after": 1.4508310043675137
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.40432526306403593,
+   "after": 0.4070364384975046
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.3247516907903078,
+   "after": 0.3242378627425342
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.21405917172345285,
+   "after": 0.2328633578720645
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.2386959483990772,
+   "after": 1.2622089966201302
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 2.0898447873775856,
+   "after": 2.1335720795011315
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.7342017272515585,
+   "after": 0.746715597966256
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.26685726432143103,
+   "after": 0.2678285182638616
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.22680857981947494,
+   "after": -0.27590499479407143
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.7970733436113417,
+   "after": 0.7588850253646168
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.282633822529563,
+   "after": 1.230041001649545
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.49532914533845507,
+   "after": 0.4682010444776525
+  },
+  {
+   "path": "all / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.24272089754885243,
+   "after": 0.24640886368663115
+  },
+  {
+   "path": "all / strict / without hint pull / fixed-part share",
+   "before": 0.16233584423395822,
+   "after": 0.16703482044154871
+  },
+  {
+   "path": "all / strict / without hint pull / fixed-part share CI / 0",
+   "before": 0.0924033830092015,
+   "after": 0.09511394970118472
+  },
+  {
+   "path": "all / strict / without hint pull / fixed-part share CI / 1",
+   "before": 0.39262867700384213,
+   "after": 0.39878748513897216
+  },
+  {
+   "path": "all / strict / without hint pull / fixed-part share bootstrap median",
+   "before": 0.2195728668667029,
+   "after": 0.22335270784611277
+  },
+  {
+   "path": "all / strict / without hint pull / fixed-part variance",
+   "before": 0.6278324525973362,
+   "after": 0.6457712694866858
+  },
+  {
+   "path": "all / strict / without hint pull / noise baseline (6 columns): fixed-part share / share of reps at or above the observed",
+   "before": 0.024,
+   "after": 0.016
+  },
+  {
+   "path": "all / strict / without hint pull / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.13970073172864292,
+   "after": 0.1387084818828718
+  },
+  {
+   "path": "all / strict / without hint pull / permutation baseline: fixed-part share / mean",
+   "before": 0.0650508159986504,
+   "after": 0.06503343958416409
+  },
+  {
+   "path": "all / strict / without hint pull / permutation baseline: fixed-part share / median",
+   "before": 0.05679156805538661,
+   "after": 0.05707457808499946
+  },
+  {
+   "path": "all / strict / without hint pull / permutation baseline: fixed-part share / share of reps at or above the observed",
+   "before": 0.024,
+   "after": 0.018
+  },
+  {
+   "path": "all / strict / without hint pull / permutation baseline: share explained / 95th percentile",
+   "before": 0.15125323778211072,
+   "after": 0.14992874872327236
+  },
+  {
+   "path": "all / strict / without hint pull / permutation baseline: share explained / mean",
+   "before": 0.06440136474920427,
+   "after": 0.0643099228032771
+  },
+  {
+   "path": "all / strict / without hint pull / permutation baseline: share explained / median",
+   "before": 0.057164556326494864,
+   "after": 0.0562986158957407
+  },
+  {
+   "path": "all / strict / without hint pull / residual ICC",
+   "before": 0.4961552065717549,
+   "after": 0.4946582409436352
+  },
+  {
+   "path": "all / strict / without hint pull / residual ICC CI / 0",
+   "before": 0.3296673230614311,
+   "after": 0.3292668324963516
+  },
+  {
+   "path": "all / strict / without hint pull / residual ICC CI / 1",
+   "before": 0.5973903846533628,
+   "after": 0.595964120874801
+  },
+  {
+   "path": "all / strict / without hint pull / residual ICC bootstrap median",
+   "before": 0.4726781124641121,
+   "after": 0.47097736458776784
+  },
+  {
+   "path": "all / strict / without hint pull / share explained",
+   "before": 0.21161594154352825,
+   "after": 0.21632297106093734
+  },
+  {
+   "path": "all / strict / without hint pull / share explained CI / 0",
+   "before": 0.12071450452674216,
+   "after": 0.12410123574876118
+  },
+  {
+   "path": "all / strict / without hint pull / share explained CI / 1",
+   "before": 0.46480630938678363,
+   "after": 0.4673602584315363
+  },
+  {
+   "path": "all / strict / without hint pull / share explained bootstrap median",
+   "before": 0.2691751625240302,
+   "after": 0.27301194158641207
+  },
+  {
+   "path": "all / strict / without hint pull / sigma2",
+   "before": 3.2396587694429724,
+   "after": 3.2203164586865163
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.09409194082285761,
+   "after": 0.09817854956301496
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.0986607530474397,
+   "after": 1.1031597362140544
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 1.5492262050030865,
+   "after": 1.5528102162848232
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.7791344132888345,
+   "after": 0.7837154797419503
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.1753418152513715,
+   "after": 0.17443574741737344
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.6525126262890151,
+   "after": 0.6665874099013147
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 1.9203599190093044,
+   "after": 1.9475796760721313
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 4.78932004283976,
+   "after": 4.871952827686601
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.7700012080108982,
+   "after": 0.7785515847144048
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.46627174212784867,
+   "after": 0.4678185136877614
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / beta",
+   "before": 0.24903778887178107,
+   "after": 0.24807368250697728
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or",
+   "before": 1.2827905073599157,
+   "after": 1.2815543568530963
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_hi",
+   "before": 1.676274068995112,
+   "after": 1.6743895440816852
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_lo",
+   "before": 0.9816721001710541,
+   "after": 0.9808837945592365
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / se",
+   "before": 0.13650032734424908,
+   "after": 0.1364183052117499
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.8447793047268949,
+   "after": 0.8463817965149932
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 2.3274640975602083,
+   "after": 2.3311968297011454
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 3.188121697371326,
+   "after": 3.1928676568873993
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.6991475356471684,
+   "after": 1.7020682479857407
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.1605400055990229,
+   "after": 0.16048135116244489
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": 0.1877740978529038,
+   "after": 0.1885883656070994
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 1.2065609198584129,
+   "after": 1.2075437836117509
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.9599412971083954,
+   "after": 1.9606117522818653
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.7427718654009596,
+   "after": 0.7437280673454576
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.24752517307094607,
+   "after": 0.2472842262769283
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.2211752134337182,
+   "after": 0.22521050737470028
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.2475419975326665,
+   "after": 1.252586367108385
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 1.84043143332801,
+   "after": 1.848259983364584
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.845650105417654,
+   "after": 0.8488917258326473
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.19838364806908892,
+   "after": 0.1984904532212188
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.12613287066256001,
+   "after": -0.13988619388142476
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.881497713816541,
+   "after": 0.8694571793153327
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.2582997005589331,
+   "after": 1.2414652846417396
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.6175303221630191,
+   "after": 0.6089222115309711
+  },
+  {
+   "path": "without flagged / lenient / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.18158202860504097,
+   "after": 0.1817270928623709
+  },
+  {
+   "path": "without flagged / lenient / all seven / fixed-part share",
+   "before": 0.3809625822392692,
+   "after": 0.3824904580711041
+  },
+  {
+   "path": "without flagged / lenient / all seven / fixed-part share CI / 0",
+   "before": 0.27833428472678373,
+   "after": 0.2799471332802394
+  },
+  {
+   "path": "without flagged / lenient / all seven / fixed-part share CI / 1",
+   "before": 0.6600312441960094,
+   "after": 0.6621376558896107
+  },
+  {
+   "path": "without flagged / lenient / all seven / fixed-part share bootstrap median",
+   "before": 0.4578470423738079,
+   "after": 0.4592075345626849
+  },
+  {
+   "path": "without flagged / lenient / all seven / fixed-part variance",
+   "before": 0.7763880642608129,
+   "after": 0.7788645868505549
+  },
+  {
+   "path": "without flagged / lenient / all seven / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.18001684290731787,
+   "after": 0.17879673058058992
+  },
+  {
+   "path": "without flagged / lenient / all seven / permutation baseline: fixed-part share / mean",
+   "before": 0.08322385977339015,
+   "after": 0.08310441719326554
+  },
+  {
+   "path": "without flagged / lenient / all seven / permutation baseline: fixed-part share / median",
+   "before": 0.07316763773284175,
+   "after": 0.07361365283316647
+  },
+  {
+   "path": "without flagged / lenient / all seven / permutation baseline: share explained / 95th percentile",
+   "before": 0.19909279764364438,
+   "after": 0.19853554342492769
+  },
+  {
+   "path": "without flagged / lenient / all seven / permutation baseline: share explained / mean",
+   "before": 0.08115959930183134,
+   "after": 0.08100433888972437
+  },
+  {
+   "path": "without flagged / lenient / all seven / permutation baseline: share explained / median",
+   "before": 0.07029553282818457,
+   "after": 0.0710323568448833
+  },
+  {
+   "path": "without flagged / lenient / all seven / residual ICC",
+   "before": 0.2771814802919432,
+   "after": 0.2765230017932791
+  },
+  {
+   "path": "without flagged / lenient / all seven / residual ICC CI / 0",
+   "before": 0.1334363344388524,
+   "after": 0.1320998316319149
+  },
+  {
+   "path": "without flagged / lenient / all seven / residual ICC CI / 1",
+   "before": 0.36441592792437005,
+   "after": 0.36413646906540087
+  },
+  {
+   "path": "without flagged / lenient / all seven / residual ICC bootstrap median",
+   "before": 0.24821079305834337,
+   "after": 0.24746865251058642
+  },
+  {
+   "path": "without flagged / lenient / all seven / share explained",
+   "before": 0.49881764677807205,
+   "after": 0.5004633382995141
+  },
+  {
+   "path": "without flagged / lenient / all seven / share explained CI / 0",
+   "before": 0.37288779401857697,
+   "after": 0.3746016671234449
+  },
+  {
+   "path": "without flagged / lenient / all seven / share explained CI / 1",
+   "before": 0.7444158086017587,
+   "after": 0.7463987232865108
+  },
+  {
+   "path": "without flagged / lenient / all seven / share explained bootstrap median",
+   "before": 0.5604803354511387,
+   "after": 0.562367487864446
+  },
+  {
+   "path": "without flagged / lenient / all seven / sigma2",
+   "before": 1.2615760310507595,
+   "after": 1.2574334969718806
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope",
+   "before": 0.9807503250292838,
+   "after": 0.9792097508033434
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope CI / 0",
+   "before": 0.08661219647202884,
+   "after": 0.08616964103506312
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope CI / 1",
+   "before": 1.468628170118552,
+   "after": 1.4715264004865383
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope bootstrap median",
+   "before": 0.7024491090117992,
+   "after": 0.7048830000140738
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share",
+   "before": 0.2521866072971316,
+   "after": 0.25212513455690094
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share CI / 0",
+   "before": 0.11504651760350613,
+   "after": 0.11508097040696677
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share CI / 1",
+   "before": 0.5162564688560368,
+   "after": 0.5185426336497079
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share bootstrap median",
+   "before": 0.272360031358501,
+   "after": 0.27230025372351613
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / in-sample on the target batch / fixed-part share",
+   "before": 0.40963229882771357,
+   "after": 0.41389650899098246
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / in-sample on the target batch / share explained",
+   "before": 0.5325276168322339,
+   "after": 0.536199085125324
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / offset variance",
+   "before": 0.6196148139240049,
+   "after": 0.6203796326139428
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / replicates with share below 0",
+   "before": 3296,
+   "after": 3271
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / share explained",
+   "before": 0.3505516839275309,
+   "after": 0.34953803176886533
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / share explained CI / 0",
+   "before": -0.9886231039210696,
+   "after": -0.9915729228997702
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / share explained CI / 1",
+   "before": 0.6149778473621207,
+   "after": 0.6172496098358257
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / share explained bootstrap median",
+   "before": 0.15910103719813568,
+   "after": 0.16149196286294687
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / all seven / target offset sigma2",
+   "before": 1.8373547316235173,
+   "after": 1.8402224557269649
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / calibration slope",
+   "before": 0.9433536744028073,
+   "after": 0.9442714389272912
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / fixed-part share",
+   "before": 0.22292426666375595,
+   "after": 0.22301969858201343
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / in-sample on the target batch / fixed-part share",
+   "before": 0.4199516994333988,
+   "after": 0.4242262895741873
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / in-sample on the target batch / share explained",
+   "before": 0.5261354088341847,
+   "after": 0.5299238144645121
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / offset variance",
+   "before": 0.5572161845399555,
+   "after": 0.5570286438241615
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / share explained",
+   "before": 0.31343556054769484,
+   "after": 0.31404457507043226
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / with subject group / target offset sigma2",
+   "before": 1.942359984888127,
+   "after": 1.9406370214323958
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / calibration slope",
+   "before": 0.9240961637981817,
+   "after": 0.9221045957860484
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / fixed-part share",
+   "before": 0.23104699892553635,
+   "after": 0.23104260320960707
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / in-sample on the target batch / fixed-part share",
+   "before": 0.33352783913168577,
+   "after": 0.3397832615784755
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / in-sample on the target batch / share explained",
+   "before": 0.42250051481784523,
+   "after": 0.42985999777474504
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / offset variance",
+   "before": 0.6070687185814175,
+   "after": 0.6082070355090007
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / share explained",
+   "before": 0.28585088518581836,
+   "after": 0.28449407865884513
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 1 \u2192 batch 2 / without hint pull / target offset sigma2",
+   "before": 2.0203998112178745,
+   "after": 2.0242383536092197
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope",
+   "before": 0.6435451228167576,
+   "after": 0.6357162140110252
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope CI / 0",
+   "before": 0.0687507263534325,
+   "after": 0.06902859630279926
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope CI / 1",
+   "before": 1.010018885680192,
+   "after": 1.0005341439370694
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope bootstrap median",
+   "before": 0.5030433516150505,
+   "after": 0.49963480313884057
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share",
+   "before": 0.43499590950240935,
+   "after": 0.4386908223829503
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share CI / 0",
+   "before": 0.228739982712219,
+   "after": 0.2326643854166334
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share CI / 1",
+   "before": 0.6729919438674611,
+   "after": 0.6758502323556431
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share bootstrap median",
+   "before": 0.4315192832828104,
+   "after": 0.4342175822023865
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / in-sample on the target batch / fixed-part share",
+   "before": 0.45425353069363694,
+   "after": 0.4542555899138516
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / in-sample on the target batch / share explained",
+   "before": 0.5662508943513436,
+   "after": 0.5662504012602843
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / offset variance",
+   "before": 1.299406607022313,
+   "after": 1.3325545873159534
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / replicates with share below 0",
+   "before": 4802,
+   "after": 4860
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / share explained",
+   "before": 0.2512120834063317,
+   "after": 0.24355746597346806
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / share explained CI / 0",
+   "before": -1.4414595423113172,
+   "after": -1.4728969831617529
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / share explained CI / 1",
+   "before": 0.6019768360257305,
+   "after": 0.5992539955100084
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / share explained bootstrap median",
+   "before": 0.024513622174027694,
+   "after": 0.0171538641291879
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / all seven / target offset sigma2",
+   "before": 1.6877631079956987,
+   "after": 1.7050165660479855
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / calibration slope",
+   "before": 0.6256611663252309,
+   "after": 0.6180846294183733
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / fixed-part share",
+   "before": 0.4218251961649551,
+   "after": 0.42561401701653
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / in-sample on the target batch / fixed-part share",
+   "before": 0.48075475682591573,
+   "after": 0.48069100726638864
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / in-sample on the target batch / share explained",
+   "before": 0.5940359018906116,
+   "after": 0.5939423569633941
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / offset variance",
+   "before": 1.3207310418510527,
+   "after": 1.3541890337357174
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / share explained",
+   "before": 0.19686534160085223,
+   "after": 0.1891985045697151
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / with subject group / target offset sigma2",
+   "before": 1.8102603115781524,
+   "after": 1.8275413125257014
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / calibration slope",
+   "before": 0.6832116385175937,
+   "after": 0.664945171827572
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / fixed-part share",
+   "before": 0.4029455976902887,
+   "after": 0.40832620616257026
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / in-sample on the target batch / fixed-part share",
+   "before": 0.4329366939308866,
+   "after": 0.4329604429973466
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / in-sample on the target batch / share explained",
+   "before": 0.5455799166510146,
+   "after": 0.5455937018036402
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / offset variance",
+   "before": 1.1587467927076043,
+   "after": 1.2093701050454528
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / share explained",
+   "before": 0.23826594435638904,
+   "after": 0.22253356749523856
+  },
+  {
+   "path": "without flagged / lenient / out of sample / batch 2 \u2192 batch 1 / without hint pull / target offset sigma2",
+   "before": 1.7169436214565386,
+   "after": 1.752404296874654
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.08106212509319835,
+   "after": 0.08557948770507548
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.0844382653023938,
+   "after": 1.089348147687033
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 1.5349874811639452,
+   "after": 1.5393174179861682
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.7661341644039515,
+   "after": 0.7709127259936152
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.17727881892723793,
+   "after": 0.1764111984282122
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.7066628151688286,
+   "after": 0.720624497867343
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 2.0272147673626564,
+   "after": 2.055716600497937
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 5.317863479637635,
+   "after": 5.40621445103761
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.7727915033451106,
+   "after": 0.781687589317088
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.492054350771992,
+   "after": 0.4933379520774122
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / beta",
+   "before": 0.24563963729412724,
+   "after": 0.24443159553879915
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or",
+   "before": 1.278438788860671,
+   "after": 1.2768953139009038
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_hi",
+   "before": 1.6727280498536539,
+   "after": 1.6704000767973917
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_lo",
+   "before": 0.9770899322257032,
+   "after": 0.9760904979052223
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / se",
+   "before": 0.13715365242889452,
+   "after": 0.13705944153145871
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.8255977848852396,
+   "after": 0.8274876489119813
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 2.2832452469533493,
+   "after": 2.2875643499830134
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 3.141398373231689,
+   "after": 3.146901480510564
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.6595185450395498,
+   "after": 1.6628898895380082
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.16279393917950247,
+   "after": 0.16272271600521915
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": 0.23606469261766247,
+   "after": 0.23625367184494867
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 1.2662562249470337,
+   "after": 1.2664955436823933
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 2.1020839159428073,
+   "after": 2.1013081450868154
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.7627691811237557,
+   "after": 0.7633392398529398
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.25860908924356696,
+   "after": 0.2583243412490821
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.2396471403955321,
+   "after": 0.24380281884308244
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.2708006569812869,
+   "after": 1.2760926842485074
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 1.8773212428440986,
+   "after": 1.8854216294433113
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.8602333329683534,
+   "after": 0.8636861449782801
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.1990846528828094,
+   "after": 0.19916113572565147
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.11697339853484263,
+   "after": -0.13257011140666328
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.8896088577476867,
+   "after": 0.8758415254721406
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.2757920569445862,
+   "after": 1.2556271573717341
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.6203235985639298,
+   "after": 0.6109284696796846
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.18395266864297863,
+   "after": 0.1837815842531518
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / beta",
+   "before": -0.2744399958743021,
+   "after": -0.28100105911902046
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or",
+   "before": 0.7599976058726392,
+   "after": 0.7550275358157604
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or_hi",
+   "before": 2.813794869449776,
+   "after": 2.790135987887633
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or_lo",
+   "before": 0.2052730876736191,
+   "after": 0.2043149804578549
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / se",
+   "before": 0.6678561778715297,
+   "after": 0.6668956191302572
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / beta",
+   "before": 0.22371898475237964,
+   "after": 0.22067313266267405
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or",
+   "before": 1.25071949878969,
+   "after": 1.2469157879016974
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or_hi",
+   "before": 2.8773025411753284,
+   "after": 2.8619830890347413
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or_lo",
+   "before": 0.5436686765701545,
+   "after": 0.5432593183640706
+  },
+  {
+   "path": "without flagged / lenient / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / se",
+   "before": 0.42507630722773043,
+   "after": 0.4239065851285067
+  },
+  {
+   "path": "without flagged / lenient / with subject group / fixed-part share",
+   "before": 0.386115842301793,
+   "after": 0.38780803775812966
+  },
+  {
+   "path": "without flagged / lenient / with subject group / fixed-part share CI / 0",
+   "before": 0.2976062469318108,
+   "after": 0.29926568749396215
+  },
+  {
+   "path": "without flagged / lenient / with subject group / fixed-part share CI / 1",
+   "before": 0.694526004201344,
+   "after": 0.6956176566694462
+  },
+  {
+   "path": "without flagged / lenient / with subject group / fixed-part share bootstrap median",
+   "before": 0.4798120354151524,
+   "after": 0.48124374989003127
+  },
+  {
+   "path": "without flagged / lenient / with subject group / fixed-part variance",
+   "before": 0.7889866539985715,
+   "after": 0.7916709546622307
+  },
+  {
+   "path": "without flagged / lenient / with subject group / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.21844714655368835,
+   "after": 0.21902851794262354
+  },
+  {
+   "path": "without flagged / lenient / with subject group / permutation baseline: fixed-part share / mean",
+   "before": 0.11235190384415837,
+   "after": 0.11221514560973196
+  },
+  {
+   "path": "without flagged / lenient / with subject group / permutation baseline: fixed-part share / median",
+   "before": 0.10281020881976571,
+   "after": 0.10310422223422495
+  },
+  {
+   "path": "without flagged / lenient / with subject group / permutation baseline: share explained / 95th percentile",
+   "before": 0.23156719552878424,
+   "after": 0.23079528878375216
+  },
+  {
+   "path": "without flagged / lenient / with subject group / permutation baseline: share explained / mean",
+   "before": 0.10886529350870672,
+   "after": 0.10869210453683921
+  },
+  {
+   "path": "without flagged / lenient / with subject group / permutation baseline: share explained / median",
+   "before": 0.10050363923317629,
+   "after": 0.10055089904571429
+  },
+  {
+   "path": "without flagged / lenient / with subject group / residual ICC",
+   "before": 0.2760411613160842,
+   "after": 0.2752949871682927
+  },
+  {
+   "path": "without flagged / lenient / with subject group / residual ICC CI / 0",
+   "before": 0.12061685334256673,
+   "after": 0.11968923651931034
+  },
+  {
+   "path": "without flagged / lenient / with subject group / residual ICC CI / 1",
+   "before": 0.3623066118432345,
+   "after": 0.3613705626385452
+  },
+  {
+   "path": "without flagged / lenient / with subject group / residual ICC bootstrap median",
+   "before": 0.24140810574196858,
+   "after": 0.24062423441689706
+  },
+  {
+   "path": "without flagged / lenient / with subject group / share explained",
+   "before": 0.5016656733561328,
+   "after": 0.5035244443669348
+  },
+  {
+   "path": "without flagged / lenient / with subject group / share explained CI / 0",
+   "before": 0.3820926680255314,
+   "after": 0.3846234145854418
+  },
+  {
+   "path": "without flagged / lenient / with subject group / share explained CI / 1",
+   "before": 0.76845497510386,
+   "after": 0.7700409858924484
+  },
+  {
+   "path": "without flagged / lenient / with subject group / share explained bootstrap median",
+   "before": 0.5760072197889288,
+   "after": 0.5780911380772495
+  },
+  {
+   "path": "without flagged / lenient / with subject group / sigma2",
+   "before": 1.2544069796195216,
+   "after": 1.2497280819301582
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.07702817086723163,
+   "after": 0.08130161380671476
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.0800725025431024,
+   "after": 1.0846980071288157
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 1.5399310095428265,
+   "after": 1.5436191537647235
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.757538229648383,
+   "after": 0.7622150604957805
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.18097753242127884,
+   "after": 0.18001766771397934
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.6758160531216888,
+   "after": 0.6914892306399463
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 1.965636385355623,
+   "after": 1.9966868474394455
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 5.058252306191698,
+   "after": 5.15325476222454
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.763846120270516,
+   "after": 0.7736389040887784
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.48225629855335245,
+   "after": 0.4837534182037005
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.8557154165058909,
+   "after": 0.8574586884503514
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 2.3530571945029495,
+   "after": 2.3571627906393764
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 3.256070525497343,
+   "after": 3.2611295377036784
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.7004785729438,
+   "after": 1.7037705363544735
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.16572023472210853,
+   "after": 0.16562290605096044
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": 0.1184295592229166,
+   "after": 0.11962820500537942
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 1.1257275741839345,
+   "after": 1.1270777318116518
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.8478313101957864,
+   "after": 1.849039376987666
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.6858107470555705,
+   "after": 0.6870076588715998
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.2528531806592348,
+   "after": 0.25257507150508374
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.16795867921856455,
+   "after": 0.17284623881294098
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.1828877317925335,
+   "after": 1.188683317673625
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 1.7619729633064327,
+   "after": 1.7710493974810224
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.7941230740564656,
+   "after": 0.7978140145188788
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.2033075643225292,
+   "after": 0.20343537695937614
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.14955674092563967,
+   "after": -0.16433971243456025
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.8610895776138293,
+   "after": 0.8484537426304355
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.2432710461085517,
+   "after": 1.2252402312972213
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.5963906768326879,
+   "after": 0.5875368233880373
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.18740272300509808,
+   "after": 0.18749152907133235
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / fixed-part share",
+   "before": 0.33668321883882674,
+   "after": 0.3383986015229604
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / fixed-part share CI / 0",
+   "before": 0.23056882484223562,
+   "after": 0.23155115928040287
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / fixed-part share CI / 1",
+   "before": 0.6187922413110477,
+   "after": 0.6205429255071537
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / fixed-part share bootstrap median",
+   "before": 0.4069558412378412,
+   "after": 0.408729733673729
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / fixed-part variance",
+   "before": 0.7069888685246435,
+   "after": 0.7097375139527783
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.15732452203062935,
+   "after": 0.1598966671682659
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / permutation baseline: fixed-part share / mean",
+   "before": 0.07518325568128063,
+   "after": 0.07506516803907616
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / permutation baseline: fixed-part share / median",
+   "before": 0.0670009071341324,
+   "after": 0.06656338926969402
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / permutation baseline: share explained / 95th percentile",
+   "before": 0.18507109199571248,
+   "after": 0.18428975190224148
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / permutation baseline: share explained / mean",
+   "before": 0.07505120785520901,
+   "after": 0.07490125560065498
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / permutation baseline: share explained / median",
+   "before": 0.06498920348581566,
+   "after": 0.0650157550190481
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / residual ICC",
+   "before": 0.29744849108952576,
+   "after": 0.2966568530913961
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / residual ICC CI / 0",
+   "before": 0.15078138284029957,
+   "after": 0.14986850792893314
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / residual ICC CI / 1",
+   "before": 0.39151905775226786,
+   "after": 0.3908617833934597
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / residual ICC bootstrap median",
+   "before": 0.2699893978541289,
+   "after": 0.2690044104511327
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / share explained",
+   "before": 0.4466569854355482,
+   "after": 0.44875081840190856
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / share explained CI / 0",
+   "before": 0.3031343023872582,
+   "after": 0.3053083201007998
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / share explained CI / 1",
+   "before": 0.7096181448411377,
+   "after": 0.7108199505351469
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / share explained bootstrap median",
+   "before": 0.5052224716681218,
+   "after": 0.507354371017894
+  },
+  {
+   "path": "without flagged / lenient / without hint pull / sigma2",
+   "before": 1.3928748281661185,
+   "after": 1.3876042326106233
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.25903814729717206,
+   "after": 0.264784455036112
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.295683230698553,
+   "after": 1.30315005807205
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 2.1775981902083137,
+   "after": 2.182291766273161
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.7709388453123405,
+   "after": 0.7781727906866058
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.2648948545065971,
+   "after": 0.2630615371344737
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.6998273952639102,
+   "after": 0.7401101006168826
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 2.0134051542113856,
+   "after": 2.096166290991541
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 8.130625255127105,
+   "after": 8.531185643103925
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.498584080289358,
+   "after": 0.5150413205509128
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.7121612659713574,
+   "after": 0.7161449185525778
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / beta",
+   "before": 0.46976328137963397,
+   "after": 0.4674475616743791
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or",
+   "before": 1.5996154896242125,
+   "after": 1.5959155142204788
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_hi",
+   "before": 2.3785318229010635,
+   "after": 2.37219452097752
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_lo",
+   "before": 1.0757769519874711,
+   "after": 1.073666727583573
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / se",
+   "before": 0.20241195141827475,
+   "after": 0.2022322483385751
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.561246745976808,
+   "after": 0.5659807217447074
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 1.7528565053594196,
+   "after": 1.7611741578294402
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 2.790576982627945,
+   "after": 2.802629149054556
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.1010289081820612,
+   "after": 1.1067230979355878
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.23725009028363736,
+   "after": 0.23703355793194592
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": -0.4179151437615574,
+   "after": -0.4185725081933247
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 0.6584180969374264,
+   "after": 0.657985418528547
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.3411809976581206,
+   "after": 1.3395252530442907
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.32323332281897493,
+   "after": 0.3232076513766718
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.36299937994720044,
+   "after": 0.3627045069274357
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.2816408710746247,
+   "after": 0.2928761193782831
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.3253026799847814,
+   "after": 1.3402767458304934
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 2.3013985399741768,
+   "after": 2.3281873516740337
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.7631999252048504,
+   "after": 0.7715623719553135
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.28157462702266406,
+   "after": 0.28174695511334347
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.409986510547809,
+   "after": -0.4376163768010451
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.6636592024750211,
+   "after": 0.645573392289807
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.1370949538473751,
+   "after": 1.1083875425386263
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.38734103562726646,
+   "after": 0.3760101849196353
+  },
+  {
+   "path": "without flagged / strict / all seven / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.27473118827446646,
+   "after": 0.2757819408261636
+  },
+  {
+   "path": "without flagged / strict / all seven / fixed-part share",
+   "before": 0.23243602502094976,
+   "after": 0.23690243767614466
+  },
+  {
+   "path": "without flagged / strict / all seven / fixed-part share CI / 0",
+   "before": 0.15588579985059162,
+   "after": 0.15993462832987637
+  },
+  {
+   "path": "without flagged / strict / all seven / fixed-part share CI / 1",
+   "before": 0.526272577317331,
+   "after": 0.5305856263282195
+  },
+  {
+   "path": "without flagged / strict / all seven / fixed-part share bootstrap median",
+   "before": 0.31794484753355556,
+   "after": 0.3214775727960265
+  },
+  {
+   "path": "without flagged / strict / all seven / fixed-part variance",
+   "before": 0.8829513345156661,
+   "after": 0.9008839140742158
+  },
+  {
+   "path": "without flagged / strict / all seven / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.17608862158522215,
+   "after": 0.17538593424360763
+  },
+  {
+   "path": "without flagged / strict / all seven / permutation baseline: fixed-part share / mean",
+   "before": 0.0913646975878337,
+   "after": 0.09127997481843111
+  },
+  {
+   "path": "without flagged / strict / all seven / permutation baseline: fixed-part share / median",
+   "before": 0.08115629544765836,
+   "after": 0.08132347865949249
+  },
+  {
+   "path": "without flagged / strict / all seven / permutation baseline: fixed-part share / share of reps at or above the observed",
+   "before": 0.024,
+   "after": 0.02
+  },
+  {
+   "path": "without flagged / strict / all seven / permutation baseline: share explained / 95th percentile",
+   "before": 0.1979690367249729,
+   "after": 0.2052844183122935
+  },
+  {
+   "path": "without flagged / strict / all seven / permutation baseline: share explained / mean",
+   "before": 0.08613399174230978,
+   "after": 0.08612394005196014
+  },
+  {
+   "path": "without flagged / strict / all seven / permutation baseline: share explained / median",
+   "before": 0.07676855720616066,
+   "after": 0.07611808197821973
+  },
+  {
+   "path": "without flagged / strict / all seven / residual ICC",
+   "before": 0.46985513597566453,
+   "after": 0.46866888838649373
+  },
+  {
+   "path": "without flagged / strict / all seven / residual ICC CI / 0",
+   "before": 0.2819328654417199,
+   "after": 0.2809365001512547
+  },
+  {
+   "path": "without flagged / strict / all seven / residual ICC CI / 1",
+   "before": 0.5674491282445063,
+   "after": 0.566825199986014
+  },
+  {
+   "path": "without flagged / strict / all seven / residual ICC bootstrap median",
+   "before": 0.43387486256966057,
+   "after": 0.4328611479104494
+  },
+  {
+   "path": "without flagged / strict / all seven / share explained",
+   "before": 0.32618055589162487,
+   "after": 0.3293823223969998
+  },
+  {
+   "path": "without flagged / strict / all seven / share explained CI / 0",
+   "before": 0.20469004992090722,
+   "after": 0.20687304356410458
+  },
+  {
+   "path": "without flagged / strict / all seven / share explained CI / 1",
+   "before": 0.6228729808981686,
+   "after": 0.6258286698784727
+  },
+  {
+   "path": "without flagged / strict / all seven / share explained bootstrap median",
+   "before": 0.3978478223364662,
+   "after": 0.40041269616395836
+  },
+  {
+   "path": "without flagged / strict / all seven / sigma2",
+   "before": 2.9157340647725234,
+   "after": 2.9018794635899727
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope",
+   "before": 1.6927772008035484,
+   "after": 1.7455448820577733
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope CI / 0",
+   "before": -0.3327465329638204,
+   "after": -0.3343307869402335
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope CI / 1",
+   "before": 1.8487241086093813,
+   "after": 1.86754254502621
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / calibration slope bootstrap median",
+   "before": 0.6754797030186488,
+   "after": 0.6910987562933759
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share",
+   "before": 0.10650411242558772,
+   "after": 0.10746504443785403
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share CI / 0",
+   "before": 0.043720980146898056,
+   "after": 0.043506477660546904
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share CI / 1",
+   "before": 0.429278367575679,
+   "after": 0.43590809289510973
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / fixed-part share bootstrap median",
+   "before": 0.16877241602438214,
+   "after": 0.16992517764699366
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / in-sample on the target batch / fixed-part share",
+   "before": 0.32561671417513316,
+   "after": 0.33072149500367637
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / in-sample on the target batch / share explained",
+   "before": 0.5229934971812006,
+   "after": 0.5239880300624435
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / offset variance",
+   "before": 0.39215655695291635,
+   "after": 0.3883333765473062
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / replicates with share below 0",
+   "before": 4226,
+   "after": 4073
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / share explained",
+   "before": 0.4065159831183337,
+   "after": 0.4181834156838494
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / share explained CI / 0",
+   "before": -1.3898884361627,
+   "after": -1.3507556792197988
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / share explained CI / 1",
+   "before": 0.6141221130912966,
+   "after": 0.6194390958656797
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / share explained bootstrap median",
+   "before": 0.08045622538924302,
+   "after": 0.09518971350261257
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / all seven / target offset sigma2",
+   "before": 3.289922454098495,
+   "after": 3.2252451463916163
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / calibration slope",
+   "before": 0.8150823510378163,
+   "after": 0.8285497486304058
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / fixed-part share",
+   "before": 0.18425004798200242,
+   "after": 0.18679807998062553
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / in-sample on the target batch / fixed-part share",
+   "before": 0.32876836341202026,
+   "after": 0.33362627395805877
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / in-sample on the target batch / share explained",
+   "before": 0.5178931271915692,
+   "after": 0.5188324370021887
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / offset variance",
+   "before": 0.9759728248550922,
+   "after": 0.9767023880692906
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / share explained",
+   "before": 0.22051001696186467,
+   "after": 0.23297131996288745
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / with subject group / target offset sigma2",
+   "before": 4.321028915684076,
+   "after": 4.251950862384851
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / calibration slope",
+   "before": 1.6018985956450134,
+   "after": 1.6809578456002863
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / fixed-part share",
+   "before": 0.07066173384680695,
+   "after": 0.07021799681386717
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / in-sample on the target batch / fixed-part share",
+   "before": 0.20959427644532885,
+   "after": 0.2189285455595668
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / in-sample on the target batch / share explained",
+   "before": 0.3176165614671824,
+   "after": 0.32528165942499965
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / offset variance",
+   "before": 0.3145236729878262,
+   "after": 0.30684876646613674
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / share explained",
+   "before": 0.25378111638446044,
+   "after": 0.2670397073583298
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 1 \u2192 batch 2 / without hint pull / target offset sigma2",
+   "before": 4.136593726278182,
+   "after": 4.063095982591956
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope",
+   "before": 0.4903662290646293,
+   "after": 0.49745451348940506
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope CI / 0",
+   "before": -0.06771723083361578,
+   "after": -0.06268561176257753
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope CI / 1",
+   "before": 0.8675237183899154,
+   "after": 0.8768995308479204
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / calibration slope bootstrap median",
+   "before": 0.34494019815144217,
+   "after": 0.3485810114519533
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share",
+   "before": 0.31895754044580465,
+   "after": 0.32465327411206735
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share CI / 0",
+   "before": 0.16076434120982624,
+   "after": 0.16452985619577196
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share CI / 1",
+   "before": 0.5324503207437679,
+   "after": 0.5352702298220394
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / fixed-part share bootstrap median",
+   "before": 0.3255007315940244,
+   "after": 0.3291804218372718
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / in-sample on the target batch / fixed-part share",
+   "before": 0.17250115404523897,
+   "after": 0.17241899289610152
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / in-sample on the target batch / share explained",
+   "before": 0.22041802125297705,
+   "after": 0.22004466334752193
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / offset variance",
+   "before": 1.7645611910066745,
+   "after": 1.789975123618463
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / replicates with share below 0",
+   "before": 8548,
+   "after": 8495
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / share explained",
+   "before": -0.13559598134291417,
+   "after": -0.12227636178677681
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / share explained CI / 0",
+   "before": -2.820701784975975,
+   "after": -2.808168005082998
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / share explained CI / 1",
+   "before": 0.28085641444717974,
+   "after": 0.28968046059603797
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / share explained bootstrap median",
+   "before": -0.5054927038732143,
+   "after": -0.4945861164582813
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / all seven / target offset sigma2",
+   "before": 3.767714950013099,
+   "after": 3.7235227103832975
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / calibration slope",
+   "before": 0.49052945827282335,
+   "after": 0.49902883979875523
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / fixed-part share",
+   "before": 0.3262458969073985,
+   "after": 0.33209622140078965
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / in-sample on the target batch / fixed-part share",
+   "before": 0.30869128470666574,
+   "after": 0.3084254766730054
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / in-sample on the target batch / share explained",
+   "before": 0.36191262803992696,
+   "after": 0.36123466019808226
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / offset variance",
+   "before": 1.8255791506370254,
+   "after": 1.8465349251462615
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / share explained",
+   "before": -0.13632572935556753,
+   "after": -0.1193175187000246
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / with subject group / target offset sigma2",
+   "before": 3.770136130205869,
+   "after": 3.7137057706302032
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / calibration slope",
+   "before": 0.4982154465022921,
+   "after": 0.4984232298427483
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / fixed-part share",
+   "before": 0.26935096047435847,
+   "after": 0.2785642882384179
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / in-sample on the target batch / fixed-part share",
+   "before": 0.13416136373691365,
+   "after": 0.1337354501262803
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / in-sample on the target batch / share explained",
+   "before": 0.1498901873061279,
+   "after": 0.14903357521701388
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / offset variance",
+   "before": 1.4008934166291345,
+   "after": 1.4653716247265578
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / share explained",
+   "before": -0.14535783788017032,
+   "after": -0.14384132643998182
+  },
+  {
+   "path": "without flagged / strict / out of sample / batch 2 \u2192 batch 1 / without hint pull / target offset sigma2",
+   "before": 3.8001031350891052,
+   "after": 3.7950716072227357
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.1898079602923738,
+   "after": 0.19384889305421568
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.2090173960147517,
+   "after": 1.213912838435247
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 2.032336028641237,
+   "after": 2.033627486652255
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.7192329630861083,
+   "after": 0.7246088032296043
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.2649936061451145,
+   "after": 0.26325598257442084
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.4304187253450192,
+   "after": 0.47273764674794766
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 1.537901347018408,
+   "after": 1.6043804133383284
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 6.352951808825209,
+   "after": 6.672470370121
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.37229001955838803,
+   "after": 0.38576964271435
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.7237382128048847,
+   "after": 0.7271830126393224
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / beta",
+   "before": 0.4455864658573754,
+   "after": 0.44311851949678294
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or",
+   "before": 1.5614056384649775,
+   "after": 1.5575569242656855
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_hi",
+   "before": 2.31440320880726,
+   "after": 2.3078297369600462
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / or_lo",
+   "before": 1.0533979379879332,
+   "after": 1.0511969464106017
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / hint pull, split sample / se",
+   "before": 0.20080236084899217,
+   "after": 0.20061034728941798
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.6046590406161529,
+   "after": 0.6093450632779951
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 1.8306279326934238,
+   "after": 1.8392264273073502
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 2.9126093453660125,
+   "after": 2.9251498177482618
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.1505829414745186,
+   "after": 1.156437810597255
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.23693819106232972,
+   "after": 0.23673936842570156
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": -0.5323662402509575,
+   "after": -0.5313872372825287
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 0.5872138354351998,
+   "after": 0.5877890010216628
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.2390245793375012,
+   "after": 1.2390765753064172
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.27829963527510565,
+   "after": 0.2788333801214868
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.380971633476833,
+   "after": 0.38049354377098243
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.2917046834949495,
+   "after": 0.3041864240393875
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.338707616803292,
+   "after": 1.3555217343734862
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 2.302718997808363,
+   "after": 2.3326132048320725
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.7782704207473148,
+   "after": 0.7877170413648514
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.27673259226309777,
+   "after": 0.2769452737365967
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.4615286391645953,
+   "after": -0.4872523485215048
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.6303193777988975,
+   "after": 0.6143119926602698
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.0764258574109131,
+   "after": 1.0505721392202312
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.3690941789380702,
+   "after": 0.35921305185794705
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.2730533852096013,
+   "after": 0.2737740402465696
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / beta",
+   "before": -1.3049036560529335,
+   "after": -1.3135868881614885
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or",
+   "before": 0.27119866213653554,
+   "after": 0.26885397566623503
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or_hi",
+   "before": 1.7508079830620662,
+   "after": 1.7295836864091803
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / or_lo",
+   "before": 0.042008441277503264,
+   "after": 0.041791825859324214
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: life sci. & health / se",
+   "before": 0.9515384245594346,
+   "after": 0.9497458314034033
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / beta",
+   "before": -0.6776210500550162,
+   "after": -0.6711223197393908
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or",
+   "before": 0.5078236435440058,
+   "after": 0.5111345993028168
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or_hi",
+   "before": 1.8091793524764048,
+   "after": 1.8133675385182408
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / or_lo",
+   "before": 0.1425424475408238,
+   "after": 0.14407370434012165
+  },
+  {
+   "path": "without flagged / strict / with subject group / coefficients (OR per SD; 0/1 columns per unit) / subject: social sci. & humanities / se",
+   "before": 0.6482233378353564,
+   "after": 0.646087359208201
+  },
+  {
+   "path": "without flagged / strict / with subject group / fixed-part share",
+   "before": 0.26252931602724444,
+   "after": 0.26708124589839866
+  },
+  {
+   "path": "without flagged / strict / with subject group / fixed-part share CI / 0",
+   "before": 0.19682341977700243,
+   "after": 0.20161597459196068
+  },
+  {
+   "path": "without flagged / strict / with subject group / fixed-part share CI / 1",
+   "before": 0.6017042481187246,
+   "after": 0.6042182363282651
+  },
+  {
+   "path": "without flagged / strict / with subject group / fixed-part share bootstrap median",
+   "before": 0.3713160205238781,
+   "after": 0.37614376674593397
+  },
+  {
+   "path": "without flagged / strict / with subject group / fixed-part variance",
+   "before": 0.9739069969424647,
+   "after": 0.9917450667357427
+  },
+  {
+   "path": "without flagged / strict / with subject group / noise baseline (9 columns): fixed-part share / share of reps at or above the observed",
+   "before": 0.016,
+   "after": 0.012
+  },
+  {
+   "path": "without flagged / strict / with subject group / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.23807938727452627,
+   "after": 0.23848137716140821
+  },
+  {
+   "path": "without flagged / strict / with subject group / permutation baseline: fixed-part share / mean",
+   "before": 0.1319820747870553,
+   "after": 0.13182615689247035
+  },
+  {
+   "path": "without flagged / strict / with subject group / permutation baseline: fixed-part share / median",
+   "before": 0.11292903409789344,
+   "after": 0.11429043021863311
+  },
+  {
+   "path": "without flagged / strict / with subject group / permutation baseline: share explained / 95th percentile",
+   "before": 0.24140451210803676,
+   "after": 0.24167940054528825
+  },
+  {
+   "path": "without flagged / strict / with subject group / permutation baseline: share explained / mean",
+   "before": 0.116929269354408,
+   "after": 0.11689508985226976
+  },
+  {
+   "path": "without flagged / strict / with subject group / permutation baseline: share explained / median",
+   "before": 0.10962053887290896,
+   "after": 0.10888570019071925
+  },
+  {
+   "path": "without flagged / strict / with subject group / residual ICC",
+   "before": 0.45402439439161685,
+   "after": 0.4527279275670468
+  },
+  {
+   "path": "without flagged / strict / with subject group / residual ICC CI / 0",
+   "before": 0.24546606435260046,
+   "after": 0.24497740973950355
+  },
+  {
+   "path": "without flagged / strict / with subject group / residual ICC CI / 1",
+   "before": 0.5515942150263293,
+   "after": 0.5508451530658631
+  },
+  {
+   "path": "without flagged / strict / with subject group / residual ICC bootstrap median",
+   "before": 0.41016221980340684,
+   "after": 0.40854516067869473
+  },
+  {
+   "path": "without flagged / strict / with subject group / share explained",
+   "before": 0.36776276724977663,
+   "after": 0.3710615901584373
+  },
+  {
+   "path": "without flagged / strict / with subject group / share explained CI / 0",
+   "before": 0.2588392616787647,
+   "after": 0.2626307945451032
+  },
+  {
+   "path": "without flagged / strict / with subject group / share explained CI / 1",
+   "before": 0.6873805651211917,
+   "after": 0.6886599333722024
+  },
+  {
+   "path": "without flagged / strict / with subject group / share explained bootstrap median",
+   "before": 0.45553493202854706,
+   "after": 0.4591380214820154
+  },
+  {
+   "path": "without flagged / strict / with subject group / sigma2",
+   "before": 2.7358005956427225,
+   "after": 2.72152601450302
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / beta",
+   "before": 0.25722185036240924,
+   "after": 0.26293689462489667
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or",
+   "before": 1.293332021111968,
+   "after": 1.3007446323837595
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_hi",
+   "before": 2.2470936743923033,
+   "after": 2.250819754449343
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / or_lo",
+   "before": 0.7443871770436671,
+   "after": 0.7516979515265936
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / baseline accuracy (H1) / se",
+   "before": 0.2818499906005065,
+   "after": 0.27977942190450067
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / beta",
+   "before": 0.743310696016419,
+   "after": 0.7891894620235006
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or",
+   "before": 2.1028860190081384,
+   "after": 2.2016112133643317
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_hi",
+   "before": 9.359747127023674,
+   "after": 9.874211011147882
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / or_lo",
+   "before": 0.472462508754347,
+   "after": 0.49088397334624995
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / computational vs conceptual / se",
+   "before": 0.7618035788116269,
+   "after": 0.7656961861565036
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / beta",
+   "before": 0.5775995638936955,
+   "after": 0.5829450999632323
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or",
+   "before": 1.7817563011590636,
+   "after": 1.7913062457801503
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_hi",
+   "before": 2.920875695620219,
+   "after": 2.934465248721351
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / or_lo",
+   "before": 1.0868848412413938,
+   "after": 1.0934796612667854
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / log prompt words / se",
+   "before": 0.2521902989473007,
+   "after": 0.2518312288181806
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / beta",
+   "before": -0.5695529209041995,
+   "after": -0.5695234725582491
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or",
+   "before": 0.5657783298282794,
+   "after": 0.5657949913095927
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_hi",
+   "before": 1.1991723929639848,
+   "after": 1.1980439793004276
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / or_lo",
+   "before": 0.26693836547727384,
+   "after": 0.2672055264431542
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / median unhinted working length / se",
+   "before": 0.38326447483723497,
+   "after": 0.38276911621674553
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / beta",
+   "before": 0.1749706584438754,
+   "after": 0.18871255441017717
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or",
+   "before": 1.1912112641074182,
+   "after": 1.2076937563411756
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_hi",
+   "before": 2.1262962243973553,
+   "after": 2.1565162295620595
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / or_lo",
+   "before": 0.6673502306286454,
+   "after": 0.6763335184366561
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / own working (H4) / se",
+   "before": 0.29562326169638403,
+   "after": 0.2958123277373257
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / beta",
+   "before": -0.4843204117710767,
+   "after": -0.5144245322702207
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or",
+   "before": 0.6161157595408461,
+   "after": 0.5978445358830219
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_hi",
+   "before": 1.0913779628561666,
+   "after": 1.061007499773999
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / or_lo",
+   "before": 0.34781591902513176,
+   "after": 0.33686669430830424
+  },
+  {
+   "path": "without flagged / strict / without hint pull / coefficients (OR per SD; 0/1 columns per unit) / reasoning dependence (H3) / se",
+   "before": 0.2917204092617271,
+   "after": 0.29268061300713655
+  },
+  {
+   "path": "without flagged / strict / without hint pull / fixed-part share",
+   "before": 0.17629062998242906,
+   "after": 0.1813501477372884
+  },
+  {
+   "path": "without flagged / strict / without hint pull / fixed-part share CI / 0",
+   "before": 0.10036440598411996,
+   "after": 0.1027944361582983
+  },
+  {
+   "path": "without flagged / strict / without hint pull / fixed-part share CI / 1",
+   "before": 0.4594827759532842,
+   "after": 0.4649738063253861
+  },
+  {
+   "path": "without flagged / strict / without hint pull / fixed-part share bootstrap median",
+   "before": 0.25124081982465074,
+   "after": 0.25580485003996994
+  },
+  {
+   "path": "without flagged / strict / without hint pull / fixed-part variance",
+   "before": 0.7292764364186523,
+   "after": 0.7504186989367927
+  },
+  {
+   "path": "without flagged / strict / without hint pull / noise baseline (6 columns): fixed-part share / share of reps at or above the observed",
+   "before": 0.062,
+   "after": 0.056
+  },
+  {
+   "path": "without flagged / strict / without hint pull / noise baseline (6 columns): share explained / share of reps at or above the observed",
+   "before": 0.04,
+   "after": 0.038
+  },
+  {
+   "path": "without flagged / strict / without hint pull / permutation baseline: fixed-part share / 95th percentile",
+   "before": 0.1702202826901996,
+   "after": 0.1684772718058811
+  },
+  {
+   "path": "without flagged / strict / without hint pull / permutation baseline: fixed-part share / mean",
+   "before": 0.08325668003925273,
+   "after": 0.08318029570563101
+  },
+  {
+   "path": "without flagged / strict / without hint pull / permutation baseline: fixed-part share / median",
+   "before": 0.07419108716559464,
+   "after": 0.0745078133477621
+  },
+  {
+   "path": "without flagged / strict / without hint pull / permutation baseline: fixed-part share / share of reps at or above the observed",
+   "before": 0.038,
+   "after": 0.03
+  },
+  {
+   "path": "without flagged / strict / without hint pull / permutation baseline: share explained / 95th percentile",
+   "before": 0.17213694296654147,
+   "after": 0.17221860038110645
+  },
+  {
+   "path": "without flagged / strict / without hint pull / permutation baseline: share explained / mean",
+   "before": 0.07990384659497415,
+   "after": 0.07989300591005151
+  },
+  {
+   "path": "without flagged / strict / without hint pull / permutation baseline: share explained / median",
+   "before": 0.07188650299754729,
+   "after": 0.07239350814585993
+  },
+  {
+   "path": "without flagged / strict / without hint pull / permutation baseline: share explained / share of reps at or above the observed",
+   "before": 0.024,
+   "after": 0.02
+  },
+  {
+   "path": "without flagged / strict / without hint pull / replicates with share below 0",
+   "before": 1,
+   "after": 0
+  },
+  {
+   "path": "without flagged / strict / without hint pull / residual ICC",
+   "before": 0.5087825763775712,
+   "after": 0.5073133122094203
+  },
+  {
+   "path": "without flagged / strict / without hint pull / residual ICC CI / 0",
+   "before": 0.32383245370022423,
+   "after": 0.322491120345797
+  },
+  {
+   "path": "without flagged / strict / without hint pull / residual ICC CI / 1",
+   "before": 0.607697050177299,
+   "after": 0.6067153356994824
+  },
+  {
+   "path": "without flagged / strict / without hint pull / residual ICC bootstrap median",
+   "before": 0.4756030549299891,
+   "after": 0.47392351581298153
+  },
+  {
+   "path": "without flagged / strict / without hint pull / share explained",
+   "before": 0.2125325954652636,
+   "after": 0.21714820875734808
+  },
+  {
+   "path": "without flagged / strict / without hint pull / share explained CI / 0",
+   "before": 0.1136030714709143,
+   "after": 0.1167783436266008
+  },
+  {
+   "path": "without flagged / strict / without hint pull / share explained CI / 1",
+   "before": 0.5131428890591218,
+   "after": 0.5176627751295372
+  },
+  {
+   "path": "without flagged / strict / without hint pull / share explained bootstrap median",
+   "before": 0.2880777434397996,
+   "after": 0.29259008989740404
+  },
+  {
+   "path": "without flagged / strict / without hint pull / sigma2",
+   "before": 3.4075085787085815,
+   "after": 3.387536016291129
+  }
+ ]
+}

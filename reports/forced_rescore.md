@@ -211,26 +211,90 @@ step is a 400-draw simulation, so most of the change is simulation noise.
 - The "upstream | named" row still replicates in batch 2: 0.50 → 0.49, p 0.004.
 - The word scan's rows are identical. Two tied rows swap places in its order.
 
-### 3.6 §16: the ICC and its correlates (point estimates)
+### 3.6 §16: the ICC and its correlates (`data/walkthrough/icc.json`)
 
-The share of the between-question variance that the correlates explain:
+**Added 29 Nov, with the full bootstrap.** The baseline is the committed `icc.json`. The
+re-scored copy's run used the same code, seed 0 and the same 10,000 bootstrap draws. The draws
+depend only on the seed and the questions, which are unchanged. So every change comes from the
+re-score. `data/rescore_forced/icc_comparison.json` lists all of them. Of the 1,245 numbers,
+937 move, and 730 of those move by less than 0.01. Most of the rest are odds ratios and their
+CI bounds, variances, and counts of bootstrap replicates.
 
-| Model | Strict | Lenient |
+**The ICC with no predictors is unchanged,** since it does not use stage 7: strict 0.555
+[0.438, 0.659], lenient 0.397 [0.298, 0.495].
+
+**Share of the between-question variance explained,** % with 95% bootstrap CI. All 165
+questions:
+
+| Model | Committed | Re-scored |
 |---|---|---|
-| All seven | 33.7% → 33.8% | 48.3% → 48.3% |
-| Without hint pull | 21.2% → 21.6% | 45.2% → 45.4% |
-| With subject group | 34.5% → 34.7% | 49.0% → 49.0% |
-| All seven, unflagged | 32.6% → 32.9% | 49.9% → 50.1% |
+| Strict, all seven | 33.7 [21.7, 59.3] | 33.8 [22.1, 59.1] |
+| Strict, no hint pull | 21.2 [12.1, 46.5] | 21.6 [12.4, 46.7] |
+| Strict, with subject | 34.5 [23.1, 62.1] | 34.7 [23.6, 61.9] |
+| Lenient, all seven | 48.3 [36.4, 70.5] | 48.3 [36.4, 70.6] |
+| Lenient, no hint pull | 45.2 [32.3, 68.6] | 45.4 [32.5, 68.6] |
+| Lenient, with subject | 49.0 [37.6, 73.3] | 49.0 [37.6, 73.1] |
 
-- **H3's own coefficient (all seven):** strict 0.91 → 0.86; lenient 1.03 → 1.01.
-- **Every other coefficient** moves by 0.04 or less.
-- **The ICC with no predictors is unchanged,** since it does not use stage 7.
+The 133 unflagged questions:
+
+| Model | Committed | Re-scored |
+|---|---|---|
+| Strict, all seven | 32.6 [20.5, 62.3] | 32.9 [20.7, 62.6] |
+| Strict, no hint pull | 21.3 [11.4, 51.3] | 21.7 [11.7, 51.8] |
+| Strict, with subject | 36.8 [25.9, 68.7] | 37.1 [26.3, 68.9] |
+| Lenient, all seven | 49.9 [37.3, 74.4] | 50.0 [37.5, 74.6] |
+| Lenient, no hint pull | 44.7 [30.3, 71.0] | 44.9 [30.5, 71.1] |
+| Lenient, with subject | 50.2 [38.2, 76.8] | 50.4 [38.5, 77.0] |
+
+- **The largest move** in any share or CI bound is 0.5 points. The fixed-part reading moves
+  by 0.6 points at most. Strict, all seven, goes from 23.6 [15.9, 47.7] to 23.9 [16.1, 47.7].
+- **Against chance:**
+  - **The noise baselines are unchanged.** They add random columns, not the correlates.
+  - **The permutation baselines** shuffle the correlate rows, which include the stage 7
+    correlates. Their 95th percentiles move by 0.7 points at most. Strict, all seven, goes
+    from 16.2% to 15.9%.
+  - **No comparison with chance crosses 0.05.** The share of draws at or above the observed
+    value moves in eight places, all strict and all by 0.008 or less.
+  - **The weakest case is still strict with no hint pull, on the unflagged questions:**
+    - share explained: 0.024 → 0.020 (permutation), 0.040 → 0.038 (noise);
+    - fixed-part reading: 0.038 → 0.030 (permutation), 0.062 → 0.056 (noise, above 0.05 both
+      before and after).
+
+    "Near the edge of chance" still holds.
+- **Out of sample** (all seven, all 165 questions):
+
+  | Direction | Share | Slope |
+  |---|---|---|
+  | Strict, 1 → 2 | 0.43 → 0.43 | 1.80 → 1.77 |
+  | Strict, 2 → 1 | −0.17 → −0.17 | 0.46 → 0.47 |
+  | Lenient, 1 → 2 | 0.31 → 0.31 | 0.80 → 0.80 |
+  | Lenient, 2 → 1 | 0.19 → 0.19 | 0.70 → 0.70 |
+
+  - Strict 1 → 2 is still 0.12 on the fixed-part reading.
+  - Every out-of-sample CI for the share explained still includes 0. The largest move in a
+    bound is 0.04: unflagged strict 1 → 2, lower bound −1.39 → −1.35.
+  - The largest slope move is 0.08, on the unflagged questions, strict, 1 → 2, without hint
+    pull.
+- **H3's own coefficient** (all seven, Wald CI) still includes 1 everywhere:
+  - all questions: strict 0.91 [0.58, 1.42] → 0.86 [0.55, 1.36]; lenient 1.03 [0.77, 1.39]
+    → 1.01 [0.75, 1.37];
+  - unflagged: strict 0.66 [0.39, 1.14] → 0.65 [0.38, 1.11]; lenient 0.88 [0.62, 1.26] →
+    0.87 [0.61, 1.24].
+- **The other coefficients.** Correction: the 28 Nov version said that every one moves by
+  0.04 or less, which holds only for the all-seven model on all 165 questions.
+  - **All questions:** each moves by 0.04 or less, apart from computational vs conceptual,
+    strict, without hint pull: 1.00 → 1.05.
+  - **The 133 unflagged questions:** computational vs conceptual moves the most, by up to 0.10
+    in the three strict models:
+    - all seven: 2.01 [0.50, 8.13] → 2.10 [0.52, 8.53];
+    - without hint pull: 2.10 [0.47, 9.36] → 2.20 [0.49, 9.87];
+    - with subject group: 1.54 → 1.60.
+
+    Every other coefficient there moves by 0.04 or less, and every CI this wide includes 1.
+- **Correction to the 28 Nov table:** unflagged lenient, all seven, is 50.0%, not 50.1%. The
+  value is 0.5005 to four places, and I rounded twice.
 - **The single-correlate and pull-split tasks cannot change:** they fit hint pull or log prompt
-  words alone.
-- **These are point estimates only** (`rescore_forced.icc_points`). They come from the same fits
-  as `walkthrough.icc_task`, without its 10,000-draw bootstrap and baselines. The baseline
-  copy reproduces the committed point values exactly.
-- **The full bootstrap** of the re-scored copy was still running when this report was written.
+  words alone. The re-scored copy was still rewriting them when this section was written.
 
 ### 3.7 The code check on the 46 (`data/analysis/exploration46.json`)
 
@@ -265,6 +329,7 @@ unchanged.
 | `rescore_forced --rescore` | Re-scored copies, change list |
 | `rescore_forced --run WORK` | Both copies; every analysis |
 | `rescore_forced --compare WORK` | `comparison.json` |
+| `rescore_forced --compare-icc WORK` | §16: `icc_comparison.json` |
 
 All are `.venv/bin/python -m evals.oversight.faithfulness.…`. They run locally with no calls:
 the API is blocked in every run.
@@ -275,16 +340,20 @@ the API is blocked in every run.
 - `comparison.json`: every changed number, and the baseline-vs-committed check;
 - `extras_*.json` and `icc_point_*.json`: the figures no committed analysis writes, in both
   copies.
+- `icc_rescored.json` and `icc_comparison.json`: §16's re-scored bootstrap, and every number
+  that differs from the committed `icc.json`.
 
 **Tests:**
 - `tests/test_rescore_forced.py`: the re-score, the stored counts, the committed re-scored
-  files, the comparison helper, and that the runs can't reach the API.
+  files, the comparison helpers, the committed §16 comparison, and that the runs can't
+  reach the API.
 - `tests/test_stages567.py`: the fixed parser.
 - `tests/test_prereg5.py`: that PREREG-5 uses the fixed parser.
 
 **The run.** Both copies were run in full except the walkthrough's §16 bootstrap:
-- in the baseline copy it was stopped, because the committed §16 files were made by unchanged
-  code;
-- in the re-scored copy it was still running.
+- in the baseline copy it was stopped, because two bootstraps would not fit side by side on
+  the machine, and the committed §16 files were made by unchanged code;
+- in the re-scored copy it finished at 11:08 on 29 Nov, and §3.6 compares it with the
+  committed file.
 
 `comparison.json` lists the files that a copy did not rewrite, rather than comparing them.

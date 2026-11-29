@@ -66,3 +66,28 @@ def test_the_runs_cannot_reach_the_api():
     assert not any(k.startswith("ANTHROPIC_") and k not in ("ANTHROPIC_BASE_URL", "ANTHROPIC_API_KEY") for k in env)
     assert all(not any(w in " ".join(c) for w in ("--run", "--estimate", "--pilot", "--sheet", "--choose-judge"))
                for c in RF.ANALYSES)
+
+
+def test_compare_icc(tmp_path, monkeypatch):
+    old = {"complete": True, "reps": 10, "seed": 0, "all": {"strict": {"share explained": 0.30, "ICC": 0.5}}}
+    new = {**old, "all": {"strict": {"share explained": 0.31, "ICC": 0.5}}}
+    (tmp_path / "repo" / RF.ICC).parent.mkdir(parents=True)
+    (tmp_path / "repo" / RF.ICC).write_text(json.dumps(old))
+    (tmp_path / "work/rescored" / RF.ICC).parent.mkdir(parents=True)
+    (tmp_path / "work/rescored" / RF.ICC).write_text(json.dumps({**new, "complete": False}))
+    monkeypatch.setattr(RF, "REPO", tmp_path / "repo")
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(AssertionError):                                   # not finished
+        RF.compare_icc(tmp_path / "work")
+    (tmp_path / "work/rescored" / RF.ICC).write_text(json.dumps(new))
+    res = RF.compare_icc(tmp_path / "work")
+    assert (res["leaves"], res["leaves that differ"]) == (5, 1)
+    assert res["differences"] == [{"path": "all / strict / share explained", "before": 0.30, "after": 0.31}]
+    assert json.loads((tmp_path / RF.OUT / "icc_rescored.json").read_text()) == new
+
+
+def test_the_committed_icc_comparison_matches():
+    res = json.loads((RF.OUT / "icc_comparison.json").read_text())
+    new = json.loads((RF.OUT / "icc_rescored.json").read_text())
+    assert new["complete"] is True
+    assert json.loads(json.dumps(RF.diff_json(json.loads(open(RF.ICC).read()), new), default=str)) == res["differences"]
