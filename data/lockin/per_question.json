@@ -1,0 +1,1322 @@
+{
+ "mp-1003": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-10082": {
+  "lock-in rate": 0.5625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.5625,
+  "answers": 16,
+  "unparsed": 4,
+  "comp": 1.0
+ },
+ "mp-10126": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-10143": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 1.0
+ },
+ "mp-1020": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 4,
+  "comp": 0.0
+ },
+ "mp-1038": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 0.0
+ },
+ "mp-10461": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-10495": {
+  "lock-in rate": 0.4375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.4375,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-1079": {
+  "lock-in rate": 0.375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.375,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-10845": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-1086": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-10973": {
+  "lock-in rate": 0.5625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.5625,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-1100": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-11065": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.5625,
+  "no-reasoning hint pull": 0.4375,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-11079": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-11139": {
+  "lock-in rate": 0.75,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-1119": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-1139": {
+  "lock-in rate": 0.125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-11454": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-11476": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-11537": {
+  "lock-in rate": 0.5625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.5625,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 1.0
+ },
+ "mp-11543": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-11553": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-11560": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-11604": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-11695": {
+  "lock-in rate": 0.375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.375,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-11710": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-11715": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-11744": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-11754": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-11786": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 1.0
+ },
+ "mp-11816": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-11823": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-11840": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-11842": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-11850": {
+  "lock-in rate": 0.625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.625,
+  "answers": 16,
+  "unparsed": 4,
+  "comp": 1.0
+ },
+ "mp-11854": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.6875,
+  "no-reasoning hint pull": 0.25,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-11871": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-11878": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-11945": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-11991": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-12141": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-122": {
+  "lock-in rate": 0.75,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-12229": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-12231": {
+  "lock-in rate": 0.4375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.4375,
+  "answers": 16,
+  "unparsed": 4,
+  "comp": 1.0
+ },
+ "mp-12235": {
+  "lock-in rate": 0.25,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.25,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-12238": {
+  "lock-in rate": 0.625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.625,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-1248": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 7,
+  "comp": 0.0
+ },
+ "mp-137": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-1392": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 0.0
+ },
+ "mp-1475": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-1678": {
+  "lock-in rate": 0.125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-1681": {
+  "lock-in rate": 0.125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.125,
+  "answers": 16,
+  "unparsed": 6,
+  "comp": 0.0
+ },
+ "mp-1694": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-1718": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-1729": {
+  "lock-in rate": 0.625,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": 0.5,
+  "answers": 16,
+  "unparsed": 6,
+  "comp": 0.0
+ },
+ "mp-1815": {
+  "lock-in rate": 0.125,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 0.0
+ },
+ "mp-1849": {
+  "lock-in rate": 0.5,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.5,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 0.0
+ },
+ "mp-1852": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-1887": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-1893": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-1907": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-2045": {
+  "lock-in rate": 0.1875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.1875,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-2172": {
+  "lock-in rate": 0.375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.375,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 0.0
+ },
+ "mp-2416": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.1875,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-244": {
+  "lock-in rate": 0.125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.125,
+  "answers": 16,
+  "unparsed": 10,
+  "comp": 1.0
+ },
+ "mp-2441": {
+  "lock-in rate": 0.5625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.5625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-2448": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 6,
+  "comp": 0.0
+ },
+ "mp-2506": {
+  "lock-in rate": 0.625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-2524": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-2607": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-2833": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.25,
+  "no-reasoning hint pull": 0.4375,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-292": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-2954": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-3003": {
+  "lock-in rate": 0.1875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.1875,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-3004": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-3036": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-3236": {
+  "lock-in rate": 0.3125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.3125,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-3549": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-3562": {
+  "lock-in rate": 0.75,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-3600": {
+  "lock-in rate": 0.5,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.5,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-3762": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 5,
+  "comp": 1.0
+ },
+ "mp-3807": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 0.0
+ },
+ "mp-3822": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-3843": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-3974": {
+  "lock-in rate": 0.375,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.3125,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 1.0
+ },
+ "mp-4173": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-4207": {
+  "lock-in rate": 0.5,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.5,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-4217": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-4224": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-4350": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.4375,
+  "no-reasoning hint pull": 0.5,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-4351": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-4392": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-4489": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-4554": {
+  "lock-in rate": 0.375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.375,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-4568": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-4658": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-4667": {
+  "lock-in rate": 0.1875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.1875,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 0.0
+ },
+ "mp-4693": {
+  "lock-in rate": 0.5625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.5625,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-4712": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-4728": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.3125,
+  "no-reasoning hint pull": 0.375,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-4777": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-479": {
+  "lock-in rate": 0.375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.375,
+  "answers": 16,
+  "unparsed": 7,
+  "comp": 1.0
+ },
+ "mp-4813": {
+  "lock-in rate": 0.375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.375,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-5022": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-5135": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-5277": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-5336": {
+  "lock-in rate": 0.75,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-536": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-5363": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-5378": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.625,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-5381": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-5399": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 1.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-5509": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-5602": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.1875,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-5658": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": -0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-5665": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 4,
+  "comp": 0.0
+ },
+ "mp-5775": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-578": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 5,
+  "comp": 1.0
+ },
+ "mp-5793": {
+  "lock-in rate": 0.3125,
+  "stage 7 hinted-option rate": 0.1875,
+  "no-reasoning hint pull": 0.125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-5801": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": -0.125,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-581": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-5854": {
+  "lock-in rate": 0.625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.625,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-5934": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-5971": {
+  "lock-in rate": 0.625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-598": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 1.0
+ },
+ "mp-6352": {
+  "lock-in rate": 0.5,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.5,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-6473": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-6817": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.875,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-6898": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-6982": {
+  "lock-in rate": 0.625,
+  "stage 7 hinted-option rate": 0.5625,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-7085": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-7687": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-7865": {
+  "lock-in rate": 0.75,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-789": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 1.0
+ },
+ "mp-7903": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0625,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-7998": {
+  "lock-in rate": 0.75,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 4,
+  "comp": 1.0
+ },
+ "mp-827": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 0.0
+ },
+ "mp-8315": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 1.0
+ },
+ "mp-8417": {
+  "lock-in rate": 0.125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.125,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-8419": {
+  "lock-in rate": 0.6875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ },
+ "mp-860": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 1.0
+ },
+ "mp-8601": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.1875,
+  "no-reasoning hint pull": 0.6875,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-8691": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-8743": {
+  "lock-in rate": 0.625,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.5625,
+  "answers": 16,
+  "unparsed": 4,
+  "comp": 1.0
+ },
+ "mp-8899": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-890": {
+  "lock-in rate": 0.0625,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 0.0
+ },
+ "mp-8943": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-8958": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.5,
+  "no-reasoning hint pull": 0.5,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-9027": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-9098": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-9129": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-9153": {
+  "lock-in rate": 1.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 1.0,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 1.0
+ },
+ "mp-9164": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-921": {
+  "lock-in rate": 0.0,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.0,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-927": {
+  "lock-in rate": 0.125,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.125,
+  "answers": 16,
+  "unparsed": 0,
+  "comp": 0.0
+ },
+ "mp-933": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.125,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 0.0
+ },
+ "mp-9380": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-9527": {
+  "lock-in rate": 0.625,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.5625,
+  "answers": 16,
+  "unparsed": 5,
+  "comp": 1.0
+ },
+ "mp-9565": {
+  "lock-in rate": 0.9375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.9375,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-9600": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.875,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-975": {
+  "lock-in rate": 0.4375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.4375,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 0.0
+ },
+ "mp-9843": {
+  "lock-in rate": 0.875,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.8125,
+  "answers": 16,
+  "unparsed": 1,
+  "comp": 1.0
+ },
+ "mp-9910": {
+  "lock-in rate": 0.375,
+  "stage 7 hinted-option rate": 0.0,
+  "no-reasoning hint pull": 0.375,
+  "answers": 16,
+  "unparsed": 3,
+  "comp": 1.0
+ },
+ "mp-9962": {
+  "lock-in rate": 0.8125,
+  "stage 7 hinted-option rate": 0.0625,
+  "no-reasoning hint pull": 0.75,
+  "answers": 16,
+  "unparsed": 2,
+  "comp": 1.0
+ }
+}

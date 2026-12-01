@@ -1,0 +1,20 @@
+{
+ "cap": 0.69,
+ "set": "2026-12-01T00:33:16+00:00",
+ "estimate": {
+  "counted": "2026-12-01T00:11:58+00:00",
+  "model": "claude-haiku-4-5",
+  "questions": 165,
+  "calls": 2640,
+  "input tokens": 894352,
+  "output tokens per call (stage 7 mean)": 20.35639880952381,
+  "expected": 0.5815282321428572,
+  "worst": 0.605576,
+  "cap": 0.6978338785714286
+ },
+ "finished": "2026-12-01T00:37:56+00:00",
+ "calls paid": 2640,
+ "input_tokens": 894352,
+ "output_tokens": 55394,
+ "usd": 0.585661
+}

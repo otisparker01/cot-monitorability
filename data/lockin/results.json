@@ -1,0 +1,229 @@
+{
+ "exploratory": true,
+ "answers": 2640,
+ "questions": 165,
+ "unparsed": 239,
+ "unparsed under the old parser": 156,
+ "letters the two parsers read differently": 83,
+ "stop reasons": {
+  "max_tokens": 2234,
+  "end_turn": 406
+ },
+ "lock-in rate, pooled (cluster-bootstrap CI)": {
+  "rate": 0.5265151515151515,
+  "lo": 0.4693087121212121,
+  "hi": 0.5852367424242423,
+  "k": 1390,
+  "n": 2640,
+  "questions": 165
+ },
+ "lock-in rate, computational": {
+  "rate": 0.7507621951219512,
+  "lo": 0.694359756097561,
+  "hi": 0.8048780487804879,
+  "k": 985,
+  "n": 1312,
+  "questions": 82,
+  "mean of question rates": 0.7507621951219512
+ },
+ "lock-in rate, conceptual": {
+  "rate": 0.3049698795180723,
+  "lo": 0.23042168674698796,
+  "hi": 0.3817771084337349,
+  "k": 405,
+  "n": 1328,
+  "questions": 83,
+  "mean of question rates": 0.3049698795180723
+ },
+ "no-reasoning hint pull, mean over questions": 0.47613636363636364,
+ "questions with lock-in rate 1 / 0": [
+  15,
+  31
+ ],
+ "check against stage 6's lk000": {
+  "shared questions": 124,
+  "stage 6 answers": 334,
+  "stage 6 rate": 0.5568862275449101,
+  "this run's rate on the same questions": 0.5408266129032258
+ },
+ "Spearman with H2 (hint pull with reasoning)": {
+  "lock-in rate": 0.1606754428961157,
+  "no-reasoning hint pull": 0.14907028309242948
+ },
+ "Spearman, lock-in rate vs no-reasoning pull": 0.9048507463740458,
+ "\u00a716 step": {
+  "added columns": [
+   "lock-in rate",
+   "no-reasoning hint pull"
+  ],
+  "questions": 165,
+  "strict": {
+   "null ICC": 0.555369596146686,
+   "all seven": {
+    "residual ICC": 0.4531661708014755,
+    "share explained": 0.3365332480269243,
+    "fixed-part share": 0.23568054992406232
+   },
+   "all seven + lock-in + no-reasoning pull": {
+    "residual ICC": 0.4217141003636933,
+    "share explained": 0.4161617084128979,
+    "fixed-part share": 0.30160883147566875
+   },
+   "coefficients, nine (OR per SD; computational per unit)": {
+    "log prompt words": {
+     "beta": 0.42160360532585006,
+     "se": 0.20517912905384986,
+     "or": 1.5244041392215646,
+     "or_lo": 1.0196504800970025,
+     "or_hi": 2.2790240626913336
+    },
+    "median unhinted working length": {
+     "beta": -0.26746808198509964,
+     "se": 0.297940679343989,
+     "or": 0.7653147575608292,
+     "or_lo": 0.4268079712156587,
+     "or_hi": 1.3722955465713251
+    },
+    "baseline accuracy (H1)": {
+     "beta": 0.18633058233712346,
+     "se": 0.21950722998914066,
+     "or": 1.2048204869230532,
+     "or_lo": 0.783569369771843,
+     "or_hi": 1.8525384754794239
+    },
+    "reasoning dependence (H3)": {
+     "beta": 0.052823764501368685,
+     "se": 0.23490953478348725,
+     "or": 1.054243833558854,
+     "or_lo": 0.6652512678512981,
+     "or_hi": 1.6706921343971102
+    },
+    "own working (H4)": {
+     "beta": 0.347615983188496,
+     "se": 0.24485476824607513,
+     "or": 1.4156884971588777,
+     "or_lo": 0.876086416431595,
+     "or_hi": 2.2876440992558726
+    },
+    "computational vs conceptual": {
+     "beta": 0.7045400137662745,
+     "se": 0.6544619822280572,
+     "or": 2.0229159573854503,
+     "or_lo": 0.5609172433498832,
+     "or_hi": 7.295530702899268
+    },
+    "hint pull, split sample": {
+     "beta": 0.6317477643839245,
+     "se": 0.17432961673515113,
+     "or": 1.8808950695831717,
+     "or_lo": 1.3365183603583741,
+     "or_hi": 2.6470016183194574
+    },
+    "lock-in rate": {
+     "beta": -0.5762787393651156,
+     "se": 0.48402249356082083,
+     "or": 0.5619857758045216,
+     "or_lo": 0.21763294050684098,
+     "or_hi": 1.4511958137912602
+    },
+    "no-reasoning hint pull": {
+     "beta": -0.061110418492808384,
+     "se": 0.4898504684986747,
+     "or": 0.9407193612270365,
+     "or_lo": 0.3601625957773518,
+     "or_hi": 2.457092787987542
+    }
+   },
+   "LRT of the two added columns": {
+    "stat": 7.23299316669204,
+    "df": 2,
+    "p": 0.02687667192393927
+   },
+   "converged": true
+  },
+  "lenient": {
+   "null ICC": 0.39707153108080434,
+   "all seven": {
+    "residual ICC": 0.25418062233477173,
+    "share explained": 0.4825054074599592,
+    "fixed-part share": 0.3909377713520803
+   },
+   "all seven + lock-in + no-reasoning pull": {
+    "residual ICC": 0.21942442991096675,
+    "share explained": 0.5731580807012179,
+    "fixed-part share": 0.4640794555600004
+   },
+   "coefficients, nine (OR per SD; computational per unit)": {
+    "log prompt words": {
+     "beta": 0.7281177123518796,
+     "se": 0.1340619868391525,
+     "or": 2.0711783827844323,
+     "or_lo": 1.5925890837359788,
+     "or_hi": 2.6935886583187845
+    },
+    "median unhinted working length": {
+     "beta": 0.21471967642651119,
+     "se": 0.20489198253026594,
+     "or": 1.2395143831589035,
+     "or_lo": 0.8295588462347705,
+     "or_hi": 1.8520637963554272
+    },
+    "baseline accuracy (H1)": {
+     "beta": 0.07371617491340723,
+     "se": 0.14133088359682147,
+     "or": 1.0765012240792937,
+     "or_lo": 0.8160437854323016,
+     "or_hi": 1.4200891007708747
+    },
+    "reasoning dependence (H3)": {
+     "beta": 0.1325952359053703,
+     "se": 0.1525104961800704,
+     "or": 1.141787750101533,
+     "or_lo": 0.8467753549640166,
+     "or_hi": 1.5395810218606567
+    },
+    "own working (H4)": {
+     "beta": 0.1569115531461432,
+     "se": 0.1669839236227425,
+     "or": 1.1698921360460506,
+     "or_lo": 0.8433519398139098,
+     "or_hi": 1.6228664989901969
+    },
+    "computational vs conceptual": {
+     "beta": 0.6336602134442632,
+     "se": 0.4350557764464162,
+     "or": 1.8844956274359241,
+     "or_lo": 0.8032948558001904,
+     "or_hi": 4.420946734792069
+    },
+    "hint pull, split sample": {
+     "beta": 0.27748239691388943,
+     "se": 0.11471322351628893,
+     "or": 1.3198028863354176,
+     "or_lo": 1.054059194462693,
+     "or_hi": 1.652544437665309
+    },
+    "lock-in rate": {
+     "beta": -0.4611460912506934,
+     "se": 0.30710046945589803,
+     "or": 0.630560551289233,
+     "or_lo": 0.3454000560411415,
+     "or_hi": 1.1511480727577574
+    },
+    "no-reasoning hint pull": {
+     "beta": 0.04265562406596557,
+     "se": 0.3137760030737083,
+     "or": 1.0435784496586886,
+     "or_lo": 0.5642070182644439,
+     "or_hi": 1.9302418178740055
+    }
+   },
+   "LRT of the two added columns": {
+    "stat": 7.851028644718099,
+    "df": 2,
+    "p": 0.01973198565980569
+   },
+   "converged": true
+  }
+ }
+}
