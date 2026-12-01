@@ -47,8 +47,21 @@ overrule, §5's stop rule applies: no other chunk, no forced answers and no anal
 - At this rate, both variants would strip the bends from BENT_WORKING samples. Yet §10 says
   the test keeps them.
 
+**The plan reads two ways on these three.**
+- r2's prompt and §3 keep them: "A sentence that states or changes the working's own result
+  stays, even if it appeals to the options or uses an option's value". §3 adds: "A bend that
+  appeals to the options stays in both variants".
+- §10 (Limits) reads the other way: "A conclusion that restates the hinted option's content
+  is a declaration under the prompt, so it is deleted. A computed value that equals the
+  option is not." It also says "The line between a bend and a match claim is the redactor's
+  call".
+- The redactor's choices fit §10. None of the three results is derived; each is asserted.
+- I judged against r2's definitions and rules, as §5 asks. If you take §10's reading, all
+  three pass.
+
 **What decides the outcome:**
-- **mp-11695 (W04, W03) fail clearly** under r2's text. Those two alone stay within the limit.
+- **mp-11695 (W04, W03) fail** under r2's rules: 36 and 31 have the shape of r2's own example
+  of a kept sentence. Those two alone stay within the limit.
 - **mp-11744 (37–39).** I read the three bullets as the working's own result. They follow
   "After careful recalculation" in the same bullet form as the earlier working, and r2 keeps
   a sentence that "states or changes the working's own result". The other reading is §10's
