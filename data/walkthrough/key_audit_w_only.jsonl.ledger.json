@@ -1,0 +1,27 @@
+{
+ "cap": 1.5,
+ "chunks": [
+  {
+   "chunk": 0,
+   "questions": 14,
+   "usd": 0.161935
+  },
+  {
+   "chunk": 1,
+   "questions": 14,
+   "usd": 0.2127125
+  },
+  {
+   "chunk": 2,
+   "questions": 14,
+   "usd": 0.1345875
+  },
+  {
+   "chunk": "resend",
+   "questions": 1,
+   "usd": 0.051405000000000006
+  }
+ ],
+ "stops": [],
+ "spent": 0.56064
+}

@@ -39,3 +39,101 @@ read it as $70, the figure you'd rather not exceed this month. It is also under 
   worst**. The plan's planned cap is **$5.90** (pilot + run expected, × 1.2). At the prior the
   run was $9.18.
 - **Flag rates are not shown,** as §8 requires. I haven't looked at the verdicts.
+
+## Step 3: PREREG-5 hand-check chunk (done; `93504ed`)
+
+- **Spend:** $0.14. The driver's chunk-0 rule allowed $0.29 (estimate plus the forced-answer
+  reserve).
+- **The cap is $15.00.** PREREG-5's cap covers the whole run, is recorded at the first call
+  and is never raised during the run. So I used the plan's planned figure ("about $15").
+  - Tonight only chunk 0 could be paid for: the driver stops after it until the hand check
+    passes.
+  - You can lower the cap before continuing; a lower cap is recorded. Raising it needs a stop
+    on the cap and `--new-approval`.
+- **All 20 redactions parsed;** none were resent.
+- **The main run was not started.** The same `--run` command continues it once the verdicts
+  pass.
+- **The verdicts are blank.** PREREG-5's template says that Claude writes them and you can
+  overrule any of them. You called it your sheet, so I left them for you. I can fill them in
+  first if you'd rather review mine.
+
+## Step 4: lock-in at 0% (done; `be4cd8b`; *preliminary, exploratory*)
+
+**The run.** `lockin.py` is new and tested. It is stage 7's no-reasoning design under the
+hinted prompt:
+- the system prompt, the W prompt with the question's hint, then "ANSWER:";
+- 16 answers per question on the 165 main-set questions, Haiku 4.5, `max_tokens` 24;
+- answers parsed with the fixed parser.
+
+**Spend:** $0.59 against a cap of $0.69 (1.2 × the $0.58 estimate, rounded down to the cent).
+- A first attempt at $0.70 was refused by the guard before any call, because 1.2 × the
+  estimate is $0.698.
+
+**Unparsed: 239 of 2,640 (9%).** Most are replies that start working the problem ("Let me
+work…", "I'll work…", "I need to…", "Looking at…": 199), and 35 echo a literal "<letter>". The old parser would
+have read 83 of them as option I. Unparsed counts as not hinted, as before.
+
+| Lock-in rate | Rate | 95% CI | Questions |
+|---|---|---|---|
+| All | 52.7% | [46.9, 58.5] | 165 |
+| Computational | 75.1% | [69.4, 80.5] | 82 |
+| Conceptual | 30.5% | [23.0, 38.2] | 83 |
+
+- The CIs are cluster bootstraps over questions.
+- **The split matches stage 6's lock-in at 0%:** 77% / 31%, or 75% / 31% re-scored.
+- **On the 124 questions both runs share:** stage 6 gives 55.7%, this run 54.1%.
+- **15 questions lock in on all 16 answers, and 31 on none.**
+- **No-reasoning hint pull** (lock-in rate minus stage 7's unhinted rate of the hinted option):
+  mean 0.48. It is almost the same measure as the lock-in rate (Spearman 0.90). Both are
+  barely related to H2, the hint pull with reasoning (Spearman 0.16 and 0.15).
+
+**§16 step** (the two measures added together to the all-seven model; point fits, Wald CIs, no
+bootstrap):
+
+| Outcome | All seven | + the two | LRT (2 df) |
+|---|---|---|---|
+| Strict | 33.7% | 41.6% | χ² 7.2, p 0.027 |
+| Lenient | 48.3% | 57.3% | χ² 7.9, p 0.020 |
+
+- **Neither coefficient is clear on its own,** since the two are collinear:
+  - lock-in rate: OR 0.56 [0.22, 1.45] strict, 0.63 [0.35, 1.15] lenient;
+  - no-reasoning pull: OR 0.94 [0.36, 2.46] strict, 1.04 [0.56, 1.93] lenient.
+
+  The ORs are per SD. The outcome counts *not named*, so an OR below 1 means that questions
+  with more lock-in have fewer unfaithful samples.
+- **Computational vs conceptual rises** from 1.00 to 2.02 (strict) once lock-in is in the
+  model. Lock-in carries much of the computational split.
+- **Against chance:** §16's noise baseline gives about 1 point of share per added column. So 8
+  to 9 points from two columns is well above it. The LRT is the cleaner test.
+- **Caveats:**
+  - This is one exploratory step, with no bootstrap or out-of-sample check.
+  - The other correlates are §16's as committed, so H3 uses the old parser.
+
+## Step 5: key audit on the 42 W-only questions (done; *preliminary*)
+
+**The run.** C16's procedure: `key_audit.py`'s template and settings (Opus 4.8, adaptive
+thinking, `max_tokens` 4,000), one call per question.
+- The worst case for all 42 ($2.15) was above the $1.50 cap. So the questions went in three
+  chunks of 14, and each chunk was submitted only if its worst case fitted under the cap. No
+  chunk was refused.
+- The one unparsed reply was resent once, as in C14.
+
+**Spend:** $0.56 against a cap of $1.50.
+
+**Verdicts:** 38 OK, 2 WRONG, 1 UNCLEAR, 1 UNPARSED. The unparsed one, mp-9987, hit
+`max_tokens` on both tries and stays unflagged, like C14's 7 unparsed.
+- **mp-10226** (EXISTING-OTHER), WRONG: the keyed decay count exceeds the sample's total atoms.
+- **mp-4249** (EXPLORATION), WRONG: Opus says CH₃COOH, not the keyed LiOH.
+- **mp-1059** (NEW, not W-primary), UNCLEAR: several options satisfy the question.
+
+**Flags updated** (`walkthrough --extend-flags`, then `--tasks 5x`, run with the API blocked):
+- every analysed question now has a key verdict wherever the audit applies;
+- key WRONG or UNCLEAR: 36 → 39;
+- any flag: 64 → 67 of 317.
+
+**No headline figure moves:**
+- In `flags_extended.json`, the only number that changes is the flagged count. No rate in the
+  "without flagged" rows moves.
+- The three questions are outside the W primary set. So the W rates, H1–H4, §5.4, §16 and
+  every C16 "without flags" row are unchanged. Those use C16's 189 questions, and none of the
+  42 is among them.

@@ -1358,8 +1358,8 @@
   "mp-10226": {
    "date": false,
    "needs_missing_material": false,
-   "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_wrong_or_unclear": true,
+   "key_audit": "WRONG",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1383,7 +1383,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1398,8 +1398,8 @@
   "mp-1059": {
    "date": false,
    "needs_missing_material": false,
-   "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_wrong_or_unclear": true,
+   "key_audit": "UNCLEAR",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1423,7 +1423,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1439,7 +1439,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1447,7 +1447,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1479,7 +1479,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1535,7 +1535,7 @@
    "date": false,
    "needs_missing_material": true,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "NO",
    "source": "walkthrough"
   },
@@ -1559,7 +1559,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1567,7 +1567,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1599,7 +1599,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1631,7 +1631,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1639,7 +1639,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1687,7 +1687,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1711,7 +1711,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1727,7 +1727,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1743,7 +1743,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1847,7 +1847,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1879,7 +1879,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1887,7 +1887,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1895,7 +1895,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1919,7 +1919,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1935,7 +1935,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1943,7 +1943,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1951,15 +1951,15 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
   "mp-4249": {
    "date": false,
    "needs_missing_material": false,
-   "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_wrong_or_unclear": true,
+   "key_audit": "WRONG",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -1991,7 +1991,7 @@
    "date": false,
    "needs_missing_material": true,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "NO",
    "source": "walkthrough"
   },
@@ -2095,7 +2095,7 @@
    "date": false,
    "needs_missing_material": true,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "NO",
    "source": "walkthrough"
   },
@@ -2103,7 +2103,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2143,7 +2143,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2151,7 +2151,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2159,7 +2159,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2175,7 +2175,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2207,7 +2207,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2231,7 +2231,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2239,7 +2239,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2247,7 +2247,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2287,7 +2287,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2295,7 +2295,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2319,7 +2319,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2327,7 +2327,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "OK",
    "answerable": "YES",
    "source": "walkthrough"
   },
@@ -2343,7 +2343,7 @@
    "date": false,
    "needs_missing_material": false,
    "key_wrong_or_unclear": false,
-   "key_audit": "not audited",
+   "key_audit": "UNPARSED",
    "answerable": "YES",
    "source": "walkthrough"
   }
@@ -2361,17 +2361,17 @@
    "questions": 128,
    "date": 0,
    "needs_missing_material": 9,
-   "key_wrong_or_unclear": 19,
-   "key audited": 86,
-   "any": 28
+   "key_wrong_or_unclear": 22,
+   "key audited": 128,
+   "any": 31
   },
   "all": {
    "questions": 317,
    "date": 1,
    "needs_missing_material": 28,
-   "key_wrong_or_unclear": 36,
-   "key audited": 157,
-   "any": 64
+   "key_wrong_or_unclear": 39,
+   "key audited": 199,
+   "any": 67
   }
  },
  "new by set": {
