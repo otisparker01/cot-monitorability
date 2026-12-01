@@ -17,6 +17,8 @@ PREREG-4.
 - **§16** (25–26 Nov, exploratory, no calls): the question-level ICC on the latent scale,
   and how much of it seven question-level correlates explain, against shuffled-correlate
   and noise baselines and out of sample between the two batches.
+- **§17** (1 Dec, exploratory, no calls): Spearman ρ between hint pull and two question
+  features (own working, reasoning dependence), pooled and in each batch.
 
 **Spend: $12.18.**
 - $0.24 for the 40 sheet-judge calls (Opus 4.8);
@@ -41,6 +43,7 @@ All calls were batched, and token counting was free.
 | 7 | `prereg4.py` | `data/prereg4/` |
 | 8 | `behaviour.py` | the sheet in `data/labels/behaviour/`; the judge output in `data/behaviour/` |
 | §16 | `walkthrough.py` | `data/walkthrough/icc.json`, `icc_single.json`, `icc_pull_split.json` |
+| §17 | `pull_rho.py` | `data/walkthrough/pull_rho.json` |
 
 All three modules are in `evals/oversight/faithfulness/`, and the tests are in
 `tests/test_walkthrough.py` and `tests/test_feature_search.py`. The tasks 1–6 figures
@@ -2011,3 +2014,34 @@ note is dropped.
   - the noise baseline alongside the permutation one;
   - the calibration slope and the in-sample share on the target;
   - the same-142 latent ICCs.
+
+## 17. Hint pull against own working and reasoning dependence, by batch
+
+1 Dec 2026. **Exploratory.** No API calls. `pull_rho.py`, in `data/walkthrough/pull_rho.json`.
+
+**What is checked.** Section 4 of the post's draft says two question features predict hint
+pull, each with Spearman ρ −0.17, p 0.03, on the 165 questions (20 Nov). It also says they
+"didn't hold in both batches".
+- **The 20 Nov code isn't in the repo,** so this recomputes it from the confirmatory records.
+- **Hint pull:** H2, the W rate on the hinted letter minus the U rate (16 + 16 samples).
+- **Own working:** H4, the share of coded unhinted transcripts that land on a listed option.
+- **Reasoning dependence:** H3, re-scored with the fixed parser (d1f0864). The re-score
+  changes H3 on 5 of the 165 questions.
+- **ρ and p:** scipy's `spearmanr`. A permutation p (10,000 shuffles) agrees to within 0.006
+  everywhere.
+- **Batches differ:** Fisher's z on the two batches' ρ.
+
+**Spearman ρ with hint pull (p):**
+
+| Measure | All (165) | Batch 1 (76) | Batch 2 (89) | Batches differ |
+|---|---|---|---|---|
+| Own working | −0.17 (0.029) | −0.23 (0.045) | −0.09 (0.39) | p 0.38 |
+| Reasoning dep. | −0.18 (0.022) | −0.15 (0.19) | −0.23 (0.033) | p 0.64 |
+| … before re-score | −0.17 (0.031) | −0.16 (0.17) | −0.20 (0.056) | p 0.78 |
+
+- **The pooled figures reproduce.** The draft's −0.17, p 0.03 for reasoning dependence is the
+  H3 from before the re-score. Re-scored, it is −0.18, p 0.022.
+
+**Reading:** both point the same way (negative) in both batches, but each is significant in
+only one, and not the same one: own working in batch 1 and reasoning dependence in batch 2.
+Neither differs significantly between the batches.
