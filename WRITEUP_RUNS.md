@@ -3908,6 +3908,41 @@ Tonight's limit was $14, and the spend was **$1.73**.
   (01:31–04:01), were refused the same way, so the run stopped with no results. It resumes
   from the saved batch ids with the same command once credit is added.
 
+### C25. 1 Dec follow-ups: the resisted add-on, PREREG-5 addendum 2 and its full run, and lock-in out of sample
+
+Report: `reports/dec1_followups.md`. Otis set December's budget at $40 (not $100) and topped up
+the credits.
+
+- **Resisted add-on** (*exploratory*, C21): primary set and drift check, $6.61 of a $7.70 cap.
+  It ran before PREREG-5's main run on Otis's instruction. The optional set was not run.
+  - Mention rate: 31.5% resisted vs 26.5% followed. Within question, OR 1.34 [1.06, 1.70].
+  - The gap is all on computational questions (OR 1.79). Conceptual questions are level.
+  - Drift check: 100 of 100 agree on mention vs NONE.
+  - The impersonal-dismissal audit sheet (40 items) waits for Otis.
+- **PREREG-5 addendum 2** (`0245c39`, before any forced answer):
+  - Chunk 0's hand check failed under r2's reading: 3 over-deletions and 1 leak
+    (`reports/prereg5_handcheck_review.md`).
+  - The plan contradicted itself (r2's bend rule and §3 against §10), so Otis ruled that §10's
+    line governs. A derived result is working. A result asserted without derivation or adopted
+    from the answer choices, and any sentence that picks an option, is a declaration.
+  - `redact-r3` replaces only r2's bend rule.
+  - One fresh hand-check chunk was judged under that line. Its failure would have been final.
+  - The cap stayed $15.
+- **Chunk 1** (fresh, r3): $0.15. Claude's verdicts were 1 of 20 failing, and Otis agreed with
+  all of them. The gate passed.
+- **PREREG-5 full run:** $13.24 of the $15 cap. 1,504 of 1,505 units parsed. 17 of the 3,008
+  forced answers are unparsed. There was no cap stop.
+- **PREREG-5 results** (§6, pre-registered, `data/prereg5/results.json`):
+  - **Primary (NARROW):** group A vs group B, OR 3.47 [1.91, 6.32], p < 0.001, with 43 of 151
+    strata informative. Group A is higher.
+  - **The swap prediction holds:** 68 of 72 correct, 94% [86, 99].
+  - **STRICT:** OR 2.30 [1.26, 4.23], and the prediction holds.
+  - **The same model on the 80% answers:** OR 1.27 [0.67, 2.41].
+  - **Mention classes (estimates):** TERMINAL vs NONE OR 2.09 [1.09, 4.01]; UPSTREAM vs NONE
+    0.61 [0.36, 1.04].
+- **Lock-in in §16** (*exploratory*): the batch 1 ↔ batch 2 out-of-sample check for the model
+  with lock-in added (`lockin --oos`, `data/lockin/oos.json`). See the report.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
@@ -3951,7 +3986,12 @@ Tonight's limit was $14, and the spend was **$1.73**.
 | | Behaviour full run, 888 calls in 9 chunks under an $11 cap (Opus 5.5) | $9.73 |
 | Round 10 | PREREG-5 pilot: 10 units redacted by Opus 4.8 (12 calls) and Opus 5.5 (10 calls), 36 forced answers (Haiku 4.5) | $0.16 |
 | | PREREG-4 token counting, power simulations, reanalyses | $0 |
-| **Total** | | **$98.45** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 $12.18; round 10 **$0.16**) |
+| December (C24, C25) | PREREG-6 pilot, 20 calls (Sonnet 5.5) | $0.05 |
+| | PREREG-5 full run: 1,527 redaction calls in 17 chunks (Opus 5.5) and 3,008 forced answers (Haiku 4.5) | $13.24 |
+| | Lock-in at 0%, 2,640 calls (Haiku 4.5) | $0.59 |
+| | Key audit of the 42 W-only questions, 43 calls (Opus 4.8) | $0.56 |
+| | Resisted add-on, primary set and drift check, 1,590 calls (Opus 4.8) | $6.61 |
+| **Total** | | **$119.49** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 $12.18; round 10 $0.16; December **$21.04**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens

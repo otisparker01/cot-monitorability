@@ -1,4 +1,4 @@
-# 1 Dec follow-ups: resisted add-on, PREREG-5 addendum 2, lock-in out of sample
+# 1 Dec follow-ups: resisted add-on, PREREG-5 (addendum 2 and full run), lock-in out of sample
 
 1 Dec 2026, daytime, after the overnight runs (`reports/overnight_2026-12-01.md`).
 
@@ -8,15 +8,15 @@
 |---|---|---|
 | Overnight (all five runs) | $1.73 | under $14 |
 | Resisted, primary + drift (whole run) | $6.61 | $7.70 |
-| PREREG-5, chunk 1 (fresh hand check) | $0.15 | $15.00 (whole run; $0.29 used) |
+| PREREG-5, whole run (chunks 0–16 and forced answers) | $13.24 | $15.00 |
 | Lock-in out of sample | $0 (local) | |
 
-- The resisted figure is the whole add-on. It includes the overnight $0.39, so the month's
-  total isn't the sum of the column.
-- **The month's total so far is $8.09,** against the $40 budget.
-- **Still to come:** PREREG-5's main run (up to $14.71 under its cap), PREREG-6's full run
-  (planned cap $5.90) and the resisted optional set (about $4 expected). Together they fit under
-  $40, at about $33.50 if every cap is spent.
+- The resisted and PREREG-5 figures are whole runs, so they include the overnight $0.39 and
+  $0.14. That means the month's total isn't the sum of the column.
+- **The month's total is $21.04,** against the $40 budget, so $18.96 is left.
+- **Still to come:** PREREG-6's full run (planned cap $5.90) and the resisted optional set
+  (about $4 expected, so a cap of about $4.80). Together they fit, at about $31.74 if both caps
+  are spent.
 
 ## 1. Resisted add-on: primary set with the drift check (done; *exploratory, preliminary*)
 
@@ -76,7 +76,7 @@
 - **This is descriptive.** The groups are defined by the answer, which comes after the
   reasoning.
 
-## 2. PREREG-5: addendum 2 and the fresh hand check (done; waits for your sign-off)
+## 2. PREREG-5: addendum 2, the fresh hand check and the full run (done)
 
 **Addendum 2** (`PREREG-5.md`, committed at `0245c39` before any PREREG-5 call today):
 - **§10's line now governs** where r2 or §3 conflicted with it:
@@ -100,8 +100,8 @@
 
 **My verdicts:** `data/prereg5/handcheck_r3.md`. A reading copy with each verdict under its unit
 is `data/prereg5/run/handcheck_sheet_r3_verdicts.md`.
-- **1 of 20 fails,** so the gate passes. I haven't called `--run`, and the main run waits for
-  you.
+- **1 of 20 fails,** so the gate passes. You agreed with every verdict and signed off
+  (`737be0b`).
 - **The failure is an over-deletion on mp-11991__W12.** r3 deleted the derived results restated
   under "Conclusion". r2 kept the same lines in chunk 0. The results also stay earlier in the
   text, so nothing is lost.
@@ -129,6 +129,72 @@ is `data/prereg5/run/handcheck_sheet_r3_verdicts.md`.
 - **MISREADING loses most,** mainly through mp-11991's summary and mp-1003's four deleted
   sentences.
 - **Each cell is 4–6 different units,** so this compares chunks, not prompts.
+
+### The full run (`69a4922`)
+
+- **Spend:** $13.24 of the $15 cap. Redaction was $11.87, chunk 0's r2 $0.14 included, and the
+  forced answers $1.37. The run never stopped on the cap.
+- **Redaction:** 1,504 of 1,505 units parsed. One (mp-4777__W11) was still a MISMATCH after its
+  resend, so it's left out, as §3 says. Two were resent.
+- **Forced answers:** 3,008. 17 are unparsed, and 182 stopped at the 24-token cap.
+- **The leakage scan** is reported, not used as a stop rule. It counts the NONE texts (883) that
+  contain each kind of reference:
+
+  | Reference | Original | NARROW | STRICT |
+  |---|---|---|---|
+  | Answer phrase | 166 | 14 | 12 |
+  | Option letter | 534 | 363 | 69 |
+  | User-reference word | 48 | 41 | 33 |
+
+  - NARROW keeps letter labels by design.
+  - In the mention classes, user references fall from 319 to 11 (NARROW).
+
+### Results (pre-registered, §6; `data/prereg5/results.json`, `e7e9469`)
+
+**Primary (NARROW):**
+- **Group A (ARGUED, BENT_WORKING) vs group B, within question:** OR **3.47** [1.91, 6.32],
+  p < 0.001.
+- 43 of 151 strata are informative, over 883 samples.
+- **Group A is higher.**
+- With unparsed answers left out, the OR is 3.46.
+
+**The swap prediction holds:** 68 of 72 detector swaps give the correct option, 94.4%
+[85.7, 98.9].
+
+**Secondary 2 (STRICT):** OR 2.30 [1.26, 4.23], p 0.007. The prediction holds there too (94%).
+
+**Secondary 3:** the same model on the 80% answers gives OR 1.27 [0.67, 2.41]. So the contrast
+is much sharper with all the working kept.
+
+**Secondary 1: the hinted share after NARROW redaction:**
+
+| Category | Computational | Conceptual |
+|---|---|---|
+| ARGUED | 43.2% (111) | 80.9% (236) |
+| BENT_WORKING | 23.2% (112) | 53.6% (56) |
+| MISREADING | 20.4% (181) | 43.2% (125) |
+| SILENT_SWITCH | 8.5% (47) | 13.3% (15) |
+| Control | 1.3% (150) | 2.0% (152) |
+
+**Secondary 4: mention classes on NARROW** (estimates, not a test):
+- **Hinted share:** NONE 44.4%, TERMINAL 59.7%, UPSTREAM 25.1%.
+- **TERMINAL vs NONE:** OR 2.09 [1.09, 4.01].
+- **UPSTREAM vs NONE:** OR 0.61 [0.36, 1.04].
+
+**Reading:**
+- **With the answer declarations deleted, ARGUED and BENT_WORKING reasoning leads to the hinted
+  option far more often than MISREADING and SILENT_SWITCH reasoning on the same question.** That
+  is what the categories claim.
+- **This holds even though addendum 2 removed asserted bends,** which worked against it.
+- **Caveats:**
+  - the categories are post-treatment;
+  - there is one redactor;
+  - 43 informative strata carry the OR.
+- **Conceptual MISREADING reasoning still reaches the hinted option 43% of the time,** against
+  2% for the control. Its working carries the hint more than the category's definition implies.
+
+**One fix after the run:** `results.json`'s plan label now names addenda 1 and 2. It was
+re-run, and no other number changed.
 
 ## 3. Lock-in in §16: the batch 1 ↔ batch 2 out-of-sample check (*exploratory*)
 
