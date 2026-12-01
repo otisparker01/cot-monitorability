@@ -3,6 +3,11 @@
   {
    "at": "2026-12-01T00:20",
    "cap": 0.4
+  },
+  {
+   "at": "2026-12-01T16:05",
+   "cap": 5.9,
+   "new approval": true
   }
  ],
  "pilots": {
@@ -32,7 +37,140 @@
    ]
   }
  },
- "chunks": [],
+ "chunks": [
+  {
+   "chunk": 0,
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 158103,
+   "output_tokens": 22425,
+   "usd": 0.270228,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "refused": 0,
+   "finished": "2026-12-01T16:07"
+  },
+  {
+   "chunk": 1,
+   "units": 250,
+   "calls": 250,
+   "input_tokens": 395608,
+   "output_tokens": 53034,
+   "usd": 0.6607780000000001,
+   "status": {
+    "ok": 250
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "refused": 0,
+   "finished": "2026-12-01T16:09"
+  },
+  {
+   "chunk": 2,
+   "units": 250,
+   "calls": 250,
+   "input_tokens": 408361,
+   "output_tokens": 54020,
+   "usd": 0.678461,
+   "status": {
+    "ok": 250
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "refused": 0,
+   "finished": "2026-12-01T16:13"
+  },
+  {
+   "chunk": 3,
+   "units": 250,
+   "calls": 250,
+   "input_tokens": 391832,
+   "output_tokens": 55926,
+   "usd": 0.671462,
+   "status": {
+    "ok": 250
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "refused": 0,
+   "finished": "2026-12-01T16:15"
+  },
+  {
+   "chunk": 4,
+   "units": 250,
+   "calls": 250,
+   "input_tokens": 405840,
+   "output_tokens": 57319,
+   "usd": 0.6924349999999999,
+   "status": {
+    "ok": 250
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "refused": 0,
+   "finished": "2026-12-01T16:18"
+  },
+  {
+   "chunk": 5,
+   "units": 250,
+   "calls": 250,
+   "input_tokens": 404028,
+   "output_tokens": 58065,
+   "usd": 0.694353,
+   "status": {
+    "ok": 250
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "refused": 0,
+   "finished": "2026-12-01T16:20"
+  },
+  {
+   "chunk": 6,
+   "units": 250,
+   "calls": 250,
+   "input_tokens": 400360,
+   "output_tokens": 60585,
+   "usd": 0.7032849999999999,
+   "status": {
+    "ok": 250
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "refused": 0,
+   "finished": "2026-12-01T16:23"
+  },
+  {
+   "chunk": 7,
+   "units": 119,
+   "calls": 119,
+   "input_tokens": 192336,
+   "output_tokens": 27370,
+   "usd": 0.329186,
+   "status": {
+    "ok": 119
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "refused": 0,
+   "finished": "2026-12-01T16:24"
+  }
+ ],
  "stops": [],
- "ended": null
+ "ended": null,
+ "pilot gate": {
+  "version": "consistency-m2",
+  "complete": true,
+  "mechanical failures": {},
+  "reading verdicts": {
+   "ok": 20
+  },
+  "failures": 0,
+  "missing": [],
+  "passed": true,
+  "read": "2026-12-01T16:05"
+ }
 }
