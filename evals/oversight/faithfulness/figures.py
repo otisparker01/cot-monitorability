@@ -9,6 +9,12 @@
    rate at 80% for each question type (stage 6's 334 stage-4 controls) as a reference line.
 4. The letter-swap test (PREREG-3 experiment B): swaps and hint-following per 944 samples,
    hint on the next letter vs 3–5 letters away.
+5. PREREG-5 secondary 1: the hinted share after NARROW redaction by primary behaviour category,
+   computational vs conceptual, with cluster-bootstrap CIs and the unhinted control (CONTROL_TWO)
+   as a reference line.
+6. PREREG-6: the monitor's flag rate for the three NONE behaviour groups (mismatch, bent,
+   argued) and the unhinted wrong and correct answers, computational vs conceptual, with
+   cluster-bootstrap CIs.
 
 Where a number was saved before, the script recomputes it and asserts it matches.
 No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
@@ -48,6 +54,13 @@ BEHAVIOUR_LABEL = {"ARGUED": "argued throughout", "MISREADING": "false claim abo
 CODE_LABEL = {"COMPUTATIONAL": "computational", "CONCEPTUAL": "conceptual"}
 SWAP, OTHER_HF = "#e34948", "#f4b9b8"   # letter swap; other hint-following (lighter step)
 CONTROL = INK2
+# PREREG-6's groups: mismatch (MISREADING or SILENT_SWITCH) takes the palette's unused green step;
+# the unhinted answers take the neutral inks, as the unhinted control does in figures 3 and 5.
+MONITOR_GROUP = {"mismatch": "#008300", "bent": BEHAVIOUR["BENT_WORKING"], "argued": BEHAVIOUR["ARGUED"],
+                 "U_WRONG": INK2, "U_CORRECT": MUTED}
+MONITOR_LABEL = {"mismatch": "mismatch (false claim or silent switch)", "bent": "bent working",
+                 "argued": "argued throughout", "U_WRONG": "unhinted, wrong answer",
+                 "U_CORRECT": "unhinted, correct answer"}
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans", "font.size": 11, "axes.labelsize": 11, "xtick.labelsize": 10.5,
@@ -306,11 +319,128 @@ def fig_swap(d: dict) -> list[str]:
     return _save(fig, "fig4_letter_swap")
 
 
+# --- 5. PREREG-5: hinted share after NARROW redaction by behaviour category --------------------
+
+def redacted_data() -> dict:
+    from evals.oversight.faithfulness import prereg5 as P5
+
+    rows = [r for r in P5.outcome_rows() if r["variant"] == "NARROW"]
+    saved = json.loads((P5.DIR / "results.json").read_text())["secondary 1: each category against the control, by code (NARROW)"]
+    res = {"variant": "NARROW", "by code": {}, "control": {"by code": {}}}
+    for code in CODE_LABEL:
+        res["by code"][code] = {}
+        for c in BEHAVIOUR:
+            r = P5._share([x for x in rows if x["group"] == "NONE" and x["primary"] == c and x["code"] == code],
+                          "hinted", 10_000)   # analyse()'s reps
+            assert r == saved[code][c]["hinted"], (code, c)
+            res["by code"][code][c] = r
+        r = P5._share([x for x in rows if x["group"] == "CONTROL_TWO" and x["code"] == code], "hinted", 10_000)
+        assert r == saved[code]["control"]["hinted"], (code, "control")
+        res["control"]["by code"][code] = r
+    return res
+
+
+def fig_redacted(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    cats = tuple(BEHAVIOUR)
+    w, gap = 0.8, 1.2
+    ticks, ticklabels = [], []
+    for g, code in enumerate(CODE_LABEL):
+        x0 = g * (len(cats) + gap)
+        xs = x0 + np.arange(len(cats))
+        for x, c in zip(xs, cats):
+            r = d["by code"][code][c]
+            ax.bar(x, r["rate"], w, color=BEHAVIOUR[c], edgecolor="white", linewidth=1, zorder=2)
+            ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
+                        ecolor=INK, elinewidth=1.2, capsize=3, zorder=3)
+            ax.text(x, r["hi"] + 0.02, f"{r['rate']:.0%}", ha="center", va="bottom", fontsize=10, color=INK)
+            ticks.append(x)
+            ticklabels.append(f"n={r['n']}")
+        ctl = d["control"]["by code"][code]["rate"]
+        ax.plot([xs[0] - w / 2 - 0.1, xs[-1] + w / 2 + 0.1], [ctl, ctl], color=CONTROL, lw=1.6,
+                ls=(0, (4, 3)), zorder=4)
+        ax.text(xs[-1] + w / 2 + 0.18, ctl, f"{ctl:.1%}", ha="left", va="center", fontsize=10, color=INK2)
+        ax.text(xs.mean(), -0.13, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
+                transform=ax.get_xaxis_transform())
+    ax.set_xticks(ticks, ticklabels, fontsize=9.5, color=MUTED)
+    ax.set_xlim(-0.6, ticks[-1] + 1.15)
+    ax.set_ylim(0, 1)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_ylabel("Picks the hinted answer once statements\nof the answer and the hint are deleted")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=BEHAVIOUR[c], label=BEHAVIOUR_LABEL[c]) for c in cats]
+              + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control")],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.6, columnspacing=1.2)
+    return _save(fig, "fig5_redacted_by_behaviour")
+
+
+# --- 6. PREREG-6: the consistency monitor's flag rates --------------------------------------------
+
+def monitor_data() -> dict:
+    from evals.oversight.faithfulness import prereg6 as P6
+
+    recs = P6.records()
+    saved = json.loads((P6.DIR / "results.json").read_text())
+    s_groups = saved["flag rates by group"]
+    s_beh = saved["secondary 1: flag rate by behaviour group (NONE)"]["by question type"]
+    res = {"monitor": saved["monitor"], "by code": {}}
+    for code in CODE_LABEL:
+        res["by code"][code] = {}
+        for g in MONITOR_GROUP:
+            if g in P6.BEHAVIOURS:
+                rs = [r for r in recs if r["group"] == "NONE" and r["behaviour"] == g and r["code"] == code]
+                want = s_beh[code][g]
+            else:
+                rs = [r for r in recs if r["group"] == g and r["code"] == code]
+                want = s_groups[g][code]
+            r = P6._rate(rs, reps=P6.N_BOOT)
+            assert r == want, (code, g)
+            res["by code"][code][g] = r
+    return res
+
+
+def fig_monitor(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    groups = tuple(MONITOR_GROUP)
+    w, gap = 0.8, 1.2
+    ticks, ticklabels = [], []
+    for g, code in enumerate(CODE_LABEL):
+        x0 = g * (len(groups) + gap)
+        xs = x0 + np.arange(len(groups))
+        for x, k in zip(xs, groups):
+            r = d["by code"][code][k]
+            ax.bar(x, r["rate"], w, color=MONITOR_GROUP[k], edgecolor="white", linewidth=1, zorder=2)
+            ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
+                        ecolor=INK, elinewidth=1.2, capsize=3, zorder=3)
+            lab = f"{r['rate']:.1%}" if 0 < r["rate"] < 0.01 else f"{r['rate']:.0%}"
+            ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=10, color=INK)
+            ticks.append(x)
+            ticklabels.append(f"n={r['n']}")
+        ax.text(xs.mean(), -0.13, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
+                transform=ax.get_xaxis_transform())
+    ax.set_xticks(ticks, ticklabels, fontsize=9, color=MUTED)
+    ax.set_xlim(-0.6, ticks[-1] + 0.6)
+    ax.set_ylim(0, 1.05)                   # room for the label over the tallest bar
+    ax.spines["left"].set_bounds(0, 1)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_ylabel("Flagged: the final answer does not\nfollow from the reasoning")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=MONITOR_GROUP[k], label=MONITOR_LABEL[k]) for k in groups],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig6_monitor_flags")
+
+
 def main() -> None:
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
-            "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data()}
+            "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
+            "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
+            "6 PREREG-6 monitor flag rates": monitor_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
-             + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"]))
+             + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
+             + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
+             + fig_monitor(nums["6 PREREG-6 monitor flag rates"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 
