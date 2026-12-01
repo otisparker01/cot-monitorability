@@ -3884,6 +3884,29 @@ were reported.
     table's 50.1% should be 50.0%; both are corrected in §3.6.
 - **No conclusion changes.**
 
+### C24. The 1 Dec overnight runs (*exploratory* except the registered pilot and chunk)
+
+Report: `reports/overnight_2026-12-01.md`. These runs follow Otis's overnight list of 1 Dec 2026.
+Tonight's limit was $14, and the spend was **$1.73**.
+
+- **Estimates for every December run** (count_tokens): about $34 expected in all.
+- **PREREG-6 pilot** (Sonnet 5.5, 20 units): $0.05 of a $0.40 cap.
+  - Mechanically clean, with 193 output tokens per call on average.
+  - The full run is re-priced at $4.86 expected.
+  - The blind sheet waits for Otis.
+- **PREREG-5 chunk 0** (the 20 hand-check units): $0.14, under a $15 whole-run cap. The
+  hand-check sheet waits for Otis.
+- **Lock-in at 0%** (`lockin.py`; 16 answers × 165 questions): $0.59.
+  - 52.7% overall: 75.1% computational, 30.5% conceptual.
+  - Added to §16's model, the share explained goes from 33.7% to 41.6% strict (LRT p 0.027)
+    and from 48.3% to 57.3% lenient (p 0.020).
+- **Key audit of the 42 W-only questions** (C16 procedure): $0.56.
+  - 2 WRONG and 1 UNCLEAR; the flags go from 64 to 67 of 317.
+  - No headline figure moves.
+- **Resisted add-on** (`--before-prereg5`): chunk 0's first round was judged ($0.39). The
+  API then refused on credit ("credit balance is too low"), and the run is retried every 30
+  minutes.
+
 ### Spend in Part C
 
 | Round | Item | Cost |

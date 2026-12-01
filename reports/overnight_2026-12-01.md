@@ -212,9 +212,8 @@ optional set.
 ## Failed or stopped
 
 - **Step 6 stopped on the credit balance.** Nothing else failed.
-- **Two refusals before any call, both by my own guards:**
-  - lock-in at $0.70, which was the rounded figure: the cap allowed is $0.698;
-  - none in the key audit.
+- **One refusal by my own guard, before any call:** lock-in at $0.70, which was the rounded
+  figure. The cap allowed is $0.698, so it ran at $0.69.
 - **The PREREG-6 and PREREG-5 caps were set by me** under your instruction (steps 2 and 3).
 - **New code tonight** (`ca9c4a7`, tested):
   - `lockin.py`;
