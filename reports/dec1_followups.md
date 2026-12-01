@@ -60,12 +60,31 @@
   UPSTREAM to TERMINAL on the same quote.
 - **So the judge hasn't drifted** since stage 5.
 
-**Impersonal-dismissal audit** (the screen only; the reading is yours):
+**Impersonal-dismissal audit** (the screen flags NONE samples, and Otis read the draw;
+`--audit-tally`, `data/resisted/audit_tally.json`):
 - **Flagged NONE samples:**
   - followed: 46 of 884 (5.2%);
   - resisted: 62 of 984 (6.3%), 54 of them on conceptual questions.
-- **The sheet is `data/resisted/audit_sheet.md`:** 20 drawn per group, 40 items. The verdicts
-  go in `data/resisted/audit_verdicts.json`, and all 40 are blank.
+- **The sheet is `data/resisted/audit_sheet.md`,** with 20 drawn per group. Otis's verdicts are
+  in `data/resisted/audit_verdicts.json` (`28da6e0`).
+
+| Group | Flagged | Read | Real | Unclear | Real share [95% CI] |
+|---|---|---|---|---|---|
+| Followed | 46 | 20 | 1 | 2 | 5% [1, 24] |
+| Resisted | 62 | 20 | 0 | 0 | 0% [0, 16] |
+
+- **The one real reference** is mp-8601__W03 ("the given answer of H (9)"). It has no strong
+  word in a matching sentence.
+- **The two unclear items are both followed samples:**
+  - mp-11871__W11 adopts I without derivation and doesn't say where it came from;
+  - mp-3974__W12 says "A appears to be the intended answer" and credits the problem's source.
+- **Implied real references among the flagged:** 2.3 of 46 followed and 0 of 62 resisted.
+- **What it means for the comparison above:**
+  - Even at the CIs' upper bounds, about 11 followed and 10 resisted flagged samples would be
+    real. That raises either mention rate by under 1 point.
+  - So v3.2 missing references in flagged NONE samples doesn't explain the +5.0-point gap.
+  - Only flagged samples were read.
+- **The never-followed group is empty,** because the optional set was not run.
 - **Also built:** the reading sheet of 30 resisted mention samples (`reading_sheet.md`).
 
 **Preliminary reading:**

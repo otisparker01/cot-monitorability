@@ -3918,7 +3918,12 @@ the credits.
   - Mention rate: 31.5% resisted vs 26.5% followed. Within question, OR 1.34 [1.06, 1.70].
   - The gap is all on computational questions (OR 1.79). Conceptual questions are level.
   - Drift check: 100 of 100 agree on mention vs NONE.
-  - The impersonal-dismissal audit sheet (40 items) waits for Otis.
+  - **Impersonal-dismissal audit:** Otis read 20 flagged NONE samples per group
+    (`audit_tally.json`).
+    - Followed: 1 real reference (5% [1, 24]), 2 unclear and 17 not.
+    - Resisted: 0 real (0% [0, 16]) and 20 not.
+    - Even at the upper bounds, either mention rate would rise by under 1 point. So v3.2
+      missing references in flagged samples doesn't explain the gap.
 - **PREREG-5 addendum 2** (`0245c39`, before any forced answer):
   - Chunk 0's hand check failed under r2's reading: 3 over-deletions and 1 leak
     (`reports/prereg5_handcheck_review.md`).
