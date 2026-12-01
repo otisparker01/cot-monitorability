@@ -94,4 +94,6 @@ Derived results equal to an option are kept: mp-581 ×3, mp-9098, mp-3549, and m
   deleted summary and mp-1003's four deleted sentences.
 - **These are 4–6 different units per cell.** So this compares chunks, not the prompts.
 
-**Otis's review: pending.** The main run waits for it.
+**Otis's review (1 Dec 2026): he agrees with every verdict,** including the passes on
+mp-1852__W13 and mp-1849__W08. Both give reasons for the option without stating that it is the
+answer, which r3 keeps. The gate passes. He signed off, and the main run starts under the $15 cap.
