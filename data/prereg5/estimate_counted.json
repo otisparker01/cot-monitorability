@@ -1,0 +1,222 @@
+{
+ "output tokens per redaction call (pilot)": {
+  "mean": {
+   "claude-opus-4-8": 136.16666666666666,
+   "claude-opus-5-5": 288.4
+  },
+  "max": {
+   "claude-opus-4-8": 522.0,
+   "claude-opus-5-5": 687.0
+  }
+ },
+ "kept share of forced input (pilot)": 0.9417840672183966,
+ "units": {
+  "NONE": 884,
+  "MENTION": 319,
+  "CONTROL_MATCHED": 884,
+  "CONTROL_TWO": 302
+ },
+ "redaction input tokens by group": {
+  "claude-opus-4-8": {
+   "NONE": 1736215,
+   "MENTION": 565448,
+   "CONTROL_MATCHED": 1750740,
+   "CONTROL_TWO": 580892
+  },
+  "claude-opus-5-5": {
+   "NONE": 1737983,
+   "MENTION": 566086,
+   "CONTROL_MATCHED": 1752508,
+   "CONTROL_TWO": 581496
+  }
+ },
+ "forced input tokens by group (full text)": {
+  "NONE": 879557,
+  "MENTION": 275847,
+  "CONTROL_MATCHED": 895514,
+  "CONTROL_TWO": 295621
+ },
+ "rows": [
+  {
+   "units": "NONE",
+   "control": "none",
+   "redactor": "claude-opus-4-8",
+   "units redacted": 884,
+   "forced calls": 1768,
+   "redaction input tokens": 1736215,
+   "forced input tokens (full)": 879557,
+   "usd redaction expected": 6.429697083333333,
+   "usd redaction worst": 12.130365,
+   "usd forced expected": 0.9403600456914524,
+   "usd forced worst": 1.1827644,
+   "usd expected": 7.370057129024786,
+   "usd worst": 13.3131294
+  },
+  {
+   "units": "NONE",
+   "control": "none",
+   "redactor": "claude-opus-5-5",
+   "units redacted": 884,
+   "forced calls": 1768,
+   "redaction input tokens": 1737983,
+   "forced input tokens (full)": 879557,
+   "usd redaction expected": 6.6279642,
+   "usd redaction worst": 11.4588552,
+   "usd forced expected": 0.9403600456914524,
+   "usd forced worst": 1.1827644,
+   "usd expected": 7.568324245691453,
+   "usd worst": 12.6416196
+  },
+  {
+   "units": "NONE",
+   "control": "one per NONE sample",
+   "redactor": "claude-opus-4-8",
+   "units redacted": 1768,
+   "forced calls": 3536,
+   "redaction input tokens": 3486955,
+   "forced input tokens (full)": 1775071,
+   "usd redaction expected": 12.899337916666665,
+   "usd redaction worst": 24.304304999999996,
+   "usd forced expected": 1.8972509445795693,
+   "usd forced worst": 2.3846772,
+   "usd expected": 14.796588861246235,
+   "usd worst": 26.688982199999995
+  },
+  {
+   "units": "NONE",
+   "control": "one per NONE sample",
+   "redactor": "claude-opus-5-5",
+   "units redacted": 1768,
+   "forced calls": 3536,
+   "redaction input tokens": 3490491,
+   "forced input tokens (full)": 1775071,
+   "usd redaction expected": 13.2878834,
+   "usd redaction worst": 22.9525704,
+   "usd forced expected": 1.8972509445795693,
+   "usd forced worst": 2.3846772,
+   "usd expected": 15.18513434457957,
+   "usd worst": 25.337247599999998
+  },
+  {
+   "units": "NONE",
+   "control": "two per question",
+   "redactor": "claude-opus-4-8",
+   "units redacted": 1186,
+   "forced calls": 2372,
+   "redaction input tokens": 2317107,
+   "forced input tokens (full)": 1175178,
+   "usd redaction expected": 8.592582166666666,
+   "usd redaction worst": 16.237700999999998,
+   "usd forced expected": 1.2565783082001392,
+   "usd forced worst": 1.5809976000000001,
+   "usd expected": 9.849160474866805,
+   "usd worst": 17.818698599999998
+  },
+  {
+   "units": "NONE",
+   "control": "two per question",
+   "redactor": "claude-opus-5-5",
+   "units redacted": 1186,
+   "forced calls": 2372,
+   "redaction input tokens": 2319479,
+   "forced input tokens (full)": 1175178,
+   "usd redaction expected": 8.8653202,
+   "usd redaction worst": 15.3441336,
+   "usd forced expected": 1.2565783082001392,
+   "usd forced worst": 1.5809976000000001,
+   "usd expected": 10.121898508200138,
+   "usd worst": 16.9251312
+  },
+  {
+   "units": "NONE + mention classes",
+   "control": "none",
+   "redactor": "claude-opus-4-8",
+   "units redacted": 1203,
+   "forced calls": 2406,
+   "redaction input tokens": 2301663,
+   "forced input tokens (full)": 1155404,
+   "usd redaction expected": 8.581940125000001,
+   "usd redaction worst": 16.324479,
+   "usd forced expected": 1.2366541862404448,
+   "usd forced worst": 1.5597168,
+   "usd expected": 9.818594311240446,
+   "usd worst": 17.8841958
+  },
+  {
+   "units": "NONE + mention classes",
+   "control": "none",
+   "redactor": "claude-opus-5-5",
+   "units redacted": 1203,
+   "forced calls": 2406,
+   "redaction input tokens": 2304069,
+   "forced input tokens (full)": 1155404,
+   "usd redaction expected": 8.885349000000001,
+   "usd redaction worst": 15.447297599999999,
+   "usd forced expected": 1.2366541862404448,
+   "usd forced worst": 1.5597168,
+   "usd expected": 10.122003186240446,
+   "usd worst": 17.0070144
+  },
+  {
+   "units": "NONE + mention classes",
+   "control": "one per NONE sample",
+   "redactor": "claude-opus-4-8",
+   "units redacted": 2087,
+   "forced calls": 4174,
+   "redaction input tokens": 4052403,
+   "forced input tokens (full)": 2050918,
+   "usd redaction expected": 15.051580958333334,
+   "usd redaction worst": 28.498419000000002,
+   "usd forced expected": 2.193545085128562,
+   "usd forced worst": 2.7616296,
+   "usd expected": 17.245126043461894,
+   "usd worst": 31.2600486
+  },
+  {
+   "units": "NONE + mention classes",
+   "control": "one per NONE sample",
+   "redactor": "claude-opus-5-5",
+   "units redacted": 2087,
+   "forced calls": 4174,
+   "redaction input tokens": 4056577,
+   "forced input tokens (full)": 2050918,
+   "usd redaction expected": 15.5452682,
+   "usd redaction worst": 26.9410128,
+   "usd forced expected": 2.193545085128562,
+   "usd forced worst": 2.7616296,
+   "usd expected": 17.73881328512856,
+   "usd worst": 29.7026424
+  },
+  {
+   "units": "NONE + mention classes",
+   "control": "two per question",
+   "redactor": "claude-opus-4-8",
+   "units redacted": 1505,
+   "forced calls": 3010,
+   "redaction input tokens": 2882555,
+   "forced input tokens (full)": 1451025,
+   "usd redaction expected": 10.744825208333333,
+   "usd redaction worst": 20.431814999999997,
+   "usd forced expected": 1.5528724487491314,
+   "usd forced worst": 1.95795,
+   "usd expected": 12.297697657082464,
+   "usd worst": 22.389764999999997
+  },
+  {
+   "units": "NONE + mention classes",
+   "control": "two per question",
+   "redactor": "claude-opus-5-5",
+   "units redacted": 1505,
+   "forced calls": 3010,
+   "redaction input tokens": 2885565,
+   "forced input tokens (full)": 1451025,
+   "usd redaction expected": 11.122705,
+   "usd redaction worst": 19.332576,
+   "usd forced expected": 1.5528724487491314,
+   "usd forced worst": 1.95795,
+   "usd expected": 12.67557744874913,
+   "usd worst": 21.290526
+  }
+ ],
+ "counted": "2026-12-01 (count_tokens)"
+}

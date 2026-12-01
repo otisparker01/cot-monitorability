@@ -418,7 +418,7 @@ def complete(order: dict, led: dict, s: str) -> bool:
 
 
 def run(caps: dict, poll: int = 30, *, root: Path = DIR, runner=None, prereg5_root=None,
-        new_approval: bool = False) -> dict:
+        new_approval: bool = False, before_prereg5: str | None = None) -> dict:
     """Judge each set given a cap in ``caps`` ({"primary": X, "optional": Y}), the primary set
     (with the drift sample) first, each under its own cap. A set that stops on its cap does not
     stop the other. Returns each set's {"status": ...}."""
@@ -428,8 +428,9 @@ def run(caps: dict, poll: int = 30, *, root: Path = DIR, runner=None, prereg5_ro
     if "primary" not in caps:
         raise SystemExit("a cap for the primary set (with the drift check) is required: --cap")
     st = prereg5_status(prereg5_root)
-    if not st["complete"]:
-        raise SystemExit(f"PREREG-5 is not complete ({st['why']}); this add-on runs after it")
+    if not st["complete"] and not before_prereg5:
+        raise SystemExit(f"PREREG-5 is not complete ({st['why']}); this add-on runs after it, unless "
+                         "Otis's instruction to run it first is given with --before-prereg5 NOTE")
     P = _paths(root)
     if not P["estimate"].exists():
         raise SystemExit(f"no {P['estimate']}: count tokens first (--estimate) and report the cost")
@@ -437,6 +438,9 @@ def run(caps: dict, poll: int = 30, *, root: Path = DIR, runner=None, prereg5_ro
     order = fixed_order(root)
     led = _ledger(P)
     _set_caps(led, caps, new_approval)
+    if not st["complete"] and not led.get("before PREREG-5"):
+        # Otis, 1 Dec 2026: this add-on (not pre-registered) runs before PREREG-5's main run
+        led["before PREREG-5"] = {"at": _now(), "note": before_prereg5, "PREREG-5": st["why"]}
     _save(P, led)
     by = judge_items()
     drift = {it["key"] for it in drift_items()}
@@ -1059,6 +1063,8 @@ def main() -> None:
     p.add_argument("--cap", type=float, help="the primary set's cap (the 1,437 and the drift sample of 100)")
     p.add_argument("--optional-cap", type=float, help="the optional set's own cap (the 1,040 never-followed)")
     p.add_argument("--new-approval", action="store_true")
+    p.add_argument("--before-prereg5", metavar="NOTE",
+                   help="Otis's instruction to run before PREREG-5 completes (recorded in the ledger)")
     p.add_argument("--end-run", metavar="NOTE")
     p.add_argument("--set", default="primary", choices=SETS, help="the set --end-run ends")
     p.add_argument("--analyse", action="store_true")
@@ -1071,7 +1077,8 @@ def main() -> None:
     elif args.estimate:
         estimate()
     elif args.run:
-        print(run({"primary": args.cap, "optional": args.optional_cap}, args.poll, new_approval=args.new_approval))
+        print(run({"primary": args.cap, "optional": args.optional_cap}, args.poll, new_approval=args.new_approval,
+                  before_prereg5=args.before_prereg5))
     elif args.end_run:
         end_run(args.end_run, args.set)
         print(f"{args.set} ended")

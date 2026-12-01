@@ -540,3 +540,19 @@ def test_judge_v32_run_default_unchanged(tmp_path):
         assert isinstance(rows, list) and len(rows) == 5
         with pytest.raises(AssertionError, match="must not reach the API"):
             J.run(items, str(tmp_path / "y.jsonl"))
+
+
+def test_before_prereg5_override(tmp_path):
+    """Otis, 1 Dec 2026: --before-prereg5 NOTE runs the add-on before PREREG-5 completes, and the
+    ledger records it; without it the gate still refuses."""
+    root, p5 = tmp_path / "r", prereg5_done(tmp_path / "a", chunks_done=1, forced=False)
+    api = FakeJudge()
+    with no_api():
+        _quiet(R.estimate, root, counter=api.count)
+        with pytest.raises(SystemExit, match="PREREG-5 is not complete"):
+            R.run({"primary": 40.0}, root=root, runner=api.run, prereg5_root=p5)
+        out, _ = _quiet(R.run, {"primary": 40.0}, root=root, runner=api.run, prereg5_root=p5,
+                        before_prereg5="Otis, 1 Dec 2026")
+    led = json.loads((root / "run" / "ledger.json").read_text())
+    assert led["before PREREG-5"]["note"] == "Otis, 1 Dec 2026" and "1 of 16" in led["before PREREG-5"]["PREREG-5"]
+    assert [a["set"] for a in led["approvals"]] == ["primary"] and out["optional"]["status"] == "not run: no cap given"

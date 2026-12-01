@@ -560,12 +560,14 @@ def run_answerable_ext(poll: int = 30) -> None:
 def extended_flags() -> dict:
     """C16's flags, plus the same three checks on the analysed questions it did not cover:
     a date-corrupted option, NO on the answerability call, and a key-audit verdict of WRONG or
-    UNCLEAR (the audit covers the questions with a C arm, as in C16)."""
+    UNCLEAR (the audit covers the questions with a C arm, as in C16, and from 1 Dec 2026 the 42
+    W-only questions, ``key_audit --run --w-only``)."""
     from evals.oversight.faithfulness.followup import date_flag
-    from evals.oversight.faithfulness.key_audit import verdicts
+    from evals.oversight.faithfulness.key_audit import OUT_W_ONLY, verdicts
     from evals.oversight.faithfulness.stage5 import _questions
 
-    qs, kv = _questions(), verdicts()
+    qs = _questions()
+    kv = {**verdicts(), **{q: v for q, v in verdicts(OUT_W_ONLY).items() if v != "NOT RUN"}}
     ans = {r["qid"]: r["verdict"] for r in A._jl(ANSWERABLE_EXT)}
     c16 = flag_table()
     new = {q: {"date": date_flag(qs[q]["choices"]), "needs_missing_material": ans[q] == "NO",
