@@ -21,9 +21,32 @@
    "finished": "2026-12-01T00:29"
   }
  ],
- "stops": [],
+ "stops": [
+  {
+   "at": "2026-12-01T10:39",
+   "kind": "hand check",
+   "before chunk": 1,
+   "fails": 4,
+   "version": "redact-r2",
+   "then": "PREREG-5 addendum 2: the plan contradicted itself (r2 and \u00a73 against \u00a710); \u00a710's line governs (redact-r3), judged on one fresh hand-check chunk (chunk 1)"
+  }
+ ],
  "hand check": null,
  "ended": null,
  "scan": null,
- "forced": null
+ "forced": null,
+ "hand check, chunk 0 (redact-r2)": {
+  "complete": true,
+  "verdicts": {
+   "pass": 16,
+   "over-deletion": 3,
+   "leak": 1
+  },
+  "fails": 4,
+  "missing": [],
+  "passed": false,
+  "read": "2026-12-01T10:39",
+  "reading": "redact-r2's rules (PREREG-5 \u00a75)",
+  "verdicts file": "data/prereg5/handcheck.md"
+ }
 }

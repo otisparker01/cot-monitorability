@@ -81,4 +81,6 @@ overrule, §5's stop rule applies: no other chunk, no forced answers and no anal
 - I counted a failure only where the definitions settle it. In these three, the redactor's
   call is defensible either way.
 
-**Otis's review: pending.** The main run waits for it.
+**Superseded by PREREG-5 addendum 2 (1 Dec 2026).** Otis didn't re-read this chunk. The
+addendum records it as a failed check under r2's reading (3 over-deletions, 1 leak). §10's line
+now governs (`redact-r3`), and a fresh chunk is judged in `handcheck_r3.md`.

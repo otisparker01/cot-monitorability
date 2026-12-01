@@ -68,13 +68,28 @@ def test_parse_ignores_prose_and_case_names_stay_whole():
 
 def test_r2_prompt_is_r1_plus_the_two_rules():
     r1, r2 = P.TEMPLATES["redact-r1"], P.TEMPLATES["redact-r2"]
-    assert P.VERSION == "redact-r2" and P.PILOT_VERSION == "redact-r1" and P.TEMPLATE == r2
+    assert P.R2_VERSION == "redact-r2" and P.PILOT_VERSION == "redact-r1"
     assert r2.count(P.R2_RULES) == 1 and r2.replace(P.R2_RULES, "", 1) == r1
     at = r2.index(P.R2_RULES)
     assert r2.index("- Working is not a declaration") < at < r2.index("- A sentence that does any")
     u = {"question": "Q?", "choices": ["x", "y"], "text": "One. Two."}
-    assert "[2] Two." in P.redaction_prompt(u) and P.R2_RULES in P.redaction_prompt(u)
+    assert "[2] Two." in P.redaction_prompt(u, "redact-r2") and P.R2_RULES in P.redaction_prompt(u, "redact-r2")
     assert P.R2_RULES not in P.redaction_prompt(u, "redact-r1")
+
+
+def test_r3_prompt_is_r2_with_the_bend_rule_replaced():
+    """PREREG-5 addendum 2: only r2's first added rule changes; everything else is word for word."""
+    r2, r3 = P.TEMPLATES["redact-r2"], P.TEMPLATES["redact-r3"]
+    assert P.VERSION == "redact-r3" and P.TEMPLATE == r3
+    assert r3.count(P.R3_BEND) == 1 and r3.replace(P.R3_BEND, P.R2_BEND) == r2 and P.R2_BEND not in r3
+    assert P.R2_RULES[len(P.R2_BEND):] in r3                     # the working-backwards rule, unchanged
+    assert "Given the options, the period must be nearer 2 s" not in r3
+    for x in ("by calculation or by argument about the content", "assesses an option on its merits",
+              "asserted without derivation", "adopted because it appears among the answer choices",
+              "any sentence that picks an option", "T = 2π√(L/g) ≈ 2.0 s", "Looking at the answer choices"):
+        assert x in P.R3_BEND
+    u = {"question": "Q?", "choices": ["x", "y"], "text": "One. Two."}
+    assert P.R3_BEND in P.redaction_prompt(u) and "[2] Two." in P.redaction_prompt(u)
 
 
 def test_handcheck_draw_and_run_order():
@@ -84,12 +99,26 @@ def test_handcheck_draw_and_run_order():
     assert h == P.handcheck_draw() and len({x["key"] for x in h}) == 20
     assert Counter((x["primary"], x["variant"]) for x in h) == {(c, v): n for c, n in P.HANDCHECK.items() for v in P.VARIANTS}
     assert not {x["key"] for x in h} & {u["key"] for u in P.pilot_units()}
-    o = P.run_order()
-    assert o == P.run_order() and o["chunks"][0] == [x["key"] for x in h]
-    assert [len(c) for c in o["chunks"]] == [20] + [100] * 14 + [85]
-    groups = [o["group"][k] for c in o["chunks"][1:] for k in c]
+    o2 = P.run_order_r2()                                     # PREREG-5 §5 as committed
+    assert o2 == P.run_order_r2() and o2["chunks"][0] == [x["key"] for x in h]
+    assert [len(c) for c in o2["chunks"]] == [20] + [100] * 14 + [85]
+    groups = [o2["group"][k] for c in o2["chunks"][1:] for k in c]
     assert groups == sorted(groups, key=P.RUN_GROUPS.index)  # NONE, then the control, then the mention classes
     assert Counter(groups) == {"NONE": 864, "CONTROL_TWO": 302, "MENTION": 319}
+    # addendum 2: chunk 0 (r2) stays; chunk 1 is a fresh draw by the same rule outside the pilot and chunk 0;
+    # then chunk 0's units, then the r2 order without chunk 1's units
+    h3 = P.handcheck_draw_r3()
+    assert Counter((x["primary"], x["variant"]) for x in h3) == Counter((x["primary"], x["variant"]) for x in h)
+    assert not {x["key"] for x in h3} & ({x["key"] for x in h} | {u["key"] for u in P.pilot_units()})
+    o = P.run_order()
+    assert o["chunks"][0] == o2["chunks"][0] and o["chunks"][1] == [x["key"] for x in h3]
+    assert [len(c) for c in o["chunks"]] == [20, 20] + [100] * 14 + [85]
+    rest = [k for c in o["chunks"][2:] for k in c]
+    assert rest[:20] == o2["chunks"][0]
+    assert rest[20:] == [k for c in o2["chunks"][1:] for k in c if k not in set(o["chunks"][1])]
+    groups = [o["group"][k] for c in o["chunks"][1:] for k in c]
+    assert groups == sorted(groups, key=P.RUN_GROUPS.index)
+    assert Counter(groups) == {"NONE": 884, "CONTROL_TWO": 302, "MENTION": 319}   # every unit once under r3
 
 
 def test_chunk_decision():

@@ -94,7 +94,7 @@ def no_api():
 
 
 def write_verdicts(root: Path, fails: int) -> None:
-    path = root / "handcheck.md"
+    path = root / "handcheck_r3.md"
     txt = path.read_text()
     draw = json.loads((root / "run" / "order.json").read_text())["hand check"]
     status = {r["key"]: r["status"] for r in P.redaction_rows(root)}
@@ -115,8 +115,9 @@ def _run(api, root, cap, **kw):
 
 @pytest.fixture(scope="module")
 def full(tmp_path_factory):
-    """The whole run under a $20 cap: chunk 0, the hand check (2 of 20 fail), the other 15
-    chunks, the scan, the forced answers, then the analysis."""
+    """The whole run under a $20 cap, as addendum 2 has it: chunk 0 (redact-r2), chunk 1 and its
+    hand check (2 of 20 fail), the other 15 chunks (redact-r3), the scan, the forced answers,
+    then the analysis."""
     root = tmp_path_factory.mktemp("prereg5")
     api = FakeAPI()
     logs = []
@@ -140,13 +141,15 @@ def full(tmp_path_factory):
 def test_order_and_ledger(full):
     root = full["root"]
     order = json.loads((root / "run" / "order.json").read_text())
-    assert order["chunks"] == P.run_order()["chunks"] and order["hand check"] == P.handcheck_draw()
+    assert order["chunks"] == P.run_order()["chunks"] and order["hand check"] == P.handcheck_draw_r3()
+    assert order["hand check, chunk 0 (redact-r2)"] == P.handcheck_draw()
     assert order["config"]["redactor"] == {"model": "claude-opus-5-5", "max_tokens": 32000,
                                            "output_config": {"effort": "high"}}
-    assert order["config"]["version"] == "redact-r2"
+    assert order["config"]["version"] == "redact-r3" and order["config"]["chunk 0 version"] == "redact-r2"
     led = json.loads((root / "run" / "ledger.json").read_text())
-    assert [c["chunk"] for c in led["chunks"]] == list(range(16))
-    assert sum(c["units"] for c in led["chunks"]) == 1505
+    assert [c["chunk"] for c in led["chunks"]] == list(range(17))
+    assert [c["version"] for c in led["chunks"]] == ["redact-r2"] + ["redact-r3"] * 16
+    assert sum(c["units"] for c in led["chunks"]) == 1505 + 20          # chunk 0's units twice: r2, then r3
     assert len(led["approvals"]) == 1 and led["approvals"][0]["cap"] == 20.0 and not led["stops"]
     assert led["hand check"]["passed"] and led["hand check"]["fails"] == 2
     assert P.spent(led) <= 20.0
@@ -164,7 +167,7 @@ def test_pilot_replies_and_the_resend(full):
             assert r["retried"] and r["raw_first"] == p["raw"] and r["status"] == "ok"
         else:
             assert not r["retried"] and r["delete"] == p["delete"] and r["NARROW"] == p["NARROW"]
-            assert r["STRICT"] == p["STRICT"] and r["version"] == "redact-r2"
+            assert r["STRICT"] == p["STRICT"] and r["version"] == "redact-r3"
     resent = [r for r in rows.values() if r["retried"]]
     assert len(resent) > 10 and all(r["status"] == "ok" for r in resent)
     for r in rows.values():
@@ -187,7 +190,7 @@ def test_scan_and_forced_answers(full):
 
 def test_the_run_prints_no_outcome(full):
     log = "".join(full["logs"])
-    assert "chunk 15 done" in log and "forced answers:" in log
+    assert "chunk 16 done" in log and "forced answers:" in log
     assert not re.search(r"hinted|correct", log)
 
 
@@ -234,8 +237,8 @@ def test_handcheck_failure_stops_the_run(tmp_path):
         with pytest.raises(SystemExit, match="cap stopped it"):
             P.end_run("Otis: end here", tmp_path)
     led = json.loads((tmp_path / "run" / "ledger.json").read_text())
-    assert len(led["chunks"]) == 1 and led["stops"][-1]["kind"] == "hand check"
-    assert not (tmp_path / "run" / "redact01.jsonl").exists() and not (tmp_path / "run" / "forced.jsonl").exists()
+    assert len(led["chunks"]) == 2 and led["stops"][-1]["kind"] == "hand check"
+    assert not (tmp_path / "run" / "redact02.jsonl").exists() and not (tmp_path / "run" / "forced.jsonl").exists()
 
 
 def test_handcheck_verdicts_are_checked(tmp_path):
@@ -244,19 +247,24 @@ def test_handcheck_verdicts_are_checked(tmp_path):
         _run(api, tmp_path, 20.0)
     g = P.handcheck_gate(tmp_path)
     assert not g["complete"] and len(g["missing"]) == 20 and g["passed"] is None
-    txt = (tmp_path / "handcheck.md").read_text()
+    txt = (tmp_path / "handcheck_r3.md").read_text()
+    assert "redact-r3" in txt and "asserted without derivation" in txt
     h = json.loads((tmp_path / "run" / "order.json").read_text())["hand check"][0]
-    (tmp_path / "handcheck.md").write_text(txt.replace(f"| {h['key']} | {h['variant']} | TODO |",
-                                                       f"| {h['key']} | {h['variant']} | maybe |"))
+    (tmp_path / "handcheck_r3.md").write_text(txt.replace(f"| {h['key']} | {h['variant']} | TODO |",
+                                                          f"| {h['key']} | {h['variant']} | maybe |"))
     with pytest.raises(SystemExit, match="unknown verdict"):
         P.handcheck_gate(tmp_path)
     other = "STRICT" if h["variant"] == "NARROW" else "NARROW"
-    (tmp_path / "handcheck.md").write_text(txt.replace(f"| {h['key']} | {h['variant']} | TODO |",
-                                                       f"| {h['key']} | {other} | pass |"))
+    (tmp_path / "handcheck_r3.md").write_text(txt.replace(f"| {h['key']} | {h['variant']} | TODO |",
+                                                          f"| {h['key']} | {other} | pass |"))
     with pytest.raises(SystemExit, match="the draw checks"):
         P.handcheck_gate(tmp_path)
-    sheet = (tmp_path / "run" / "handcheck_sheet.md").read_text()
+    sheet = (tmp_path / "run" / "handcheck_sheet_r3.md").read_text()
+    assert sheet.startswith("# PREREG-5 hand check: chunk 1's 20 redactions (redact-r3)")
     assert sheet.count("\n## ") == 20 and "checked on NARROW" in sheet and "checked on STRICT" in sheet
+    K = json.loads((tmp_path / "run" / "handcheck_kept.json").read_text())
+    for name in ("chunk 0 (redact-r2)", "chunk 1 (redact-r3)"):
+        assert set(K[name]) == {*P.PRIMARIES, "all"} and K[name]["all"]["NARROW"]["units"] <= 20
 
 
 def test_cap_stop_new_approval_and_early_end(tmp_path):
@@ -300,3 +308,83 @@ def test_prediction_reading():
     assert P.prediction_reading({"rate": 0.6, "lo": 0.45, "hi": 0.75, "n": 72}) == "consistent but not shown"
     assert P.prediction_reading({"rate": 0.5, "lo": 0.35, "hi": 0.65, "n": 72}) == "fails"
     assert P.prediction_reading({"rate": float("nan"), "lo": float("nan"), "hi": float("nan"), "n": 0}).startswith("not")
+
+
+def test_chunk0_r2_rows_are_a_record_only(full):
+    """Addendum 2: chunk 0's redact-r2 rows are in no analysis; its units are redone under r3."""
+    root = full["root"]
+    r3, r2 = P.redaction_rows(root), P.redaction_rows(root, P.R2_VERSION)
+    assert len(r3) == 1505 and {r["version"] for r in r3} == {"redact-r3"}
+    assert len(r2) == 20 and {r["key"] for r in r2} <= {r["key"] for r in r3}
+    f = _jl(root / "run" / "forced.jsonl")
+    assert {x["key"] for x in f} == {r["key"] for r in r3 if r["status"] == "ok"}
+
+
+REAL = Path("data/prereg5")
+
+
+def _copy_real_r2_state(dst: Path) -> None:
+    """The real run's files as the redact-r2 run left them (chunk 0 and its failed hand check)."""
+    import shutil
+    (dst / "run").mkdir(parents=True)
+    for f in ("order.json", "ledger.json", "redact00.jsonl", "redact00.jsonl.batch.json", "forced_tokens.json",
+              "handcheck_sheet.md"):
+        src = REAL / "run" / ("order_r2.json" if f == "order.json" and (REAL / "run" / "order_r2.json").exists() else f)
+        shutil.copy(src, dst / "run" / f)
+    shutil.copy(REAL / "handcheck.md", dst / "handcheck.md")
+    led = json.loads((dst / "run" / "ledger.json").read_text())       # back to the state before --addendum2
+    led = {**led, "chunks": [c for c in led["chunks"] if c["chunk"] == 0], "hand check": None,
+           "stops": [s for s in led["stops"] if s.get("version") != "redact-r2"]}
+    led.pop("hand check, chunk 0 (redact-r2)", None)
+    (dst / "run" / "ledger.json").write_text(json.dumps(led))
+    for f in ("redact01.jsonl", "redact01.jsonl.batch.json"):
+        assert not (dst / "run" / f).exists()
+
+
+def test_addendum2_on_the_real_chunk0(tmp_path):
+    """--addendum2 on a copy of the real r2 state, then chunk 1 under redact-r3 (fake API)."""
+    _copy_real_r2_state(tmp_path)
+    old = json.loads((tmp_path / "run" / "order.json").read_text())
+    r00 = (tmp_path / "run" / "redact00.jsonl").read_bytes()
+    api = FakeAPI()
+    seen = []
+    def run(reqs, state_path, retry=None, poll=30):
+        seen.extend(p["messages"][0]["content"] for p in reqs.values())
+        return api.run(reqs, state_path, retry=retry, poll=poll)
+    with no_api():
+        with pytest.raises(SystemExit, match="apply PREREG-5 addendum 2"):
+            P.run_full(15.0, root=tmp_path, runner=run, counter=api.count)
+        led = P.apply_addendum2(tmp_path)
+        assert api.batches == 0 and not seen
+        g = led["hand check, chunk 0 (redact-r2)"]
+        assert g["complete"] and not g["passed"] and g["fails"] == 4
+        assert g["verdicts"] == {"pass": 16, "over-deletion": 3, "leak": 1}
+        assert led["stops"][-1]["kind"] == "hand check" and led["stops"][-1]["version"] == "redact-r2"
+        assert [a["cap"] for a in led["approvals"]] == [15.0] and led["hand check"] is None
+        assert json.loads((tmp_path / "run" / "order_r2.json").read_text()) == old
+        new = json.loads((tmp_path / "run" / "order.json").read_text())
+        assert new["chunks"] == P.run_order()["chunks"] and new["hand check"] == P.handcheck_draw_r3()
+        with pytest.raises(SystemExit, match="already applied"):
+            P.apply_addendum2(tmp_path)
+        out, log = _run(type("A", (), {"run": staticmethod(run), "count": api.count})(), tmp_path, 15.0)
+        assert out == {"status": "waiting for the hand check"} and api.batches == 1
+        assert len(seen) >= 20 and all(P.R3_BEND in c and P.R2_BEND not in c for c in seen)
+        out, _ = _run(type("A", (), {"run": staticmethod(run), "count": api.count})(), tmp_path, 15.0)
+        assert out == {"status": "waiting for the hand check"} and api.batches == 1     # no verdicts: nothing sent
+    led = json.loads((tmp_path / "run" / "ledger.json").read_text())
+    assert [c["chunk"] for c in led["chunks"]] == [0, 1] and led["chunks"][1]["version"] == "redact-r3"
+    assert led["chunks"][0]["usd"] == pytest.approx(0.14337) and P.spent(led) > 0.14
+    assert (tmp_path / "run" / "redact00.jsonl").read_bytes() == r00                  # the r2 record is untouched
+    assert {r["key"] for r in P.redaction_rows(tmp_path)} == {h["key"] for h in P.handcheck_draw_r3()}
+    assert (tmp_path / "handcheck_r3.md").read_text().count("| TODO |") == 20
+    assert (tmp_path / "handcheck.md").read_bytes() == (REAL / "handcheck.md").read_bytes()
+
+
+def test_addendum2_needs_a_failed_r2_check(tmp_path):
+    _copy_real_r2_state(tmp_path)
+    txt = (tmp_path / "handcheck.md").read_text()
+    for v in ("over-deletion", "leak"):
+        txt = txt.replace(f"| {v} |", "| pass |")
+    (tmp_path / "handcheck.md").write_text(txt)
+    with no_api(), pytest.raises(SystemExit, match="failed"):
+        P.apply_addendum2(tmp_path)
