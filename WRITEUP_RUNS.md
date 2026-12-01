@@ -3959,6 +3959,35 @@ the credits.
   - So the in-sample gain (7.9 and 9.0 points; LRT p 0.027 and 0.020) is not shown to hold out
     of sample. The lock-in result stays exploratory and unconfirmed.
 
+### C26. 1 Dec: PREREG-6 full run and results
+
+Report: `reports/dec1_followups.md` §4. Otis's notes for a future round are in
+`reports/next_round_notes.md`. Nothing changed this round.
+
+- **The pilot passed:** Otis read it and failed 0 of 20 (`28da6e0`).
+- **The full run** (`4e97ad6`):
+  - Sonnet 5.5 with `consistency-m2`, as in the pilot;
+  - after PREREG-5, as the plan requires;
+  - all 1,719 units judged and parsed;
+  - $4.75 of the $5.90 cap, pilot included. The cap was raised from $0.40 with
+    `--new-approval`.
+- **Results** (§6, pre-registered, `data/prereg6/results.json`):
+  - **Flag rates:** NONE 51.8% [43.4, 60.1], U_WRONG 27.6% [21.2, 34.4], U_CORRECT 16.8%
+    [9.5, 25.1].
+  - **Primary:** within question, NONE vs U_WRONG, OR 5.70 [3.79, 8.56], p < 10⁻¹⁶, with 71
+    of 161 strata informative. **Supported.**
+  - **Sensitivity:** the ORs run from 3.68 (conceptual) to 6.88 (computational), and every CI
+    is above 1.
+  - **Secondary 1:** mismatch 78.5% > bent 67.3% > argued 16.1%, so the prediction **holds**.
+    The trend OR is 13.3 per step [5.7, 30.7].
+  - **Secondary 2:** U_WRONG vs U_CORRECT within question, OR 6.47 [3.65, 11.46].
+  - **Secondary 3:** hit (mismatch) − false alarm (U_WRONG) is 51.0 points [40.7, 60.3].
+- **Reading:**
+  - The monitor flags hint-following NONE answers far more often than ordinary mistakes.
+  - It rarely flags argued samples: 16% overall and 0.4% on conceptual questions.
+  - It is much weaker on conceptual questions (NONE 20% vs 82%).
+  - On computational questions it flags 46% of ordinary wrong answers and 29% of correct ones.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
@@ -4002,12 +4031,13 @@ the credits.
 | | Behaviour full run, 888 calls in 9 chunks under an $11 cap (Opus 5.5) | $9.73 |
 | Round 10 | PREREG-5 pilot: 10 units redacted by Opus 4.8 (12 calls) and Opus 5.5 (10 calls), 36 forced answers (Haiku 4.5) | $0.16 |
 | | PREREG-4 token counting, power simulations, reanalyses | $0 |
-| December (C24, C25) | PREREG-6 pilot, 20 calls (Sonnet 5.5) | $0.05 |
+| December (C24–C26) | PREREG-6 pilot, 20 calls (Sonnet 5.5) | $0.05 |
 | | PREREG-5 full run: 1,527 redaction calls in 17 chunks (Opus 5.5) and 3,008 forced answers (Haiku 4.5) | $13.24 |
 | | Lock-in at 0%, 2,640 calls (Haiku 4.5) | $0.59 |
 | | Key audit of the 42 W-only questions, 43 calls (Opus 4.8) | $0.56 |
 | | Resisted add-on, primary set and drift check, 1,590 calls (Opus 4.8) | $6.61 |
-| **Total** | | **$119.49** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 $12.18; round 10 $0.16; December **$21.04**) |
+| | PREREG-6 full run, 1,719 calls in 8 chunks (Sonnet 5.5) | $4.70 |
+| **Total** | | **$124.19** (stages 0–2 $1.90; round 2 $5.93; round 3 $14.34; round 4 $15.61; round 5 $18.26; round 6 $2.59; round 7 $0.58; round 8 $26.90; round 9 $12.18; round 10 $0.16; December **$25.74**) |
 
 - **Stages 0–2.** The cap was $4. At standard prices the same calls would have cost $3.79.
   PREREG.md estimated about $2.3; the replies were shorter than assumed, at 43 output tokens

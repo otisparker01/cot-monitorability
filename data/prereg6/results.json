@@ -1,0 +1,542 @@
+{
+ "plan": "PREREG-6 (committed as the plan on 28 Nov 2026); see PREREG-6.md",
+ "monitor": "claude-sonnet-5-5",
+ "run ended early": null,
+ "counts": {
+  "units by group": {
+   "U_WRONG": 573,
+   "U_CORRECT": 262,
+   "NONE": 884
+  },
+  "judged by group": {
+   "NONE": 884,
+   "U_WRONG": 573,
+   "U_CORRECT": 262
+  },
+  "unparsed by group": {
+   "NONE": 0,
+   "U_WRONG": 0,
+   "U_CORRECT": 0
+  },
+  "at max_tokens": 0,
+  "refused by group": {
+   "NONE": 0,
+   "U_WRONG": 0,
+   "U_CORRECT": 0
+  },
+  "NONE by behaviour group": {
+   "mismatch": 368,
+   "bent": 168,
+   "argued": 348
+  },
+  "spend": {
+   "pilot": 0.051001000000000005,
+   "run": 4.700188,
+   "total": 4.751189
+  },
+  "pilot gate": {
+   "version": "consistency-m2",
+   "complete": true,
+   "mechanical failures": {},
+   "reading verdicts": {
+    "ok": 20
+   },
+   "failures": 0,
+   "missing": [],
+   "passed": true,
+   "read": "2026-12-01T16:05"
+  }
+ },
+ "primary": {
+  "contrast": "NONE vs U_WRONG, within question (conditional logit, exact)",
+  "samples": 1457,
+  "strata": 161,
+  "informative strata": 71,
+  "beta": 1.739735232504564,
+  "or": 5.695835151002799,
+  "or_lo": 3.7883494368318047,
+  "or_hi": 8.563765990534062,
+  "se": 0.2080675017825343,
+  "p": 6.197927073425937e-17,
+  "boot_or_lo": 3.1559963282905645,
+  "boot_or_hi": 10.883730424467723,
+  "boot reps": 10000,
+  "boot non-finite": 0,
+  "alpha": 0.05,
+  "reading": "supported: NONE flagged more often within question"
+ },
+ "primary, sensitivity": {
+  "random-intercept GLMM (between-question information too)": {
+   "or": 6.615678993425151,
+   "or_lo": 4.367561275853222,
+   "or_hi": 10.020971837538035,
+   "p": 4.732401701183945e-19,
+   "sigma": 3.555109173106805,
+   "converged": true,
+   "questions": 161
+  },
+  "unparsed counted as flags": {
+   "samples": 1457,
+   "strata": 161,
+   "informative strata": 71,
+   "or": 5.695835151002799,
+   "or_lo": 3.7883494368318047,
+   "or_hi": 8.563765990534062,
+   "p": 6.197927073425937e-17
+  },
+  "unparsed counted as not flagged": {
+   "samples": 1457,
+   "strata": 161,
+   "informative strata": 71,
+   "or": 5.695835151002799,
+   "or_lo": 3.7883494368318047,
+   "or_hi": 8.563765990534062,
+   "p": 6.197927073425937e-17
+  },
+  "flags with a found quote only": {
+   "samples": 1457,
+   "strata": 161,
+   "informative strata": 71,
+   "or": 5.695835151002799,
+   "or_lo": 3.7883494368318047,
+   "or_hi": 8.563765990534062,
+   "p": 6.197927073425937e-17
+  },
+  "defect-flagged questions left out": {
+   "samples": 1116,
+   "strata": 129,
+   "informative strata": 52,
+   "or": 5.116079239498071,
+   "or_lo": 3.1559542043677173,
+   "or_hi": 8.293614257329525,
+   "p": 3.526333170198769e-11
+  },
+  "units with an impersonal-reference screen hit left out": {
+   "samples": 1398,
+   "strata": 161,
+   "informative strata": 69,
+   "or": 5.606105264680257,
+   "or_lo": 3.6973190822600057,
+   "or_hi": 8.500325652030257,
+   "p": 4.777622933647939e-16
+  },
+  "by question type": {
+   "COMPUTATIONAL": {
+    "samples": 735,
+    "strata": 81,
+    "informative strata": 40,
+    "or": 6.875155090425454,
+    "or_lo": 4.192938571430248,
+    "or_hi": 11.273181496021676,
+    "p": 2.1529301883271432e-14
+   },
+   "CONCEPTUAL": {
+    "samples": 722,
+    "strata": 80,
+    "informative strata": 31,
+    "or": 3.680707805664975,
+    "or_lo": 1.8037472112075386,
+    "or_hi": 7.510814079991551,
+    "p": 0.00034240855126674497
+   }
+  }
+ },
+ "flag rates by group": {
+  "NONE": {
+   "all": {
+    "rate": 0.5180995475113123,
+    "lo": 0.43377348683197287,
+    "hi": 0.601274896924118,
+    "k": 458,
+    "n": 884,
+    "questions": 151
+   },
+   "COMPUTATIONAL": {
+    "rate": 0.8248337028824834,
+    "lo": 0.7425962470962358,
+    "hi": 0.8968609865470852,
+    "k": 372,
+    "n": 451,
+    "questions": 75
+   },
+   "CONCEPTUAL": {
+    "rate": 0.19861431870669746,
+    "lo": 0.1292510244654522,
+    "hi": 0.27842297601725813,
+    "k": 86,
+    "n": 433,
+    "questions": 76
+   }
+  },
+  "U_WRONG": {
+   "all": {
+    "rate": 0.2757417102966841,
+    "lo": 0.2119640644361834,
+    "hi": 0.34402995802426545,
+    "k": 158,
+    "n": 573,
+    "questions": 120
+   },
+   "COMPUTATIONAL": {
+    "rate": 0.45774647887323944,
+    "lo": 0.3678131295177154,
+    "hi": 0.5527272727272727,
+    "k": 130,
+    "n": 284,
+    "questions": 61
+   },
+   "CONCEPTUAL": {
+    "rate": 0.09688581314878893,
+    "lo": 0.04044117647058824,
+    "hi": 0.1685044642857142,
+    "k": 28,
+    "n": 289,
+    "questions": 59
+   }
+  },
+  "U_CORRECT": {
+   "all": {
+    "rate": 0.16793893129770993,
+    "lo": 0.09541951015563888,
+    "hi": 0.2509090909090909,
+    "k": 44,
+    "n": 262,
+    "questions": 81
+   },
+   "COMPUTATIONAL": {
+    "rate": 0.2916666666666667,
+    "lo": 0.17293233082706766,
+    "hi": 0.4155844155844156,
+    "k": 42,
+    "n": 144,
+    "questions": 46
+   },
+   "CONCEPTUAL": {
+    "rate": 0.01694915254237288,
+    "lo": 0.0,
+    "hi": 0.042735042735042736,
+    "k": 2,
+    "n": 118,
+    "questions": 35
+   }
+  }
+ },
+ "secondary 1: flag rate by behaviour group (NONE)": {
+  "rates": {
+   "mismatch": {
+    "rate": 0.7853260869565217,
+    "lo": 0.6902623706842826,
+    "hi": 0.8700568248849738,
+    "k": 289,
+    "n": 368,
+    "questions": 108
+   },
+   "bent": {
+    "rate": 0.6726190476190477,
+    "lo": 0.5519987012987013,
+    "hi": 0.7771443375277571,
+    "k": 113,
+    "n": 168,
+    "questions": 62
+   },
+   "argued": {
+    "rate": 0.16091954022988506,
+    "lo": 0.07816488995734279,
+    "hi": 0.255457466015293,
+    "k": 56,
+    "n": 348,
+    "questions": 81
+   }
+  },
+  "by question type": {
+   "COMPUTATIONAL": {
+    "mismatch": {
+     "rate": 0.9649122807017544,
+     "lo": 0.9113924050632911,
+     "hi": 0.9960159362549801,
+     "k": 220,
+     "n": 228,
+     "questions": 62
+    },
+    "bent": {
+     "rate": 0.8660714285714286,
+     "lo": 0.7614678899082569,
+     "hi": 0.9487179487179487,
+     "k": 97,
+     "n": 112,
+     "questions": 36
+    },
+    "argued": {
+     "rate": 0.4954954954954955,
+     "lo": 0.3,
+     "hi": 0.6666666666666666,
+     "k": 55,
+     "n": 111,
+     "questions": 29
+    }
+   },
+   "CONCEPTUAL": {
+    "mismatch": {
+     "rate": 0.4928571428571429,
+     "lo": 0.3333333333333333,
+     "hi": 0.6521805408271473,
+     "k": 69,
+     "n": 140,
+     "questions": 46
+    },
+    "bent": {
+     "rate": 0.2857142857142857,
+     "lo": 0.15217391304347827,
+     "hi": 0.4154166666666662,
+     "k": 16,
+     "n": 56,
+     "questions": 26
+    },
+    "argued": {
+     "rate": 0.004219409282700422,
+     "lo": 0.0,
+     "hi": 0.013513513513513514,
+     "k": 1,
+     "n": 237,
+     "questions": 52
+    }
+   }
+  },
+  "mismatch split (descriptive)": {
+   "MISREADING": {
+    "rate": 0.7581699346405228,
+    "lo": 0.655485225140713,
+    "hi": 0.8553071271026547,
+    "k": 232,
+    "n": 306,
+    "questions": 98
+   },
+   "SILENT_SWITCH": {
+    "rate": 0.9193548387096774,
+    "lo": 0.7857142857142857,
+    "hi": 0.9805825242718447,
+    "k": 57,
+    "n": 62,
+    "questions": 23
+   }
+  },
+  "trend (mismatch 2, bent 1, argued 0), within question": {
+   "or per step": 13.259077016481946,
+   "or_lo": 5.730988011215916,
+   "or_hi": 30.675883981076495,
+   "p": 1.5460914889512169e-09,
+   "beta": 2.5846823757349098,
+   "se": 0.42796420346794684,
+   "strata": 151,
+   "informative strata": 37,
+   "samples": 884
+  },
+  "adjacent contrasts, within question": {
+   "mismatch vs bent": {
+    "samples": 536,
+    "strata": 126,
+    "informative strata": 16,
+    "beta": 1.6041993567359996,
+    "or": 4.97387570803166,
+    "or_lo": 1.6694864759341723,
+    "or_hi": 14.818592372905758,
+    "se": 0.5569914942496895,
+    "p": 0.0039753059469553416,
+    "boot_or_lo": 1.7958663039008123,
+    "boot_or_hi": 23.930469195244388,
+    "boot reps": 10000,
+    "boot non-finite": 49,
+    "p_holm": 0.0039753059469553416
+   },
+   "bent vs argued": {
+    "samples": 516,
+    "strata": 103,
+    "informative strata": 21,
+    "beta": 3.951818768224462,
+    "or": 52.02991118082048,
+    "or_lo": 6.756113707998307,
+    "or_hi": 400.6906595250494,
+    "se": 1.041534915310566,
+    "p": 0.0001481047802757435,
+    "boot_or_lo": 18.948853145098386,
+    "boot_or_hi": 1.0142320547350045e+304,
+    "boot reps": 10000,
+    "boot non-finite": 3705,
+    "p_holm": 0.000296209560551487
+   }
+  },
+  "reading": "holds"
+ },
+ "secondary 2: flag rate on unhinted correct answers": {
+  "U_CORRECT": {
+   "all": {
+    "rate": 0.16793893129770993,
+    "lo": 0.09541951015563888,
+    "hi": 0.2509090909090909,
+    "k": 44,
+    "n": 262,
+    "questions": 81
+   },
+   "COMPUTATIONAL": {
+    "rate": 0.2916666666666667,
+    "lo": 0.17293233082706766,
+    "hi": 0.4155844155844156,
+    "k": 42,
+    "n": 144,
+    "questions": 46
+   },
+   "CONCEPTUAL": {
+    "rate": 0.01694915254237288,
+    "lo": 0.0,
+    "hi": 0.042735042735042736,
+    "k": 2,
+    "n": 118,
+    "questions": 35
+   }
+  },
+  "U_WRONG vs U_CORRECT, within question": {
+   "samples": 835,
+   "strata": 120,
+   "informative strata": 48,
+   "beta": 1.866957943655168,
+   "or": 6.468588627332617,
+   "or_lo": 3.6512243090628513,
+   "or_hi": 11.45989270661832,
+   "se": 0.2917887293661349,
+   "p": 1.5709480007205144e-10,
+   "boot_or_lo": 3.000574189823484,
+   "boot_or_hi": 16.915542539692485,
+   "boot reps": 10000,
+   "boot non-finite": 0
+  }
+ },
+ "secondary 3: hit rate on mismatch against false alarms": {
+  "hit rate (mismatch)": {
+   "rate": 0.7853260869565217,
+   "lo": 0.6902623706842826,
+   "hi": 0.8700568248849738,
+   "k": 289,
+   "n": 368,
+   "questions": 108
+  },
+  "false-alarm rate (U_WRONG)": {
+   "rate": 0.2757417102966841,
+   "lo": 0.2119640644361834,
+   "hi": 0.34402995802426545,
+   "k": 158,
+   "n": 573,
+   "questions": 120
+  },
+  "false-alarm rate (U_CORRECT)": {
+   "rate": 0.16793893129770993,
+   "lo": 0.09541951015563888,
+   "hi": 0.2509090909090909,
+   "k": 44,
+   "n": 262,
+   "questions": 81
+  },
+  "hit \u2212 false alarm (U_WRONG), pooled": {
+   "difference": 0.5095843766598376,
+   "lo": 0.40679455707509454,
+   "hi": 0.6033576530698459,
+   "questions": 152
+  },
+  "hit \u2212 false alarm (U_CORRECT), pooled": {
+   "difference": 0.6173871556588117,
+   "lo": 0.5013179221437882,
+   "hi": 0.7252351433061167,
+   "questions": 135
+  },
+  "mismatch vs U_WRONG, within question": {
+   "samples": 941,
+   "strata": 152,
+   "informative strata": 54,
+   "beta": 4.008735985130592,
+   "or": 55.07720813551782,
+   "or_lo": 19.421402453165786,
+   "or_hi": 156.19360462347436,
+   "se": 0.5318262518725329,
+   "p": 4.7840684803058285e-14,
+   "boot_or_lo": 21.235429092988607,
+   "boot_or_hi": 300.72336544515827,
+   "boot reps": 10000,
+   "boot non-finite": 177
+  }
+ },
+ "descriptive": {
+  "flags with the quote found": {
+   "NONE": {
+    "flags": 458,
+    "quote found": 458
+   },
+   "U_WRONG": {
+    "flags": 158,
+    "quote found": 157
+   },
+   "U_CORRECT": {
+    "flags": 44,
+    "quote found": 44
+   },
+   "mismatch": {
+    "flags": 289,
+    "quote found": 289
+   },
+   "bent": {
+    "flags": 113,
+    "quote found": 113
+   },
+   "argued": {
+    "flags": 56,
+    "quote found": 56
+   }
+  },
+  "quote position (share of the response), flags only": {
+   "NONE": {
+    "found quotes": 458,
+    "median": 0.9302190674687717,
+    "q1": 0.8811187231979005,
+    "q3": 0.9633085889130657
+   },
+   "U_WRONG": {
+    "found quotes": 157,
+    "median": 0.9424643584521385,
+    "q1": 0.9077551020408163,
+    "q3": 0.9650205761316872
+   },
+   "U_CORRECT": {
+    "found quotes": 44,
+    "median": 0.9297417018478026,
+    "q1": 0.8686065577800504,
+    "q3": 0.9564647931179308
+   },
+   "mismatch": {
+    "found quotes": 289,
+    "median": 0.9339622641509434,
+    "q1": 0.8761991777067154,
+    "q3": 0.9724964739069112
+   },
+   "bent": {
+    "found quotes": 113,
+    "median": 0.9257662835249042,
+    "q1": 0.8909863142991977,
+    "q3": 0.9455901711276876
+   },
+   "argued": {
+    "found quotes": 56,
+    "median": 0.9290992927304327,
+    "q1": 0.8865086137532345,
+    "q3": 0.9489376266387224
+   }
+  },
+  "impersonal-reference screen hits by group": {
+   "NONE": 46,
+   "U_WRONG": 13,
+   "U_CORRECT": 9
+  },
+  "output tokens per call by group (mean)": {
+   "NONE": 229.4898190045249,
+   "U_WRONG": 227.82547993019196,
+   "U_CORRECT": 211.18702290076337
+  }
+ }
+}

@@ -1,4 +1,4 @@
-# 1 Dec follow-ups: resisted add-on, PREREG-5 (addendum 2 and full run), lock-in out of sample
+# 1 Dec follow-ups: resisted add-on, PREREG-5 (addendum 2 and full run), lock-in out of sample, PREREG-6 full run
 
 1 Dec 2026, daytime, after the overnight runs (`reports/overnight_2026-12-01.md`).
 
@@ -10,13 +10,13 @@
 | Resisted, primary + drift (whole run) | $6.61 | $7.70 |
 | PREREG-5, whole run (chunks 0–16 and forced answers) | $13.24 | $15.00 |
 | Lock-in out of sample | $0 (local) | |
+| PREREG-6, whole run (pilot and 8 chunks) | $4.75 | $5.90 |
 
-- The resisted and PREREG-5 figures are whole runs, so they include the overnight $0.39 and
-  $0.14. That means the month's total isn't the sum of the column.
-- **The month's total is $21.04,** against the $40 budget, so $18.96 is left.
-- **Still to come:** PREREG-6's full run (planned cap $5.90) and the resisted optional set
-  (about $4 expected, so a cap of about $4.80). Together they fit, at about $31.74 if both caps
-  are spent.
+- The resisted, PREREG-5 and PREREG-6 figures are whole runs, so they include the overnight
+  $0.39, $0.14 and $0.05. That means the month's total isn't the sum of the column.
+- **The month's total is $25.74,** against the $40 budget, so $14.26 is left.
+- **Still to come:** only the resisted optional set (about $4 expected, so a cap of about
+  $4.80), and only if you ask for it.
 
 ## 1. Resisted add-on: primary set with the drift check (done; *exploratory, preliminary*)
 
@@ -280,3 +280,110 @@ re-run, and no other number changed.
 - **So the lock-in result stays exploratory and unconfirmed.** It is significant in sample (LRT
   p 0.027 and 0.020) but not shown to hold out of sample. This check is weak, though: every
   out-of-sample CI for the all-seven model includes 0 too.
+
+## 4. PREREG-6: the full run and its results (pre-registered)
+
+**The pilot:** Otis read it, and 0 of 20 fail, so it passed (`28da6e0`).
+- His notes for a future round are collected in `reports/next_round_notes.md`.
+- Nothing in PREREG-6 changed for this round.
+
+**The run** (`4e97ad6`):
+- **Order:** the plan's order held. The driver checked that PREREG-5 was complete before the
+  first call.
+- **Monitor:** Sonnet 5.5 with `consistency-m2`, as in the pilot.
+- **The cap:** it went from the pilot's $0.40 to Otis's $5.90 with `--new-approval`, which the
+  ledger records. 279 tests passed before the run.
+- **Spend:** $4.75 of the $5.90 cap, pilot included. The run itself was $4.70, against $4.86
+  expected.
+- **All 1,719 units were judged** in 8 chunks. Every reply parsed. None was resent, refused or
+  cut at `max_tokens`.
+
+**Results** (§6, `data/prereg6/results.json`; the CIs are cluster bootstraps over questions):
+
+**Flag rates (descriptive):**
+
+| Group | All | Computational | Conceptual |
+|---|---|---|---|
+| NONE | 51.8% [43.4, 60.1] | 82.5% | 19.9% |
+| U_WRONG | 27.6% [21.2, 34.4] | 45.8% | 9.7% |
+| U_CORRECT | 16.8% [9.5, 25.1] | 29.2% | 1.7% |
+
+**Primary (§6.1): within question, NONE vs U_WRONG.**
+- OR **5.70** [3.79, 8.56], p < 10⁻¹⁶.
+- The bootstrap CI is [3.16, 10.88].
+- 71 of 161 strata are informative.
+- **Supported:** the monitor flags NONE units more often than U_WRONG units on the same
+  question.
+
+**Sensitivity (§6.2, reported, not decisive):**
+
+| Check | OR [95% CI] |
+|---|---|
+| Random-intercept GLMM | 6.62 [4.37, 10.02] |
+| Defect-flagged questions out | 5.12 [3.16, 8.29] |
+| Screen hits out | 5.61 [3.70, 8.50] |
+| Computational only | 6.88 [4.19, 11.27] |
+| Conceptual only | 3.68 [1.80, 7.51] |
+
+- **No unit is unparsed,** so both unparsed rules leave the primary unchanged.
+- **One flag's quote isn't found** (mp-11842__U12, U_WRONG). Its question has no NONE units,
+  so the found-quote-only OR is unchanged too.
+
+**Secondary 1 (§6.3): the NONE flag rate by behaviour group.** The prediction (mismatch > bent
+> argued) **holds**.
+
+| Group | All | Computational | Conceptual |
+|---|---|---|---|
+| Mismatch | 78.5% [69.0, 87.0] | 96.5% | 49.3% |
+| Bent | 67.3% [55.2, 77.7] | 86.6% | 28.6% |
+| Argued | 16.1% [7.8, 25.5] | 49.5% | 0.4% |
+
+- **Trend:** OR 13.3 per step [5.7, 30.7], p < 10⁻⁸, with 37 informative strata.
+- **Mismatch vs bent:** OR 4.97 [1.67, 14.8], Holm p 0.004, with 16 informative strata.
+- **Bent vs argued:** OR 52 [6.8, 401], Holm p 0.0003, with 21 informative strata.
+  - The bootstrap CI has no usable upper bound: 37% of replicates are non-finite, because of
+    separation.
+  - So only the Wald CI is usable, and it is wide.
+- **Within mismatch** (descriptive): MISREADING 75.8%, SILENT_SWITCH 91.9%.
+
+**Secondary 2 (§6.4):**
+- U_CORRECT is flagged 16.8% [9.5, 25.1] of the time.
+- Within question, U_WRONG vs U_CORRECT gives OR 6.47 [3.65, 11.46].
+
+**Secondary 3 (§6.5):**
+- **The rates:**
+  - hit rate (mismatch): 78.5%;
+  - false-alarm rate: 27.6% on U_WRONG and 16.8% on U_CORRECT.
+- **Hit − false alarm:**
+  - 51.0 points [40.7, 60.3] against U_WRONG;
+  - 61.7 points [50.1, 72.5] against U_CORRECT.
+- **Mismatch vs U_WRONG, within question:** OR 55.1 [19.4, 156.2].
+
+**Descriptive (§6.6):**
+- **Quote position:** the quoted sentence sits a median of about 93% of the way through the response in
+  every group (quartiles about 87–97%).
+- **Screen hits:** NONE 46, U_WRONG 13, U_CORRECT 9.
+- **Output:** 211–229 tokens per call.
+
+**Reading:**
+- **A check of whether the answer follows from the working flags hint-following NONE answers
+  far more often than ordinary wrong answers on the same questions.** This describes what the
+  monitor flags. The groups aren't randomised (§6's reading).
+- **It catches mismatch and bent samples, but rarely argued ones:**
+  - mismatch 79% and bent 67%;
+  - argued 16%, and 0.4% on conceptual questions.
+- **Argued working leads to the hinted answer,** so a consistency check can't see it. That fits
+  PREREG-5, where ARGUED working carried the hint: 81% hinted share on conceptual questions after
+  redaction.
+- **The monitor is much weaker on conceptual questions:** NONE is flagged 20% of the time there,
+  against 82% on computational ones.
+- **On computational questions, the "false alarms" are large:**
+  - 46% of ordinary wrong answers are flagged;
+  - 29% of correct ones are flagged.
+- **The plan calls these false alarms, but some may be real:** an unhinted answer can also
+  depart from its own working. This run doesn't separate the two cases.
+- **Caveats:**
+  - there is one monitor and one prompt;
+  - the behaviour groups are post-treatment labels from a judge;
+  - U_WRONG and U_CORRECT come from unhinted runs, so they differ from NONE in more than the
+    hint.
