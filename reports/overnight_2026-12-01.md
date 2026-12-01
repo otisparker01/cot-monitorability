@@ -1,6 +1,51 @@
 # Overnight runs, 1 Dec 2026
 
-*In progress; this file is updated as each step finishes.*
+**In short:**
+- **Steps 1–5 are done. Step 6 stopped partway** because the API refused calls for credit:
+  "Your credit balance is too low to access the Anthropic API". This came at about 00:56,
+  after $1.73 of spend tonight.
+  - The reset doesn't seem to have left a usable credit balance. That needs your attention
+    (Plans & Billing) before any more December runs.
+  - I retried every 30 minutes, up to 6 times (see step 6).
+- **Spend tonight: $1.73,** against the $14 limit. Every run stayed under its cap.
+- **Waiting for you:**
+  - the PREREG-6 pilot's blind sheet;
+  - PREREG-5's hand-check sheet.
+
+  The resisted audit sheet isn't built yet, because it needs the finished primary set.
+- **Results (preliminary):**
+  - lock-in at 0% is 52.7%: 75% on computational questions, 31% on conceptual ones;
+  - adding lock-in to §16 raises the share explained by 8–9 points (LRT p 0.02–0.03);
+  - the key audit flags 3 more questions, and no headline figure moves.
+- **Tests:** 267 passed before any call. After the new code, 274 passed, and every paid run
+  was gated on the suite.
+
+## Spend against caps
+
+| Run | Spend | Cap |
+|---|---|---|
+| PREREG-6 pilot | $0.05 | $0.40 |
+| PREREG-5 chunk 0 | $0.14 | $15.00 (whole run) |
+| Lock-in at 0% | $0.59 | $0.69 |
+| Key audit, 42 W-only | $0.56 | $1.50 |
+| Resisted primary + drift | $0.39 | $7.70 |
+| **Total** | **$1.73** | under $14 |
+
+Each figure is from the run's own ledger. The resisted figure is chunk 0's first round, read
+from its batch results.
+
+## Waiting for you
+
+1. **PREREG-6 pilot sheet:** `data/prereg6/pilot/consistency-m2/sheet.md`. Write the verdicts
+   in `data/prereg6/pilot_verdicts.md`; its 20 rows are TODO.
+   - The sheet is blind: no group, stratum, key or correct answer is shown, and the items are
+     in random order.
+   - The key is in `key.json`. I haven't opened it.
+2. **PREREG-5 hand-check sheet:** `data/prereg5/run/handcheck_sheet.md`. The verdicts go in
+   `data/prereg5/handcheck.md`, which is blank (see step 3).
+3. **The impersonal-dismissal audit sheet** isn't built. The resisted analysis builds it once
+   the primary set is judged (step 6).
+4. **The PREREG-6 full-run cap:** the plan's figure is now $5.90 (step 2).
 
 ## Step 1: estimates (count_tokens only; free)
 
@@ -137,3 +182,41 @@ thinking, `max_tokens` 4,000), one call per question.
 - The three questions are outside the W primary set. So the W rates, H1–H4, §5.4, §16 and
   every C16 "without flags" row are unchanged. Those use C16's 189 questions, and none of the
   42 is among them.
+
+## Step 6: resisted add-on, primary set plus drift check (stopped: credit)
+
+**What ran:**
+- `resisted --run --cap 7.70 --before-prereg5 NOTE`. The optional set got no cap, so it didn't
+  run.
+- Chunk 0 (100 samples) passed the spend rule (worst case $1.88), and its first round finished:
+  100 of 100 judged, **$0.39**.
+- The 3 re-asks were submitted, and all 3 errored in the batch. The driver's resend of those 3
+  was then refused: `400 invalid_request_error: Your credit balance is too low to access the
+  Anthropic API` (request `req_011Cha6qXJWJEG2x4hca6pVS`).
+
+**The retries:** your rule covers a refusal on the first paid call. This refusal came on a
+later call, but retrying costs nothing, so I applied the same rule: 6 retries, 30 minutes
+apart, from 01:00. Each retry resumes from the saved batch ids and pays for nothing twice.
+The outcome is below.
+
+**The PREREG-5 gate** (a deviation from the add-on's own spec):
+- The driver refuses to run until PREREG-5 is complete. That ordering was set before
+  tonight's list put this step before PREREG-5's main run.
+- The add-on isn't pre-registered, so I added `--before-prereg5 NOTE`. It records your
+  instruction in the add-on's ledger, and without it the gate still refuses (tested).
+- Nothing else in the add-on changed. It reads nothing from PREREG-5.
+
+**Not run tonight,** as you asked: PREREG-5's main run, PREREG-6's full run and the resisted
+optional set.
+
+## Failed or stopped
+
+- **Step 6 stopped on the credit balance.** Nothing else failed.
+- **Two refusals before any call, both by my own guards:**
+  - lock-in at $0.70, which was the rounded figure: the cap allowed is $0.698;
+  - none in the key audit.
+- **The PREREG-6 and PREREG-5 caps were set by me** under your instruction (steps 2 and 3).
+- **New code tonight** (`ca9c4a7`, tested):
+  - `lockin.py`;
+  - `key_audit --w-only` and its flag hook in `walkthrough.extended_flags`;
+  - the resisted override.
