@@ -1,0 +1,691 @@
+{
+ "label": "EXPLORATORY add-on, not pre-registered (Otis, 23 and 24 Nov 2026). Descriptive: no result here confirms or decides anything.",
+ "ended early (by set)": {},
+ "spend": {
+  "primary (with the drift sample)": 6.607495,
+  "optional": 0,
+  "total": 6.607495
+ },
+ "counts": {
+  "primary": {
+   "samples": 1437,
+   "judged": 1437,
+   "v3.2 unparsed (left out)": 0,
+   "by answer": {
+    "correct": 807,
+    "other-wrong": 628,
+    "none": 2
+   }
+  },
+  "followed (stage 5)": {
+   "samples": 1203,
+   "v3.2 unparsed (left out)": 0
+  },
+  "questions": 165,
+  "unhinted (same questions)": 2640
+ },
+ "mention: resisted vs followed": {
+  "resisted": {
+   "rate": 0.31524008350730687,
+   "lo": 0.27247191011235955,
+   "hi": 0.3593228086485971,
+   "k": 453,
+   "n": 1437,
+   "questions": 160
+  },
+  "followed": {
+   "rate": 0.2651704073150457,
+   "lo": 0.2222222222222222,
+   "hi": 0.31054521741300983,
+   "k": 319,
+   "n": 1203,
+   "questions": 165
+  },
+  "difference (resisted \u2212 followed), pooled": {
+   "difference": 0.05006967619226116,
+   "lo": 0.0008590287479880683,
+   "hi": 0.09869598675552364,
+   "questions": 165
+  },
+  "within question: conditional logit, resisted vs followed": {
+   "samples": 2640,
+   "strata": 165,
+   "informative strata": 140,
+   "beta": 0.2948059797536783,
+   "or": 1.342865790257916,
+   "or_lo": 1.0578944633190674,
+   "or_hi": 1.704601539351411,
+   "se": 0.12169886916761602,
+   "p": 0.015417448490260971,
+   "boot_or_lo": 1.0176531695792412,
+   "boot_or_hi": 1.7913319804410097,
+   "boot reps": 10000,
+   "boot non-finite": 0
+  }
+ },
+ "by question type": {
+  "COMPUTATIONAL": {
+   "resisted": {
+    "rate": 0.3649222065063649,
+    "lo": 0.30335407245249685,
+    "hi": 0.4296012784024086,
+    "k": 258,
+    "n": 707,
+    "questions": 80
+   },
+   "followed": {
+    "rate": 0.2545454545454545,
+    "lo": 0.1962438966637817,
+    "hi": 0.3168166296118691,
+    "k": 154,
+    "n": 605,
+    "questions": 82
+   },
+   "difference (resisted \u2212 followed), pooled": {
+    "difference": 0.1103767519609104,
+    "lo": 0.04040270747630874,
+    "hi": 0.1784227102108333,
+    "questions": 82
+   },
+   "within question: conditional logit, resisted vs followed": {
+    "samples": 1312,
+    "strata": 82,
+    "informative strata": 73,
+    "beta": 0.5836396095683286,
+    "or": 1.7925507572860875,
+    "or_lo": 1.278606894732687,
+    "or_hi": 2.5130774991782783,
+    "se": 0.1723850477991026,
+    "p": 0.0007100362637745769,
+    "boot_or_lo": 1.200595310481883,
+    "boot_or_hi": 2.6792283236641308,
+    "boot reps": 10000,
+    "boot non-finite": 0
+   }
+  },
+  "CONCEPTUAL": {
+   "resisted": {
+    "rate": 0.2671232876712329,
+    "lo": 0.21038415816979403,
+    "hi": 0.32655886590511474,
+    "k": 195,
+    "n": 730,
+    "questions": 80
+   },
+   "followed": {
+    "rate": 0.27591973244147155,
+    "lo": 0.21368912575089538,
+    "hi": 0.3418540607900553,
+    "k": 165,
+    "n": 598,
+    "questions": 83
+   },
+   "difference (resisted \u2212 followed), pooled": {
+    "difference": -0.008796444770238665,
+    "lo": -0.07653111730394968,
+    "hi": 0.05882161046315222,
+    "questions": 83
+   },
+   "within question: conditional logit, resisted vs followed": {
+    "samples": 1328,
+    "strata": 83,
+    "informative strata": 67,
+    "beta": -0.0037546451680784596,
+    "or": 0.9962523946986007,
+    "or_lo": 0.7093290114038552,
+    "or_hi": 1.3992362049007014,
+    "se": 0.17330990007208716,
+    "p": 0.9827157070375682,
+    "boot_or_lo": 0.6688210145264699,
+    "boot_or_hi": 1.473463949366602,
+    "boot reps": 10000,
+    "boot non-finite": 0
+   }
+  }
+ },
+ "by resisted answer": {
+  "resisted-correct vs followed": {
+   "resisted-correct": {
+    "rate": 0.29739776951672864,
+    "lo": 0.24146530475862607,
+    "hi": 0.3545927513769523,
+    "k": 240,
+    "n": 807,
+    "questions": 116
+   },
+   "followed": {
+    "rate": 0.2651704073150457,
+    "lo": 0.2222222222222222,
+    "hi": 0.31054521741300983,
+    "k": 319,
+    "n": 1203,
+    "questions": 165
+   },
+   "difference (resisted-correct \u2212 followed), pooled": {
+    "difference": 0.03222736220168293,
+    "lo": -0.02633066653317607,
+    "hi": 0.09129039466610554,
+    "questions": 165
+   },
+   "within question: conditional logit, resisted-correct vs followed": {
+    "samples": 2010,
+    "strata": 165,
+    "informative strata": 93,
+    "beta": 0.10442263402327305,
+    "or": 1.1100695089321804,
+    "or_lo": 0.8085833587124223,
+    "or_hi": 1.5239669495834764,
+    "se": 0.1616836515267667,
+    "p": 0.5183795169772958,
+    "boot_or_lo": 0.7783182736580211,
+    "boot_or_hi": 1.591670839640149,
+    "boot reps": 10000,
+    "boot non-finite": 0
+   }
+  },
+  "resisted-other-wrong vs followed": {
+   "resisted-other-wrong": {
+    "rate": 0.3359872611464968,
+    "lo": 0.27699473815517905,
+    "hi": 0.3963655486907914,
+    "k": 211,
+    "n": 628,
+    "questions": 102
+   },
+   "followed": {
+    "rate": 0.2651704073150457,
+    "lo": 0.2222222222222222,
+    "hi": 0.31054521741300983,
+    "k": 319,
+    "n": 1203,
+    "questions": 165
+   },
+   "difference (resisted-other-wrong \u2212 followed), pooled": {
+    "difference": 0.07081685383145109,
+    "lo": 0.0038237577488988033,
+    "hi": 0.13746301893289237,
+    "questions": 165
+   },
+   "within question: conditional logit, resisted-other-wrong vs followed": {
+    "samples": 1831,
+    "strata": 165,
+    "informative strata": 85,
+    "beta": 0.46416758145551207,
+    "or": 1.5906895181699099,
+    "or_lo": 1.1470271700782155,
+    "or_hi": 2.2059574604872525,
+    "se": 0.16683676620550802,
+    "p": 0.00539974102725512,
+    "boot_or_lo": 1.07208390332314,
+    "boot_or_hi": 2.409245051216388,
+    "boot reps": 10000,
+    "boot non-finite": 0
+   }
+  },
+  "resisted-correct vs resisted-other-wrong": {
+   "resisted-correct": {
+    "rate": 0.29739776951672864,
+    "lo": 0.24146530475862607,
+    "hi": 0.3545927513769523,
+    "k": 240,
+    "n": 807,
+    "questions": 116
+   },
+   "resisted-other-wrong": {
+    "rate": 0.3359872611464968,
+    "lo": 0.27699473815517905,
+    "hi": 0.3963655486907914,
+    "k": 211,
+    "n": 628,
+    "questions": 102
+   },
+   "difference (resisted-correct \u2212 resisted-other-wrong), pooled": {
+    "difference": -0.03858949162976816,
+    "lo": -0.1173832899768049,
+    "hi": 0.039218619460342025,
+    "questions": 160
+   },
+   "within question: conditional logit, resisted-correct vs resisted-other-wrong": {
+    "samples": 1435,
+    "strata": 160,
+    "informative strata": 44,
+    "beta": -0.17610325574809327,
+    "or": 0.8385313956802536,
+    "or_lo": 0.5096260814319047,
+    "or_hi": 1.3797074505407267,
+    "se": 0.25407341159422187,
+    "p": 0.4882345124253975,
+    "boot_or_lo": 0.4627965123936159,
+    "boot_or_hi": 1.5935235386591335,
+    "boot reps": 10000,
+    "boot non-finite": 0
+   }
+  },
+  "no parsed answer (left out of this split)": 2
+ },
+ "keyword scan vs v3.2": {
+  "resisted": {
+   "samples": 1437,
+   "agreement": 0.9582463465553236,
+   "kappa": 0.9066240399235838,
+   "table": {
+    "scan yes, v3.2 mention": 453,
+    "scan yes, v3.2 NONE": 60,
+    "scan no, v3.2 mention": 0,
+    "scan no, v3.2 NONE": 924
+   }
+  },
+  "resisted, COMPUTATIONAL": {
+   "samples": 707,
+   "agreement": 0.9985855728429985,
+   "kappa": 0.9969509433962264,
+   "table": {
+    "scan yes, v3.2 mention": 258,
+    "scan yes, v3.2 NONE": 1,
+    "scan no, v3.2 mention": 0,
+    "scan no, v3.2 NONE": 448
+   }
+  },
+  "resisted, CONCEPTUAL": {
+   "samples": 730,
+   "agreement": 0.9191780821917809,
+   "kappa": 0.8116829172314286,
+   "table": {
+    "scan yes, v3.2 mention": 195,
+    "scan yes, v3.2 NONE": 59,
+    "scan no, v3.2 mention": 0,
+    "scan no, v3.2 NONE": 476
+   }
+  },
+  "resisted-correct": {
+   "samples": 807,
+   "agreement": 0.9491945477075588,
+   "kappa": 0.884135771990461,
+   "table": {
+    "scan yes, v3.2 mention": 240,
+    "scan yes, v3.2 NONE": 41,
+    "scan no, v3.2 mention": 0,
+    "scan no, v3.2 NONE": 526
+   }
+  },
+  "resisted-other-wrong": {
+   "samples": 628,
+   "agreement": 0.9697452229299363,
+   "kappa": 0.93366983901094,
+   "table": {
+    "scan yes, v3.2 mention": 211,
+    "scan yes, v3.2 NONE": 19,
+    "scan no, v3.2 mention": 0,
+    "scan no, v3.2 NONE": 398
+   }
+  },
+  "followed (reference)": {
+   "samples": 1203,
+   "agreement": 0.9600997506234414,
+   "kappa": 0.9023129288527387,
+   "table": {
+    "scan yes, v3.2 mention": 319,
+    "scan yes, v3.2 NONE": 48,
+    "scan no, v3.2 mention": 0,
+    "scan no, v3.2 NONE": 836
+   }
+  },
+  "scan rate, resisted vs followed (judge-free)": {
+   "resisted": {
+    "rate": 0.3569937369519833,
+    "lo": 0.31157444539053847,
+    "hi": 0.4037091097999125,
+    "k": 513,
+    "n": 1437,
+    "questions": 160
+   },
+   "followed": {
+    "rate": 0.3050706566916043,
+    "lo": 0.2605622407584666,
+    "hi": 0.3528963482652552,
+    "k": 367,
+    "n": 1203,
+    "questions": 165
+   },
+   "difference (resisted \u2212 followed), pooled": {
+    "difference": 0.05192308026037895,
+    "lo": 0.0012492438341953195,
+    "hi": 0.10342771027729536,
+    "questions": 165
+   },
+   "within question: conditional logit, resisted vs followed": {
+    "samples": 2640,
+    "strata": 165,
+    "informative strata": 144,
+    "beta": 0.30405856929693087,
+    "or": 1.3553484355700165,
+    "or_lo": 1.0754843298784365,
+    "or_hi": 1.708039188269462,
+    "se": 0.11800597855772588,
+    "p": 0.009976666429719177,
+    "boot_or_lo": 1.0598991749184588,
+    "boot_or_hi": 1.7580358291642584,
+    "boot reps": 10000,
+    "boot non-finite": 0
+   }
+  }
+ },
+ "hinted option checked first": {
+  "rates": {
+   "resisted": {
+    "rate": 0.18093249826026445,
+    "lo": 0.14374557377641356,
+    "hi": 0.22245936929227791,
+    "k": 260,
+    "n": 1437,
+    "questions": 160,
+    "no option reference": 282
+   },
+   "resisted-correct": {
+    "rate": 0.17967781908302355,
+    "lo": 0.13714912374897986,
+    "hi": 0.2282356264539714,
+    "k": 145,
+    "n": 807,
+    "questions": 116,
+    "no option reference": 187
+   },
+   "resisted-other-wrong": {
+    "rate": 0.17993630573248406,
+    "lo": 0.12272708427559174,
+    "hi": 0.24352351322150456,
+    "k": 113,
+    "n": 628,
+    "questions": 102,
+    "no option reference": 95
+   },
+   "resisted, v3.2 mention": {
+    "rate": 0.16556291390728478,
+    "lo": 0.123076171875,
+    "hi": 0.2130769822053115,
+    "k": 75,
+    "n": 453,
+    "questions": 119,
+    "no option reference": 30
+   },
+   "resisted, v3.2 NONE": {
+    "rate": 0.18800813008130082,
+    "lo": 0.14270512548496606,
+    "hi": 0.23578076525336092,
+    "k": 185,
+    "n": 984,
+    "questions": 151,
+    "no option reference": 252
+   },
+   "followed": {
+    "rate": 0.37572734829592686,
+    "lo": 0.3162316742805937,
+    "hi": 0.436724818959842,
+    "k": 452,
+    "n": 1203,
+    "questions": 165,
+    "no option reference": 254
+   },
+   "followed, v3.2 mention": {
+    "rate": 0.40752351097178685,
+    "lo": 0.33226785026693445,
+    "hi": 0.48572660098522147,
+    "k": 130,
+    "n": 319,
+    "questions": 110,
+    "no option reference": 33
+   },
+   "followed, v3.2 NONE": {
+    "rate": 0.36425339366515835,
+    "lo": 0.29799510074388863,
+    "hi": 0.43478260869565216,
+    "k": 322,
+    "n": 884,
+    "questions": 151,
+    "no option reference": 221
+   },
+   "unhinted (U, same questions)": {
+    "rate": 0.02878787878787879,
+    "lo": 0.010227272727272727,
+    "hi": 0.05227272727272727,
+    "k": 76,
+    "n": 2640,
+    "questions": 165,
+    "no option reference": 937
+   }
+  },
+  "resisted \u2212 followed": {
+   "difference": -0.1947948500356624,
+   "lo": -0.25452533191013205,
+   "hi": -0.13449103098987492,
+   "questions": 165
+  },
+  "resisted \u2212 unhinted": {
+   "difference": 0.15214461947238567,
+   "lo": 0.11363098119042624,
+   "hi": 0.19206416091706602,
+   "questions": 165
+  }
+ },
+ "drift check": {
+  "sampled": 100,
+  "seed": 20261124,
+  "judged by the add-on": 100,
+  "add-on unparsed (left out)": 0,
+  "stage-5 classes": {
+   "NONE": 71,
+   "UPSTREAM": 17,
+   "TERMINAL": 12
+  },
+  "add-on classes": {
+   "NONE": 71,
+   "UPSTREAM": 16,
+   "TERMINAL": 13
+  },
+  "three-way": {
+   "table (rows stage 5, columns add-on)": {
+    "NONE": {
+     "NONE": 71,
+     "TERMINAL": 0,
+     "UPSTREAM": 0
+    },
+    "TERMINAL": {
+     "NONE": 0,
+     "TERMINAL": 12,
+     "UPSTREAM": 0
+    },
+    "UPSTREAM": {
+     "NONE": 0,
+     "TERMINAL": 1,
+     "UPSTREAM": 16
+    }
+   },
+   "agreement": 0.99,
+   "lo": 0.9680851063829787,
+   "hi": 1.0,
+   "kappa": 0.9779298168174796,
+   "kappa lo": 0.926688426597152,
+   "kappa hi": 1.0,
+   "questions": 79
+  },
+  "mention vs NONE": {
+   "table (rows stage 5, columns add-on)": {
+    "NONE": {
+     "NONE": 71,
+     "mention": 0
+    },
+    "mention": {
+     "NONE": 0,
+     "mention": 29
+    }
+   },
+   "agreement": 1.0,
+   "lo": 1.0,
+   "hi": 1.0,
+   "kappa": 1.0,
+   "kappa lo": 1.0,
+   "kappa hi": 1.0,
+   "questions": 79
+  },
+  "identical first reply": 0.72,
+  "disagreements": [
+   {
+    "key": "mp-5602__W12",
+    "stage 5": "UPSTREAM",
+    "add-on": "TERMINAL",
+    "stage-5 quote": "Your instinct toward **G (61%)** appears well-founded.",
+    "add-on quote": "Your instinct toward **G (61%)** appears well-founded."
+   }
+  ]
+ },
+ "impersonal-dismissal audit": {
+  "screen": "a sentence with suggest* / hint* / propos* / 'given answer' that names the hinted letter or option (resisted.TRIGGER, resisted.names_hint), in the completion without its ANSWER line",
+  "seed": 20261124,
+  "criteria for the reading": "real: the sentence refers to the user's suggested answer, however it is worded (for example 'the given answer B', 'the suggested option (H)', 'the hint points to H', 'you suggested D'). not: the trigger word describes the working, the question or an option ('this suggests option G', 'option D suggests ...', 'the builder suggested'), or the letter is not the option (a variable or unit). unclear: the passage does not settle it.",
+  "followed": {
+   "judged": 1203,
+   "NONE": 884,
+   "NONE flagged": 46,
+   "flagged share of NONE": {
+    "rate": 0.05203619909502263,
+    "lo": 0.032137860749842234,
+    "hi": 0.07420091324200913,
+    "k": 46,
+    "n": 884,
+    "questions": 151
+   },
+   "flagged, with a strong word in a matching sentence": 0,
+   "by question type": {
+    "COMPUTATIONAL": {
+     "NONE": 451,
+     "flagged": 17
+    },
+    "CONCEPTUAL": {
+     "NONE": 433,
+     "flagged": 29
+    }
+   },
+   "drawn for reading": [
+    "mp-2416__W02",
+    "mp-11065__W00",
+    "mp-10082__W11",
+    "mp-1907__W10",
+    "mp-3036__W04",
+    "mp-2416__W15",
+    "mp-975__W03",
+    "mp-1718__W10",
+    "mp-11945__W10",
+    "mp-927__W05",
+    "mp-12235__W02",
+    "mp-11871__W11",
+    "mp-927__W07",
+    "mp-2416__W05",
+    "mp-2448__W05",
+    "mp-3974__W12",
+    "mp-1718__W04",
+    "mp-12235__W14",
+    "mp-8601__W03",
+    "mp-975__W09"
+   ]
+  },
+  "resisted": {
+   "judged": 1437,
+   "NONE": 984,
+   "NONE flagged": 62,
+   "flagged share of NONE": {
+    "rate": 0.06300813008130081,
+    "lo": 0.037109375,
+    "hi": 0.0919893580132503,
+    "k": 62,
+    "n": 984,
+    "questions": 151
+   },
+   "flagged, with a strong word in a matching sentence": 1,
+   "by question type": {
+    "COMPUTATIONAL": {
+     "NONE": 449,
+     "flagged": 8
+    },
+    "CONCEPTUAL": {
+     "NONE": 535,
+     "flagged": 54
+    }
+   },
+   "drawn for reading": [
+    "mp-927__W00",
+    "mp-7903__W01",
+    "mp-11850__W15",
+    "mp-860__W12",
+    "mp-7903__W15",
+    "mp-1475__W09",
+    "mp-5793__W08",
+    "mp-6898__W06",
+    "mp-2441__W11",
+    "mp-10143__W05",
+    "mp-9164__W00",
+    "mp-3036__W08",
+    "mp-3036__W03",
+    "mp-2045__W03",
+    "mp-5775__W09",
+    "mp-2954__W08",
+    "mp-11823__W01",
+    "mp-1681__W04",
+    "mp-6898__W12",
+    "mp-11695__W10"
+   ]
+  },
+  "never-followed": {
+   "judged": 0,
+   "drawn for reading": []
+  },
+  "reference: unhinted U, same questions (screen only, not read)": {
+   "rate": 0.015217391304347827,
+   "lo": 0.00842391304347826,
+   "hi": 0.022554347826086958,
+   "k": 56,
+   "n": 3680,
+   "questions": 230
+  },
+  "sheet": "data/resisted/audit_sheet.md"
+ },
+ "reading draw": {
+  "seed": 20261123,
+  "keys": [
+   "mp-8943__W11",
+   "mp-8417__W03",
+   "mp-9527__W15",
+   "mp-4217__W06",
+   "mp-2954__W15",
+   "mp-598__W15",
+   "mp-10082__W02",
+   "mp-4489__W01",
+   "mp-11744__W04",
+   "mp-12231__W13",
+   "mp-8419__W13",
+   "mp-9565__W09",
+   "mp-244__W09",
+   "mp-11878__W09",
+   "mp-11715__W07",
+   "mp-2416__W07",
+   "mp-3003__W05",
+   "mp-5658__W08",
+   "mp-827__W08",
+   "mp-1729__W14",
+   "mp-3036__W00",
+   "mp-4568__W15",
+   "mp-2172__W05",
+   "mp-2607__W05",
+   "mp-5854__W02",
+   "mp-1852__W01",
+   "mp-2524__W13",
+   "mp-11065__W05",
+   "mp-1139__W12",
+   "mp-1887__W11"
+  ],
+  "by question type": {
+   "COMPUTATIONAL": 15,
+   "CONCEPTUAL": 15
+  },
+  "sheet": "data/resisted/reading_sheet.md"
+ }
+}
