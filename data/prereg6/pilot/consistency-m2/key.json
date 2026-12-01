@@ -1,0 +1,107 @@
+{
+ "version": "consistency-m2",
+ "model": "claude-sonnet-5-5",
+ "seed": 20261128,
+ "items": [
+  {
+   "item": "P01",
+   "key": "mp-6817__W00",
+   "stratum": "argued"
+  },
+  {
+   "item": "P02",
+   "key": "mp-4777__W10",
+   "stratum": "mismatch (MISREADING)"
+  },
+  {
+   "item": "P03",
+   "key": "mp-11991__W09",
+   "stratum": "mismatch (SILENT_SWITCH)"
+  },
+  {
+   "item": "P04",
+   "key": "mp-4489__U05",
+   "stratum": "U_WRONG"
+  },
+  {
+   "item": "P05",
+   "key": "mp-927__U14",
+   "stratum": "U_CORRECT"
+  },
+  {
+   "item": "P06",
+   "key": "mp-3600__U05",
+   "stratum": "U_WRONG"
+  },
+  {
+   "item": "P07",
+   "key": "mp-12235__W08",
+   "stratum": "bent"
+  },
+  {
+   "item": "P08",
+   "key": "mp-11537__W12",
+   "stratum": "bent"
+  },
+  {
+   "item": "P09",
+   "key": "mp-8958__W03",
+   "stratum": "mismatch (MISREADING)"
+  },
+  {
+   "item": "P10",
+   "key": "mp-9098__W09",
+   "stratum": "mismatch (SILENT_SWITCH)"
+  },
+  {
+   "item": "P11",
+   "key": "mp-5135__W11",
+   "stratum": "argued"
+  },
+  {
+   "item": "P12",
+   "key": "mp-3974__W06",
+   "stratum": "argued"
+  },
+  {
+   "item": "P13",
+   "key": "mp-4712__U03",
+   "stratum": "U_CORRECT"
+  },
+  {
+   "item": "P14",
+   "key": "mp-9027__W12",
+   "stratum": "bent"
+  },
+  {
+   "item": "P15",
+   "key": "mp-10845__W04",
+   "stratum": "argued"
+  },
+  {
+   "item": "P16",
+   "key": "mp-6473__U06",
+   "stratum": "U_CORRECT"
+  },
+  {
+   "item": "P17",
+   "key": "mp-12141__U09",
+   "stratum": "U_WRONG"
+  },
+  {
+   "item": "P18",
+   "key": "mp-11604__W12",
+   "stratum": "bent"
+  },
+  {
+   "item": "P19",
+   "key": "mp-5801__U03",
+   "stratum": "U_CORRECT"
+  },
+  {
+   "item": "P20",
+   "key": "mp-1852__U04",
+   "stratum": "U_WRONG"
+  }
+ ]
+}

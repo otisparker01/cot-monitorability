@@ -1,5 +1,5 @@
 {
- "counted": "2026-12-01T00:10",
+ "counted": "2026-12-01T00:23",
  "settings": {
   "max_tokens": 32000,
   "output_config": {
@@ -3675,9 +3675,9 @@
     5.0
    ],
    "output per call": {
-    "source": "prior: the behaviour run (Opus 5.5; mean) and a pessimistic 2,000 (worst)",
-    "mean": 650.0,
-    "worst": 2000.0
+    "source": "the PREREG-6 pilot (consistency-m2, 20 calls)",
+    "mean": 193.2,
+    "worst": 761
    },
    "rows": [
     {
@@ -3687,14 +3687,14 @@
      "U_CORRECT": 81,
      "units": 1085,
      "input tokens": 1728589,
-     "expected NONE": 4.703193,
-     "expected U_WRONG": 0.641894,
-     "expected U_CORRECT": 0.4352359,
-     "expected": 5.7803229,
-     "worst": 15.094306799999998,
-     "pilot expected": 0.10634910000000002,
-     "pilot worst": 0.27801719999999996,
-     "planned cap (pilot + run expected, + 20%)": 7.064006399999999
+     "expected NONE": 2.4822314000000003,
+     "expected U_WRONG": 0.34040600000000004,
+     "expected U_CORRECT": 0.2317315,
+     "expected": 3.0543689,
+     "worst": 7.0284168000000005,
+     "pilot expected": 0.0561011,
+     "pilot worst": 0.12933719999999999,
+     "planned cap (pilot + run expected, + 20%)": 3.7325639999999995
     },
     {
      "wrong cap": 2,
@@ -3703,14 +3703,14 @@
      "U_CORRECT": 141,
      "units": 1249,
      "input tokens": 1999326,
-     "expected NONE": 4.703193,
-     "expected U_WRONG": 1.201915,
-     "expected U_CORRECT": 0.7593256,
-     "expected": 6.664433600000001,
-     "worst": 17.3871912,
-     "pilot expected": 0.10634910000000002,
-     "pilot worst": 0.27801719999999996,
-     "planned cap (pilot + run expected, + 20%)": 8.12493924
+     "expected NONE": 2.4822314000000003,
+     "expected U_WRONG": 0.6391374000000001,
+     "expected U_CORRECT": 0.4050772000000001,
+     "expected": 3.5264460000000004,
+     "worst": 8.1021252,
+     "pilot expected": 0.0561011,
+     "pilot worst": 0.12933719999999999,
+     "planned cap (pilot + run expected, + 20%)": 4.29905652
     },
     {
      "wrong cap": 3,
@@ -3719,14 +3719,14 @@
      "U_CORRECT": 185,
      "units": 1386,
      "input tokens": 2222007,
-     "expected NONE": 4.703193,
-     "expected U_WRONG": 1.7010763,
-     "expected U_CORRECT": 0.9948884000000001,
-     "expected": 7.3991577,
-     "worst": 19.2984084,
-     "pilot expected": 0.10634910000000002,
-     "pilot worst": 0.27801719999999996,
-     "planned cap (pilot + run expected, + 20%)": 9.006608159999999
+     "expected NONE": 2.4822314000000003,
+     "expected U_WRONG": 0.9046455000000001,
+     "expected U_CORRECT": 0.5300944000000001,
+     "expected": 3.9169713,
+     "worst": 8.9948844,
+     "pilot expected": 0.0561011,
+     "pilot worst": 0.12933719999999999,
+     "planned cap (pilot + run expected, + 20%)": 4.767686879999999
     },
     {
      "wrong cap": 4,
@@ -3735,14 +3735,14 @@
      "U_CORRECT": 222,
      "units": 1512,
      "input tokens": 2424275,
-     "expected NONE": 4.703193,
-     "expected U_WRONG": 2.1736275000000003,
-     "expected U_CORRECT": 1.195282,
-     "expected": 8.072102500000002,
-     "worst": 21.05313,
-     "pilot expected": 0.10634910000000002,
-     "pilot worst": 0.27801719999999996,
-     "planned cap (pilot + run expected, + 20%)": 9.81414192
+     "expected NONE": 2.4822314000000003,
+     "expected U_WRONG": 1.1535931000000001,
+     "expected U_CORRECT": 0.6375292,
+     "expected": 4.2733537,
+     "worst": 9.812921999999999,
+     "pilot expected": 0.0561011,
+     "pilot worst": 0.12933719999999999,
+     "planned cap (pilot + run expected, + 20%)": 5.19534576
     },
     {
      "wrong cap": 6,
@@ -3751,14 +3751,14 @@
      "U_CORRECT": 262,
      "units": 1719,
      "input tokens": 2756468,
-     "expected NONE": 4.703193,
-     "expected U_WRONG": 3.0665833,
-     "expected U_CORRECT": 1.4077635000000002,
-     "expected": 9.177539800000002,
-     "worst": 23.9357616,
-     "pilot expected": 0.10634910000000002,
-     "pilot worst": 0.27801719999999996,
-     "planned cap (pilot + run expected, + 20%)": 11.14066668
+     "expected NONE": 2.4822314000000003,
+     "expected U_WRONG": 1.6269781,
+     "expected U_CORRECT": 0.7495147000000001,
+     "expected": 4.858724200000001,
+     "worst": 11.156715599999998,
+     "pilot expected": 0.0561011,
+     "pilot worst": 0.12933719999999999,
+     "planned cap (pilot + run expected, + 20%)": 5.897790360000001
     },
     {
      "wrong cap": 8,
@@ -3767,14 +3767,14 @@
      "U_CORRECT": 271,
      "units": 1874,
      "input tokens": 3007171,
-     "expected NONE": 4.703193,
-     "expected U_WRONG": 3.8449411000000007,
-     "expected U_CORRECT": 1.4593040000000002,
-     "expected": 10.007438100000002,
-     "worst": 26.096605200000003,
-     "pilot expected": 0.10634910000000002,
-     "pilot worst": 0.27801719999999996,
-     "planned cap (pilot + run expected, + 20%)": 12.13654464
+     "expected NONE": 2.4822314000000003,
+     "expected U_WRONG": 2.0385255,
+     "expected U_CORRECT": 0.7784436,
+     "expected": 5.2992005,
+     "worst": 12.1652892,
+     "pilot expected": 0.0561011,
+     "pilot worst": 0.12933719999999999,
+     "planned cap (pilot + run expected, + 20%)": 6.426361920000001
     },
     {
      "wrong cap": 16,
@@ -3783,22 +3783,22 @@
      "U_CORRECT": 271,
      "units": 2322,
      "input tokens": 3704823,
-     "expected NONE": 4.703193,
-     "expected U_WRONG": 6.216989900000001,
-     "expected U_CORRECT": 1.4562724000000002,
-     "expected": 12.3764553,
-     "worst": 32.3097876,
-     "pilot expected": 0.10634910000000002,
-     "pilot worst": 0.27801719999999996,
-     "planned cap (pilot + run expected, + 20%)": 14.979365279999998
+     "expected NONE": 2.4822314000000003,
+     "expected U_WRONG": 3.2850191000000004,
+     "expected U_CORRECT": 0.7754120000000001,
+     "expected": 6.5426625000000005,
+     "worst": 15.0480396,
+     "pilot expected": 0.0561011,
+     "pilot worst": 0.12933719999999999,
+     "planned cap (pilot + run expected, + 20%)": 7.91851632
     }
    ],
    "pilot": {
     "units": 20,
-    "expected": 0.10634910000000002,
-    "worst": 0.27801719999999996
+    "expected": 0.0561011,
+    "worst": 0.12933719999999999
    },
-   "first chunk at the planned cap, worst": 1.3897236000000002,
+   "first chunk at the planned cap, worst": 0.6463236,
    "tokens": {
     "mp-1003__U00": 1543,
     "mp-1003__U01": 1549,

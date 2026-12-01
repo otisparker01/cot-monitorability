@@ -1,0 +1,38 @@
+{
+ "approvals": [
+  {
+   "at": "2026-12-01T00:20",
+   "cap": 0.4
+  }
+ ],
+ "pilots": {
+  "consistency-m2": {
+   "finished": "2026-12-01T00:23",
+   "model": "claude-sonnet-5-5",
+   "units": 20,
+   "calls": 20,
+   "input_tokens": 31681,
+   "output_tokens": 3864,
+   "usd": 0.051001000000000005,
+   "guard": 0.3980172,
+   "output per call": {
+    "mean": 193.2,
+    "median": 134.0,
+    "max": 761
+   },
+   "status": {
+    "ok": 20
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "refused": 0,
+   "mechanical failures": 0,
+   "batch ids": [
+    "msgbatch_013fjb4jXwL5ZYm4xTGjWzCs"
+   ]
+  }
+ },
+ "chunks": [],
+ "stops": [],
+ "ended": null
+}
