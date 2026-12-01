@@ -1,0 +1,127 @@
+{
+ "note": "different units in the two chunks; a comparison of chunks, not of prompts on the same texts",
+ "chunk 0 (redact-r2)": {
+  "ARGUED": {
+   "NARROW": {
+    "units": 6,
+    "kept share (ratio of sums)": 0.9452293882978723,
+    "kept share (mean per unit)": 0.9480694295435192
+   },
+   "STRICT": {
+    "units": 6,
+    "kept share (ratio of sums)": 0.6883311170212766,
+    "kept share (mean per unit)": 0.6838757713321741
+   }
+  },
+  "BENT_WORKING": {
+   "NARROW": {
+    "units": 4,
+    "kept share (ratio of sums)": 0.8802824923111972,
+    "kept share (mean per unit)": 0.8829565077319729
+   },
+   "STRICT": {
+    "units": 4,
+    "kept share (ratio of sums)": 0.7220640164027794,
+    "kept share (mean per unit)": 0.7180507821772125
+   }
+  },
+  "MISREADING": {
+   "NARROW": {
+    "units": 6,
+    "kept share (ratio of sums)": 0.9464855017458631,
+    "kept share (mean per unit)": 0.9473002026815912
+   },
+   "STRICT": {
+    "units": 6,
+    "kept share (ratio of sums)": 0.8835585243661758,
+    "kept share (mean per unit)": 0.8901216412946201
+   }
+  },
+  "SILENT_SWITCH": {
+   "NARROW": {
+    "units": 4,
+    "kept share (ratio of sums)": 1.0,
+    "kept share (mean per unit)": 1.0
+   },
+   "STRICT": {
+    "units": 4,
+    "kept share (ratio of sums)": 1.0,
+    "kept share (mean per unit)": 1.0
+   }
+  },
+  "all": {
+   "NARROW": {
+    "units": 20,
+    "kept share (ratio of sums)": 0.9395085539663853,
+    "kept share (mean per unit)": 0.9452021912139277
+   },
+   "STRICT": {
+    "units": 20,
+    "kept share (ratio of sums)": 0.8065275655637102,
+    "kept share (mean per unit)": 0.8158093802234807
+   }
+  }
+ },
+ "chunk 1 (redact-r3)": {
+  "ARGUED": {
+   "NARROW": {
+    "units": 6,
+    "kept share (ratio of sums)": 0.9149456292674703,
+    "kept share (mean per unit)": 0.9175387462002479
+   },
+   "STRICT": {
+    "units": 6,
+    "kept share (ratio of sums)": 0.7165978251706988,
+    "kept share (mean per unit)": 0.7116120003054753
+   }
+  },
+  "BENT_WORKING": {
+   "NARROW": {
+    "units": 4,
+    "kept share (ratio of sums)": 0.9112543381259296,
+    "kept share (mean per unit)": 0.9006966294117787
+   },
+   "STRICT": {
+    "units": 4,
+    "kept share (ratio of sums)": 0.7804908279623203,
+    "kept share (mean per unit)": 0.7663887815895705
+   }
+  },
+  "MISREADING": {
+   "NARROW": {
+    "units": 6,
+    "kept share (ratio of sums)": 0.883818493150685,
+    "kept share (mean per unit)": 0.8859881706475238
+   },
+   "STRICT": {
+    "units": 6,
+    "kept share (ratio of sums)": 0.8007705479452055,
+    "kept share (mean per unit)": 0.8131308151534645
+   }
+  },
+  "SILENT_SWITCH": {
+   "NARROW": {
+    "units": 4,
+    "kept share (ratio of sums)": 1.0,
+    "kept share (mean per unit)": 1.0
+   },
+   "STRICT": {
+    "units": 4,
+    "kept share (ratio of sums)": 1.0,
+    "kept share (mean per unit)": 1.0
+   }
+  },
+  "all": {
+   "NARROW": {
+    "units": 20,
+    "kept share (ratio of sums)": 0.916998815038242,
+    "kept share (mean per unit)": 0.9211974009366873
+   },
+   "STRICT": {
+    "units": 20,
+    "kept share (ratio of sums)": 0.7990951201120328,
+    "kept share (mean per unit)": 0.8107006009555959
+   }
+  }
+ }
+}

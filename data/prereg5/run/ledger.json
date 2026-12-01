@@ -19,6 +19,21 @@
    "resent": 0,
    "at max_tokens": 0,
    "finished": "2026-12-01T00:29"
+  },
+  {
+   "chunk": 1,
+   "version": "redact-r3",
+   "units": 20,
+   "calls": 20,
+   "input_tokens": 44232,
+   "output_tokens": 5691,
+   "usd": 0.145374,
+   "status": {
+    "ok": 20
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:04"
   }
  ],
  "stops": [
