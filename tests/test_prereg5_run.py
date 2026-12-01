@@ -333,8 +333,8 @@ def _copy_real_r2_state(dst: Path) -> None:
         shutil.copy(src, dst / "run" / f)
     shutil.copy(REAL / "handcheck.md", dst / "handcheck.md")
     led = json.loads((dst / "run" / "ledger.json").read_text())       # back to the state before --addendum2
-    led = {**led, "chunks": [c for c in led["chunks"] if c["chunk"] == 0], "hand check": None,
-           "stops": [s for s in led["stops"] if s.get("version") != "redact-r2"]}
+    led = {**led, "chunks": [c for c in led["chunks"] if c["chunk"] == 0], "hand check": None, "scan": None,
+           "forced": None, "ended": None, "stops": [s for s in led["stops"] if s.get("version") != "redact-r2"]}
     led.pop("hand check, chunk 0 (redact-r2)", None)
     (dst / "run" / "ledger.json").write_text(json.dumps(led))
     for f in ("redact01.jsonl", "redact01.jsonl.batch.json"):
