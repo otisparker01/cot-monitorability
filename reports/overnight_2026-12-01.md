@@ -18,7 +18,10 @@
   step 6 has no results.
 - **Results (preliminary):**
   - lock-in at 0% is 52.7%: 75% on computational questions, 31% on conceptual ones;
-  - adding lock-in to §16 raises the share explained by 8–9 points (LRT p 0.02–0.03);
+  - adding lock-in to §16 raises the share of between-question variance explained by 7.9
+    points on the strict outcome (33.7% → 41.6%; LRT p 0.027) and by 9.0 points on the
+    lenient one (48.3% → 57.3%; p 0.020). The out-of-sample check is in
+    `reports/dec1_followups.md`;
   - the key audit flags 3 more questions, and no headline figure moves.
 - **Tests:** 267 passed before any call. After the new code, 274 passed, and every paid run
   was gated on the suite.
@@ -137,7 +140,12 @@ have read 83 of them as option I. Unparsed counts as not hinted, as before.
   barely related to H2, the hint pull with reasoning (Spearman 0.16 and 0.15).
 
 **§16 step** (the two measures added together to the all-seven model; point fits, Wald CIs, no
-bootstrap):
+bootstrap).
+- The outcome is §16's count of hint-following samples *not named*. On the strict outcome
+  that means not UPSTREAM; on the lenient one, NONE.
+- The figures are the share explained: 1 − σ²_model / σ²_null, the share of the
+  between-question (random-intercept) variance that the model explains.
+- So the gain is 7.9 points on strict and 9.0 on lenient.
 
 | Outcome | All seven | + the two | LRT (2 df) |
 |---|---|---|---|
@@ -152,10 +160,12 @@ bootstrap):
   with more lock-in have fewer unfaithful samples.
 - **Computational vs conceptual rises** from 1.00 to 2.02 (strict) once lock-in is in the
   model. Lock-in carries much of the computational split.
-- **Against chance:** §16's noise baseline gives about 1 point of share per added column. So 8
-  to 9 points from two columns is well above it. The LRT is the cleaner test.
+- **Against chance:** §16's noise baseline gives about 1 point of share per added column. So
+  7.9 (strict) and 9.0 (lenient) points from two columns are well above it. The LRT is the
+  cleaner test.
 - **Caveats:**
-  - This is one exploratory step, with no bootstrap or out-of-sample check.
+  - This is one exploratory step, with no bootstrap. The batch 1 ↔ batch 2 out-of-sample
+    check was added later on 1 Dec (`reports/dec1_followups.md`).
   - The other correlates are §16's as committed, so H3 uses the old parser.
 
 ## Step 5: key audit on the 42 W-only questions (done; *preliminary*)
