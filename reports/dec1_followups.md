@@ -198,4 +198,66 @@ re-run, and no other number changed.
 
 ## 3. Lock-in in §16: the batch 1 ↔ batch 2 out-of-sample check (*exploratory*)
 
-**Running (local, free).** The result follows.
+**The check** (`lockin --oos 10000`, `data/lockin/oos.json`; local, $0):
+- **What it does:** §16's batch 1 ↔ batch 2 check (`walkthrough.icc_oos`). The model is fitted on
+  one batch (76 or 89 questions), and its fixed part predicts the other batch's question effects.
+- **Two models:** the all-seven model, and the same model with lock-in rate and no-reasoning hint
+  pull added (nine columns).
+- **The bootstrap:** 10,000 replicates, seed 1, each batch's questions resampled within the batch
+  and the source refitted. Both models use the same draws, so the difference is paired.
+- **Run time:** 10:12–14:05, slowed by test suites running alongside.
+- **It reproduces the committed figures:** the all-seven points, CIs, medians and counts match
+  `data/walkthrough/icc.json` exactly (all 56 values).
+
+**Share explained out of sample** (the σ² reading: 1 − σ²_offset / σ²_null on the target batch):
+
+| Outcome, direction | All seven | + the two | Paired difference | Replicates > 0 |
+|---|---|---|---|---|
+| Strict, 1 → 2 | 0.43 | 0.50 | +0.07 [−1.53, 0.39] | 51% |
+| Strict, 2 → 1 | −0.17 | −0.06 | +0.12 [−1.06, 0.63] | 55% |
+| Lenient, 1 → 2 | 0.31 | 0.39 | +0.08 [−0.72, 0.40] | 57% |
+| Lenient, 2 → 1 | 0.19 | 0.24 | +0.04 [−1.24, 0.34] | 46% |
+
+- Differences are taken before rounding.
+- **Each model's own CI:**
+  - strict 1 → 2: [−0.71, 0.63] → [−1.65, 0.68];
+  - strict 2 → 1: [−1.94, 0.26] → [−2.17, 0.25];
+  - lenient 1 → 2: [−0.94, 0.59] → [−1.15, 0.66];
+  - lenient 2 → 1: [−0.92, 0.53] → [−1.47, 0.53].
+
+**Fixed-part share and calibration slope:**
+
+| Outcome, direction | Fixed-part share | Difference | Slope |
+|---|---|---|---|
+| Strict, 1 → 2 | 0.12 → 0.16 | +0.04 [−0.07, 0.22] | 1.80 → 1.69 |
+| Strict, 2 → 1 | 0.28 → 0.26 | −0.02 [−0.09, 0.08] | 0.46 → 0.51 |
+| Lenient, 1 → 2 | 0.33 → 0.35 | +0.02 [−0.08, 0.16] | 0.80 → 0.88 |
+| Lenient, 2 → 1 | 0.35 → 0.37 | +0.02 [−0.11, 0.13] | 0.70 → 0.70 |
+
+- The paired differences in slope run from −0.10 to +0.08, and every CI includes 0.
+
+**In sample, on each batch alone** (share explained, all seven → + the two):
+
+| Outcome | Batch 1 | Batch 2 |
+|---|---|---|
+| Strict | 0.21 → 0.21 | 0.54 → 0.66 |
+| Lenient | 0.54 → 0.57 | 0.54 → 0.68 |
+
+**Reading:**
+- **The point estimates rise in all four cells,** by 0.04 to 0.12. That is about the in-sample
+  gain on all 165 questions (7.9 points strict, 9.0 lenient).
+- **But the bootstrap gives no support for a gain out of sample.**
+  - Every paired CI includes 0 and reaches far below it.
+  - Only 46–57% of replicates show a gain, about what no effect would give.
+  - So this check can't tell the nine-column model from the seven.
+- **The fixed-part share and the slopes barely move.**
+- **Adding the two columns widens each model's CI on the low side,** for example strict 1 → 2
+  goes from −0.71 to −1.65. That is what two more columns fitted on 76–89 questions would do.
+- **§16's picture is unchanged:**
+  - strict still doesn't carry over (2 → 1 stays below 0);
+  - lenient still carries over at reduced strength.
+- **The in-sample gain sits mostly in batch 2.** Batch 1 hardly moves (strict +0.00, lenient
+  +0.04).
+- **So the lock-in result stays exploratory and unconfirmed.** It is significant in sample (LRT
+  p 0.027 and 0.020) but not shown to hold out of sample. This check is weak, though: every
+  out-of-sample CI for the all-seven model includes 0 too.

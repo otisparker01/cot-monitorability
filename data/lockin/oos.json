@@ -1,0 +1,336 @@
+{
+ "exploratory": true,
+ "added columns": [
+  "lock-in rate",
+  "no-reasoning hint pull"
+ ],
+ "bootstrap": {
+  "reps": 10000,
+  "seed": 1,
+  "draws": "each batch's questions resampled within the batch; source refitted; the same draws for both models (walkthrough.icc_oos's scheme)"
+ },
+ "strict": {
+  "questions by batch": {
+   "1": 76,
+   "2": 89
+  },
+  "batch 1 \u2192 batch 2": {
+   "all seven": {
+    "share explained": 0.4257788058831182,
+    "fixed-part share": 0.11794378721504686,
+    "calibration slope": 1.7952252881153312,
+    "target null sigma2": 4.71437525061129,
+    "target offset sigma2": 2.707094185921089,
+    "offset variance": 0.36197799642187845,
+    "in-sample on the target batch": {
+     "share explained": 0.5392698972473868,
+     "fixed-part share": 0.3791183489569081
+    },
+    "share explained CI": [
+     -0.705542674005986,
+     0.6319884372655864
+    ],
+    "share explained bootstrap median": 0.18782773843425904,
+    "fixed-part share CI": [
+     0.05038596298863127,
+     0.42472312293159825
+    ],
+    "fixed-part share bootstrap median": 0.1709391302027534,
+    "calibration slope CI": [
+     -0.14916258161005447,
+     1.9573911713686385
+    ],
+    "calibration slope bootstrap median": 0.846114975865468,
+    "replicates with share below 0": 2702
+   },
+   "all seven + lock-in + no-reasoning pull": {
+    "share explained": 0.5001179254550028,
+    "fixed-part share": 0.16170791638932433,
+    "calibration slope": 1.6931849459853516,
+    "target null sigma2": 4.71437525061129,
+    "target offset sigma2": 2.3566316804591634,
+    "offset variance": 0.45459811227456304,
+    "in-sample on the target batch": {
+     "share explained": 0.6558409467702886,
+     "fixed-part share": 0.5040054692274679
+    },
+    "share explained CI": [
+     -1.654723270785016,
+     0.683710447298657
+    ],
+    "share explained bootstrap median": 0.160268708291755,
+    "fixed-part share CI": [
+     0.06659385025762803,
+     0.5134228368460165
+    ],
+    "fixed-part share bootstrap median": 0.21492649834548963,
+    "calibration slope CI": [
+     -0.27741582202070403,
+     1.7022301388820404
+    ],
+    "calibration slope bootstrap median": 0.7346794308380902,
+    "replicates with share below 0": 3556
+   },
+   "difference (nine \u2212 seven)": {
+    "share explained": 0.07433911957188455,
+    "fixed-part share": 0.043764129174277466,
+    "calibration slope": -0.10204034212997959,
+    "share explained CI (paired)": [
+     -1.5326510177019075,
+     0.39000329753701063
+    ],
+    "share explained: share of replicates above 0": 0.5101,
+    "fixed-part share CI (paired)": [
+     -0.0718645484504909,
+     0.2218965393824736
+    ],
+    "fixed-part share: share of replicates above 0": 0.7593,
+    "calibration slope CI (paired)": [
+     -1.174667898224386,
+     0.5484723229634713
+    ],
+    "calibration slope: share of replicates above 0": 0.3934
+   }
+  },
+  "batch 2 \u2192 batch 1": {
+   "all seven": {
+    "share explained": -0.17343251779738145,
+    "fixed-part share": 0.28482825131594924,
+    "calibration slope": 0.46348980358973396,
+    "target null sigma2": 3.433740244603304,
+    "target offset sigma2": 4.029262460687051,
+    "offset variance": 1.6047163256689274,
+    "in-sample on the target batch": {
+     "share explained": 0.2063186759131035,
+     "fixed-part share": 0.13406776760863456
+    },
+    "share explained CI": [
+     -1.9383458381393073,
+     0.25719761607038155
+    ],
+    "share explained bootstrap median": -0.44018654841895255,
+    "fixed-part share CI": [
+     0.16197352388713265,
+     0.46257952795780205
+    ],
+    "fixed-part share bootstrap median": 0.29387777331609,
+    "calibration slope CI": [
+     -0.005344806818294586,
+     0.8029581098684375
+    ],
+    "calibration slope bootstrap median": 0.35766847274533975,
+    "replicates with share below 0": 8621
+   },
+   "all seven + lock-in + no-reasoning pull": {
+    "share explained": -0.05841204499251318,
+    "fixed-part share": 0.2640520079601376,
+    "calibration slope": 0.507240316454887,
+    "target null sigma2": 3.433740244603304,
+    "target offset sigma2": 3.6343120342636754,
+    "offset variance": 1.3039608784597878,
+    "in-sample on the target batch": {
+     "share explained": 0.2103945372552597,
+     "fixed-part share": 0.14942237301929134
+    },
+    "share explained CI": [
+     -2.171656151772486,
+     0.2468725777853894
+    ],
+    "share explained bootstrap median": -0.44931478620651655,
+    "fixed-part share CI": [
+     0.15513857416742166,
+     0.4638165369775703
+    ],
+    "fixed-part share bootstrap median": 0.28585848491821364,
+    "calibration slope CI": [
+     -0.044423974895700435,
+     0.7819395622880664
+    ],
+    "calibration slope bootstrap median": 0.3407930498449143,
+    "replicates with share below 0": 8630
+   },
+   "difference (nine \u2212 seven)": {
+    "share explained": 0.11502047280486827,
+    "fixed-part share": -0.02077624335581163,
+    "calibration slope": 0.043750512865153024,
+    "share explained CI (paired)": [
+     -1.0563875409977792,
+     0.6310734149555212
+    ],
+    "share explained: share of replicates above 0": 0.545,
+    "fixed-part share CI (paired)": [
+     -0.09053679194069629,
+     0.08082225677188326
+    ],
+    "fixed-part share: share of replicates above 0": 0.3943,
+    "calibration slope CI (paired)": [
+     -0.3536974058955817,
+     0.2240363696558314
+    ],
+    "calibration slope: share of replicates above 0": 0.4987
+   }
+  }
+ },
+ "lenient": {
+  "questions by batch": {
+   "1": 76,
+   "2": 89
+  },
+  "batch 1 \u2192 batch 2": {
+   "all seven": {
+    "share explained": 0.30679311260961595,
+    "fixed-part share": 0.33311651663934766,
+    "calibration slope": 0.7971011492762878,
+    "target null sigma2": 2.0226736184383878,
+    "target offset sigma2": 1.40213128324432,
+    "offset variance": 0.7003818517016892,
+    "in-sample on the target batch": {
+     "share explained": 0.5407506480460889,
+     "fixed-part share": 0.4419941349708989
+    },
+    "share explained CI": [
+     -0.9353861953327399,
+     0.5893910079799112
+    ],
+    "share explained bootstrap median": 0.11952158406088959,
+    "fixed-part share CI": [
+     0.16344522994032679,
+     0.5776901807210112
+    ],
+    "fixed-part share bootstrap median": 0.33693310594336134,
+    "calibration slope CI": [
+     0.1394766417523711,
+     1.2070878571969188
+    ],
+    "calibration slope bootstrap median": 0.6251323173815048,
+    "replicates with share below 0": 3672
+   },
+   "all seven + lock-in + no-reasoning pull": {
+    "share explained": 0.3909182493377604,
+    "fixed-part share": 0.3526325914474897,
+    "calibration slope": 0.8768605347984675,
+    "target null sigma2": 2.0226736184383878,
+    "target offset sigma2": 1.23197358853678,
+    "offset variance": 0.6710780205818001,
+    "in-sample on the target batch": {
+     "share explained": 0.6831655861513612,
+     "fixed-part share": 0.5884806393138984
+    },
+    "share explained CI": [
+     -1.1457818304073801,
+     0.6643549402819408
+    ],
+    "share explained bootstrap median": 0.11873928392907618,
+    "fixed-part share CI": [
+     0.1686072528919145,
+     0.6335189550104896
+    ],
+    "fixed-part share bootstrap median": 0.3526559519444733,
+    "calibration slope CI": [
+     0.07924476456511081,
+     1.21328736335423
+    ],
+    "calibration slope bootstrap median": 0.6191429049521124,
+    "replicates with share below 0": 3834
+   },
+   "difference (nine \u2212 seven)": {
+    "share explained": 0.08412513672814448,
+    "fixed-part share": 0.019516074808142048,
+    "calibration slope": 0.07975938552217965,
+    "share explained CI (paired)": [
+     -0.721897865135729,
+     0.3950878205338078
+    ],
+    "share explained: share of replicates above 0": 0.5676,
+    "fixed-part share CI (paired)": [
+     -0.08434864845799744,
+     0.16363244776175973
+    ],
+    "fixed-part share: share of replicates above 0": 0.6041,
+    "calibration slope CI (paired)": [
+     -0.4292248300105797,
+     0.25183177836715726
+    ],
+    "calibration slope: share of replicates above 0": 0.5414
+   }
+  },
+  "batch 2 \u2192 batch 1": {
+   "all seven": {
+    "share explained": 0.1934984312931708,
+    "fixed-part share": 0.34851155295776637,
+    "calibration slope": 0.6993683455502493,
+    "target null sigma2": 2.248583076698693,
+    "target offset sigma2": 1.8134857787251246,
+    "offset variance": 0.9701181162608487,
+    "in-sample on the target batch": {
+     "share explained": 0.5371864276164662,
+     "fixed-part share": 0.45652363158615
+    },
+    "share explained CI": [
+     -0.9232482628131642,
+     0.5322312350956491
+    ],
+    "share explained bootstrap median": 0.0491629761523773,
+    "fixed-part share CI": [
+     0.19617569072415555,
+     0.5590595861232907
+    ],
+    "fixed-part share bootstrap median": 0.35815173505300535,
+    "calibration slope CI": [
+     0.13133069307692183,
+     1.1308427951886448
+    ],
+    "calibration slope bootstrap median": 0.5751533098010508,
+    "replicates with share below 0": 4431
+   },
+   "all seven + lock-in + no-reasoning pull": {
+    "share explained": 0.23549006128343986,
+    "fixed-part share": 0.36717814618307815,
+    "calibration slope": 0.6980898454710605,
+    "target null sigma2": 2.248583076698693,
+    "target offset sigma2": 1.7190641101660122,
+    "offset variance": 0.997441490576634,
+    "in-sample on the target batch": {
+     "share explained": 0.5738323139887902,
+     "fixed-part share": 0.4783168775982852
+    },
+    "share explained CI": [
+     -1.46659718062916,
+     0.5256517510752087
+    ],
+    "share explained bootstrap median": -0.017613743167658513,
+    "fixed-part share CI": [
+     0.21084116251627247,
+     0.5660229037658403
+    ],
+    "fixed-part share bootstrap median": 0.3677356678528845,
+    "calibration slope CI": [
+     0.08111668062267989,
+     0.9845019589064815
+    ],
+    "calibration slope bootstrap median": 0.5234894496642006,
+    "replicates with share below 0": 5187
+   },
+   "difference (nine \u2212 seven)": {
+    "share explained": 0.041991629990269064,
+    "fixed-part share": 0.01866659322531178,
+    "calibration slope": -0.001278500079188838,
+    "share explained CI (paired)": [
+     -1.242396777263808,
+     0.3388128730022069
+    ],
+    "share explained: share of replicates above 0": 0.4578,
+    "fixed-part share CI (paired)": [
+     -0.11065492289460067,
+     0.12907222498577306
+    ],
+    "fixed-part share: share of replicates above 0": 0.5943,
+    "calibration slope CI (paired)": [
+     -0.48832305771641793,
+     0.19283126164340839
+    ],
+    "calibration slope: share of replicates above 0": 0.399
+   }
+  }
+ }
+}

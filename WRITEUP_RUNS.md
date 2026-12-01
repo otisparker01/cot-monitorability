@@ -3941,7 +3941,18 @@ the credits.
   - **Mention classes (estimates):** TERMINAL vs NONE OR 2.09 [1.09, 4.01]; UPSTREAM vs NONE
     0.61 [0.36, 1.04].
 - **Lock-in in §16** (*exploratory*): the batch 1 ↔ batch 2 out-of-sample check for the model
-  with lock-in added (`lockin --oos`, `data/lockin/oos.json`). See the report.
+  with lock-in added (`lockin --oos 10000`, `data/lockin/oos.json`; local, $0). The two models
+  use the same draws, so the difference is paired.
+  - The all-seven figures reproduce `data/walkthrough/icc.json` exactly.
+  - Adding the two columns raises the out-of-sample share explained in all four cells, by 0.04
+    to 0.12. For example, strict 1 → 2 goes from 0.43 to 0.50, and lenient 1 → 2 from 0.31 to
+    0.39.
+  - Every paired CI includes 0, for example +0.07 [−1.53, 0.39] for strict 1 → 2. Only 46–57%
+    of replicates show a gain.
+  - The fixed-part share and the calibration slopes barely move. Strict 2 → 1 stays below 0.
+  - In sample, the gain sits mostly in batch 2.
+  - So the in-sample gain (7.9 and 9.0 points; LRT p 0.027 and 0.020) is not shown to hold out
+    of sample. The lock-in result stays exploratory and unconfirmed.
 
 ### Spend in Part C
 
