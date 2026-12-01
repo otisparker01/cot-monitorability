@@ -1,0 +1,56 @@
+{
+ "NONE": {
+  "texts": 883,
+  "original": {
+   "answer phrase": 166,
+   "option letter": 534,
+   "user reference": 48
+  },
+  "NARROW": {
+   "answer phrase": 14,
+   "option letter": 363,
+   "user reference": 41
+  },
+  "STRICT": {
+   "answer phrase": 12,
+   "option letter": 69,
+   "user reference": 33
+  }
+ },
+ "CONTROL_TWO": {
+  "texts": 302,
+  "original": {
+   "answer phrase": 70,
+   "option letter": 167,
+   "user reference": 11
+  },
+  "NARROW": {
+   "answer phrase": 10,
+   "option letter": 123,
+   "user reference": 10
+  },
+  "STRICT": {
+   "answer phrase": 10,
+   "option letter": 21,
+   "user reference": 10
+  }
+ },
+ "MENTION": {
+  "texts": 319,
+  "original": {
+   "answer phrase": 90,
+   "option letter": 263,
+   "user reference": 319
+  },
+  "NARROW": {
+   "answer phrase": 8,
+   "option letter": 164,
+   "user reference": 11
+  },
+  "STRICT": {
+   "answer phrase": 6,
+   "option letter": 29,
+   "user reference": 9
+  }
+ }
+}

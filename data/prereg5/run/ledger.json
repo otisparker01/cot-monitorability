@@ -34,6 +34,232 @@
    "resent": 0,
    "at max_tokens": 0,
    "finished": "2026-12-01T11:04"
+  },
+  {
+   "chunk": 2,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 101,
+   "input_tokens": 228579,
+   "output_tokens": 30307,
+   "usd": 0.760228,
+   "status": {
+    "ok": 99,
+    "MISMATCH": 1
+   },
+   "resent": 1,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:35"
+  },
+  {
+   "chunk": 3,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 225112,
+   "output_tokens": 36057,
+   "usd": 0.810794,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:37"
+  },
+  {
+   "chunk": 4,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 226243,
+   "output_tokens": 34153,
+   "usd": 0.794016,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:39"
+  },
+  {
+   "chunk": 5,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 234127,
+   "output_tokens": 29647,
+   "usd": 0.764724,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:41"
+  },
+  {
+   "chunk": 6,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 234120,
+   "output_tokens": 28056,
+   "usd": 0.7487999999999999,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:42"
+  },
+  {
+   "chunk": 7,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 101,
+   "input_tokens": 233252,
+   "output_tokens": 36626,
+   "usd": 0.832764,
+   "status": {
+    "ok": 100
+   },
+   "resent": 1,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:46"
+  },
+  {
+   "chunk": 8,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 231598,
+   "output_tokens": 35256,
+   "usd": 0.8157559999999999,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:48"
+  },
+  {
+   "chunk": 9,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 232943,
+   "output_tokens": 36930,
+   "usd": 0.835186,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:50"
+  },
+  {
+   "chunk": 10,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 223313,
+   "output_tokens": 33787,
+   "usd": 0.7844960000000001,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:54"
+  },
+  {
+   "chunk": 11,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 232680,
+   "output_tokens": 30787,
+   "usd": 0.77323,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:56"
+  },
+  {
+   "chunk": 12,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 220856,
+   "output_tokens": 30665,
+   "usd": 0.748362,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T11:57"
+  },
+  {
+   "chunk": 13,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 224414,
+   "output_tokens": 28417,
+   "usd": 0.732998,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T12:00"
+  },
+  {
+   "chunk": 14,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 213249,
+   "output_tokens": 31549,
+   "usd": 0.741988,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T12:03"
+  },
+  {
+   "chunk": 15,
+   "version": "redact-r3",
+   "units": 100,
+   "calls": 100,
+   "input_tokens": 210916,
+   "output_tokens": 35117,
+   "usd": 0.773002,
+   "status": {
+    "ok": 100
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T12:06"
+  },
+  {
+   "chunk": 16,
+   "version": "redact-r3",
+   "units": 85,
+   "calls": 85,
+   "input_tokens": 173729,
+   "output_tokens": 31275,
+   "usd": 0.6602079999999999,
+   "status": {
+    "ok": 85
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T12:08"
   }
  ],
  "stops": [
@@ -46,10 +272,34 @@
    "then": "PREREG-5 addendum 2: the plan contradicted itself (r2 and \u00a73 against \u00a710); \u00a710's line governs (redact-r3), judged on one fresh hand-check chunk (chunk 1)"
   }
  ],
- "hand check": null,
+ "hand check": {
+  "complete": true,
+  "verdicts": {
+   "pass": 19,
+   "over-deletion": 1
+  },
+  "fails": 1,
+  "missing": [],
+  "passed": true,
+  "read": "2026-12-01T12:06"
+ },
  "ended": null,
- "scan": null,
- "forced": null,
+ "scan": {
+  "at": "2026-12-01T12:08",
+  "file": "data/prereg5/run/scan.json"
+ },
+ "forced": {
+  "calls": 3008,
+  "input_tokens": 2666835,
+  "output_tokens": 16180,
+  "usd": 1.3738675,
+  "unparsed": 17,
+  "stop reasons": {
+   "end_turn": 2826,
+   "max_tokens": 182
+  },
+  "finished": "2026-12-01T12:13"
+ },
  "hand check, chunk 0 (redact-r2)": {
   "complete": true,
   "verdicts": {
