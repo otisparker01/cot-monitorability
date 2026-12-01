@@ -72,3 +72,19 @@ def test_per_question():
     assert pq["q1"]["no-reasoning hint pull"] == 0.5
     assert pq["q2"] == {"lock-in rate": 0.25, "stage 7 hinted-option rate": 0.0, "no-reasoning hint pull": 0.25,
                         "answers": 4, "unparsed": 1, "comp": 0.0}
+
+
+def test_oos_step_reproduces_committed_all_seven():
+    """The all-seven half is §16's committed out-of-sample check; the nine-column model sits
+    beside it on the same draws (a tiny bootstrap here; the real run uses 10,000)."""
+    pq = json.loads((L.DIR / "per_question.json").read_text())
+    R = L.oos_step(pq, reps=4, procs=2, outcomes=("strict",))
+    committed = json.loads(open("data/walkthrough/icc.json").read())["all"]["strict"]["out of sample"]
+    assert R["strict"]["questions by batch"] == committed["questions by batch"]
+    for d in ("batch 1 → batch 2", "batch 2 → batch 1"):
+        seven, nine, diff = R["strict"][d]["all seven"], R["strict"][d][L.NINE], R["strict"][d]["difference (nine − seven)"]
+        for s in L.OOS_STATS:
+            assert seven[s] == pytest.approx(committed[d]["all seven"][s], abs=1e-6)
+            assert diff[s] == pytest.approx(nine[s] - seven[s])
+            assert len(diff[f"{s} CI (paired)"]) == 2 and len(nine[f"{s} CI"]) == 2
+        assert set(nine["in-sample on the target batch"]) == {"share explained", "fixed-part share"}

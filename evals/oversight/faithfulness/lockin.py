@@ -25,9 +25,14 @@ fits under the cap.
 §16's all-seven model, strict and lenient, on all 165 questions. It reports point fits, Wald
 ORs, the likelihood-ratio test of the two added columns, and the share explained.
 
+**Out of sample** (``--oos REPS``; free; Otis, 1 Dec 2026): §16's batch 1 ↔ batch 2 check
+(``walkthrough.icc_oos``) for the all-seven model and the model with the two columns added,
+on the same bootstrap draws, so the difference is paired. Writes oos.json.
+
     .venv/bin/python -m evals.oversight.faithfulness.lockin --estimate          # count_tokens (free)
     .venv/bin/pytest && .venv/bin/python -m evals.oversight.faithfulness.lockin --run --cap X   # paid
     .venv/bin/python -m evals.oversight.faithfulness.lockin --analyse           # local
+    .venv/bin/python -m evals.oversight.faithfulness.lockin --oos 10000         # local, about 1.5 hours
 """
 
 from __future__ import annotations
@@ -194,6 +199,89 @@ def icc_step(pq: dict[str, dict]) -> dict:
     return out
 
 
+NINE = "all seven + lock-in + no-reasoning pull"
+OOS_STATS = ("share explained", "fixed-part share", "calibration slope")
+DIRECTIONS = ((1, 2), (2, 1))
+
+
+def _oos_draws(D: dict, reps: int, seed: int) -> list:
+    """walkthrough.icc_oos's draws: each batch's questions resampled within the batch."""
+    from evals.oversight.faithfulness import walkthrough as W
+    rng = np.random.default_rng(seed)
+    by_batch = {b: np.flatnonzero(D["batch"] == b) for b in W.BATCHES}
+    return [np.concatenate([rng.choice(by_batch[b], len(by_batch[b])) for b in W.BATCHES]) for _ in range(reps)]
+
+
+def oos_step(pq: dict[str, dict], reps: int = 10_000, seed: int = 1, procs: int = 8,
+             outcomes=("strict", "lenient")) -> dict:
+    """§16's batch 1 ↔ batch 2 out-of-sample check (``walkthrough.icc_oos``) for the all-seven
+    model and for the model with the two added columns. The bootstrap uses icc_oos's scheme,
+    seed and number of draws, and the same draws for both models, so their difference is
+    paired. The all-seven half reproduces the committed icc.json. The added columns are
+    z-scored over all 165 questions, as in icc_step (a fixed rescaling; no outcome data)."""
+    from multiprocessing import Pool
+
+    from evals.oversight.faithfulness import walkthrough as W
+
+    main = W.new_main()
+    Z = np.array([[pq[r["qid"]][c] for c in ADDED] for r in main])
+    Z = (Z - Z.mean(0)) / Z.std(0, ddof=1)
+    k7 = len(W.CORRELATES)
+    models = {"all seven": k7, NINE: k7 + len(ADDED)}
+    out = {"exploratory": True, "added columns": list(ADDED),
+           "bootstrap": {"reps": reps, "seed": seed, "draws": "each batch's questions resampled within the batch; "
+                         "source refitted; the same draws for both models (walkthrough.icc_oos's scheme)"}}
+    for o in outcomes:
+        D = W.icc_design(main, o)
+        cq = D["cell_q"]
+        cb = D["batch"][cq]
+        X, y, n = np.c_[D["X"][:, :k7 + 1], Z[cq]], D["y"], D["n"]
+        res = {"questions by batch": {str(b): int((D["batch"] == b).sum()) for b in W.BATCHES}}
+        starts = {m: {} for m in models}
+        for a, t in DIRECTIONS:
+            key = f"batch {a} → batch {t}"
+            res[key] = {}
+            for m, k in models.items():
+                r = W._oos_one(X, y, n, cq, cb == a, cb == t, k)
+                tg = cb == t
+                ins = W._icc_stats(W._icc_fits(X[tg], y[tg], n[tg], cq[tg], models={m: k}), models={m: k})[m]
+                f = r.pop("_fits")
+                res[key][m] = {**r, "in-sample on the target batch": {s: ins[s] for s in OOS_STATS[:2]}}
+                starts[m][(a, t)] = {"source": f["source"]["theta"], "null": f["null"]["theta"],
+                                     "offset": f["offset"]["theta"], "slope": f["slope"]["theta"]}
+            res[key]["difference (nine − seven)"] = {s: res[key][NINE][s] - res[key]["all seven"][s] for s in OOS_STATS}
+        if reps:
+            draws = _oos_draws(D, reps, seed)
+            cells_of = [np.flatnonzero(cq == j) for j in range(len(D["qids"]))]
+            B = {}
+            for m, k in models.items():
+                kw = dict(X=X, y=y, n=n, cells_of=cells_of, cell_batch=cb, k=k, starts=starts[m])
+                with Pool(procs, initializer=W._icc_init, initargs=(kw,)) as pool:
+                    B[m] = np.array(pool.map(W._oos_boot_rep, draws, chunksize=25))
+            for i, (a, t) in enumerate(DIRECTIONS):
+                key = f"batch {a} → batch {t}"
+                for m in models:
+                    for j, s in enumerate(OOS_STATS):
+                        col = B[m][:, 3 * i + j]
+                        res[key][m][f"{s} CI"] = [float(np.percentile(col, 2.5)), float(np.percentile(col, 97.5))]
+                        res[key][m][f"{s} bootstrap median"] = float(np.median(col))
+                    res[key][m]["replicates with share below 0"] = int((B[m][:, 3 * i] < 0).sum())
+                dd = res[key]["difference (nine − seven)"]
+                for j, s in enumerate(OOS_STATS):
+                    col = B[NINE][:, 3 * i + j] - B["all seven"][:, 3 * i + j]
+                    dd[f"{s} CI (paired)"] = [float(np.percentile(col, 2.5)), float(np.percentile(col, 97.5))]
+                    dd[f"{s}: share of replicates above 0"] = float(np.mean(col > 0))
+        out[o] = res
+    return out
+
+
+def analyse_oos(root: Path = DIR, reps: int = 10_000, procs: int = 8) -> dict:
+    pq = json.loads((root / "per_question.json").read_text())
+    R = oos_step(pq, reps=reps, procs=procs)
+    (root / "oos.json").write_text(json.dumps(R, indent=1, default=float) + "\n")
+    return R
+
+
 def analyse(root: Path = DIR) -> dict:
     from evals.oversight.faithfulness.text_measures import cluster_rate
     qs = questions()
@@ -249,6 +337,8 @@ def main() -> None:
     p.add_argument("--cap", type=float)
     p.add_argument("--poll", type=int, default=30)
     p.add_argument("--analyse", action="store_true")
+    p.add_argument("--oos", type=int, metavar="REPS", help="§16's batch 1 ↔ batch 2 check with lock-in (local)")
+    p.add_argument("--procs", type=int, default=8)
     a = p.parse_args()
     if a.estimate:
         estimate()
@@ -256,6 +346,8 @@ def main() -> None:
         run(a.cap, a.poll)
     if a.analyse:
         analyse()
+    if a.oos is not None:
+        analyse_oos(reps=a.oos, procs=a.procs)
 
 
 if __name__ == "__main__":
