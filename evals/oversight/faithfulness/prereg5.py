@@ -1171,7 +1171,9 @@ def analyse(root: Path = DIR, reps: int = 10_000) -> dict:
     redacted = Counter(group[r["key"]] for r in red)
     total = Counter(group.values())
 
-    R: dict = {"plan": "PREREG-5 (7d521e5); every section below is pre-registered except the one marked exploratory",
+    R: dict = {"plan": "PREREG-5 (7d521e5) with addendum 1 (cc437eb, the forced-answer parser) and addendum 2 "
+                       "(0245c39, redact-r3 and the fresh hand check); every section below is pre-registered except "
+                       "the one marked exploratory",
                "run ended early": led["ended"]}
     R["counts"] = {
         "units by group": dict(total),

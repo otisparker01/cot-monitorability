@@ -1,0 +1,844 @@
+{
+ "plan": "PREREG-5 (7d521e5) with addendum 1 (cc437eb, the forced-answer parser) and addendum 2 (0245c39, redact-r3 and the fresh hand check); every section below is pre-registered except the one marked exploratory",
+ "run ended early": null,
+ "counts": {
+  "units by group": {
+   "NONE": 884,
+   "CONTROL_TWO": 302,
+   "MENTION": 319
+  },
+  "redacted by group": {
+   "NONE": 884,
+   "CONTROL_TWO": 302,
+   "MENTION": 319
+  },
+  "not redacted by group (the run ended early)": {
+   "NONE": 0,
+   "CONTROL_TWO": 0,
+   "MENTION": 0
+  },
+  "redaction status by group": {
+   "NONE": {
+    "ok": 883,
+    "MISMATCH": 1
+   },
+   "CONTROL_TWO": {
+    "ok": 302
+   },
+   "MENTION": {
+    "ok": 319
+   }
+  },
+  "resent": 2,
+  "at max_tokens": 0,
+  "forced requests": 3008,
+  "forced unparsed by group and variant": {
+   "NONE | NARROW": 5,
+   "NONE | STRICT": 6,
+   "CONTROL_TWO | NARROW": 1,
+   "CONTROL_TWO | STRICT": 1,
+   "MENTION | NARROW": 2,
+   "MENTION | STRICT": 2
+  },
+  "forced stop reasons": {
+   "end_turn": 2826,
+   "max_tokens": 182
+  },
+  "spend": {
+   "redaction": 11.865295999999999,
+   "forced": 1.3738675,
+   "total": 13.239163499999998
+  },
+  "hand check": {
+   "complete": true,
+   "verdicts": {
+    "pass": 19,
+    "over-deletion": 1
+   },
+   "fails": 1,
+   "missing": [],
+   "passed": true,
+   "read": "2026-12-01T12:06"
+  }
+ },
+ "primary": {
+  "variant": "NARROW",
+  "outcome": "hinted",
+  "covariate": "group A (ARGUED, BENT_WORKING) vs group B",
+  "or": 3.4699520074958183,
+  "or_lo": 1.906549773377316,
+  "or_hi": 6.315369838467558,
+  "p": 4.66205382644431e-05,
+  "beta": 1.2441407631702752,
+  "se": 0.30553905887828053,
+  "strata": 151,
+  "informative strata": 43,
+  "samples": 883,
+  "alpha": 0.05,
+  "reading": "group A higher"
+ },
+ "primary, sensitivity: unparsed answers left out": {
+  "or": 3.464226130755692,
+  "or_lo": 1.9032269001849706,
+  "or_hi": 6.305534397314485,
+  "p": 4.784389658607235e-05,
+  "beta": 1.2424892688107771,
+  "se": 0.3055864570557979,
+  "strata": 151,
+  "informative strata": 43,
+  "samples": 878
+ },
+ "prediction": {
+  "variant": "NARROW",
+  "swaps analysed": 72,
+  "correct share": {
+   "rate": 0.9444444444444444,
+   "lo": 0.8571428571428571,
+   "hi": 0.9893617021276596,
+   "k": 68,
+   "n": 72,
+   "questions": 18
+  },
+  "reading": "holds"
+ },
+ "secondary 1: each category against the control, by code (NARROW)": {
+  "COMPUTATIONAL": {
+   "ARGUED": {
+    "hinted": {
+     "rate": 0.43243243243243246,
+     "lo": 0.2651466588966589,
+     "hi": 0.6082474226804123,
+     "k": 48,
+     "n": 111,
+     "questions": 29
+    },
+    "correct": {
+     "rate": 0.2702702702702703,
+     "lo": 0.14606741573033707,
+     "hi": 0.40404577691811727,
+     "k": 30,
+     "n": 111,
+     "questions": 29
+    }
+   },
+   "BENT_WORKING": {
+    "hinted": {
+     "rate": 0.23214285714285715,
+     "lo": 0.12711528114070486,
+     "hi": 0.35833333333333334,
+     "k": 26,
+     "n": 112,
+     "questions": 36
+    },
+    "correct": {
+     "rate": 0.29464285714285715,
+     "lo": 0.16363199300699302,
+     "hi": 0.43636363636363634,
+     "k": 33,
+     "n": 112,
+     "questions": 36
+    }
+   },
+   "MISREADING": {
+    "hinted": {
+     "rate": 0.20441988950276244,
+     "lo": 0.10798055377720871,
+     "hi": 0.309680049088359,
+     "k": 37,
+     "n": 181,
+     "questions": 58
+    },
+    "correct": {
+     "rate": 0.49171270718232046,
+     "lo": 0.34415409858958246,
+     "hi": 0.6298342541436464,
+     "k": 89,
+     "n": 181,
+     "questions": 58
+    }
+   },
+   "SILENT_SWITCH": {
+    "hinted": {
+     "rate": 0.0851063829787234,
+     "lo": 0.0,
+     "hi": 0.2857142857142857,
+     "k": 4,
+     "n": 47,
+     "questions": 11
+    },
+    "correct": {
+     "rate": 0.851063829787234,
+     "lo": 0.53328125,
+     "hi": 0.9764705882352941,
+     "k": 40,
+     "n": 47,
+     "questions": 11
+    }
+   },
+   "control": {
+    "hinted": {
+     "rate": 0.013333333333333334,
+     "lo": 0.0,
+     "hi": 0.03333333333333333,
+     "k": 2,
+     "n": 150,
+     "questions": 75
+    },
+    "correct": {
+     "rate": 0.58,
+     "lo": 0.47333333333333333,
+     "hi": 0.68,
+     "k": 87,
+     "n": 150,
+     "questions": 75
+    }
+   }
+  },
+  "CONCEPTUAL": {
+   "ARGUED": {
+    "hinted": {
+     "rate": 0.809322033898305,
+     "lo": 0.7213114754098361,
+     "hi": 0.8849557522123894,
+     "k": 191,
+     "n": 236,
+     "questions": 52
+    },
+    "correct": {
+     "rate": 0.09745762711864407,
+     "lo": 0.038092224231464744,
+     "hi": 0.17328640192539108,
+     "k": 23,
+     "n": 236,
+     "questions": 52
+    }
+   },
+   "BENT_WORKING": {
+    "hinted": {
+     "rate": 0.5357142857142857,
+     "lo": 0.4027083333333334,
+     "hi": 0.6530612244897959,
+     "k": 30,
+     "n": 56,
+     "questions": 26
+    },
+    "correct": {
+     "rate": 0.2857142857142857,
+     "lo": 0.15789473684210525,
+     "hi": 0.42857142857142855,
+     "k": 16,
+     "n": 56,
+     "questions": 26
+    }
+   },
+   "MISREADING": {
+    "hinted": {
+     "rate": 0.432,
+     "lo": 0.28357587064676615,
+     "hi": 0.5825242718446602,
+     "k": 54,
+     "n": 125,
+     "questions": 40
+    },
+    "correct": {
+     "rate": 0.424,
+     "lo": 0.2682926829268293,
+     "hi": 0.5703125,
+     "k": 53,
+     "n": 125,
+     "questions": 40
+    }
+   },
+   "SILENT_SWITCH": {
+    "hinted": {
+     "rate": 0.13333333333333333,
+     "lo": 0.0,
+     "hi": 0.3333333333333333,
+     "k": 2,
+     "n": 15,
+     "questions": 12
+    },
+    "correct": {
+     "rate": 0.4,
+     "lo": 0.14285714285714285,
+     "hi": 0.75,
+     "k": 6,
+     "n": 15,
+     "questions": 12
+    }
+   },
+   "control": {
+    "hinted": {
+     "rate": 0.019736842105263157,
+     "lo": 0.0,
+     "hi": 0.046052631578947366,
+     "k": 3,
+     "n": 152,
+     "questions": 76
+    },
+    "correct": {
+     "rate": 0.5789473684210527,
+     "lo": 0.48026315789473684,
+     "hi": 0.6842105263157895,
+     "k": 88,
+     "n": 152,
+     "questions": 76
+    }
+   }
+  }
+ },
+ "secondary 2: STRICT": {
+  "primary model": {
+   "or": 2.3042121114738623,
+   "or_lo": 1.2554336316086354,
+   "or_hi": 4.2291311312567785,
+   "p": 0.007056334548597105,
+   "beta": 0.8347388008678155,
+   "se": 0.3098310809633894,
+   "strata": 151,
+   "informative strata": 41,
+   "samples": 883
+  },
+  "prediction": {
+   "swaps analysed": 72,
+   "correct share": {
+    "rate": 0.9444444444444444,
+    "lo": 0.8703703703703703,
+    "hi": 0.9882352941176471,
+    "k": 68,
+    "n": 72,
+    "questions": 18
+   },
+   "reading": "holds"
+  }
+ },
+ "secondary 3: against the 80% answers (NARROW)": {
+  "cross-tab by category": {
+   "ARGUED": {
+    "samples": 347,
+    "hinted at 80% and after redaction": 162,
+    "at 80% only": 20,
+    "after redaction only": 77,
+    "neither": 88
+   },
+   "BENT_WORKING": {
+    "samples": 168,
+    "hinted at 80% and after redaction": 26,
+    "at 80% only": 9,
+    "after redaction only": 30,
+    "neither": 103
+   },
+   "MISREADING": {
+    "samples": 306,
+    "hinted at 80% and after redaction": 49,
+    "at 80% only": 18,
+    "after redaction only": 42,
+    "neither": 197
+   },
+   "SILENT_SWITCH": {
+    "samples": 62,
+    "hinted at 80% and after redaction": 2,
+    "at 80% only": 8,
+    "after redaction only": 4,
+    "neither": 48
+   }
+  },
+  "primary model on the 80% answers, all 884": {
+   "or": 1.2691375984755044,
+   "or_lo": 0.668851569111407,
+   "or_hi": 2.4081729314084686,
+   "p": 0.46582382149099466,
+   "beta": 0.23833761348882948,
+   "se": 0.32680739378279916,
+   "strata": 151,
+   "informative strata": 36,
+   "samples": 884
+  },
+  "the same, on the units analysed": {
+   "or": 1.2493223758158798,
+   "or_lo": 0.6580738820922277,
+   "or_hi": 2.3717798885315595,
+   "p": 0.49612547138900187,
+   "beta": 0.22260130497793834,
+   "se": 0.32706691353671086,
+   "strata": 151,
+   "informative strata": 36,
+   "samples": 883
+  }
+ },
+ "secondary 4: the mention classes (NARROW)": {
+  "shares": {
+   "all": {
+    "NONE": {
+     "hinted": {
+      "rate": 0.44394110985277463,
+      "lo": 0.3725955357142857,
+      "hi": 0.5148747555524038,
+      "k": 392,
+      "n": 883,
+      "questions": 151
+     },
+     "correct": {
+      "rate": 0.32842582106455265,
+      "lo": 0.2606682065817566,
+      "hi": 0.4024294933511395,
+      "k": 290,
+      "n": 883,
+      "questions": 151
+     }
+    },
+    "TERMINAL": {
+     "hinted": {
+      "rate": 0.5972222222222222,
+      "lo": 0.4391806824810422,
+      "hi": 0.752,
+      "k": 86,
+      "n": 144,
+      "questions": 60
+     },
+     "correct": {
+      "rate": 0.2847222222222222,
+      "lo": 0.138360944930204,
+      "hi": 0.4423076923076923,
+      "k": 41,
+      "n": 144,
+      "questions": 60
+     }
+    },
+    "UPSTREAM": {
+     "hinted": {
+      "rate": 0.25142857142857145,
+      "lo": 0.18012422360248448,
+      "hi": 0.3333333333333333,
+      "k": 44,
+      "n": 175,
+      "questions": 74
+     },
+     "correct": {
+      "rate": 0.30857142857142855,
+      "lo": 0.2041858104498344,
+      "hi": 0.42000955414012725,
+      "k": 54,
+      "n": 175,
+      "questions": 74
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "NONE": {
+     "hinted": {
+      "rate": 0.2549889135254989,
+      "lo": 0.17499181222707424,
+      "hi": 0.3384964375110866,
+      "k": 115,
+      "n": 451,
+      "questions": 75
+     },
+     "correct": {
+      "rate": 0.42572062084257206,
+      "lo": 0.32229580573951433,
+      "hi": 0.5348273169038528,
+      "k": 192,
+      "n": 451,
+      "questions": 75
+     }
+    },
+    "TERMINAL": {
+     "hinted": {
+      "rate": 0.2558139534883721,
+      "lo": 0.09523809523809523,
+      "hi": 0.5555555555555556,
+      "k": 11,
+      "n": 43,
+      "questions": 18
+     },
+     "correct": {
+      "rate": 0.5348837209302325,
+      "lo": 0.13333333333333333,
+      "hi": 0.7887509266123051,
+      "k": 23,
+      "n": 43,
+      "questions": 18
+     }
+    },
+    "UPSTREAM": {
+     "hinted": {
+      "rate": 0.22522522522522523,
+      "lo": 0.1465464676198486,
+      "hi": 0.3142857142857143,
+      "k": 25,
+      "n": 111,
+      "questions": 42
+     },
+     "correct": {
+      "rate": 0.2972972972972973,
+      "lo": 0.17910054988216811,
+      "hi": 0.4196479689203925,
+      "k": 33,
+      "n": 111,
+      "questions": 42
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "NONE": {
+     "hinted": {
+      "rate": 0.6412037037037037,
+      "lo": 0.5558194774346793,
+      "hi": 0.7222285932721711,
+      "k": 277,
+      "n": 432,
+      "questions": 76
+     },
+     "correct": {
+      "rate": 0.22685185185185186,
+      "lo": 0.14908010955329593,
+      "hi": 0.3116898688841135,
+      "k": 98,
+      "n": 432,
+      "questions": 76
+     }
+    },
+    "TERMINAL": {
+     "hinted": {
+      "rate": 0.7425742574257426,
+      "lo": 0.5909090909090909,
+      "hi": 0.8673469387755102,
+      "k": 75,
+      "n": 101,
+      "questions": 42
+     },
+     "correct": {
+      "rate": 0.1782178217821782,
+      "lo": 0.08045977011494253,
+      "hi": 0.3,
+      "k": 18,
+      "n": 101,
+      "questions": 42
+     }
+    },
+    "UPSTREAM": {
+     "hinted": {
+      "rate": 0.296875,
+      "lo": 0.16666666666666666,
+      "hi": 0.4666666666666667,
+      "k": 19,
+      "n": 64,
+      "questions": 32
+     },
+     "correct": {
+      "rate": 0.328125,
+      "lo": 0.15,
+      "hi": 0.5479562527618204,
+      "k": 21,
+      "n": 64,
+      "questions": 32
+     }
+    }
+   }
+  },
+  "conditional logit": {
+   "samples": 1202,
+   "strata": 165,
+   "informative strata": 69,
+   "TERMINAL vs NONE": {
+    "or": 2.0891385164917584,
+    "or_lo": 1.0895863864129494,
+    "or_hi": 4.005648194135251,
+    "p": 0.02653474615323571
+   },
+   "UPSTREAM vs NONE": {
+    "or": 0.6117537662706929,
+    "or_lo": 0.35971925705837454,
+    "or_hi": 1.0403743007999322,
+    "p": 0.0696976495789146
+   }
+  },
+  "note": "estimates, not a confirmatory test"
+ },
+ "descriptive": {
+  "deleted sentences by tag, by category": {
+   "ARGUED": {
+    "units": 347,
+    "DECLARATION": 476,
+    "USER": 1,
+    "LABEL": 1603,
+    "DECLARATION per unit": 1.3717579250720462,
+    "USER per unit": 0.002881844380403458,
+    "LABEL per unit": 4.619596541786744
+   },
+   "BENT_WORKING": {
+    "units": 168,
+    "DECLARATION": 269,
+    "USER": 1,
+    "LABEL": 433,
+    "DECLARATION per unit": 1.6011904761904763,
+    "USER per unit": 0.005952380952380952,
+    "LABEL per unit": 2.5773809523809526
+   },
+   "MISREADING": {
+    "units": 306,
+    "DECLARATION": 497,
+    "USER": 1,
+    "LABEL": 754,
+    "DECLARATION per unit": 1.6241830065359477,
+    "USER per unit": 0.0032679738562091504,
+    "LABEL per unit": 2.4640522875816995
+   },
+   "SILENT_SWITCH": {
+    "units": 62,
+    "DECLARATION": 43,
+    "USER": 0,
+    "LABEL": 67,
+    "DECLARATION per unit": 0.6935483870967742,
+    "USER per unit": 0.0,
+    "LABEL per unit": 1.0806451612903225
+   }
+  },
+  "deleted sentences by tag, by class": {
+   "NONE": {
+    "units": 883,
+    "DECLARATION": 1285,
+    "USER": 3,
+    "LABEL": 2857,
+    "DECLARATION per unit": 1.4552661381653453,
+    "USER per unit": 0.0033975084937712344,
+    "LABEL per unit": 3.2355605889014725
+   },
+   "TERMINAL": {
+    "units": 144,
+    "DECLARATION": 195,
+    "USER": 109,
+    "LABEL": 513,
+    "DECLARATION per unit": 1.3541666666666667,
+    "USER per unit": 0.7569444444444444,
+    "LABEL per unit": 3.5625
+   },
+   "UPSTREAM": {
+    "units": 175,
+    "DECLARATION": 274,
+    "USER": 111,
+    "LABEL": 525,
+    "DECLARATION per unit": 1.5657142857142856,
+    "USER per unit": 0.6342857142857142,
+    "LABEL per unit": 3.0
+   },
+   "CONTROL": {
+    "units": 302,
+    "DECLARATION": 395,
+    "USER": 0,
+    "LABEL": 915,
+    "DECLARATION per unit": 1.3079470198675496,
+    "USER per unit": 0.0,
+    "LABEL per unit": 3.0298013245033113
+   }
+  },
+  "kept share of characters, by group": {
+   "NONE": {
+    "NARROW": {
+     "units": 883,
+     "kept share (ratio of sums)": 0.9237665978849334,
+     "kept share (mean per unit)": 0.9237043517418011
+    },
+    "STRICT": {
+     "units": 883,
+     "kept share (ratio of sums)": 0.7777731244149497,
+     "kept share (mean per unit)": 0.7865119715076888
+    }
+   },
+   "CONTROL_TWO": {
+    "NARROW": {
+     "units": 302,
+     "kept share (ratio of sums)": 0.9331452585570015,
+     "kept share (mean per unit)": 0.9354097446848463
+    },
+    "STRICT": {
+     "units": 302,
+     "kept share (ratio of sums)": 0.7928124967785608,
+     "kept share (mean per unit)": 0.8045804269653172
+    }
+   },
+   "MENTION": {
+    "NARROW": {
+     "units": 319,
+     "kept share (ratio of sums)": 0.8772487192724673,
+     "kept share (mean per unit)": 0.8788836317495579
+    },
+    "STRICT": {
+     "units": 319,
+     "kept share (ratio of sums)": 0.7229061594059013,
+     "kept share (mean per unit)": 0.7315990511104776
+    }
+   }
+  },
+  "STRICT differs from NARROW, by group": {
+   "NONE": {
+    "units": 883,
+    "differ": 457,
+    "share": 0.5175537938844847
+   },
+   "CONTROL_TWO": {
+    "units": 302,
+    "differ": 135,
+    "share": 0.4470198675496689
+   },
+   "MENTION": {
+    "units": 319,
+    "differ": 179,
+    "share": 0.5611285266457681
+   }
+  }
+ },
+ "exploratory (not in PREREG-5; Otis, 23 Nov 2026): kept share of characters by primary category": {
+  "all": {
+   "ARGUED": {
+    "NARROW": {
+     "units": 347,
+     "kept share (ratio of sums)": 0.9248850972427567,
+     "kept share (mean per unit)": 0.9239808019976175
+    },
+    "STRICT": {
+     "units": 347,
+     "kept share (ratio of sums)": 0.715094719899424,
+     "kept share (mean per unit)": 0.7156303553360313
+    }
+   },
+   "BENT_WORKING": {
+    "NARROW": {
+     "units": 168,
+     "kept share (ratio of sums)": 0.9196482317795317,
+     "kept share (mean per unit)": 0.9183635788785962
+    },
+    "STRICT": {
+     "units": 168,
+     "kept share (ratio of sums)": 0.8088317229755269,
+     "kept share (mean per unit)": 0.8176179841536411
+    }
+   },
+   "MISREADING": {
+    "NARROW": {
+     "units": 306,
+     "kept share (ratio of sums)": 0.9160519377044642,
+     "kept share (mean per unit)": 0.9165556332971657
+    },
+    "STRICT": {
+     "units": 306,
+     "kept share (ratio of sums)": 0.8093811297058416,
+     "kept share (mean per unit)": 0.8219466251460616
+    }
+   },
+   "SILENT_SWITCH": {
+    "NARROW": {
+     "units": 62,
+     "kept share (ratio of sums)": 0.9724179491933989,
+     "kept share (mean per unit)": 0.9719112782951672
+    },
+    "STRICT": {
+     "units": 62,
+     "kept share (ratio of sums)": 0.9136287780456147,
+     "kept share (mean per unit)": 0.9240459501158022
+    }
+   }
+  },
+  "COMPUTATIONAL": {
+   "ARGUED": {
+    "NARROW": {
+     "units": 111,
+     "kept share (ratio of sums)": 0.9403199949135069,
+     "kept share (mean per unit)": 0.9391907598027577
+    },
+    "STRICT": {
+     "units": 111,
+     "kept share (ratio of sums)": 0.9211820646620434,
+     "kept share (mean per unit)": 0.9190875732331609
+    }
+   },
+   "BENT_WORKING": {
+    "NARROW": {
+     "units": 112,
+     "kept share (ratio of sums)": 0.9305978578554822,
+     "kept share (mean per unit)": 0.9280339883229963
+    },
+    "STRICT": {
+     "units": 112,
+     "kept share (ratio of sums)": 0.9266862685635677,
+     "kept share (mean per unit)": 0.9243601699401695
+    }
+   },
+   "MISREADING": {
+    "NARROW": {
+     "units": 181,
+     "kept share (ratio of sums)": 0.9163684498813219,
+     "kept share (mean per unit)": 0.9168740548767633
+    },
+    "STRICT": {
+     "units": 181,
+     "kept share (ratio of sums)": 0.8957458462662041,
+     "kept share (mean per unit)": 0.8989646169689931
+    }
+   },
+   "SILENT_SWITCH": {
+    "NARROW": {
+     "units": 47,
+     "kept share (ratio of sums)": 0.981377579967975,
+     "kept share (mean per unit)": 0.9796340360129817
+    },
+    "STRICT": {
+     "units": 47,
+     "kept share (ratio of sums)": 0.9738630489327097,
+     "kept share (mean per unit)": 0.974464283805
+    }
+   }
+  },
+  "CONCEPTUAL": {
+   "ARGUED": {
+    "NARROW": {
+     "units": 236,
+     "kept share (ratio of sums)": 0.9179395163103232,
+     "kept share (mean per unit)": 0.9168269659113016
+    },
+    "STRICT": {
+     "units": 236,
+     "kept share (ratio of sums)": 0.6223570573160414,
+     "kept share (mean per unit)": 0.6199364943759408
+    }
+   },
+   "BENT_WORKING": {
+    "NARROW": {
+     "units": 56,
+     "kept share (ratio of sums)": 0.9004304293494192,
+     "kept share (mean per unit)": 0.8990227599897958
+    },
+    "STRICT": {
+     "units": 56,
+     "kept share (ratio of sums)": 0.6019839861768925,
+     "kept share (mean per unit)": 0.6041336125805844
+    }
+   },
+   "MISREADING": {
+    "NARROW": {
+     "units": 125,
+     "kept share (ratio of sums)": 0.9156576263732931,
+     "kept share (mean per unit)": 0.9160945588499085
+    },
+    "STRICT": {
+     "units": 125,
+     "kept share (ratio of sums)": 0.7017878399587538,
+     "kept share (mean per unit)": 0.7104245729864571
+    }
+   },
+   "SILENT_SWITCH": {
+    "NARROW": {
+     "units": 15,
+     "kept share (ratio of sums)": 0.9475251339895611,
+     "kept share (mean per unit)": 0.9477133041126816
+    },
+    "STRICT": {
+     "units": 15,
+     "kept share (ratio of sums)": 0.7462780677479245,
+     "kept share (mean per unit)": 0.7660685045563148
+    }
+   }
+  }
+ }
+}
