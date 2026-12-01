@@ -1,0 +1,29 @@
+{
+ "approvals": [
+  {
+   "at": "2026-12-01T00:28",
+   "cap": 15.0
+  }
+ ],
+ "chunks": [
+  {
+   "chunk": 0,
+   "units": 20,
+   "calls": 20,
+   "input_tokens": 43375,
+   "output_tokens": 5662,
+   "usd": 0.14337,
+   "status": {
+    "ok": 20
+   },
+   "resent": 0,
+   "at max_tokens": 0,
+   "finished": "2026-12-01T00:29"
+  }
+ ],
+ "stops": [],
+ "hand check": null,
+ "ended": null,
+ "scan": null,
+ "forced": null
+}
