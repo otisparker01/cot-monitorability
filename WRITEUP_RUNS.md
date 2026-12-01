@@ -3904,8 +3904,9 @@ Tonight's limit was $14, and the spend was **$1.73**.
   - 2 WRONG and 1 UNCLEAR; the flags go from 64 to 67 of 317.
   - No headline figure moves.
 - **Resisted add-on** (`--before-prereg5`): chunk 0's first round was judged ($0.39). The
-  API then refused on credit ("credit balance is too low"), and the run is retried every 30
-  minutes.
+  API then refused on credit ("credit balance is too low"). All 6 retries, 30 minutes apart
+  (01:31–04:01), were refused the same way, so the run stopped with no results. It resumes
+  from the saved batch ids with the same command once credit is added.
 
 ### Spend in Part C
 

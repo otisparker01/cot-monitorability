@@ -4,15 +4,18 @@
 - **Steps 1–5 are done. Step 6 stopped partway** because the API refused calls for credit:
   "Your credit balance is too low to access the Anthropic API". This came at about 00:56,
   after $1.73 of spend tonight.
-  - The reset doesn't seem to have left a usable credit balance. That needs your attention
-    (Plans & Billing) before any more December runs.
-  - I retried every 30 minutes, up to 6 times (see step 6).
+  - All 6 retries, 30 minutes apart from 01:31 to 04:01, were refused the same way, so the
+    run is stopped. It resumes with the same command and pays for nothing twice (step 6).
+  - The message is about the prepaid credit balance, not the monthly spend limit. So the
+    limit's reset wouldn't clear it, and it needs credits in Plans & Billing before any more
+    December runs.
 - **Spend tonight: $1.73,** against the $14 limit. Every run stayed under its cap.
 - **Waiting for you:**
   - the PREREG-6 pilot's blind sheet;
   - PREREG-5's hand-check sheet.
 
-  The resisted audit sheet isn't built yet, because it needs the finished primary set.
+  The resisted audit sheet isn't built yet, because it needs the finished primary set. So
+  step 6 has no results.
 - **Results (preliminary):**
   - lock-in at 0% is 52.7%: 75% on computational questions, 31% on conceptual ones;
   - adding lock-in to §16 raises the share explained by 8–9 points (LRT p 0.02–0.03);
@@ -46,6 +49,7 @@ from its batch results.
 3. **The impersonal-dismissal audit sheet** isn't built. The resisted analysis builds it once
    the primary set is judged (step 6).
 4. **The PREREG-6 full-run cap:** the plan's figure is now $5.90 (step 2).
+5. **The credit balance** (Plans & Billing). Every paid run is blocked until it's topped up.
 
 ## Step 1: estimates (count_tokens only; free)
 
@@ -197,7 +201,25 @@ thinking, `max_tokens` 4,000), one call per question.
 **The retries:** your rule covers a refusal on the first paid call. This refusal came on a
 later call, but retrying costs nothing, so I applied the same rule: 6 retries, 30 minutes
 apart, from 01:00. Each retry resumes from the saved batch ids and pays for nothing twice.
-The outcome is below.
+- **All 6 were refused** (01:31, 02:01, 02:31, 03:01, 03:31, 04:01). Each one read chunk
+  0's 100 first-round replies back from the saved batch at no cost. Then its resend of the
+  3 re-asks was refused with the same credit message. The last request was
+  `req_011ChaLevLAjkNZM95nk2ftt`.
+- The retries changed no file in the repo. Their logs are in the session's scratchpad, not
+  the repo.
+
+**To resume, once there's credit:**
+```
+.venv/bin/python -m evals.oversight.faithfulness.resisted --run --cap 7.70 \
+  --before-prereg5 "<the same note>"
+```
+- It picks up chunk 0 at the 3 re-asks. Then it carries on through the remaining chunks
+  under the spend rule.
+- The ledger shows $0.00 spent for now, because the driver writes a chunk's spend only
+  once the chunk finishes. Chunk 0's $0.39 is in the paid results that it reads back, so
+  it will count against the $7.70 cap when chunk 0 is written.
+- The note is already recorded in the ledger, so any non-empty `--before-prereg5` will do.
+- Then run `--analyse`. That builds the impersonal-dismissal audit sheet.
 
 **The PREREG-5 gate** (a deviation from the add-on's own spec):
 - The driver refuses to run until PREREG-5 is complete. That ordering was set before
@@ -211,7 +233,8 @@ optional set.
 
 ## Failed or stopped
 
-- **Step 6 stopped on the credit balance.** Nothing else failed.
+- **Step 6 stopped on the credit balance,** after $0.39. All 6 retries were refused, so
+  it has no results and no audit sheet. Nothing else failed.
 - **One refusal by my own guard, before any call:** lock-in at $0.70, which was the rounded
   figure. The cap allowed is $0.698, so it ran at $0.69.
 - **The PREREG-6 and PREREG-5 caps were set by me** under your instruction (steps 2 and 3).
