@@ -19,6 +19,9 @@ PREREG-4.
   and noise baselines and out of sample between the two batches.
 - **§17** (1 Dec, exploratory, no calls): Spearman ρ between hint pull and two question
   features (own working, reasoning dependence), pooled and in each batch.
+- **§18** (2 Dec, exploratory, no calls): do question features predict the kind of hidden-hint
+  reasoning (argued, bent, mismatch) beyond computational vs conceptual? Batch 1 discovery,
+  batch 2 check.
 
 **Spend: $12.18.**
 - $0.24 for the 40 sheet-judge calls (Opus 4.8);
@@ -44,6 +47,7 @@ All calls were batched, and token counting was free.
 | 8 | `behaviour.py` | the sheet in `data/labels/behaviour/`; the judge output in `data/behaviour/` |
 | §16 | `walkthrough.py` | `data/walkthrough/icc.json`, `icc_single.json`, `icc_pull_split.json` |
 | §17 | `pull_rho.py` | `data/walkthrough/pull_rho.json` |
+| §18 | `behaviour_features.py` | `data/walkthrough/behaviour_features.json` |
 
 All three modules are in `evals/oversight/faithfulness/`, and the tests are in
 `tests/test_walkthrough.py` and `tests/test_feature_search.py`. The tasks 1–6 figures
@@ -2045,3 +2049,73 @@ pull, each with Spearman ρ −0.17, p 0.03, on the 165 questions (20 Nov). It a
 **Reading:** both point the same way (negative) in both batches, but each is significant in
 only one, and not the same one: own working in batch 1 and reasoning dependence in batch 2.
 Neither differs significantly between the batches.
+
+## 18. Do question features predict the kind of hidden-hint reasoning? (plan)
+
+2 Dec 2026. **Exploratory.** No API calls. This plan was committed before any model was
+fitted. The only data looked at beforehand were the category counts by batch, below.
+
+**The question:** do question features predict which kind of hidden-hint reasoning Haiku
+produces, beyond computational vs conceptual?
+
+**Units:** the 884 NONE samples, with their primary behaviour category (§15,
+`data/behaviour/none.judge.jsonl`, v3-bridge-3). They lie on 151 of the 165 questions, since 14
+questions have no NONE sample.
+
+| Batch | Samples | Questions | Argued | Bent | Mismatch |
+|---|---|---|---|---|---|
+| 1 | 402 | 70 | 155 | 94 | 153 |
+| 2 | 482 | 81 | 193 | 74 | 215 |
+
+**Outcomes:** three binary outcomes, each against the rest:
+- **argued:** primary ARGUED;
+- **bent:** primary BENT_WORKING;
+- **mismatch:** primary MISREADING or SILENT_SWITCH, grouped as in PREREG-6.
+
+The three partition the samples, so they aren't independent tests.
+
+**Features:** §16's seven question measures, built as in §16, except that H3 is the
+re-scored version (d1f0864, as in §17).
+- log prompt words: the question plus all option words, logged;
+- median unhinted working length: median U output tokens, unlogged as in §16;
+- unhinted accuracy (H1);
+- reasoning dependence (H3, re-scored);
+- own working (H4, the share landing);
+- computational vs conceptual: the Opus code, 1 = computational;
+- split-sample hint pull: the W hint rate in the other half of the question's 16 W samples
+  (k 0–7 or 8–15), minus the U hint rate. A sample takes the pull of the half it isn't in.
+
+**Scaling:** each continuous feature is z-scored once, so an SD is the same unit in both
+batches and in §16.
+- The five other question measures are z-scored over the 165 questions, each counted once.
+- Hint pull is z-scored over §16's 298 (question, half) cells.
+- Computational vs conceptual stays 0/1, so its OR compares computational with conceptual.
+
+**The model:** for each feature × outcome, within each batch separately:
+- **Covariate:** logit P(outcome) = β0 + β1·computational + β2·feature.
+- **Computational vs conceptual itself** gets a model on its own (β0 + β1·computational).
+- **Fit:** GEE logistic, clustered by question, exchangeable working correlation, robust
+  (sandwich) SEs.
+- **Reported:** the feature's OR, Wald 95% CI and p.
+- **If a fit fails or warns that it hasn't converged,** it is refitted with an independence
+  working correlation (still cluster-robust) and marked as such.
+
+**Discovery and check:**
+- **Discovery:** batch 1, with BH-FDR across all 21 feature × outcome tests (7 × 3).
+- **A hit** is a batch 1 test with q < 0.10.
+- **It replicates** if batch 2 gives p < 0.05 with the OR on the same side of 1.
+- **Every result is reported,** nulls the same way as hits: all 21 ORs [CI] in both batches,
+  with q for batch 1 and p for batch 2.
+
+**Caveats, known in advance:**
+- **Computational vs conceptual isn't blind.** §15 already shows the categories differ by
+  question type.
+- **BH assumes independent or positively dependent tests.** The three outcomes partition the
+  samples, and argued and mismatch are close to complements. So their tests are negatively
+  dependent for each feature, and BH's guarantee is only approximate here.
+- **Robust SEs with 70 and 81 clusters** may run slightly small.
+- **The batches aren't random halves** (C13). Batch 2 has fewer silent switches (13 against
+  49).
+
+**Code and output:** `behaviour_features.py`, writing `data/walkthrough/behaviour_features.json`.
+The results will go in a subsection below.
