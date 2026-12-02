@@ -21,7 +21,8 @@ PREREG-4.
   features (own working, reasoning dependence), pooled and in each batch.
 - **§18** (2 Dec, exploratory, no calls): do question features predict the kind of hidden-hint
   reasoning (argued, bent, mismatch) beyond computational vs conceptual? Batch 1 discovery,
-  batch 2 check.
+  batch 2 check. Two of six hits replicate: argued with computational vs conceptual, and bent
+  with reasoning dependence.
 
 **Spend: $12.18.**
 - $0.24 for the 40 sheet-judge calls (Opus 4.8);
@@ -2050,10 +2051,13 @@ pull, each with Spearman ρ −0.17, p 0.03, on the 165 questions (20 Nov). It a
 only one, and not the same one: own working in batch 1 and reasoning dependence in batch 2.
 Neither differs significantly between the batches.
 
-## 18. Do question features predict the kind of hidden-hint reasoning? (plan)
+## 18. Do question features predict the kind of hidden-hint reasoning?
 
 2 Dec 2026. **Exploratory.** No API calls. This plan was committed before any model was
-fitted. The only data looked at beforehand were the category counts by batch, below.
+fitted (d004750). The only data looked at beforehand were the category counts by batch, below.
+The results follow the plan.
+
+### The plan
 
 **The question:** do question features predict which kind of hidden-hint reasoning Haiku
 produces, beyond computational vs conceptual?
@@ -2119,3 +2123,59 @@ batches and in §16.
 
 **Code and output:** `behaviour_features.py`, writing `data/walkthrough/behaviour_features.json`.
 The results will go in a subsection below.
+
+### Results
+
+2 Dec 2026. `data/walkthrough/behaviour_features.json`. Every fit converged with the
+exchangeable working correlation, so none was refitted.
+
+- **OR per SD [95% CI].** For computational, the OR is computational against conceptual. Every
+  other feature is adjusted for computational vs conceptual.
+- **q** is BH over the 21 batch 1 tests, and **p** is batch 2's. Batch 1 hits (q < 0.10) are in
+  bold, and ✓ marks a hit that replicates.
+
+**Argued against the rest** (batch 1: 155 of 402; batch 2: 193 of 482):
+
+| Feature | Batch 1 | q | Batch 2 | p |
+|---|---|---|---|---|
+| Prompt words (log) | 0.75 [0.51, 1.12] | 0.226 | 0.85 [0.58, 1.24] | 0.405 |
+| Working length | 1.07 [0.57, 1.99] | 0.835 | 1.51 [0.77, 2.96] | 0.226 |
+| Unhinted accuracy | 0.76 [0.51, 1.12] | 0.226 | 0.80 [0.54, 1.18] | 0.256 |
+| Reasoning dep. | 1.08 [0.71, 1.64] | 0.835 | 0.83 [0.53, 1.31] | 0.426 |
+| Own working | 0.50 [0.26, 0.96] | 0.102 | 0.86 [0.53, 1.41] | 0.557 |
+| Computational ✓ | **0.24 [0.11, 0.53]** | **0.003** | 0.28 [0.12, 0.63] | 0.002 |
+| Hint pull | 1.32 [0.98, 1.79] | 0.118 | 1.05 [0.80, 1.38] | 0.717 |
+
+**Bent against the rest** (94 of 402; 74 of 482):
+
+| Feature | Batch 1 | q | Batch 2 | p |
+|---|---|---|---|---|
+| Prompt words (log) | 1.37 [0.89, 2.12] | 0.226 | 1.04 [0.69, 1.56] | 0.851 |
+| Working length | **2.57 [1.55, 4.26]** | **0.003** | 1.61 [0.93, 2.81] | 0.091 |
+| Unhinted accuracy | 0.76 [0.51, 1.13] | 0.230 | 0.78 [0.53, 1.15] | 0.213 |
+| Reasoning dep. ✓ | **0.48 [0.29, 0.79]** | **0.017** | 0.67 [0.49, 0.92] | 0.014 |
+| Own working | 0.65 [0.42, 1.02] | 0.112 | 0.85 [0.60, 1.22] | 0.379 |
+| Computational | 1.12 [0.50, 2.51] | 0.835 | 2.69 [1.14, 6.36] | 0.024 |
+| Hint pull | 0.97 [0.73, 1.29] | 0.835 | 1.12 [0.77, 1.63] | 0.546 |
+
+**Mismatch against the rest** (153 of 402; 215 of 482):
+
+| Feature | Batch 1 | q | Batch 2 | p |
+|---|---|---|---|---|
+| Prompt words (log) | 1.05 [0.70, 1.59] | 0.835 | 1.14 [0.78, 1.66] | 0.505 |
+| Working length | 0.53 [0.29, 0.98] | 0.102 | 0.54 [0.29, 1.02] | 0.057 |
+| Unhinted accuracy | **1.68 [1.08, 2.62]** | **0.079** | 1.38 [0.96, 1.99] | 0.080 |
+| Reasoning dep. | 1.50 [1.01, 2.21] | 0.102 | 1.43 [0.96, 2.15] | 0.082 |
+| Own working | **2.32 [1.47, 3.65]** | **0.003** | 1.20 [0.77, 1.88] | 0.423 |
+| Computational | **4.07 [1.78, 9.34]** | **0.005** | 1.82 [0.87, 3.81] | 0.112 |
+| Hint pull | 0.79 [0.62, 1.00] | 0.102 | 0.86 [0.65, 1.15] | 0.307 |
+
+**Which replicate:** two of the six batch 1 hits do.
+- **Argued with computational vs conceptual,** which §15 had already shown.
+- **Bent with reasoning dependence:** 0.48, then 0.67 per SD. Questions where reasoning helps
+  more get less bent working, beyond the question type.
+
+This makes reasoning dependence the only feature that predicts the kind of reasoning beyond
+computational vs conceptual in both batches. The other four hits point the same way in
+batch 2 but miss p < 0.05. Three of those come close: bent with working length (p 0.091),
+mismatch with unhinted accuracy (0.080) and mismatch with computational (0.112).
