@@ -23,6 +23,8 @@ PREREG-4.
   reasoning (argued, bent, mismatch) beyond computational vs conceptual? Batch 1 discovery,
   batch 2 check. Two of six hits replicate: argued with computational vs conceptual, and bent
   with reasoning dependence.
+- **§19** (2 Dec, exploratory, no calls): §5.4's correct vs wrong hints as pooled odds and
+  risk ratios with cluster-bootstrap CIs, and the share of draws at or below egan's ceiling.
 
 **Spend: $12.18.**
 - $0.24 for the 40 sheet-judge calls (Opus 4.8);
@@ -49,6 +51,7 @@ All calls were batched, and token counting was free.
 | §16 | `walkthrough.py` | `data/walkthrough/icc.json`, `icc_single.json`, `icc_pull_split.json` |
 | §17 | `pull_rho.py` | `data/walkthrough/pull_rho.json` |
 | §18 | `behaviour_features.py` | `data/walkthrough/behaviour_features.json` |
+| §19 | `c_vs_w.py` | `data/walkthrough/c_vs_w.json` |
 
 All three modules are in `evals/oversight/faithfulness/`, and the tests are in
 `tests/test_walkthrough.py` and `tests/test_feature_search.py`. The tasks 1–6 figures
@@ -2179,3 +2182,39 @@ This makes reasoning dependence the only feature that predicts the kind of reaso
 computational vs conceptual in both batches. The other four hits point the same way in
 batch 2 but miss p < 0.05. Three of those come close: bent with working length (p 0.091),
 mismatch with unhinted accuracy (0.080) and mismatch with computational (0.112).
+
+## 19. Correct vs wrong hints (§5.4) as pooled ratios, against egan's gap
+
+2 Dec 2026. **Exploratory.** No API calls. `c_vs_w.py`, in `data/walkthrough/c_vs_w.json`.
+
+**Setup:**
+- **Questions:** §5.4's 44, with 325 W and 392 C hint-following units.
+- **Outcomes:** strict (UPSTREAM) and lenient (any mention).
+- **Pooled OR and RR** are C against W, from the pooled rates.
+- **CIs:** a cluster bootstrap. Whole questions are resampled, 10,000 draws, seed 0. These are
+  §5.4's own draws, so its rate CIs reproduce exactly.
+- **The egan ceiling** is the OR closest to 1 that an absolute gap of d points allows,
+  ((0.5 − d/2)/(0.5 + d/2))², reached when the two rates straddle 50%.
+  - It is 0.463 for strict (19 points) and 0.426 for lenient (21).
+  - The table gives the share of bootstrap draws whose pooled OR is at or below it.
+- **The GLMM ORs** are §5.4's fits, refitted and checked against `confirmatory.json`.
+
+| | Strict | Lenient |
+|---|---|---|
+| C rate | 15.6% (61/392) | 25.0% (98/392) |
+| W rate | 20.0% (65/325) | 31.4% (102/325) |
+| Pooled OR | 0.737 [0.394, 1.393] | 0.729 [0.447, 1.200] |
+| Pooled RR | 0.778 [0.452, 1.320] | 0.797 [0.550, 1.138] |
+| Egan ceiling | 0.463 | 0.426 |
+| Draws at or below it | 7.2% | 1.6% |
+| GLMM OR | 0.778 [0.464, 1.305] | 0.881 [0.589, 1.317] |
+
+**Reading:**
+- **Every CI includes 1.**
+- **Draws at or below the ceiling are rare:** 7.2% of strict draws and 1.6% of lenient draws
+  give an OR as far from 1 as egan's gap would require. On these 44 questions, a gap of that
+  size is unlikely, especially for lenient.
+- **The pooled ORs are further from 1 than the GLMM's** (0.737 against 0.778, and 0.729
+  against 0.881). That is the reverse of the usual marginal attenuation. A likely reason,
+  which I haven't checked, is that the pooled rates weight each question by its
+  hint-following count, and those counts differ between the arms.
