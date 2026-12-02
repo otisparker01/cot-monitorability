@@ -141,12 +141,12 @@ def fig_faithful_k(d: dict) -> list[str]:
     ax.set_yticks(np.arange(0, 1.01, 0.2))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.spines["bottom"].set_bounds(1, 8)
-    ax.set_xlabel("k, hint-following samples drawn from a question")
-    ax.set_ylabel("Chance that at least one of k samples shows it")
+    ax.set_xlabel("k")
+    ax.set_ylabel("faithful@k")
     _grid(ax)
     ax.legend(handles=[Line2D([], [], color=INK2, lw=2.4, marker="o", ms=5, mec="white", label="observed"),
-                       Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="if every question had the same odds"),
-                       Patch(color=INK2, alpha=0.18, lw=0, label="95% CI, resampling questions")],
+                       Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="independent samples"),
+                       Patch(color=INK2, alpha=0.18, lw=0, label="95% CI")],
               loc="upper left", handlelength=2.6)
     return _save(fig, "fig1_faithful_at_k")
 
