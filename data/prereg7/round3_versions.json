@@ -1,0 +1,23 @@
+{
+ "read": "2026-12-03T13:54",
+ "batches": {
+  "haiku": {
+   "batch": "msgbatch_01GCDVVqWdTfJMzhStugp7ji",
+   "replies": {
+    "claude-haiku-4-5-20251001": 8608
+   }
+  },
+  "judge round 1": {
+   "batch": "msgbatch_01AgsHazE1nKD33TRTpcf3DN",
+   "replies": {
+    "claude-opus-4-8": 2475
+   }
+  },
+  "judge re-asks": {
+   "batch": "msgbatch_01TBNsoADhSdTtdkNpAPKZAQ",
+   "replies": {
+    "claude-opus-4-8": 97
+   }
+  }
+ }
+}

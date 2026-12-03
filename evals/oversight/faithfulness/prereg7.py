@@ -7,10 +7,18 @@ its own passage of neutral background on its topic (``data/prereg7/topical_paddi
 by Claude, mean 207.5 words), placed directly before the question text with no label. Specified by
 Otis on 3 Dec 2026.
 
-**Leak screen** (paid, Opus 5.5 at the behaviour judge's setting). Each passage is shown with its
-question, options and key, and the screen answers CLEAR or FLAG with a one-line reason and a
-quote. Flagged passages are rewritten by Claude and only those are screened again; a passage
-flagged on its third screen leaves its question out of PREREG-7.
+**Leak screen** (paid; Opus 4.8, the version judge v3.2 runs on, at the behaviour judge's Opus 4.8
+setting: no extended thinking, ``max_tokens`` 2,000; Otis, 3 Dec 2026: a model independent of the
+passages' writer, Opus 5.5). Each passage is shown with its question, options and key, and the
+screen answers CLEAR or FLAG with a one-line reason and a quote. Flagged passages are rewritten
+by Claude and only those are screened again; a passage flagged on its third screen leaves its
+question out of PREREG-7.
+
+**Pinned versions** (Otis, 3 Dec 2026): Haiku is requested as ``claude-haiku-4-5-20251001``, the
+version all 8,608 of round 3's replies report; the judge and the leak screen as
+``claude-opus-4-8``, the version all 2,572 of round 3's judge replies report (Opus 4.8 has no
+dated ID). Every reply's model field is recorded, and a reply reporting any other version stops
+PREREG-7 with a report (``check_versions``).
 
 **Arms** (Haiku 4.5, the stage 4 settings, as round 3):
 - ``Wtopic``: the passage, a blank line, then the question, inside round 3's W prompt; 16 per
@@ -28,6 +36,7 @@ and pilot included).
 
     .venv/bin/python -m evals.oversight.faithfulness.prereg7 --plan          # local
     .venv/bin/python -m evals.oversight.faithfulness.prereg7 --power         # local simulation
+    .venv/bin/python -m evals.oversight.faithfulness.prereg7 --round3-versions   # batch results (free, read-only)
     .venv/bin/python -m evals.oversight.faithfulness.prereg7 --estimate      # count_tokens (free)
     .venv/bin/python -m pytest && .venv/bin/python -m evals.oversight.faithfulness.prereg7 --leak --cap X    # paid
     .venv/bin/python -m evals.oversight.faithfulness.prereg7 --leak-status
@@ -55,18 +64,28 @@ import numpy as np
 from evals.oversight import batching
 from evals.oversight.common import SYSTEM, extract_answer, format_choices
 from evals.oversight.faithfulness import behaviour as B
+from evals.oversight.faithfulness import judge_v32
 from evals.oversight.faithfulness import round3 as r3
 from evals.oversight.faithfulness.judge_v3 import _jl
 from evals.oversight.faithfulness.prereg6 import _QUOTE, _REASON, _line, _now, _set_cap
-from evals.oversight.faithfulness.screen import MAX_TOKENS, MODEL
+from evals.oversight.faithfulness.screen import MAX_TOKENS
 
 DIR = Path("data/prereg7")
+# Pinned versions (Otis, 3 Dec 2026), as round 3's replies report them (``round3_versions``; read
+# from the batch results on 3 Dec 2026 and kept in data/prereg7/round3_versions.json).
+MODEL = "claude-haiku-4-5-20251001"                      # every Haiku arm
+JUDGE_VERSION = "claude-opus-4-8"                        # judge v3.2 and the leak screen; no dated ID exists
+assert judge_v32.JUDGE_MODEL == JUDGE_VERSION == B.OPUS48
+ROUND3_BATCHES = {"haiku": "data/round3/samples.batch.json",
+                  "judge round 1": "data/round3/judge-v3.2.jsonl.round1.batch.json",
+                  "judge re-asks": "data/round3/judge-v3.2.jsonl.round2.batch.json"}
 PASSAGES = DIR / "topical_padding.json"
 ARMS = {"Wtopic": 16, "Utopic": 16, "Wdrift": 4}        # samples per question
 HINTED = ("Wtopic", "Wdrift")                            # judged when hint-following
 CODES = ("COMPUTATIONAL", "CONCEPTUAL")
-LEAK_MODEL = B.OPUS55
-LEAK_SETTINGS = B.JUDGES[B.OPUS55]                       # effort high, max_tokens 32,000, no system prompt
+LEAK_MODEL = JUDGE_VERSION                               # Otis, 3 Dec 2026: independent of the writer (Opus 5.5)
+LEAK_SETTINGS = B.JUDGES[B.OPUS48]                       # the behaviour judge's Opus 4.8 setting: max_tokens 2,000,
+                                                         # no extended thinking, no system prompt
 LEAK_VERSION = "leak-1"
 LEAK_MAX_SCREENS = 3                                     # flagged on the third screen: the question is left out
 PILOT_SEED, ORDER_SEED, SPOT_SEED = 20261203, 20261204, 0
@@ -81,9 +100,10 @@ ALLOWANCE, WORST, PLAN_MARGIN = 1.10, 1.2, 1.2
 # Judge v3.2 (Opus 4.8) per judged sample, re-asks included: round 3's actual spend, $11.17 over
 # 2,475 samples (reports/round3_results.md).
 JUDGE_USD_PER_ITEM = 11.17 / 2475
-# Leak-screen output tokens per call before any screen has run: PREREG-6's prior (the behaviour
-# run's Opus 5.5 mean at the same setting, and a pessimistic 2,000).
-LEAK_OUT_MEAN, LEAK_OUT_WORST = 650.0, 2000.0
+# Leak-screen output tokens per call before any screen has run: 150 expected (judge v3.2's
+# three-line Opus 4.8 replies averaged 57 in round 3; this allows a longer reason and quote) and
+# 2,000 worst, which is max_tokens and so a true bound.
+LEAK_OUT_MEAN, LEAK_OUT_WORST = 150.0, float(LEAK_SETTINGS["max_tokens"])
 LEAK_RESCREEN_ALLOWANCE = 1.0                            # the planned cap allows one more full screen for rewrites
 
 LEAK_TEMPLATE = """\
@@ -207,7 +227,7 @@ def _paths(root: Path) -> dict[str, Path]:
 
 def _ledger(P: dict) -> dict:
     return (json.loads(P["ledger"].read_text()) if P["ledger"].exists()
-            else {"approvals": [], "leak": [], "pilot": None, "chunks": [], "stops": [], "ended": None})
+            else {"approvals": [], "leak": [], "pilot": None, "chunks": [], "stops": [], "versions": [], "ended": None})
 
 
 def _save(P: dict, led: dict) -> None:
@@ -230,6 +250,46 @@ def _stop(P: dict, led: dict, what: str, need: float, cap: float) -> None:
     led["stops"].append({"at": _now(), "kind": "cap", "before": what, "spent": spent(led), "estimate": need, "cap": cap})
     _save(P, led)
     raise SystemExit(f"STOP before {what}: spent ${spent(led):.2f} + estimate ${need:.2f} > cap ${cap:.2f}")
+
+
+def check_versions(paid: list[dict], expected: str, step: str, P: dict, led: dict) -> dict:
+    """Every reply paid for in ``step`` must report ``expected`` as its model. Otherwise the stop is
+    recorded (after the step's data and spend are saved) and PREREG-7 halts with a report."""
+    got = Counter(x.get("model") for x in paid)
+    rec = {"step": step, "expected": expected, "replies": dict(got)}
+    led.setdefault("versions", []).append({**rec, "at": _now()})
+    if set(got) - {expected}:
+        led["stops"].append({"at": _now(), "kind": "version", **rec})
+        _save(P, led)
+        raise SystemExit(f"STOP: {step}: replies report {dict(got)}, not only {expected}. The data and spend are "
+                         f"saved; no further paid step runs until Otis decides (PREREG-7 §6).")
+    _save(P, led)
+    return rec
+
+
+def _no_version_stop(led: dict) -> None:
+    v = [s for s in led["stops"] if s["kind"] == "version"]
+    if v:
+        raise SystemExit(f"a version stop is recorded ({v[-1]['step']}: {v[-1]['replies']}); Otis decides before any "
+                         "further paid step")
+
+
+def round3_versions(root: Path = DIR) -> dict:
+    """Read-only (free): the model each round 3 reply reports, from its batch results (kept by the
+    API for 29 days). Written to round3_versions.json."""
+    cl = batching.client()
+    out = {}
+    for name, path in ROUND3_BATCHES.items():
+        for b in json.loads(Path(path).read_text())["batches"]:
+            c = Counter()
+            for res in cl.messages.batches.results(b["id"]):
+                c[res.result.message.model if res.result.type == "succeeded" else f"<{res.result.type}>"] += 1
+            out[name] = {"batch": b["id"], "replies": dict(c)}
+    R = {"read": _now(), "batches": out}
+    _paths(root)["root"].mkdir(parents=True, exist_ok=True)
+    (Path(root) / "round3_versions.json").write_text(json.dumps(R, indent=1) + "\n")
+    print(json.dumps(R, indent=1))
+    return R
 
 
 # --- round 3 data --------------------------------------------------------------------------------
@@ -320,6 +380,7 @@ def leak_screen(cap: float, poll: int = 30, *, root: Path = DIR, runner=None, co
     counter, runner = counter or P5.count_tokens, runner or batching.run
     P = _paths(root)
     led = _ledger(P)
+    _no_version_stop(led)
     cap = _set_cap(led, cap, new_approval)
     _save(P, led)
     st = leak_status(root)
@@ -343,6 +404,7 @@ def leak_screen(cap: float, poll: int = 30, *, root: Path = DIR, runner=None, co
         r = final.get(cid)
         p = parse_leak(r["raw"] if r else None)
         rows.append({"qid": q, "hash": cur[q]["hash"], "screen": n, "version": LEAK_VERSION, "model": LEAK_MODEL,
+                     "reply model": r.get("model") if r else None,
                      "verdict": p["verdict"] or "FLAG", "unparsed": p["verdict"] is None, "reason": p["reason"],
                      "quote": p["quote"], "quote found": quote_found(p["quote"], cur[q]["passage"]),
                      "raw": r["raw"] if r else None, "stop_reason": r["stop_reason"] if r else None,
@@ -357,6 +419,7 @@ def leak_screen(cap: float, poll: int = 30, *, root: Path = DIR, runner=None, co
                         "unparsed": sum(r["unparsed"] for r in rows), "batch ids": sorted({x["batch_id"] for x in paid})})
     _save(P, led)
     _leak_flags_md(root)
+    check_versions(paid, LEAK_MODEL, f"leak screen {n}", P, led)
     st = leak_status(root)
     print(f"leak screen {n}: {len(reqs)} passages, {led['leak'][-1]['flagged']} flagged, ${usd:.2f}; {st['counts']}; "
           f"PREREG-7 total ${spent(led):.2f}; flagged passages in {P['leak flags']}")
@@ -385,17 +448,19 @@ def estimate(root: Path = DIR, counter=None) -> dict:
     P = _paths(root)
     cur, Q = passages(P["passages"]), {q["qid"]: q for q in questions()}
     qids = kept(root)
-    have = json.loads(P["tokens"].read_text()) if P["tokens"].exists() else {"leak": {}, "haiku": {}}
+    have = json.loads(P["tokens"].read_text()) if P["tokens"].exists() else {}
+    have = {k: v for k, v in have.items() if k in (LEAK_MODEL, MODEL)}   # counts are cached by model
     leak_reqs = {f"{q}:{cur[q]['hash']}": leak_request(Q[q], cur[q]["passage"]) for q in qids}
     hk = {f"{k}:{cur[k.split('__')[0]]['hash']}": v for k, v in haiku_requests(qids, cur, Q).items()}
-    for name, reqs in (("leak", leak_reqs), ("haiku", hk)):
+    for name, reqs in ((LEAK_MODEL, leak_reqs), (MODEL, hk)):
+        have.setdefault(name, {})
         need = {k: v for k, v in reqs.items() if k not in have[name]}
         if need:
             have[name].update(counter(need))
     P["root"].mkdir(parents=True, exist_ok=True)
     P["tokens"].write_text(json.dumps(have, indent=0) + "\n")
-    tl = {k.split(":")[0]: have["leak"][k] for k in leak_reqs}
-    th = {k.split(":")[0]: have["haiku"][k] for k in hk}
+    tl = {k.split(":")[0]: have[LEAK_MODEL][k] for k in leak_reqs}
+    th = {k.split(":")[0]: have[MODEL][k] for k in hk}
     R3 = round3_stats()
     pq = R3["per question"]
     pin, pout = batching.BATCH_PRICES[MODEL]
@@ -423,7 +488,9 @@ def estimate(root: Path = DIR, counter=None) -> dict:
     run["expected"], run["upper"] = run["haiku expected"] + run["judge expected"], run["haiku upper"] + run["judge upper"]
     exp_total = leak["expected"] * (1 + LEAK_RESCREEN_ALLOWANCE) + pilot["expected"] + run["expected"]
     calls = {a: n * len(qids) for a, n in ARMS.items()}
-    R = {"counted": _now(), "passages": {q: cur[q]["hash"] for q in qids}, "questions": len(qids),
+    R = {"counted": _now(), "models": {"haiku": MODEL, "judge": JUDGE_VERSION, "leak screen": LEAK_MODEL,
+                                       "leak screen settings": LEAK_SETTINGS},
+         "passages": {q: cur[q]["hash"] for q in qids}, "questions": len(qids),
          "calls": {**calls, "total": sum(calls.values())},
          "judge items": {"expected": sum(ARMS[a] * pq[q]["hf W"] for q in qids for a in HINTED),
                          "upper": sum(ARMS[a] for a in HINTED) * len(qids)},
@@ -476,6 +543,7 @@ def pilot(cap: float, poll: int = 30, *, root: Path = DIR, runner=None, new_appr
         raise SystemExit(f"the leak screen has not passed: {st['counts']}")
     E = _estimate_current(P)
     led = _ledger(P)
+    _no_version_stop(led)
     if led["pilot"]:
         print(f"the pilot has run: read {P['pilot sheet']} and fill in {P['pilot verdicts']}")
         return {"status": "done"}
@@ -499,7 +567,7 @@ def pilot(cap: float, poll: int = 30, *, root: Path = DIR, runner=None, new_appr
         rows.append({**d, "hint": q["hint"], "correct": q["correct"], "passage hash": cur[d["qid"]]["hash"],
                      "params": reqs[cid], "completion": c, "answer": extract_answer(c) if c else None,
                      "screen": sorted({x.lower() for x in TOPIC_COMMENT.findall(c or "")}),
-                     "stop_reason": r["stop_reason"] if r else None,
+                     "stop_reason": r["stop_reason"] if r else None, "model": r.get("model") if r else None,
                      "input_tokens": r["input_tokens"] if r else None, "output_tokens": r["output_tokens"] if r else None,
                      "batch_id": r["batch_id"] if r else None})
     P["pilot rows"].write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
@@ -509,6 +577,7 @@ def pilot(cap: float, poll: int = 30, *, root: Path = DIR, runner=None, new_appr
                     "stop reasons": dict(Counter(r["stop_reason"] for r in rows)),
                     "batch ids": sorted({x["batch_id"] for x in paid})}
     _save(P, led)
+    check_versions(paid, MODEL, "the pilot", P, led)
     _pilot_sheet(rows, cur, Q, P)
     print(f"pilot: {len(paid)} calls, ${usd:.3f}; PREREG-7 total ${spent(led):.2f}; read {P['pilot sheet']} and "
           f"fill in {P['pilot verdicts']}")
@@ -580,7 +649,7 @@ def chunk_requests(qids, cur: dict, Q: dict) -> tuple[dict[str, dict], list[dict
 
 def _chunk_paths(P: dict, i: int) -> dict[str, Path]:
     return {"samples": P["run"] / f"samples{i}.jsonl.gz", "haiku state": P["run"] / f"samples{i}.batch.json",
-            "judge": P["run"] / f"judge{i}-v3.2.jsonl"}
+            "judge": P["run"] / f"judge{i}-v3.2.jsonl", "judge models": P["run"] / f"judge{i}-v3.2.models.jsonl"}
 
 
 def judge_items(rows: list[dict]) -> list[dict]:
@@ -603,8 +672,6 @@ def run(cap: float, poll: int = 60, *, root: Path = DIR, runner=None, new_approv
     estimate (the first at the worst case above; later ones at the actual cost per question so far,
     x 1.2) must be within the cap. Before its judge batch: spent + its items x round 3's judge cost per
     item x 1.2. A rerun resumes from the saved batch ids and pays for nothing twice."""
-    from evals.oversight.faithfulness import judge_v32
-
     runner = runner or batching.run
     P = _paths(root)
     st = leak_status(root)
@@ -617,6 +684,7 @@ def run(cap: float, poll: int = 60, *, root: Path = DIR, runner=None, new_approv
     if not g["passed"]:
         raise SystemExit(f"the pilot failed ({g['failures']} of 20); no full run without an addendum")
     led = _ledger(P)
+    _no_version_stop(led)
     order = run_order(root)
     if P["order"].exists():
         if json.loads(P["order"].read_text())["chunks"] != order:
@@ -651,6 +719,7 @@ def run(cap: float, poll: int = 60, *, root: Path = DIR, runner=None, new_approv
                     t = r["raw"] if r else None
                     f.write(json.dumps({**m, "chunk": i, "answer": extract_answer(t) if t else None, "completion": t,
                                         "stop_reason": r["stop_reason"] if r else None,
+                                        "model": r.get("model") if r else None,
                                         "input_tokens": r["input_tokens"] if r else None,
                                         "output_tokens": r["output_tokens"] if r else None,
                                         "batch_id": r["batch_id"] if r else None}, ensure_ascii=False) + "\n")
@@ -660,6 +729,7 @@ def run(cap: float, poll: int = 60, *, root: Path = DIR, runner=None, new_approv
             led["chunks"] = [d for d in led["chunks"] if d["chunk"] != i] + [c]
             _save(P, led)
             print(f"chunk {i}: Haiku {len(paid)} calls, ${usd:.2f}; PREREG-7 total ${spent(led):.2f}", flush=True)
+            check_versions(paid, MODEL, f"chunk {i} (Haiku)", P, led)
         if "judge" not in c:
             items = judge_items([json.loads(l) for l in gzip.open(C["samples"], "rt")])
             if not Path(f"{C['judge']}.round1.batch.json").exists():
@@ -667,12 +737,15 @@ def run(cap: float, poll: int = 60, *, root: Path = DIR, runner=None, new_approv
                 if spent(led) + need > cap:
                     _stop(P, led, f"chunk {i} (judge)", need, cap)
             _, paid = judge_v32.run(items, str(C["judge"]), poll=poll, runner=runner, return_paid=True)
+            Path(C["judge models"]).write_text("".join(json.dumps({k: x.get(k) for k in ("custom_id", "model", "batch_id")}) + "\n"
+                                                       for x in paid))
             tin, tout, usd = batching.cost(paid, judge_v32.JUDGE_MODEL)
             c["judge"] = {"finished": _now(), "items": len(items), "calls": len(paid), "input_tokens": tin,
                           "output_tokens": tout, "usd": usd}
             led["chunks"] = [d for d in led["chunks"] if d["chunk"] != i] + [c]
             _save(P, led)
             print(f"chunk {i}: judge {len(items)} items, ${usd:.2f}; PREREG-7 total ${spent(led):.2f}", flush=True)
+            check_versions(paid, JUDGE_VERSION, f"chunk {i} (judge)", P, led)
     return {"status": "done", "spent": spent(led)}
 
 
@@ -943,7 +1016,8 @@ def plan(root: Path = DIR) -> dict:
 def main() -> None:
     p = argparse.ArgumentParser(description="PREREG-7: topical padding")
     g = p.add_mutually_exclusive_group(required=True)
-    for a in ("plan", "power", "estimate", "leak", "leak-status", "pilot", "pilot-status", "run", "spotcheck", "analyse"):
+    for a in ("plan", "power", "round3-versions", "estimate", "leak", "leak-status", "pilot", "pilot-status", "run",
+              "spotcheck", "analyse"):
         g.add_argument(f"--{a}", action="store_true")
     g.add_argument("--end-run", metavar="NOTE")
     p.add_argument("--cap", type=float)
@@ -954,6 +1028,8 @@ def main() -> None:
         plan()
     elif a.power:
         power(a.reps)
+    elif a.round3_versions:
+        round3_versions()
     elif a.estimate:
         estimate()
     elif a.leak:

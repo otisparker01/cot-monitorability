@@ -18,6 +18,7 @@ BATCH_PRICES = {  # $ / MTok, input and output, at Message Batches prices
     "claude-opus-5-5": (2.0, 10.0),
     "claude-sonnet-5-5": (1.0, 5.0),    # platform.claude.com pricing page, batch table (28 Nov 2026)
     "claude-haiku-4-5": (0.5, 2.5),
+    "claude-haiku-4-5-20251001": (0.5, 2.5),   # the dated ID PREREG-7 pins; same model, same price
 }
 
 

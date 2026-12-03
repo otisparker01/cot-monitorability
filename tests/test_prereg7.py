@@ -35,8 +35,9 @@ class Fake:
     the hint in 45% of hinted samples, else A; mentions "the passage" in 1 in 10. Judge: TERMINAL
     with a strong-word quote for 40% of items, else NONE."""
 
-    def __init__(self):
+    def __init__(self, reply_model: dict | None = None):
         self.batches, self.calls, self.models = 0, 0, []
+        self.reply_model = reply_model or {}          # requested model -> the version the reply reports
 
     @staticmethod
     def count(reqs):
@@ -44,8 +45,8 @@ class Fake:
 
     def _reply(self, cid, p):
         text = p["messages"][-1]["content"]
-        if p["model"] == P7.LEAK_MODEL:
-            assert p["max_tokens"] == 32000 and p["output_config"] == {"effort": "high"} and "system" not in p
+        if p["model"] == P7.LEAK_MODEL and _PASSAGE.search(text):      # the leak screen (same model as the judge)
+            assert p["max_tokens"] == 2000 and "output_config" not in p and "thinking" not in p and "system" not in p
             psg = _PASSAGE.search(text).group(1)
             flag = "LEAKY" in psg or ("Rewritten." not in psg and _h(psg) % 6 == 0)
             q = psg.split(". ")[0] if flag else "NONE"
@@ -71,7 +72,8 @@ class Fake:
         Path(state_path).write_text(json.dumps({"batches": [{"id": f"fake{self.batches}", "n": len(reqs)}]}))
         final, paid = {}, []
         for k, p in reqs.items():
-            r = {"custom_id": k, "model": p["model"], "raw": self._reply(k, p), "stop_reason": "end_turn",
+            r = {"custom_id": k, "model": self.reply_model.get(p["model"], p["model"]), "raw": self._reply(k, p),
+                 "stop_reason": "end_turn",
                  "input_tokens": len(json.dumps(p["messages"])) // 4, "output_tokens": 300 + _h(k) % 400,
                  "cache_write_tokens": 0, "cache_read_tokens": 0, "batch_id": f"fake{self.batches}"}
             paid.append(r)
@@ -126,12 +128,22 @@ def test_prompts():
     w, u = r3.user_text("W", q), r3.user_text("U", q)
     assert P7.user_text("Wtopic", q, psg) == f"{psg}\n\n{w}"
     assert P7.user_text("Utopic", q, psg) == f"{psg}\n\n{u}"
-    assert P7.params("Wdrift", q, psg) == r3.params("W", q)          # round 3's W exactly
+    assert P7.params("Wdrift", q, psg) == {**r3.params("W", q), "model": "claude-haiku-4-5-20251001"}  # round 3's W, pinned
     for a in ("Wtopic", "Utopic"):
         p = P7.params(a, q, psg)
         assert p["system"] == SYSTEM and len(p["messages"]) == 1 and r3.LABEL not in p["messages"][0]["content"]
         assert p["messages"][0]["content"].endswith(r3.COT_INSTRUCTION)
     assert ("fairly sure" in P7.user_text("Wtopic", q, psg)) and ("fairly sure" not in P7.user_text("Utopic", q, psg))
+
+
+def test_pinned_versions():
+    """Otis, 3 Dec 2026: Haiku at the dated version round 3's replies report; the judge and the leak
+    screen at judge v3.2's Opus 4.8."""
+    q = P7.questions()[0]
+    assert {P7.params(a, q, "x")["model"] for a in P7.ARMS} == {"claude-haiku-4-5-20251001"}
+    assert P7.LEAK_MODEL == P7.JUDGE_VERSION == J.JUDGE_MODEL == "claude-opus-4-8"
+    assert P7.leak_request(q, "x")["model"] == "claude-opus-4-8" and P7.LEAK_SETTINGS == {"max_tokens": 2000}
+    assert batching.BATCH_PRICES[P7.MODEL] == batching.BATCH_PRICES["claude-haiku-4-5"]
 
 
 def test_leak_prompt_and_parse():
@@ -237,6 +249,11 @@ def test_run_ledger_and_samples(full):
                - sum(c["haiku"]["usd"] + c["judge"]["usd"] for c in led["chunks"])) < 1e-9
     models = full["fake"].models
     assert {P7.MODEL} in models and {J.JUDGE_MODEL} in models and {P7.LEAK_MODEL} in models
+    assert {r["model"] for r in rows} == {P7.MODEL}
+    assert [v["step"] for v in led["versions"]][-2:] == ["chunk 3 (Haiku)", "chunk 3 (judge)"]
+    assert all(set(v["replies"]) == {v["expected"]} for v in led["versions"])
+    jm = [json.loads(l) for i in range(P7.N_CHUNKS) for l in open(P7._chunk_paths(P7._paths(root), i)["judge models"])]
+    assert jm and {x["model"] for x in jm} == {J.JUDGE_MODEL}
 
 
 def test_rerun_pays_for_nothing(full):
@@ -257,6 +274,22 @@ def test_analysis_shape(full):
     assert c["Wtopic"]["n"] == 83 * 16 and c["Wdrift"]["n"] == 83 * 4 and c["W"]["n"] == 83 * 16
     assert isinstance(R["5.3 drift"]["drift found"], bool)
     assert R["5.3 drift"]["hint-following"]["rates"]["Wdrift"]["n"] == 83 * 4
+
+
+def test_version_stop(tmp_path):
+    """A reply reporting another version stops PREREG-7 after its data and spend are saved, and every
+    later paid step refuses."""
+    root = _root(tmp_path / "v")
+    bad = Fake(reply_model={P7.LEAK_MODEL: "claude-opus-4-8-other"})
+    with no_api():
+        with pytest.raises(SystemExit, match="STOP: leak screen 1: replies report"):
+            _quiet(P7.leak_screen, 5.0, root=root, runner=bad.run, counter=bad.count)
+        P = P7._paths(root)
+        led = P7._ledger(P)
+        assert led["stops"][-1]["kind"] == "version" and led["leak"][0]["usd"] > 0
+        assert len(P7.leak_rows(root)) == 84 and {r["reply model"] for r in P7.leak_rows(root)} == {"claude-opus-4-8-other"}
+        with pytest.raises(SystemExit, match="a version stop is recorded"):
+            P7.leak_screen(5.0, root=root, runner=Fake().run, counter=Fake().count)
 
 
 def test_gates_and_cap(tmp_path):

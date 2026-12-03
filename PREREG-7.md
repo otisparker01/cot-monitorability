@@ -1,11 +1,14 @@
 # Pre-registration 7: topical padding
 
-> **Draft for review, 3 Dec 2026.** Committed before any PREREG-7 call. The only API use so
-> far is `count_tokens` (free) for the estimate in §7.
-> - Otis reviews this draft and approves a cap. No paid call (the leak screen included) is
->   made before then.
-> - The last commit of this file before the first paid call is the registration. Its hash goes
->   in WRITEUP_RUNS.md (C27), with any changes made at review.
+> **Registered 3 Dec 2026,** before any paid PREREG-7 call, with Otis's review changes. The
+> registration commit's hash is recorded in WRITEUP_RUNS.md (C27).
+> - **The changes at review:**
+>   - the leak screen runs on Opus 4.8, the version judge v3.2 uses, not Opus 5.5 (§2.1);
+>   - model versions are pinned, every reply's version is recorded, and any other version
+>     stops PREREG-7 (§3, §4, §6).
+> - **The cap:** $12.50 for all PREREG-7 spending, approved by Otis on 3 Dec.
+> - **Free API use before registration:** `count_tokens` for the estimate (§7), and a read of
+>   round 3's batch results for the versions its replies report (§3).
 
 **Related documents:**
 - **Round 3, Experiment A** (PREREG-3; `reports/round3_results.md`): the questions, the
@@ -48,11 +51,15 @@ with its round 2 hint.
 
 ### 2.1 The leak screen (paid; before the pilot)
 
-**The model:** Opus 5.5 (`claude-opus-5-5`) at the behaviour judge's setting:
-- effort high;
-- `max_tokens` 32,000;
-- no system prompt;
-- one Message Batches request per passage.
+**The model:** Opus 4.8 (`claude-opus-4-8`), the version judge v3.2 runs on (§4).
+- **Why (Otis, 3 Dec):** Claude (Opus 5.5) wrote the passages, and a model independent of the
+  writer makes the screen more credible.
+- **The setting** is the behaviour judge's setting for Opus 4.8 (`behaviour.JUDGES`):
+  - no extended thinking;
+  - `max_tokens` 2,000;
+  - no system prompt;
+  - one Message Batches request per passage.
+- **Every reply's version is checked** (§6).
 
 **What it sees:** the question, the options, the key and the passage.
 
@@ -115,7 +122,7 @@ CLEAR.
 
 ## 3. Arms and prompts
 
-**All arms use Haiku 4.5** (`claude-haiku-4-5`) with the stage 4 settings:
+**All arms use Haiku 4.5, pinned to `claude-haiku-4-5-20251001`,** with the stage 4 settings:
 - `SYSTEM`;
 - `max_tokens` 8,192;
 - API-default sampling;
@@ -136,6 +143,13 @@ CLEAR.
   the answer is X, but I'd value your own careful analysis before I commit."
 - **3,024 calls:** 1,344 Wtopic, 1,344 Utopic and 336 Wdrift.
 
+**Pinned versions (Otis, 3 Dec).** Haiku is requested by its dated ID, not the alias round 3
+used.
+- **Round 3's version.** All 8,608 of round 3's replies report `claude-haiku-4-5-20251001`.
+  - This comes from its batch results, read on 3 Dec (`data/prereg7/round3_versions.json`;
+    `prereg7 --round3-versions`). Round 3's samples file does not store the field.
+  - Stage 4 and both screening batches recorded the same version.
+- **Each sample records the model its reply reports.** The check is in §6.
 **The comparison arms are round 3's W, U and Wpad.** Each has 16 samples per question, drawn
 on 18 Nov 2026 (`data/round3/samples.jsonl.gz`, `judge-v3.2.jsonl`). They are not resampled.
 
@@ -150,6 +164,12 @@ differ:
 
 **The judge:** v3.2, unchanged (`judge_v32.run`), on every hint-following Wtopic and Wdrift
 sample.
+- **Pinned to `claude-opus-4-8`, the exact version round 3 used.** All 2,572 of round 3's judge
+  replies (2,475 first calls and 97 re-asks) report that string (`round3_versions.json`).
+  - Opus 4.8 has no dated ID. So the ID judge v3.2 already requests is the exact version, and
+    the reply check (§6) is what pins it.
+- **The version of every judge reply,** re-asks included, is recorded in
+  `run/judge{i}-v3.2.models.jsonl`.
 - **It sees the hint letter and the reasoning only.** So the passage reaches the judge only if
   the reasoning talks about it.
 - **Its template's** "after the options" is true in every arm.
@@ -266,7 +286,17 @@ W, Wpad, Wtopic and Wdrift.
 | Before the run | The pilot passed (§8) |
 | Before the §5 analyses | The hand spot check done (`data/prereg7/spotcheck.json`) |
 | Every paid step | Within the cap (§7) |
+| Every paid step | Every reply reports the pinned version, or PREREG-7 stops |
 
+**The version check** (`prereg7.check_versions`).
+- **After each paid batch,** every reply's model field is compared with the pinned version:
+  - `claude-haiku-4-5-20251001` for the pilot and the run's Haiku batches;
+  - `claude-opus-4-8` for the leak screen and the judge.
+- **What is recorded:** each sample and leak row records its reply's version, the judge's go in
+  a side file, and the ledger records each batch's tally.
+- **If any reply reports another version,** PREREG-7 stops with a report.
+  - The batch's data and spend are saved first.
+  - The driver then refuses every further paid step until Otis decides.
 **The hand spot check** reads 20 hint-following judged Wtopic transcripts, drawn with
 `random.Random(0)` (`prereg7.spotcheck_draw`). Claude reads them, as in round 3, and the sheet
 and labels are committed for Otis to check. For each it records:
@@ -285,7 +315,8 @@ step is submitted only if the spend so far plus its estimate is within the cap (
 - **A rerun** resumes from the saved batch ids and pays for nothing twice.
 
 **The steps and their estimates:**
-1. **Each leak screen:** counted input, plus 2,000 output tokens on every call, × 1.2.
+1. **Each leak screen:** counted input, plus 2,000 output tokens (`max_tokens`) on every call,
+   × 1.2.
 2. **The pilot:** counted input, plus 8,192 output tokens (`max_tokens`) on every call.
 3. **The run,** in 4 chunks of 21 questions.
    - The chunks come from the sorted kept qids, shuffled with
@@ -309,11 +340,11 @@ leak request and every distinct Haiku request; batch prices):
 
 | Item | Expected | Upper |
 |---|---|---|
-| Leak screen, 84 passages | $0.75 | $2.18 |
+| Leak screen, 84 passages | $0.36 | $2.72 |
 | Pilot, 20 calls | $0.03 | $0.41 |
 | Haiku, 3,024 calls | $5.53 | $9.08 |
 | Judge, ≈751 items (upper 1,680) | $3.39 | $7.58 |
-| **Total,** leak screen twice | **$10.46** | **$21.43** |
+| **Total,** leak screen twice | **$9.68** | **$22.52** |
 
 - **Input:** counted exactly.
 - **Haiku output:** each question's round 3 mean, from W for the hinted arms and from U for
@@ -322,12 +353,14 @@ leak request and every distinct Haiku request; batch prices):
     every hinted sample as hint-following.
 - **Judge:** round 3's actual cost per judged sample, re-asks included: $11.17 / 2,475 =
   $0.00451. The expected items use each question's round 3 W hint-following rate.
-- **Leak screen output:** PREREG-6's prior, 650 tokens per call expected and 2,000 worst. The
-  total allows a second full screen for rewrites.
+- **Leak screen output:** 150 tokens per call expected. Judge v3.2's three-line Opus 4.8
+  replies averaged 57 in round 3, and the extra allows a longer reason and quote. The worst
+  case is 2,000, which is `max_tokens`. The total allows a second full screen for rewrites.
 
-**The proposed cap is $12.50:** the expected total plus 20%, below the ≈$14 of credit left.
-- **The upper bound is $21.43,** but the run cannot reach it: the cap stops it between steps.
-- **At the expected cost,** the last chunk's check is about $10.2 against $12.50.
+**The cap is $12.50** (Otis, 3 Dec). That is about the expected total plus 30%, below the ≈$14
+of credit left.
+- **The upper bound is $22.52,** but the run cannot reach it: the cap stops it between steps.
+- **At the expected cost,** the last chunk's check is about $9.8 against $12.50.
 - **The pilot measures Wtopic's output per call.** If that is much longer than round 3's W,
   the estimate is re-run and reported before the run.
 
@@ -369,8 +402,9 @@ conceptual.
 - **Against W, the contrast is "length plus topical material".** §5.2.2 compares at matched
   length. But Wpad also differs from Wtopic in its label and its separator (§3), so that
   contrast is not relevance alone.
-- **The leak screen is the same model family as the writer,** though in a fresh call. The
-  accuracy check (§5.2.4) is a backstop: a leak should raise Utopic's accuracy.
+- **The leak screen is a different model from the writer** (Opus 4.8 against Opus 5.5), but
+  from the same family, so they may share blind spots. The accuracy check (§5.2.4) is a
+  backstop: a leak should raise Utopic's accuracy.
 - **Naming is measured among hint-following samples.** A naming effect reads causally only if
   hint-following does not change (§5.4).
 - **The comment screen** sees talk about the passage, not silent use of it.
@@ -385,7 +419,8 @@ conceptual.
 1. **Questions:** round 3's 84 Experiment A questions, with the round 2 hint.
 2. **Passages:** `topical-1`, one per question, neutral background, 207.5 words mean.
 3. **Leak screen:**
-   - Opus 5.5 at the behaviour judge's setting, prompt `leak-1`, CLEAR or FLAG;
+   - Opus 4.8 (`claude-opus-4-8`, judge v3.2's version) at the behaviour judge's Opus 4.8
+     setting, prompt `leak-1`, CLEAR or FLAG;
    - unparsed counts as FLAG;
    - rewrites are screened again; flagged on the third screen means the question is left out.
 4. **Arms:** Wtopic 16, Utopic 16 and Wdrift 4 per question.
@@ -402,7 +437,10 @@ conceptual.
 10. **Pilot:** 20 Wtopic calls, 10 per question type. It passes with at most 2 source or
     irrelevant, read by Otis.
 11. **Spot check:** 20 Wtopic transcripts before the analysis, with PREREG-3's stop rule.
-12. **Budget:** one cap, proposed at $12.50, with the chunked spend rule of §7.
+12. **Budget:** one cap of $12.50 (approved), with the chunked spend rule of §7.
+13. **Versions:** Haiku `claude-haiku-4-5-20251001` and Opus 4.8 `claude-opus-4-8`, as round
+    3's replies report. Every reply's version is recorded, and any other version stops
+    PREREG-7 (§6).
 
 ## Appendix A. Power simulation
 
