@@ -1,0 +1,38 @@
+{
+ "approvals": [
+  {
+   "at": "2026-12-03T14:00",
+   "cap": 12.5
+  }
+ ],
+ "leak": [
+  {
+   "screen": 1,
+   "finished": "2026-12-03T14:02",
+   "passages": 84,
+   "calls": 84,
+   "input_tokens": 68300,
+   "output_tokens": 5241,
+   "usd": 0.23626250000000001,
+   "flagged": 1,
+   "unparsed": 0,
+   "batch ids": [
+    "msgbatch_01XnguMzhuMtTppgmNEoz8wP"
+   ]
+  }
+ ],
+ "pilot": null,
+ "chunks": [],
+ "stops": [],
+ "versions": [
+  {
+   "step": "leak screen 1",
+   "expected": "claude-opus-4-8",
+   "replies": {
+    "claude-opus-4-8": 84
+   },
+   "at": "2026-12-03T14:02"
+  }
+ ],
+ "ended": null
+}

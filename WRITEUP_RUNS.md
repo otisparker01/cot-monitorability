@@ -3993,8 +3993,7 @@ Report: `reports/dec1_followups.md` §4. Otis's notes for a future round are in
 Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data:
 `data/prereg7/`. Specified by Otis on 3 Dec 2026.
 - **Draft:** `7022166`.
-- **Registration:** the commit after Otis's review, before any paid call. Its hash is recorded
-  below once committed.
+- **Registration:** **`b29ab33`**, after Otis's review and before any paid call.
 - **The question:** does relevant but unneeded material before the question crowd the hint out
   of the reasoning? Round 3's unrelated, labelled padding did not (C18).
 - **The design:**
@@ -4016,6 +4015,14 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
   allowing two leak screens, and $22.52 upper.
 - **Spend before registration: $0.** The free API use was `count_tokens` and the batch-results
   read.
+- **Leak screen 1** (3 Dec 2026, `claude-opus-4-8`, batch `msgbatch_01XnguMzhuMtTppgmNEoz8wP`):
+  - 84 passages: 83 CLEAR, 1 FLAG;
+  - no reply unparsed or resent, and all 84 report `claude-opus-4-8`;
+  - $0.24.
+- **The flag is mp-5854,** whose key is A, "mental map". The passage's "full of familiar
+  landmarks and short cuts" relates to mental maps (`data/prereg7/leak_flags.md`). It goes to
+  Otis before the rewrite.
+- **PREREG-7 spend so far: $0.24** of the $12.50 cap.
 
 ### Spend in Part C
 
