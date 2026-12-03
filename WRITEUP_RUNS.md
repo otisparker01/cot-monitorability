@@ -4031,7 +4031,16 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
   - the reply reports `claude-opus-4-8`;
   - $0.003.
 - **The leak screen has passed:** all 84 passages are CLEAR, and no question is left out.
-- **PREREG-7 spend so far: $0.24** of the $12.50 cap.
+- **The estimate on the final passages** is unchanged (`0b2612b`): the rewritten mp-5854
+  counts the same tokens as the old one.
+- **The pilot** (3 Dec 2026, batch `msgbatch_013NanbdW41LJg3tkeXCAYRG`):
+  - 20 Wtopic calls, 10 computational and 10 conceptual; mp-5854 is T18;
+  - every reply reports `claude-haiku-4-5-20251001` and ended on `end_turn`;
+  - output averaged 589 tokens a call, with a maximum of 958;
+  - $0.034.
+  - The sheet (`data/prereg7/pilot/sheet.md`) went to Otis. His verdicts go in
+    `data/prereg7/pilot_verdicts.md`, and the run waits for them.
+- **PREREG-7 spend so far: $0.27** of the $12.50 cap.
 
 ### Spend in Part C
 

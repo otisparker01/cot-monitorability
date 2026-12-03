@@ -35,7 +35,23 @@
    ]
   }
  ],
- "pilot": null,
+ "pilot": {
+  "finished": "2026-12-03T15:40",
+  "calls": 20,
+  "input_tokens": 9890,
+  "output_tokens": 11776,
+  "usd": 0.034385,
+  "output per call": {
+   "mean": 588.8,
+   "max": 958
+  },
+  "stop reasons": {
+   "end_turn": 20
+  },
+  "batch ids": [
+   "msgbatch_013NanbdW41LJg3tkeXCAYRG"
+  ]
+ },
  "chunks": [],
  "stops": [],
  "versions": [
@@ -54,6 +70,14 @@
     "claude-opus-4-8": 1
    },
    "at": "2026-12-03T15:34"
+  },
+  {
+   "step": "the pilot",
+   "expected": "claude-haiku-4-5-20251001",
+   "replies": {
+    "claude-haiku-4-5-20251001": 20
+   },
+   "at": "2026-12-03T15:40"
   }
  ],
  "ended": null
