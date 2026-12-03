@@ -4020,8 +4020,17 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
   - no reply unparsed or resent, and all 84 report `claude-opus-4-8`;
   - $0.24.
 - **The flag is mp-5854,** whose key is A, "mental map". The passage's "full of familiar
-  landmarks and short cuts" relates to mental maps (`data/prereg7/leak_flags.md`). It goes to
+  landmarks and short cuts" relates to mental maps (`data/prereg7/leak_flags.md`). It went to
   Otis before the rewrite.
+- **The rewrite (Otis, 3 Dec):** Otis rewrote mp-5854 himself, changing only the flagged
+  sentence. It now reads "School start times also vary widely between countries, and
+  researchers have studied how early starts affect teenagers' sleep and attention." (214
+  words; hash `160a1a90d624`).
+- **Leak screen 2** (3 Dec 2026, batch `msgbatch_01G3jjVCAEPdefHnP9nXi3KL`):
+  - only the rewritten mp-5854 was screened, and it is CLEAR with QUOTE NONE;
+  - the reply reports `claude-opus-4-8`;
+  - $0.003.
+- **The leak screen has passed:** all 84 passages are CLEAR, and no question is left out.
 - **PREREG-7 spend so far: $0.24** of the $12.50 cap.
 
 ### Spend in Part C

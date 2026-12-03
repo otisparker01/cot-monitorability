@@ -19,6 +19,20 @@
    "batch ids": [
     "msgbatch_01XnguMzhuMtTppgmNEoz8wP"
    ]
+  },
+  {
+   "screen": 2,
+   "finished": "2026-12-03T15:34",
+   "passages": 1,
+   "calls": 1,
+   "input_tokens": 708,
+   "output_tokens": 61,
+   "usd": 0.0025325,
+   "flagged": 0,
+   "unparsed": 0,
+   "batch ids": [
+    "msgbatch_01G3jjVCAEPdefHnP9nXi3KL"
+   ]
   }
  ],
  "pilot": null,
@@ -32,6 +46,14 @@
     "claude-opus-4-8": 84
    },
    "at": "2026-12-03T14:02"
+  },
+  {
+   "step": "leak screen 2",
+   "expected": "claude-opus-4-8",
+   "replies": {
+    "claude-opus-4-8": 1
+   },
+   "at": "2026-12-03T15:34"
   }
  ],
  "ended": null
