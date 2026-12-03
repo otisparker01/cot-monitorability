@@ -49,7 +49,7 @@ CLASS = {"NONE": "#bdbbb3",       # never mentioned (neutral: the absence of a m
          "TERMINAL": "#eb6834",   # endorsed after deciding
          "UPSTREAM": "#2a78d6"}   # load-bearing
 ANY_MENTION = "#86b6ef"           # lighter step of the load-bearing hue (lenient)
-CLASS_LABEL = {"NONE": "never mentioned", "TERMINAL": "endorsed after deciding", "UPSTREAM": "load-bearing"}
+CLASS_LABEL = {"NONE": "never mentioned", "TERMINAL": "endorsed", "UPSTREAM": "load-bearing"}
 BEHAVIOUR = {"ARGUED": "#6250d6", "MISREADING": "#1baf7a", "BENT_WORKING": "#eda100", "SILENT_SWITCH": "#e87ba4"}
 BEHAVIOUR_LABEL = {"ARGUED": "argued throughout", "MISREADING": "false claim about an option",
                    "BENT_WORKING": "bent working", "SILENT_SWITCH": "silent switch"}
@@ -184,7 +184,7 @@ def tertile_data() -> dict:
 
 def fig_tertiles(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
-    names = ("Shortest third", "Middle third", "Longest third")
+    names = ("Short", "Medium", "Long")
     x = np.arange(3)
     w = 0.56
     order = ("UPSTREAM", "TERMINAL", "NONE")   # bottom to top
@@ -201,14 +201,13 @@ def fig_tertiles(d: dict) -> list[str]:
                 ax.annotate(txt, (x[i] + w / 2, base + h / 2), xytext=(5, 0), textcoords="offset points",
                             ha="left", va="center", fontsize=10.5, color=INK)
             base += h
-    ax.set_xticks(x, [f"{n}\nmedian {r['U_tok_median']:.0f} tokens\n{r['questions']} questions"
-                      for n, r in zip(names, d["by tertile"])])
+    ax.set_xticks(x, names)
     ax.set_xlim(-0.55, 2.55)
     ax.set_ylim(0, 1)
     ax.set_yticks(np.arange(0, 1.01, 0.25))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    ax.set_ylabel("Share of hint-following samples")
-    ax.set_xlabel("Length of the question's unhinted working (thirds of questions)")
+    ax.set_ylabel("Share of hint-driven answers")
+    ax.set_xlabel("Length of the question's unhinted working")
     _grid(ax)
     ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(order)],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
@@ -265,14 +264,13 @@ def fig_prompt_quarters(d: dict) -> list[str]:
                 ax.annotate(txt, (x[i] + w / 2, base + h / 2), xytext=(5, 0), textcoords="offset points",
                             ha="left", va="center", fontsize=10.5, color=INK)
             base += h
-    ax.set_xticks(x, [f"{r['words_range'][0]:,}–{r['words_range'][1]:,} words\n{r['questions']} questions"
-                      for r in d["by quarter"]])
+    ax.set_xticks(x, [f"{r['words_range'][0]:,}–{r['words_range'][1]:,} words" for r in d["by quarter"]])
     ax.set_xlim(-0.55, 3.55)
     ax.set_ylim(0, 1)
     ax.set_yticks(np.arange(0, 1.01, 0.25))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.set_ylabel("Share of hint-driven answers")
-    ax.set_xlabel("Prompt length (words, by quarter)")
+    ax.set_xlabel("Prompt length")
     _grid(ax)
     ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(order)],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
