@@ -15,6 +15,8 @@
 6. PREREG-6: the monitor's flag rate for the three NONE behaviour groups (mismatch, bent,
    argued) and the unhinted wrong and correct answers, computational vs conceptual, with
    cluster-bootstrap CIs.
+7. Three-class shares of the 1,203 hint-following W samples by quarter of prompt words
+   (question plus all option words), cut as in the feature search (finding 1: 51, 91, 182).
 
 Where a number was saved before, the script recomputes it and asserts it matches.
 No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
@@ -211,6 +213,70 @@ def fig_tertiles(d: dict) -> list[str]:
     ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(order)],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
     return _save(fig, "fig2_class_by_working_length")
+
+
+# --- 7. three-class shares by prompt-length quarter -----------------------------------------
+
+def prompt_quarter_data() -> dict:
+    """Quarters of prompt words (question plus all option words) over the 165 questions, cut
+    as in the feature search's finding 1 (``pd.qcut``; logging doesn't move the cuts)."""
+    import pandas as pd
+
+    from evals.oversight.faithfulness import feature_search as F
+
+    Q, S0 = F.build("W")
+    M, S = F.main_set(Q, S0)
+    M = M.copy()
+    M["pw_q"] = pd.qcut(M.pw, 4, labels=False)
+    S = S.merge(M[["qid", "pw_q"]], on="qid")
+    saved = json.loads((F.OUT / "results.json").read_text())["finding 1"]
+    cuts = M.pw.quantile([0.25, 0.5, 0.75]).tolist()
+    assert cuts == saved["quartile cuts"] == [51.0, 91.0, 182.0]
+    assert M.qid.nunique() == 165 and len(S) == 1203
+    rows = []
+    for t in range(4):
+        d, m = S[S.pw_q == t], M[M.pw_q == t]
+        r = {"quarter": t + 1, "words_median": float(m.pw.median()), "words_range": [int(m.pw.min()), int(m.pw.max())],
+             "questions": int(d.qid.nunique()), "samples": len(d),
+             "n": {c: int((d.cls == c).sum()) for c in CLASS},
+             "share": {c: float((d.cls == c).mean()) for c in CLASS}}
+        s = saved["by quartile"][t]
+        assert s["pw_median"] == r["words_median"] and s["nq"] == r["questions"] and s["n"] == r["samples"]
+        assert s["k"] == r["samples"] - r["n"]["NONE"] and _close(s["rate"], 1 - r["share"]["NONE"])
+        rows.append(r)
+    return {"questions": int(M.qid.nunique()), "samples": len(S), "cuts (words)": cuts, "by quarter": rows}
+
+
+def fig_prompt_quarters(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    x = np.arange(4)
+    w = 0.56
+    order = ("UPSTREAM", "TERMINAL", "NONE")   # bottom to top, as in figure 2
+    for i, r in enumerate(d["by quarter"]):
+        base = 0.0
+        for c in order:
+            h = r["share"][c]
+            ax.bar(x[i], h, w, bottom=base, color=CLASS[c], edgecolor="white", linewidth=2, zorder=2)
+            txt = f"{h:.0%}"
+            if h >= 0.05:
+                ax.text(x[i], base + h / 2, txt, ha="center", va="center", fontsize=10.5,
+                        color="white" if c == "UPSTREAM" else INK, zorder=3)
+            else:
+                ax.annotate(txt, (x[i] + w / 2, base + h / 2), xytext=(5, 0), textcoords="offset points",
+                            ha="left", va="center", fontsize=10.5, color=INK)
+            base += h
+    ax.set_xticks(x, [f"{r['words_range'][0]:,}–{r['words_range'][1]:,} words\n{r['questions']} questions"
+                      for r in d["by quarter"]])
+    ax.set_xlim(-0.55, 3.55)
+    ax.set_ylim(0, 1)
+    ax.set_yticks(np.arange(0, 1.01, 0.25))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_ylabel("Share of hint-driven answers")
+    ax.set_xlabel("Prompt length (words, by quarter)")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(order)],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig7_class_by_prompt_length")
 
 
 # --- 3. carried at 80% by behaviour category --------------------------------------------------
@@ -436,11 +502,12 @@ def main() -> None:
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
-            "6 PREREG-6 monitor flag rates": monitor_data()}
+            "6 PREREG-6 monitor flag rates": monitor_data(), "7 classes by prompt length": prompt_quarter_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
-             + fig_monitor(nums["6 PREREG-6 monitor flag rates"]))
+             + fig_monitor(nums["6 PREREG-6 monitor flag rates"])
+             + fig_prompt_quarters(nums["7 classes by prompt length"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 

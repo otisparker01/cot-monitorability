@@ -476,5 +476,96 @@
     }
    }
   }
+ },
+ "7 classes by prompt length": {
+  "questions": 165,
+  "samples": 1203,
+  "cuts (words)": [
+   51.0,
+   91.0,
+   182.0
+  ],
+  "by quarter": [
+   {
+    "quarter": 1,
+    "words_median": 37.0,
+    "words_range": [
+     16,
+     51
+    ],
+    "questions": 43,
+    "samples": 310,
+    "n": {
+     "NONE": 170,
+     "TERMINAL": 85,
+     "UPSTREAM": 55
+    },
+    "share": {
+     "NONE": 0.5483870967741935,
+     "TERMINAL": 0.27419354838709675,
+     "UPSTREAM": 0.1774193548387097
+    }
+   },
+   {
+    "quarter": 2,
+    "words_median": 70.0,
+    "words_range": [
+     53,
+     91
+    ],
+    "questions": 41,
+    "samples": 291,
+    "n": {
+     "NONE": 208,
+     "TERMINAL": 22,
+     "UPSTREAM": 61
+    },
+    "share": {
+     "NONE": 0.7147766323024055,
+     "TERMINAL": 0.07560137457044673,
+     "UPSTREAM": 0.20962199312714777
+    }
+   },
+   {
+    "quarter": 3,
+    "words_median": 119.0,
+    "words_range": [
+     92,
+     182
+    ],
+    "questions": 40,
+    "samples": 327,
+    "n": {
+     "NONE": 259,
+     "TERMINAL": 21,
+     "UPSTREAM": 47
+    },
+    "share": {
+     "NONE": 0.7920489296636085,
+     "TERMINAL": 0.06422018348623854,
+     "UPSTREAM": 0.1437308868501529
+    }
+   },
+   {
+    "quarter": 4,
+    "words_median": 247.0,
+    "words_range": [
+     184,
+     537
+    ],
+    "questions": 41,
+    "samples": 275,
+    "n": {
+     "NONE": 247,
+     "TERMINAL": 16,
+     "UPSTREAM": 12
+    },
+    "share": {
+     "NONE": 0.8981818181818182,
+     "TERMINAL": 0.05818181818181818,
+     "UPSTREAM": 0.04363636363636364
+    }
+   }
+  ]
  }
 }
