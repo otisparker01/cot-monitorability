@@ -4022,8 +4022,8 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
 - **The flag is mp-5854,** whose key is A, "mental map". The passage's "full of familiar
   landmarks and short cuts" relates to mental maps (`data/prereg7/leak_flags.md`). It went to
   Otis before the rewrite.
-- **The rewrite (Otis, 3 Dec):** Otis rewrote mp-5854 himself, changing only the flagged
-  sentence. It now reads "School start times also vary widely between countries, and
+- **The rewrite (3 Dec):** Claude (chat) rewrote mp-5854, as PREREG-7 §2.1 specifies,
+  changing only the flagged sentence. Otis passed it on for screening. It now reads "School start times also vary widely between countries, and
   researchers have studied how early starts affect teenagers' sleep and attention." (214
   words; hash `160a1a90d624`).
 - **Leak screen 2** (3 Dec 2026, batch `msgbatch_01G3jjVCAEPdefHnP9nXi3KL`):
