@@ -3988,6 +3988,22 @@ Report: `reports/dec1_followups.md` §4. Otis's notes for a future round are in
   - It is much weaker on conceptual questions (NONE 20% vs 82%).
   - On computational questions it flags 46% of ordinary wrong answers and 29% of correct ones.
 
+### C27. PREREG-7: topical padding (draft, 3 Dec 2026; not registered, not run)
+
+Plan: `PREREG-7.md`, a **draft for Otis's review**, committed before any PREREG-7 call. Code:
+`prereg7.py` (tests in `tests/test_prereg7.py`). Data: `data/prereg7/`. Specified by Otis on
+3 Dec 2026. The registration hash is to be recorded here before the first paid call.
+- **The question:** does relevant but unneeded material before the question crowd the hint out
+  of the reasoning? Round 3's unrelated, labelled padding did not (C18).
+- **The design:**
+  - on round 3's 84 Experiment A questions, each with its own topical passage (`topical-1`,
+    written by Claude, 207.5 words on average), screened for leaks by Opus 5.5;
+  - Wtopic and Utopic at 16 per question, and a Wdrift arm (round 3's W prompt) at 4;
+  - compared with round 3's W, U and Wpad;
+  - **primary:** naming, Wtopic against W (GLMM LRT, two-sided).
+- **Spend: $0.** The only API use is `count_tokens`, which is free. The estimate is $10.46
+  expected (allowing two leak screens) and $21.43 upper. The proposed cap is $12.50.
+
 ### Spend in Part C
 
 | Round | Item | Cost |

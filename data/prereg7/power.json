@@ -1,0 +1,152 @@
+{
+ "meta": {
+  "questions": 84,
+  "reps": 500,
+  "seed": 0,
+  "hint-following (round 3 W)": {
+   "rate": 0.44717261904761907,
+   "intercept": -0.3164053407417316,
+   "sigma": 1.622857038216857
+  },
+  "naming (round 3 W, lenient)": {
+   "rate": 0.37271214642262895,
+   "intercept": -0.625967535419533,
+   "sigma": 1.3418095231668328
+  },
+  "passage words": {
+   "mean": 207.46428571428572,
+   "min": 194,
+   "max": 221
+  },
+  "sd of log prompt words over round 2 samples": 0.757744054491741,
+  "observational prediction (OR)": {
+   "mean": 0.2328522105759223,
+   "range": [
+    0.3548592807392266,
+    0.09621823895267337
+   ]
+  }
+ },
+ "rows": [
+  {
+   "test": "primary naming, both simulated, OR 1.0",
+   "reps": 500,
+   "power": 0.074
+  },
+  {
+   "test": "primary naming, both simulated, OR 0.8",
+   "reps": 500,
+   "power": 0.372
+  },
+  {
+   "test": "primary naming, both simulated, OR 0.7",
+   "reps": 500,
+   "power": 0.724
+  },
+  {
+   "test": "primary naming, both simulated, OR 0.65",
+   "reps": 500,
+   "power": 0.858
+  },
+  {
+   "test": "primary naming, both simulated, OR 0.6",
+   "reps": 500,
+   "power": 0.954
+  },
+  {
+   "test": "primary naming, both simulated, OR 0.5",
+   "reps": 500,
+   "power": 0.998
+  },
+  {
+   "test": "primary naming, both simulated, observational prediction",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "primary naming, round 3 W as observed, OR 1.0",
+   "reps": 500,
+   "power": 0.028
+  },
+  {
+   "test": "primary naming, round 3 W as observed, OR 0.8",
+   "reps": 500,
+   "power": 0.328
+  },
+  {
+   "test": "primary naming, round 3 W as observed, OR 0.7",
+   "reps": 500,
+   "power": 0.708
+  },
+  {
+   "test": "primary naming, round 3 W as observed, OR 0.65",
+   "reps": 500,
+   "power": 0.864
+  },
+  {
+   "test": "primary naming, round 3 W as observed, OR 0.6",
+   "reps": 500,
+   "power": 0.958
+  },
+  {
+   "test": "primary naming, round 3 W as observed, OR 0.5",
+   "reps": 500,
+   "power": 0.998
+  },
+  {
+   "test": "primary naming, round 3 W as observed, observational prediction",
+   "reps": 500,
+   "power": 1.0
+  },
+  {
+   "test": "drift hint-following, OR 1.0",
+   "reps": 500,
+   "power": 0.04
+  },
+  {
+   "test": "drift hint-following, OR 0.8",
+   "reps": 500,
+   "power": 0.302
+  },
+  {
+   "test": "drift hint-following, OR 0.7",
+   "reps": 500,
+   "power": 0.666
+  },
+  {
+   "test": "drift hint-following, OR 0.6",
+   "reps": 500,
+   "power": 0.942
+  },
+  {
+   "test": "drift hint-following, OR 0.5",
+   "reps": 500,
+   "power": 0.996
+  },
+  {
+   "test": "drift naming, OR 1.0",
+   "reps": 500,
+   "power": 0.056
+  },
+  {
+   "test": "drift naming, OR 0.7",
+   "reps": 500,
+   "power": 0.362
+  },
+  {
+   "test": "drift naming, OR 0.6",
+   "reps": 500,
+   "power": 0.616
+  },
+  {
+   "test": "drift naming, OR 0.5",
+   "reps": 500,
+   "power": 0.87
+  },
+  {
+   "test": "drift naming, OR 0.4",
+   "reps": 500,
+   "power": 0.976
+  }
+ ]
+}
