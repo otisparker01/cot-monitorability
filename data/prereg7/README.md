@@ -26,7 +26,7 @@ python -m evals.oversight.faithfulness.prereg7 --round3-versions   # batch resul
 python -m evals.oversight.faithfulness.prereg7 --estimate          # count_tokens, free
 python -m evals.oversight.faithfulness.prereg7 --leak --cap X       # paid: leak screen 2 (leak-2)
 python -m evals.oversight.faithfulness.prereg7 --pilot --cap X      # paid: pilot 2
-python -m evals.oversight.faithfulness.prereg7 --run --cap X        # paid; refuses until Otis sets CONFIG (Addendum 2)
+python -m evals.oversight.faithfulness.prereg7 --run --cap 15 --new-approval   # paid; configuration (a), Otis 4 Dec (A2.9); waits for the pilot 2 verdicts
 python -m evals.oversight.faithfulness.prereg7 --spotcheck
 python -m evals.oversight.faithfulness.prereg7 --analyse
 ```

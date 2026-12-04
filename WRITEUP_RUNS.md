@@ -4096,7 +4096,16 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
     to 8 lowers the accuracy check's power at OR 0.7 from 0.74 to 0.56.
   - **Attribution:** "Claude (chat)" for the passages, request lines and mp-5854 rewrite;
     "Claude Code" for Claude Code's choices.
-- **PREREG-7 spend so far: $0.55** of the $12.50 cap.
+- **Otis's decision (4 Dec, A2.9):**
+  - configuration (a), with the cap raised to $15 (the run call carries `--new-approval`);
+  - no credit is added for now; if the run stops at the cap, it is finished after his budget
+    resets on 9 Dec;
+  - secondary 8 is added, strict naming (UPSTREAM), Wtopic against Wchat, and §5.2.1 stays
+    against W.
+  - The run waits for his pilot 2 verdicts.
+  - Claude Code's note: about $13.45 of credit is left, below the $15 cap. That covers costs
+    about 5% over the estimate, so a stop on credit is likelier than a stop at the cap.
+- **PREREG-7 spend so far: $0.55** of the $15 cap.
 
 ### Spend in Part C
 

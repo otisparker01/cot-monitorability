@@ -363,7 +363,7 @@
  "judge $ per item": 0.0045131313131313135,
  "spent so far": 0.5517895,
  "cap": 12.5,
- "config chosen": null,
+ "config chosen": "a",
  "configs": {
   "a": {
    "samples per question": {

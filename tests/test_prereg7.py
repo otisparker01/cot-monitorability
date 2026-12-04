@@ -187,6 +187,7 @@ def test_configs_and_the_run_gate(tmp_path, monkeypatch):
     assert P7.CONFIGS["a"] == {"Wtopic": 16, "Utopic": 16, "Wdrift": 4, "Wchat": 16}
     assert P7.CONFIGS["b"] == {**P7.CONFIGS["a"], "Utopic": 8}
     assert set(P7.HINTED) == {"Wtopic", "Wdrift", "Wchat"}
+    assert P7.CONFIG == "a"                                  # Otis, 4 Dec 2026 (A2.9)
     monkeypatch.setattr(P7, "CONFIG", None)
     with no_api(), pytest.raises(SystemExit, match="no configuration chosen"):
         P7.run(100.0, root=_root(tmp_path / "c"), runner=Fake().run)
@@ -366,6 +367,8 @@ def test_analysis_shape(full):
     assert R["5.1 hint-following alongside"]["arms"] == ["Wchat", "Wtopic"]
     assert R["5.2.6 Wtopic vs W (the registered primary)"]["naming"]["arms"] == ["W", "Wtopic"]
     assert R["5.2.7 Wchat vs W (the format alone)"]["naming"]["arms"] == ["W", "Wchat"]
+    s8, s1 = R["5.2.8 strict, Wtopic vs Wchat"], R["5.2.1 strict"]
+    assert (s8["arms"], s8["outcome"]) == (["Wchat", "Wtopic"], "strict") and (s1["arms"], s1["outcome"]) == (["W", "Wtopic"], "strict")
     assert R["5.2.5 passage comments"]["5.1 without flagged Wtopic"]["arms"] == ["Wchat", "Wtopic"]
     f = R["5.2.5 passage comments"]["filler screen"]
     assert f["Wchat"]["n"] == 83 * 16 and f["Wpad"]["n"] == 83 * 16
