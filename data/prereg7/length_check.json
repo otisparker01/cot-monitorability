@@ -1,0 +1,37 @@
+{
+ "PREREG-7 pilot 2 (earlier turn)": {
+  "n": 20,
+  "shorter": 19,
+  "mean z": -1.5228031742731898,
+  "mean tokens": 449.65,
+  "round 3 W mean, same questions": 558.54375
+ },
+ "PREREG-7 pilot 1 (same message)": {
+  "n": 20,
+  "shorter": 7,
+  "mean z": 0.5483625119011795,
+  "mean tokens": 588.8,
+  "round 3 W mean, same questions": 562.871875
+ },
+ "round 3 pilot 2, (a) label": {
+  "n": 8,
+  "shorter": 4,
+  "mean z": -0.03314090414195198,
+  "mean tokens": 405.0,
+  "round 3 W mean, same questions": 406.9375
+ },
+ "round 3 pilot 2, (b) prior turn": {
+  "n": 8,
+  "shorter": 8,
+  "mean z": -1.1857328027440117,
+  "mean tokens": 362.25,
+  "round 3 W mean, same questions": 406.9375
+ },
+ "round 3 pilot 2, (c) system prompt": {
+  "n": 8,
+  "shorter": 6,
+  "mean z": -0.5780469724775604,
+  "mean tokens": 381.25,
+  "round 3 W mean, same questions": 406.9375
+ }
+}

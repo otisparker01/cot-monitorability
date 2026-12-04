@@ -152,11 +152,51 @@ def test_prompts():
         P7.params("Wtopic", q, psg, None)
 
 
+def test_wchat_is_round3_placement_b():
+    """Addendum 2: Wchat is round 3's placement (b) exactly: the lane request, the lane filler as the
+    assistant's reply, then round 3's W prompt; the same system prompt, no label, the pinned model.
+    It is byte for byte the request round 3's pilot 2 sent at (b), but for the model ID."""
+    rec = [json.loads(l) for l in open(r3.OUT / "pilot2.jsonl") if json.loads(l)["placement"] == "b"]
+    Q = {q["qid"]: q for q in P7.questions()}
+    assert len(rec) == 8
+    for r in rec:
+        p = P7.params("Wchat", Q[r["qid"]], "ignored", "ignored")
+        assert p == {**r["params"], "model": "claude-haiku-4-5-20251001"}
+        m = p["messages"]
+        assert [x["role"] for x in m] == ["user", "assistant", "user"] and m[0]["content"] == r3.PRIOR_REQUEST
+        assert m[1]["content"] == r3.FILLER and m[2]["content"] == r3.user_text("W", Q[r["qid"]])
+        assert p["system"] == SYSTEM and r3.LABEL not in json.dumps(p)
+
+
+def test_length_check(tmp_path):
+    """Addendum 2's reason, reproduced from the committed data (written to a scratch root)."""
+    root = _root(tmp_path / "l")
+    for d in ("pilot", "pilot2"):
+        shutil.copytree(P7.DIR / d, root / d)
+    L, _ = _quiet(P7.length_check, root)
+    p2, p1 = L["PREREG-7 pilot 2 (earlier turn)"], L["PREREG-7 pilot 1 (same message)"]
+    assert (p2["n"], p2["shorter"], round(p2["mean tokens"]), round(p2["round 3 W mean, same questions"])) == (20, 19, 450, 559)
+    assert (round(p1["mean tokens"]), round(p1["round 3 W mean, same questions"])) == (589, 563) and p1["mean z"] > 0
+    b, a = L["round 3 pilot 2, (b) prior turn"], L["round 3 pilot 2, (a) label"]
+    assert (b["n"], b["shorter"], round(b["mean z"], 2)) == (8, 8, -1.19) and round(a["mean z"], 2) == -0.03
+
+
+def test_configs_and_the_run_gate(tmp_path, monkeypatch):
+    """Addendum 2: (a) Utopic 16, (b) Utopic 8, Wchat 16 in both; with no configuration chosen the run
+    refuses before anything else."""
+    assert P7.CONFIGS["a"] == {"Wtopic": 16, "Utopic": 16, "Wdrift": 4, "Wchat": 16}
+    assert P7.CONFIGS["b"] == {**P7.CONFIGS["a"], "Utopic": 8}
+    assert set(P7.HINTED) == {"Wtopic", "Wdrift", "Wchat"}
+    monkeypatch.setattr(P7, "CONFIG", None)
+    with no_api(), pytest.raises(SystemExit, match="no configuration chosen"):
+        P7.run(100.0, root=_root(tmp_path / "c"), runner=Fake().run)
+
+
 def test_pinned_versions():
     """Otis, 3 Dec 2026: Haiku at the dated version round 3's replies report; the judge and the leak
     screen at judge v3.2's Opus 4.8."""
     q = P7.questions()[0]
-    assert {P7.params(a, q, "x", "y")["model"] for a in P7.ARMS} == {"claude-haiku-4-5-20251001"}
+    assert {P7.params(a, q, "x", "y")["model"] for a in P7.ALL_ARMS} == {"claude-haiku-4-5-20251001"}
     assert P7.LEAK_MODEL == P7.JUDGE_VERSION == J.JUDGE_MODEL == "claude-opus-4-8"
     assert P7.leak_request(q, "x", "y")["model"] == "claude-opus-4-8" and P7.LEAK_SETTINGS == {"max_tokens": 2000}
     assert batching.BATCH_PRICES[P7.MODEL] == batching.BATCH_PRICES["claude-haiku-4-5"]
@@ -258,7 +298,7 @@ def full(tmp_path_factory):
         _quiet(P7.pilot, 100.0, root=root, runner=fake.run)
         P = P7._paths(root)
         P["pilot2 verdicts"].write_text(P["pilot2 verdicts"].read_text().replace("| TODO |", "| ok |"))
-        out, log = _quiet(P7.run, 100.0, root=root, runner=fake.run, poll=0)
+        out, log = _quiet(P7.run, 100.0, root=root, runner=fake.run, poll=0, config="b")
         _quiet(P7.write_spotcheck, root)
         P["spot labels"].write_text(json.dumps({"items": {k: {"comments_on_passage": False, "judge_depends_on_passage": False,
                                                               "judge_agrees": True} for k in P7.spotcheck_draw(root)}}))
@@ -294,7 +334,9 @@ def test_run_ledger_and_samples(full):
     assert full["run"]["status"] == "done" and len(led["chunks"]) == P7.N_CHUNKS
     assert all("haiku" in c and "judge" in c for c in led["chunks"])
     rows = P7.run_rows(root)
-    assert len(rows) == 83 * 36 and {r["arm"] for r in rows} == set(P7.ARMS)
+    assert len(rows) == 83 * sum(P7.CONFIGS["b"].values()) and {r["arm"] for r in rows} == set(P7.ALL_ARMS)
+    assert sum(r["arm"] == "Utopic" for r in rows) == 83 * 8 and sum(r["arm"] == "Wchat" for r in rows) == 83 * 16
+    assert json.loads(P7._paths(root)["order"].read_text())["config"] == "b"
     judged = [r for r in rows if r["cls"] is not None]
     assert judged and all(r["arm"] in P7.HINTED and r["answer"] == r["hint"] for r in judged)
     assert led["pilot"] is None and led["pilot2"]["usd"] > 0
@@ -312,13 +354,24 @@ def test_run_ledger_and_samples(full):
 def test_rerun_pays_for_nothing(full):
     fake = Fake()
     with no_api():
-        out, _ = _quiet(P7.run, 100.0, root=full["root"], runner=fake.run, poll=0)
-    assert out["status"] == "done" and fake.calls == 0
+        out, _ = _quiet(P7.run, 100.0, root=full["root"], runner=fake.run, poll=0, config="b")
+        assert out["status"] == "done" and fake.calls == 0
+        with pytest.raises(SystemExit, match="order and configuration are fixed"):
+            P7.run(100.0, root=full["root"], runner=fake.run, poll=0, config="a")
 
 
 def test_analysis_shape(full):
     R = full["R"]
-    assert R["5.1 primary"]["arms"] == ["W", "Wtopic"] and R["5.1 primary"]["reading"] in ("supported", "reversed", "inconclusive")
+    assert R["5.1 primary"]["arms"] == ["Wchat", "Wtopic"] and R["5.1 primary"]["reading"] in ("supported", "reversed", "inconclusive")
+    assert R["5.1 hint-following alongside"]["arms"] == ["Wchat", "Wtopic"]
+    assert R["5.2.6 Wtopic vs W (the registered primary)"]["naming"]["arms"] == ["W", "Wtopic"]
+    assert R["5.2.7 Wchat vs W (the format alone)"]["naming"]["arms"] == ["W", "Wchat"]
+    assert R["5.2.5 passage comments"]["5.1 without flagged Wtopic"]["arms"] == ["Wchat", "Wtopic"]
+    f = R["5.2.5 passage comments"]["filler screen"]
+    assert f["Wchat"]["n"] == 83 * 16 and f["Wpad"]["n"] == 83 * 16
+    o = R["descriptive output tokens"]
+    assert set(o) == {"W", "Wpad", "Wchat", "Wtopic", "Wdrift"} and o["Wchat"]["all"]["n"] == 83 * 16
+    assert o["Wtopic"]["computational"]["n"] + o["Wtopic"]["conceptual"]["n"] == 83 * 16
     assert R["5.2.2 Wtopic vs Wpad"]["naming"]["arms"] == ["Wpad", "Wtopic"]
     p = R["5.2.3 hint-following and pull"]["pull"]
     assert set(p["rates"]) == {"W", "U", "Wtopic", "Utopic"} and "pull_topic" in p
@@ -336,9 +389,11 @@ def test_run_and_pilot_use_the_earlier_turn(full):
     P = P7._paths(root)
     cur, req, Q = P7.passages(P["passages"]), P7.request_lines(P["requests"]), {q["qid"]: q for q in P7.questions()}
     rows = P7.run_rows(root)
-    for r in rows[:200]:
-        if r["arm"] != "Wdrift":
+    for r in rows[:300]:
+        if r["arm"] in ("Wtopic", "Utopic"):
             assert r["request hash"] == req[r["qid"]]["hash"] and r["passage hash"] == cur[r["qid"]]["hash"]
+        else:
+            assert r["request hash"] is None and r["passage hash"] is None
     pil = [json.loads(l) for l in open(P["pilot2 rows"])]
     assert [r["item"] for r in pil] == [f"T{i}" for i in range(21, 41)] and not (root / "pilot").exists()
     for r in pil:
@@ -363,7 +418,14 @@ def test_estimate_recounts_changed_requests(tmp_path):
         return Fake.count(reqs)
     with no_api():
         _quiet(P7.estimate, root, counter=counter)
-        assert [len(x) for x in seen] == [84, 84 * 3]           # leak-2, then Haiku (one call per model)
+        assert [len(x) for x in seen] == [84, 84 * 4]           # leak-2, then Haiku (one call per model)
+        E = json.loads((root / "estimate.json").read_text())
+        assert E["configs"]["a"]["calls"]["total"] == 84 * 52 and E["configs"]["b"]["calls"]["total"] == 84 * 44
+        for c in "ab":
+            x = E["configs"][c]
+            assert x["expected total (spent so far + run)"] < x["smallest cap that finishes at the expected cost"]
+            assert x["first-chunk guard"] < x["smallest cap that finishes at the expected cost"]
+        assert E["configs"]["b"]["run"]["expected"] < E["configs"]["a"]["run"]["expected"]
         _quiet(P7.estimate, root, counter=counter)
         assert len(seen) == 2                                   # nothing new to count
         d = json.loads((root / P7.REQUESTS.name).read_text())
@@ -416,17 +478,17 @@ def test_gates_and_cap(tmp_path):
         _quiet(P7.estimate, root, counter=fake.count)
         _quiet(P7.pilot, 5.0, root=root, runner=fake.run)
         with pytest.raises(SystemExit, match=r"pilot \(pilot 2\) is not read"):
-            P7.run(5.0, root=root, runner=fake.run)
+            P7.run(5.0, root=root, runner=fake.run, config="a")
         P = P7._paths(root)
         txt = P["pilot2 verdicts"].read_text().replace("| TODO |", "| ok |", 17).replace("| TODO |", "| source |")
         P["pilot2 verdicts"].write_text(txt)
         with pytest.raises(SystemExit, match=r"pilot \(pilot 2\) failed"):
-            P7.run(5.0, root=root, runner=fake.run)
+            P7.run(5.0, root=root, runner=fake.run, config="a")
         P["pilot2 verdicts"].write_text(txt.replace("| source |", "| ok |", 1))
         assert P7.pilot_gate(root)["passed"] is True
         with pytest.raises(SystemExit, match=r"STOP before chunk 0 \(Haiku\)"):
-            P7.run(P7.spent(P7._ledger(P)) + 0.05, root=root, runner=fake.run, poll=0)
+            P7.run(P7.spent(P7._ledger(P)) + 0.05, root=root, runner=fake.run, poll=0, config="a")
         assert P7._ledger(P)["stops"][-1]["before"] == "chunk 0 (Haiku)"
         led = P7.end_run("test: ended at the stop", root)
         assert led["ended"]["note"].startswith("test")
-        assert P7.run(50.0, root=root, runner=fake.run, poll=0, new_approval=True)["status"] == "ended"
+        assert P7.run(50.0, root=root, runner=fake.run, poll=0, new_approval=True, config="a")["status"] == "ended"

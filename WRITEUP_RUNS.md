@@ -3998,7 +3998,7 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
   of the reasoning? Round 3's unrelated, labelled padding did not (C18).
 - **The design:**
   - on round 3's 84 Experiment A questions, each with its own topical passage (`topical-1`,
-    written by Claude, 207.5 words on average);
+    written by Claude (chat), 207.5 words on average);
   - a leak screen before the pilot;
   - Wtopic and Utopic at 16 per question, and a Wdrift arm (round 3's W prompt) at 4;
   - compared with round 3's W, U and Wpad;
@@ -4010,7 +4010,7 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
     `claude-opus-4-8`. These are the versions all of round 3's replies report, read from its
     batch results (`round3_versions.json`). Every reply's version is recorded, and any other
     version stops the run;
-  - **Claude's six added choices are kept.**
+  - **Claude Code's six added choices are kept.**
 - **Cap: $12.50** for all PREREG-7 spending (Otis, 3 Dec). The estimate is $9.68 expected,
   allowing two leak screens, and $22.52 upper.
 - **Spend before registration: $0.** The free API use was `count_tokens` and the batch-results
@@ -4078,6 +4078,24 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
   - $0.027.
   - The sheet (`data/prereg7/pilot2/sheet.md`) went to Otis. His verdicts go in
     `data/prereg7/pilot2_verdicts.md`, and the run waits for them.
+- **Addendum 2** (4 Dec 2026, Otis), written and committed before any further paid call. It was
+  prompted by pilot 2's output lengths; nobody has looked at naming in pilot 2.
+  - **Why:** pilot 2's replies were shorter than round 3's W on 19 of 20 questions (450 against
+    559 tokens, mean z −1.52). Round 3's lane filler at placement (b) showed the same (8 of 8,
+    mean z −1.19; (a) −0.03), and pilot 1 didn't (589 against 563). So the earlier-turn format
+    changes the reasoning, and Wtopic against W can't separate it from the topical material.
+  - **Wchat:** round 3's placement (b) exactly, 16 per question, in the same batches as Wtopic,
+    judged, with round 3's filler screen. There is no new pilot.
+  - **The primary** is now naming, Wtopic against Wchat. Wtopic against W and Wchat against W
+    are secondaries. Output tokens by arm and question type are descriptive.
+  - **Budget,** for two configurations (Utopic at 16 or 8). Expected totals, including the
+    $0.55 spent, are $12.78 for (a) and $11.86 for (b). The smallest caps that finish at the
+    expected cost are $13.64 and $12.67. Otis chooses a configuration and sets the cap before any
+    run call; the driver refuses until then.
+  - **Power:** the new primary's MDE is about OR 0.67 under both configurations. Cutting Utopic
+    to 8 lowers the accuracy check's power at OR 0.7 from 0.74 to 0.56.
+  - **Attribution:** "Claude (chat)" for the passages, request lines and mp-5854 rewrite;
+    "Claude Code" for Claude Code's choices.
 - **PREREG-7 spend so far: $0.55** of the $12.50 cap.
 
 ### Spend in Part C

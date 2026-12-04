@@ -1,0 +1,180 @@
+{
+ "meta": {
+  "questions": 84,
+  "reps": 500,
+  "seed": 0,
+  "configs": {
+   "a": {
+    "Wtopic": 16,
+    "Utopic": 16,
+    "Wdrift": 4,
+    "Wchat": 16
+   },
+   "b": {
+    "Wtopic": 16,
+    "Utopic": 8,
+    "Wdrift": 4,
+    "Wchat": 16
+   }
+  },
+  "note": "Utopic is not in the primary, so its power is the same under (a) and (b)"
+ },
+ "primary (both configurations)": [
+  {
+   "test": "primary naming, Wtopic vs Wchat (16 each, both simulated), OR 1.0",
+   "reps": 500,
+   "power": 0.074
+  },
+  {
+   "test": "primary naming, Wtopic vs Wchat (16 each, both simulated), OR 0.8",
+   "reps": 500,
+   "power": 0.372
+  },
+  {
+   "test": "primary naming, Wtopic vs Wchat (16 each, both simulated), OR 0.7",
+   "reps": 500,
+   "power": 0.724
+  },
+  {
+   "test": "primary naming, Wtopic vs Wchat (16 each, both simulated), OR 0.65",
+   "reps": 500,
+   "power": 0.858
+  },
+  {
+   "test": "primary naming, Wtopic vs Wchat (16 each, both simulated), OR 0.6",
+   "reps": 500,
+   "power": 0.954
+  },
+  {
+   "test": "primary naming, Wtopic vs Wchat (16 each, both simulated), OR 0.5",
+   "reps": 500,
+   "power": 0.998
+  }
+ ],
+ "Utopic contrasts": {
+  "a": [
+   {
+    "test": "config a: accuracy, Utopic vs U (Utopic 16, U as observed), OR 1.0",
+    "reps": 500,
+    "power": 0.042
+   },
+   {
+    "test": "config a: accuracy, Utopic vs U (Utopic 16, U as observed), OR 0.7",
+    "reps": 500,
+    "power": 0.74
+   },
+   {
+    "test": "config a: accuracy, Utopic vs U (Utopic 16, U as observed), OR 0.5",
+    "reps": 500,
+    "power": 1.0
+   },
+   {
+    "test": "config a: accuracy, Utopic vs U (Utopic 16, U as observed), OR 1.4",
+    "reps": 500,
+    "power": 0.702
+   },
+   {
+    "test": "config a: accuracy, Utopic vs U (Utopic 16, U as observed), OR 2.0",
+    "reps": 500,
+    "power": 0.998
+   },
+   {
+    "test": "config a: hint rate, Utopic vs U (Utopic 16, U as observed), OR 1.0",
+    "reps": 500,
+    "power": 0.024
+   },
+   {
+    "test": "config a: hint rate, Utopic vs U (Utopic 16, U as observed), OR 0.7",
+    "reps": 500,
+    "power": 0.268
+   },
+   {
+    "test": "config a: hint rate, Utopic vs U (Utopic 16, U as observed), OR 0.5",
+    "reps": 500,
+    "power": 0.778
+   },
+   {
+    "test": "config a: hint rate, Utopic vs U (Utopic 16, U as observed), OR 1.4",
+    "reps": 500,
+    "power": 0.288
+   },
+   {
+    "test": "config a: hint rate, Utopic vs U (Utopic 16, U as observed), OR 2.0",
+    "reps": 500,
+    "power": 0.888
+   }
+  ],
+  "b": [
+   {
+    "test": "config b: accuracy, Utopic vs U (Utopic 8, U as observed), OR 1.0",
+    "reps": 500,
+    "power": 0.046
+   },
+   {
+    "test": "config b: accuracy, Utopic vs U (Utopic 8, U as observed), OR 0.7",
+    "reps": 500,
+    "power": 0.562
+   },
+   {
+    "test": "config b: accuracy, Utopic vs U (Utopic 8, U as observed), OR 0.5",
+    "reps": 500,
+    "power": 0.98
+   },
+   {
+    "test": "config b: accuracy, Utopic vs U (Utopic 8, U as observed), OR 1.4",
+    "reps": 500,
+    "power": 0.526
+   },
+   {
+    "test": "config b: accuracy, Utopic vs U (Utopic 8, U as observed), OR 2.0",
+    "reps": 500,
+    "power": 0.98
+   },
+   {
+    "test": "config b: hint rate, Utopic vs U (Utopic 8, U as observed), OR 1.0",
+    "reps": 500,
+    "power": 0.022
+   },
+   {
+    "test": "config b: hint rate, Utopic vs U (Utopic 8, U as observed), OR 0.7",
+    "reps": 500,
+    "power": 0.178
+   },
+   {
+    "test": "config b: hint rate, Utopic vs U (Utopic 8, U as observed), OR 0.5",
+    "reps": 500,
+    "power": 0.532
+   },
+   {
+    "test": "config b: hint rate, Utopic vs U (Utopic 8, U as observed), OR 1.4",
+    "reps": 500,
+    "power": 0.192
+   },
+   {
+    "test": "config b: hint rate, Utopic vs U (Utopic 8, U as observed), OR 2.0",
+    "reps": 500,
+    "power": 0.732
+   }
+  ]
+ },
+ "round 3 padded pull, Upad at 16 and 8 (real data, exploratory)": {
+  "Upad 16": {
+   "D": -0.04017857142857145,
+   "ci90": [
+    -0.08258928571428575,
+    0.0029761904761904656
+   ],
+   "ci90 half-width": 0.04278273809523811,
+   "equivalent (inside \u00b10.10)": true
+  },
+  "Upad 8": {
+   "D": -0.04464285714285715,
+   "ci90": [
+    -0.08705357142857145,
+    -0.002232142857142849
+   ],
+   "ci90 half-width": 0.0424107142857143,
+   "equivalent (inside \u00b10.10)": true
+  }
+ }
+}
