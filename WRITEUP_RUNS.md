@@ -4069,7 +4069,16 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
   - Every reason discusses the passage, and none mentions the request line. An exploratory
     word check finds no request line pointing to a key (`data/prereg7/leak2_results.md`).
   - The gate has passed, and all 84 questions are kept.
-- **PREREG-7 spend so far: $0.52** of the $12.50 cap.
+- **Pilot 2** (4 Dec 2026, batch `msgbatch_01CcN2dUQdJNAs1rP5VUsL2h`):
+  - 20 Wtopic calls in the new layout (T21–T40), 10 computational and 10 conceptual;
+  - every reply reports `claude-haiku-4-5-20251001` and ended on `end_turn`;
+  - output averaged 450 tokens a call, with a maximum of 825, against 559 for round 3's W on
+    the same questions;
+  - the comment screen flags none of the 20;
+  - $0.027.
+  - The sheet (`data/prereg7/pilot2/sheet.md`) went to Otis. His verdicts go in
+    `data/prereg7/pilot2_verdicts.md`, and the run waits for them.
+- **PREREG-7 spend so far: $0.55** of the $12.50 cap.
 
 ### Spend in Part C
 

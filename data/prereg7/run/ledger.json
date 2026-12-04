@@ -101,7 +101,32 @@
     "claude-opus-4-8": 84
    },
    "at": "2026-12-04T11:45"
+  },
+  {
+   "step": "pilot 2",
+   "expected": "claude-haiku-4-5-20251001",
+   "replies": {
+    "claude-haiku-4-5-20251001": 20
+   },
+   "at": "2026-12-04T11:53"
   }
  ],
- "ended": null
+ "ended": null,
+ "pilot2": {
+  "finished": "2026-12-04T11:53",
+  "calls": 20,
+  "input_tokens": 9859,
+  "output_tokens": 8993,
+  "usd": 0.027412,
+  "output per call": {
+   "mean": 449.65,
+   "max": 825
+  },
+  "stop reasons": {
+   "end_turn": 20
+  },
+  "batch ids": [
+   "msgbatch_01CcN2dUQdJNAs1rP5VUsL2h"
+  ]
+ }
 }
