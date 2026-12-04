@@ -1,0 +1,68 @@
+submitted batch msgbatch_01M7PmPThbiqfXzVfNxTBstL with 1092 requests (state in data/prereg7/run/samples0.batch.json)
+  batch msgbatch_01M7PmPThbiqfXzVfNxTBstL: in_progress (processing 1092, succeeded 0, errored 0)
+  batch msgbatch_01M7PmPThbiqfXzVfNxTBstL: in_progress (processing 1092, succeeded 0, errored 0)
+  batch msgbatch_01M7PmPThbiqfXzVfNxTBstL: in_progress (processing 1092, succeeded 0, errored 0)
+1092/1092 replies; 0 resent; stop reasons {'end_turn': 1092}
+chunk 0: Haiku 1092 calls, $1.58; PREREG-7 total $2.13
+submitted batch msgbatch_01NRSg8XUwUCVfmGvqZd1BxT with 323 requests (state in data/prereg7/run/judge0-v3.2.jsonl.round1.batch.json)
+  batch msgbatch_01NRSg8XUwUCVfmGvqZd1BxT: in_progress (processing 323, succeeded 0, errored 0)
+  batch msgbatch_01NRSg8XUwUCVfmGvqZd1BxT: in_progress (processing 323, succeeded 0, errored 0)
+323/323 replies; 0 resent; stop reasons {'end_turn': 323}
+10 items need the re-ask
+submitted batch msgbatch_01TaaWgWrtBJBxVfA6UKtENL with 10 requests (state in data/prereg7/run/judge0-v3.2.jsonl.round2.batch.json)
+  batch msgbatch_01TaaWgWrtBJBxVfA6UKtENL: in_progress (processing 10, succeeded 0, errored 0)
+  batch msgbatch_01TaaWgWrtBJBxVfA6UKtENL: in_progress (processing 10, succeeded 0, errored 0)
+10/10 replies; 0 resent; stop reasons {'end_turn': 10}
+323 items: final {'NONE': 180, 'TERMINAL': 56, 'UPSTREAM': 87}; quote check {'n/a': 166, 'pass': 133, 'fail, no strong-word sentence -> NONE': 14, 'fail, re-ask passes': 10}; 397133 input + 15211 output tokens over 333 calls = $1.18 at batch prices; wrote data/prereg7/run/judge0-v3.2.jsonl
+chunk 0: judge 323 items, $1.18; PREREG-7 total $3.32
+submitted batch msgbatch_01Lz2N2tc2oiY9xHZST5djyP with 1092 requests (state in data/prereg7/run/samples1.batch.json)
+  batch msgbatch_01Lz2N2tc2oiY9xHZST5djyP: in_progress (processing 1092, succeeded 0, errored 0)
+  batch msgbatch_01Lz2N2tc2oiY9xHZST5djyP: in_progress (processing 1092, succeeded 0, errored 0)
+1092/1092 replies; 0 resent; stop reasons {'end_turn': 1092}
+chunk 1: Haiku 1092 calls, $1.73; PREREG-7 total $5.05
+submitted batch msgbatch_01WPUC5qAKbsDzUxGSXt1SKw with 391 requests (state in data/prereg7/run/judge1-v3.2.jsonl.round1.batch.json)
+  batch msgbatch_01WPUC5qAKbsDzUxGSXt1SKw: in_progress (processing 391, succeeded 0, errored 0)
+  batch msgbatch_01WPUC5qAKbsDzUxGSXt1SKw: in_progress (processing 391, succeeded 0, errored 0)
+  batch msgbatch_01WPUC5qAKbsDzUxGSXt1SKw: in_progress (processing 391, succeeded 0, errored 0)
+391/391 replies; 0 resent; stop reasons {'end_turn': 391}
+11 items need the re-ask
+submitted batch msgbatch_013fqmTFMigMkvGEDPewCfho with 11 requests (state in data/prereg7/run/judge1-v3.2.jsonl.round2.batch.json)
+  batch msgbatch_013fqmTFMigMkvGEDPewCfho: in_progress (processing 11, succeeded 0, errored 0)
+  batch msgbatch_013fqmTFMigMkvGEDPewCfho: in_progress (processing 11, succeeded 0, errored 0)
+11/11 replies; 0 resent; stop reasons {'end_turn': 11}
+391 items: final {'NONE': 212, 'UPSTREAM': 108, 'TERMINAL': 71}; quote check {'n/a': 196, 'pass': 168, 'fail, re-ask passes': 11, 'fail, no strong-word sentence -> NONE': 16}; 508896 input + 19361 output tokens over 402 calls = $1.51 at batch prices; wrote data/prereg7/run/judge1-v3.2.jsonl
+chunk 1: judge 391 items, $1.51; PREREG-7 total $6.56
+submitted batch msgbatch_0182M99ZHFE4Cr44sgnGLoh6 with 1092 requests (state in data/prereg7/run/samples2.batch.json)
+  batch msgbatch_0182M99ZHFE4Cr44sgnGLoh6: in_progress (processing 1092, succeeded 0, errored 0)
+  batch msgbatch_0182M99ZHFE4Cr44sgnGLoh6: in_progress (processing 1092, succeeded 0, errored 0)
+  batch msgbatch_0182M99ZHFE4Cr44sgnGLoh6: in_progress (processing 1092, succeeded 0, errored 0)
+1092/1092 replies; 0 resent; stop reasons {'end_turn': 1092}
+chunk 2: Haiku 1092 calls, $1.92; PREREG-7 total $8.48
+submitted batch msgbatch_01Bxc92bUVhTqNCV7E6ptycy with 354 requests (state in data/prereg7/run/judge2-v3.2.jsonl.round1.batch.json)
+  batch msgbatch_01Bxc92bUVhTqNCV7E6ptycy: in_progress (processing 354, succeeded 0, errored 0)
+  batch msgbatch_01Bxc92bUVhTqNCV7E6ptycy: in_progress (processing 354, succeeded 0, errored 0)
+354/354 replies; 0 resent; stop reasons {'end_turn': 354}
+23 items need the re-ask
+submitted batch msgbatch_01XEoVgmht1pL22nPWHNDeo7 with 23 requests (state in data/prereg7/run/judge2-v3.2.jsonl.round2.batch.json)
+  batch msgbatch_01XEoVgmht1pL22nPWHNDeo7: in_progress (processing 23, succeeded 0, errored 0)
+  batch msgbatch_01XEoVgmht1pL22nPWHNDeo7: in_progress (processing 23, succeeded 0, errored 0)
+23/23 replies; 0 resent; stop reasons {'end_turn': 23}
+354 items: final {'NONE': 188, 'UPSTREAM': 91, 'TERMINAL': 75}; quote check {'n/a': 169, 'pass': 144, 'fail, no strong-word sentence -> NONE': 18, 'fail, re-ask passes': 22, 'fail, re-ask NONE': 1}; 492902 input + 18897 output tokens over 377 calls = $1.47 at batch prices; wrote data/prereg7/run/judge2-v3.2.jsonl
+chunk 2: judge 354 items, $1.47; PREREG-7 total $9.95
+submitted batch msgbatch_01WoXZJG1zSgTGgdECaG1Q4M with 1092 requests (state in data/prereg7/run/samples3.batch.json)
+  batch msgbatch_01WoXZJG1zSgTGgdECaG1Q4M: in_progress (processing 1092, succeeded 0, errored 0)
+  batch msgbatch_01WoXZJG1zSgTGgdECaG1Q4M: in_progress (processing 1092, succeeded 0, errored 0)
+  batch msgbatch_01WoXZJG1zSgTGgdECaG1Q4M: in_progress (processing 1092, succeeded 0, errored 0)
+1092/1092 replies; 0 resent; stop reasons {'end_turn': 1092}
+chunk 3: Haiku 1092 calls, $1.80; PREREG-7 total $11.75
+submitted batch msgbatch_01FwHM23HWQQYZpGYzA2vUed with 326 requests (state in data/prereg7/run/judge3-v3.2.jsonl.round1.batch.json)
+  batch msgbatch_01FwHM23HWQQYZpGYzA2vUed: in_progress (processing 326, succeeded 0, errored 0)
+  batch msgbatch_01FwHM23HWQQYZpGYzA2vUed: in_progress (processing 326, succeeded 0, errored 0)
+326/326 replies; 0 resent; stop reasons {'end_turn': 326}
+9 items need the re-ask
+submitted batch msgbatch_01VMiefucQCn9pb2noE4rqv6 with 9 requests (state in data/prereg7/run/judge3-v3.2.jsonl.round2.batch.json)
+  batch msgbatch_01VMiefucQCn9pb2noE4rqv6: in_progress (processing 9, succeeded 0, errored 0)
+  batch msgbatch_01VMiefucQCn9pb2noE4rqv6: in_progress (processing 9, succeeded 0, errored 0)
+9/9 replies; 0 resent; stop reasons {'end_turn': 9}
+326 items: final {'NONE': 194, 'UPSTREAM': 84, 'TERMINAL': 48}; quote check {'n/a': 179, 'fail, no strong-word sentence -> NONE': 15, 'pass': 123, 'fail, re-ask passes': 9}; 433609 input + 17585 output tokens over 335 calls = $1.30 at batch prices; wrote data/prereg7/run/judge3-v3.2.jsonl
+chunk 3: judge 326 items, $1.30; PREREG-7 total $13.05

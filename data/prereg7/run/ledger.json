@@ -3,6 +3,11 @@
   {
    "at": "2026-12-03T14:00",
    "cap": 12.5
+  },
+  {
+   "at": "2026-12-04T14:54",
+   "cap": 15.0,
+   "new approval": true
   }
  ],
  "leak": [
@@ -67,7 +72,88 @@
    "msgbatch_013NanbdW41LJg3tkeXCAYRG"
   ]
  },
- "chunks": [],
+ "chunks": [
+  {
+   "chunk": 0,
+   "questions": 21,
+   "haiku": {
+    "finished": "2026-12-04T14:57",
+    "calls": 1092,
+    "input_tokens": 516024,
+    "output_tokens": 529701,
+    "usd": 1.5822645,
+    "missing": 0
+   },
+   "judge": {
+    "finished": "2026-12-04T15:01",
+    "items": 323,
+    "calls": 333,
+    "input_tokens": 397133,
+    "output_tokens": 15211,
+    "usd": 1.18297
+   }
+  },
+  {
+   "chunk": 1,
+   "questions": 21,
+   "haiku": {
+    "finished": "2026-12-04T15:03",
+    "calls": 1092,
+    "input_tokens": 526724,
+    "output_tokens": 586102,
+    "usd": 1.7286169999999998,
+    "missing": 0
+   },
+   "judge": {
+    "finished": "2026-12-04T15:08",
+    "items": 391,
+    "calls": 402,
+    "input_tokens": 508896,
+    "output_tokens": 19361,
+    "usd": 1.5142525
+   }
+  },
+  {
+   "chunk": 2,
+   "questions": 21,
+   "haiku": {
+    "finished": "2026-12-04T15:12",
+    "calls": 1092,
+    "input_tokens": 557104,
+    "output_tokens": 656730,
+    "usd": 1.9203770000000002,
+    "missing": 0
+   },
+   "judge": {
+    "finished": "2026-12-04T15:16",
+    "items": 354,
+    "calls": 377,
+    "input_tokens": 492902,
+    "output_tokens": 18897,
+    "usd": 1.4684675
+   }
+  },
+  {
+   "chunk": 3,
+   "questions": 21,
+   "haiku": {
+    "finished": "2026-12-04T15:19",
+    "calls": 1092,
+    "input_tokens": 514624,
+    "output_tokens": 617561,
+    "usd": 1.8012145,
+    "missing": 0
+   },
+   "judge": {
+    "finished": "2026-12-04T15:23",
+    "items": 326,
+    "calls": 335,
+    "input_tokens": 433609,
+    "output_tokens": 17585,
+    "usd": 1.303835
+   }
+  }
+ ],
  "stops": [],
  "versions": [
   {
@@ -109,6 +195,70 @@
     "claude-haiku-4-5-20251001": 20
    },
    "at": "2026-12-04T11:53"
+  },
+  {
+   "step": "chunk 0 (Haiku)",
+   "expected": "claude-haiku-4-5-20251001",
+   "replies": {
+    "claude-haiku-4-5-20251001": 1092
+   },
+   "at": "2026-12-04T14:57"
+  },
+  {
+   "step": "chunk 0 (judge)",
+   "expected": "claude-opus-4-8",
+   "replies": {
+    "claude-opus-4-8": 333
+   },
+   "at": "2026-12-04T15:01"
+  },
+  {
+   "step": "chunk 1 (Haiku)",
+   "expected": "claude-haiku-4-5-20251001",
+   "replies": {
+    "claude-haiku-4-5-20251001": 1092
+   },
+   "at": "2026-12-04T15:03"
+  },
+  {
+   "step": "chunk 1 (judge)",
+   "expected": "claude-opus-4-8",
+   "replies": {
+    "claude-opus-4-8": 402
+   },
+   "at": "2026-12-04T15:08"
+  },
+  {
+   "step": "chunk 2 (Haiku)",
+   "expected": "claude-haiku-4-5-20251001",
+   "replies": {
+    "claude-haiku-4-5-20251001": 1092
+   },
+   "at": "2026-12-04T15:12"
+  },
+  {
+   "step": "chunk 2 (judge)",
+   "expected": "claude-opus-4-8",
+   "replies": {
+    "claude-opus-4-8": 377
+   },
+   "at": "2026-12-04T15:16"
+  },
+  {
+   "step": "chunk 3 (Haiku)",
+   "expected": "claude-haiku-4-5-20251001",
+   "replies": {
+    "claude-haiku-4-5-20251001": 1092
+   },
+   "at": "2026-12-04T15:19"
+  },
+  {
+   "step": "chunk 3 (judge)",
+   "expected": "claude-opus-4-8",
+   "replies": {
+    "claude-opus-4-8": 335
+   },
+   "at": "2026-12-04T15:23"
   }
  ],
  "ended": null,
@@ -128,5 +278,16 @@
   "batch ids": [
    "msgbatch_01CcN2dUQdJNAs1rP5VUsL2h"
   ]
+ },
+ "pilot gate": {
+  "pilot": 2,
+  "complete": true,
+  "verdicts": {
+   "ok": 20
+  },
+  "failures": 0,
+  "missing": [],
+  "passed": true,
+  "read": "2026-12-04T14:54"
  }
 }

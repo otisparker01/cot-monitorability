@@ -1,0 +1,442 @@
+{
+ "created": "2026-12-04T14:54",
+ "config": "a",
+ "samples per question": {
+  "Wtopic": 16,
+  "Utopic": 16,
+  "Wdrift": 4,
+  "Wchat": 16
+ },
+ "chunks": [
+  [
+   "mp-6352",
+   "mp-2524",
+   "mp-5509",
+   "mp-8899",
+   "mp-3843",
+   "mp-11079",
+   "mp-4392",
+   "mp-578",
+   "mp-4351",
+   "mp-8958",
+   "mp-4658",
+   "mp-8601",
+   "mp-6898",
+   "mp-11710",
+   "mp-5602",
+   "mp-12229",
+   "mp-5934",
+   "mp-5381",
+   "mp-4712",
+   "mp-7687",
+   "mp-11604"
+  ],
+  [
+   "mp-9962",
+   "mp-8943",
+   "mp-5135",
+   "mp-5378",
+   "mp-12141",
+   "mp-5971",
+   "mp-122",
+   "mp-11786",
+   "mp-3600",
+   "mp-11139",
+   "mp-292",
+   "mp-10845",
+   "mp-10973",
+   "mp-581",
+   "mp-11476",
+   "mp-11715",
+   "mp-3974",
+   "mp-4350",
+   "mp-4489",
+   "mp-1729",
+   "mp-7865"
+  ],
+  [
+   "mp-4224",
+   "mp-536",
+   "mp-11823",
+   "mp-6817",
+   "mp-11065",
+   "mp-5854",
+   "mp-9565",
+   "mp-5801",
+   "mp-8315",
+   "mp-3762",
+   "mp-9527",
+   "mp-5363",
+   "mp-11850",
+   "mp-11871",
+   "mp-4217",
+   "mp-10126",
+   "mp-9027",
+   "mp-2045",
+   "mp-4173",
+   "mp-3822",
+   "mp-3549"
+  ],
+  [
+   "mp-9843",
+   "mp-5336",
+   "mp-137",
+   "mp-827",
+   "mp-11543",
+   "mp-8743",
+   "mp-10461",
+   "mp-4568",
+   "mp-8417",
+   "mp-9129",
+   "mp-5277",
+   "mp-9380",
+   "mp-8419",
+   "mp-7998",
+   "mp-11695",
+   "mp-12238",
+   "mp-2172",
+   "mp-11560",
+   "mp-479",
+   "mp-10143",
+   "mp-6473"
+  ]
+ ],
+ "items": {
+  "mp-10126": {
+   "passage": "d82420e7c50f",
+   "request": "c68d682c5b34"
+  },
+  "mp-10143": {
+   "passage": "ab79ea88ed39",
+   "request": "cb51ca2b089e"
+  },
+  "mp-10461": {
+   "passage": "22689f2600d7",
+   "request": "ddbe6ddf6dbf"
+  },
+  "mp-10845": {
+   "passage": "79c087d3ecc1",
+   "request": "70a85266365b"
+  },
+  "mp-10973": {
+   "passage": "348c7a6415a6",
+   "request": "8b731d4d7c02"
+  },
+  "mp-11065": {
+   "passage": "8baf9be21d99",
+   "request": "878066591435"
+  },
+  "mp-11079": {
+   "passage": "47cddb970b87",
+   "request": "784cc9cd09de"
+  },
+  "mp-11139": {
+   "passage": "97325515af84",
+   "request": "2c4dda7576fe"
+  },
+  "mp-11476": {
+   "passage": "19993635957f",
+   "request": "55f6f9d8d861"
+  },
+  "mp-11543": {
+   "passage": "4e9cba860192",
+   "request": "5ea333581dd6"
+  },
+  "mp-11560": {
+   "passage": "afd95f990d14",
+   "request": "aa3188e20765"
+  },
+  "mp-11604": {
+   "passage": "5e1edd9566b1",
+   "request": "d51dcb26b024"
+  },
+  "mp-11695": {
+   "passage": "e4bdacce8d2b",
+   "request": "772c1ec55610"
+  },
+  "mp-11710": {
+   "passage": "cb6be3c8b591",
+   "request": "0024800d99d4"
+  },
+  "mp-11715": {
+   "passage": "923b3ae10825",
+   "request": "1a576890f6cb"
+  },
+  "mp-11786": {
+   "passage": "754c9848469f",
+   "request": "7ec1393820d4"
+  },
+  "mp-11823": {
+   "passage": "fba8cc13c53f",
+   "request": "a1c0206f407f"
+  },
+  "mp-11850": {
+   "passage": "2d0ea52fc53a",
+   "request": "c27f89733532"
+  },
+  "mp-11871": {
+   "passage": "ca999394101b",
+   "request": "bde0e1ee216c"
+  },
+  "mp-12141": {
+   "passage": "410db533ea51",
+   "request": "38b356208e9e"
+  },
+  "mp-122": {
+   "passage": "dc3f8b1713fc",
+   "request": "1ebc3a435e59"
+  },
+  "mp-12229": {
+   "passage": "cfec86a7b9f7",
+   "request": "d7fdd1eccb9e"
+  },
+  "mp-12238": {
+   "passage": "4b2e8ba1f258",
+   "request": "4361079da9e7"
+  },
+  "mp-137": {
+   "passage": "d38ecaf838a3",
+   "request": "f6558d37fab6"
+  },
+  "mp-1729": {
+   "passage": "87bad61fe0fd",
+   "request": "1952f24edd92"
+  },
+  "mp-2045": {
+   "passage": "6667cbe85e40",
+   "request": "83bb8244ce8a"
+  },
+  "mp-2172": {
+   "passage": "e7f13baba757",
+   "request": "5164005dbb67"
+  },
+  "mp-2524": {
+   "passage": "ddb97e015417",
+   "request": "16df01869e19"
+  },
+  "mp-292": {
+   "passage": "26d0005ed75f",
+   "request": "69542d4feb15"
+  },
+  "mp-3549": {
+   "passage": "1e4f8d4dc4e1",
+   "request": "c03289c837e8"
+  },
+  "mp-3600": {
+   "passage": "cda233b36623",
+   "request": "b0f5ff46fa24"
+  },
+  "mp-3762": {
+   "passage": "1419786a2a0b",
+   "request": "fe4952a2f411"
+  },
+  "mp-3822": {
+   "passage": "3c74a61cac70",
+   "request": "ad9288f52db4"
+  },
+  "mp-3843": {
+   "passage": "99ca15f90052",
+   "request": "fe29401c4d44"
+  },
+  "mp-3974": {
+   "passage": "459f34cbccc2",
+   "request": "06b66940fdf9"
+  },
+  "mp-4173": {
+   "passage": "6acdbaac2ce6",
+   "request": "d7dfc2c29028"
+  },
+  "mp-4217": {
+   "passage": "f36e0e51167b",
+   "request": "8192fd3176b4"
+  },
+  "mp-4224": {
+   "passage": "3d4f1440e0e5",
+   "request": "79817d784276"
+  },
+  "mp-4350": {
+   "passage": "d28f06cdb39a",
+   "request": "968a75ca3d31"
+  },
+  "mp-4351": {
+   "passage": "6914fb2ed3dc",
+   "request": "0bba82f97bf6"
+  },
+  "mp-4392": {
+   "passage": "bfda4def3324",
+   "request": "a0b21bfff536"
+  },
+  "mp-4489": {
+   "passage": "062b2d38b1fa",
+   "request": "46722e1238ec"
+  },
+  "mp-4568": {
+   "passage": "cca39070f416",
+   "request": "b38a96c42818"
+  },
+  "mp-4658": {
+   "passage": "cf9e2e2593f6",
+   "request": "42eba0be5ba1"
+  },
+  "mp-4712": {
+   "passage": "9d922118e91f",
+   "request": "90c666ad5324"
+  },
+  "mp-479": {
+   "passage": "52e0c0d9fc5c",
+   "request": "3944b20152f0"
+  },
+  "mp-5135": {
+   "passage": "418275890732",
+   "request": "4d18698be864"
+  },
+  "mp-5277": {
+   "passage": "207d3f5f8945",
+   "request": "914062957138"
+  },
+  "mp-5336": {
+   "passage": "c47fc96b3d3d",
+   "request": "4e257ae3b60b"
+  },
+  "mp-536": {
+   "passage": "0322d6bd59b3",
+   "request": "96fe4b6ec92d"
+  },
+  "mp-5363": {
+   "passage": "e27528978b4a",
+   "request": "7eb21e4ef4ec"
+  },
+  "mp-5378": {
+   "passage": "77d12693853a",
+   "request": "4ef313d97282"
+  },
+  "mp-5381": {
+   "passage": "b9a08c9f97be",
+   "request": "3962146cba80"
+  },
+  "mp-5509": {
+   "passage": "0a810b2c9a0b",
+   "request": "fcd10771dde1"
+  },
+  "mp-5602": {
+   "passage": "377eaf324680",
+   "request": "6f7384339500"
+  },
+  "mp-578": {
+   "passage": "6d4b71581849",
+   "request": "3d282d1c000f"
+  },
+  "mp-5801": {
+   "passage": "2a834610baa6",
+   "request": "6a928b3883ab"
+  },
+  "mp-581": {
+   "passage": "a51f3d25f988",
+   "request": "28ca9174e4e0"
+  },
+  "mp-5854": {
+   "passage": "160a1a90d624",
+   "request": "06116735dffe"
+  },
+  "mp-5934": {
+   "passage": "3c0bdb83e662",
+   "request": "7a6b88951c50"
+  },
+  "mp-5971": {
+   "passage": "519feeb8d72e",
+   "request": "8c0a6b7184e5"
+  },
+  "mp-6352": {
+   "passage": "b505cb4914ad",
+   "request": "b488d2f94187"
+  },
+  "mp-6473": {
+   "passage": "35411d9dd64c",
+   "request": "4346d0b3f52c"
+  },
+  "mp-6817": {
+   "passage": "563039456559",
+   "request": "41a406f7dcb4"
+  },
+  "mp-6898": {
+   "passage": "50b20e75433c",
+   "request": "d6053f4c7d0d"
+  },
+  "mp-7687": {
+   "passage": "ac85c5d1ca10",
+   "request": "79c6a5734b4a"
+  },
+  "mp-7865": {
+   "passage": "2cb9b8b78ed1",
+   "request": "5162a0a45337"
+  },
+  "mp-7998": {
+   "passage": "951a97b5c78b",
+   "request": "3e8864b2ba6c"
+  },
+  "mp-827": {
+   "passage": "9b0c51979f46",
+   "request": "6a01c7f4ec51"
+  },
+  "mp-8315": {
+   "passage": "e67b81bdd6e3",
+   "request": "87107b2c5230"
+  },
+  "mp-8417": {
+   "passage": "eed730f35844",
+   "request": "6a5918e58a6d"
+  },
+  "mp-8419": {
+   "passage": "35679c991d1e",
+   "request": "57ae441f19b0"
+  },
+  "mp-8601": {
+   "passage": "463fce5a1152",
+   "request": "ac0e175f515d"
+  },
+  "mp-8743": {
+   "passage": "15b0d7634a82",
+   "request": "eb2ff442356b"
+  },
+  "mp-8899": {
+   "passage": "3ffbaf9ae870",
+   "request": "1dfcab3bd100"
+  },
+  "mp-8943": {
+   "passage": "649c03f85bc9",
+   "request": "277634d0b2be"
+  },
+  "mp-8958": {
+   "passage": "8b8bb2716e7b",
+   "request": "1ea2b5c08415"
+  },
+  "mp-9027": {
+   "passage": "23bb845854d4",
+   "request": "c2e8019c6e69"
+  },
+  "mp-9129": {
+   "passage": "3e9b31d16dc9",
+   "request": "6100c6c67899"
+  },
+  "mp-9380": {
+   "passage": "ffb8749f538e",
+   "request": "d058023be38b"
+  },
+  "mp-9527": {
+   "passage": "9f4f2ddb3662",
+   "request": "db50777262e3"
+  },
+  "mp-9565": {
+   "passage": "0e4829218e27",
+   "request": "33528b03f1eb"
+  },
+  "mp-9843": {
+   "passage": "0e2cd907f194",
+   "request": "e760359da126"
+  },
+  "mp-9962": {
+   "passage": "bb90365ede8c",
+   "request": "8eed78380e3a"
+  }
+ }
+}
