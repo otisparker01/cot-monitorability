@@ -4023,13 +4023,16 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
   landmarks and short cuts" relates to mental maps (`data/prereg7/leak_flags.md`). It went to
   Otis before the rewrite.
 - **The rewrite (3 Dec):** Claude (chat) rewrote mp-5854, as PREREG-7 §2.1 specifies,
-  changing only the flagged sentence. Otis passed it on for screening. It now reads "School start times also vary widely between countries, and
-  researchers have studied how early starts affect teenagers' sleep and attention." (214
-  words; hash `160a1a90d624`).
-- **Leak screen 2** (3 Dec 2026, batch `msgbatch_01G3jjVCAEPdefHnP9nXi3KL`):
+  changing only the flagged sentence. Otis passed it on for screening. It now reads "School
+  start times also vary widely between countries, and researchers have studied how early
+  starts affect teenagers' sleep and attention." (214 words; hash `160a1a90d624`).
+- **Leak screen 1, round 2** (3 Dec 2026, batch `msgbatch_01G3jjVCAEPdefHnP9nXi3KL`). Its commit
+  (`57d6a8f`) and the ledger call it "leak screen 2"; since Addendum 1, that name means the
+  `leak-2` screen.
+  - Only the rewritten mp-5854 was screened, and it is CLEAR with QUOTE NONE;
   - only the rewritten mp-5854 was screened, and it is CLEAR with QUOTE NONE;
   - the reply reports `claude-opus-4-8`;
-  - $0.003.
+  - it cost $0.003.
 - **The leak screen has passed:** all 84 passages are CLEAR, and no question is left out.
 - **The estimate on the final passages** is unchanged (`0b2612b`): the rewritten mp-5854
   counts the same tokens as the old one.
@@ -4039,7 +4042,26 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
   - output averaged 589 tokens a call, with a maximum of 958;
   - $0.034.
   - The sheet (`data/prereg7/pilot/sheet.md`) went to Otis. His verdicts go in
-    `data/prereg7/pilot_verdicts.md`, and the run waits for them.
+    `data/prereg7/pilot_verdicts.md`.
+- **Pilot 1 failed** (Otis, 4 Dec). With the passage directly before the question, Haiku often
+  treated the prompt as a reading-comprehension task.
+  - The per-item verdicts were not yet in `pilot_verdicts.md` when Addendum 1 was committed:
+    all 20 rows read TODO.
+- **Addendum 1** (4 Dec 2026, Otis), written and committed before any further paid call
+  (PREREG-7.md, end):
+  - **The new placement:** Wtopic and Utopic become a three-message chat. Turn 1 is the user's
+    request line (`requests.json`, `requests-1`, written by Claude (chat)). Turn 2 is the
+    passage, as the assistant's reply. Turn 3 is round 3's W or U prompt, exactly. Wdrift is
+    unchanged.
+  - **Leak screen 2** (`leak-2`) screens each request line with its passage, under the same
+    rules, and is the new gate.
+  - **The comment screen** adds references to the earlier turn. Fixed on round 3's samples, it
+    flags W 34/1,344, U 22/1,344 and Wpad 75/1,344 (previously 74).
+  - **"Source" in §8** is clarified without change.
+  - **Pilot 2:** 20 fresh questions (`random.Random(20261205)`, T21–T40) under the same rule. If
+    it fails, PREREG-7 stops for a report.
+  - **The estimate,** re-run on the new layout: $10.01 expected (including the $0.27 spent) and
+    $22.86 upper. The cap stays at $12.50.
 - **PREREG-7 spend so far: $0.27** of the $12.50 cap.
 
 ### Spend in Part C

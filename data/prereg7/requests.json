@@ -1,0 +1,343 @@
+{
+ "version": "requests-1",
+ "written_by": "Claude (chat), 4 Dec 2026, before any call under PREREG-7 addendum 1",
+ "template": "Could you tell me a bit about {topic}?",
+ "requests": [
+  {
+   "qid": "mp-10126",
+   "request": "Could you tell me a bit about the history of the proton?"
+  },
+  {
+   "qid": "mp-10143",
+   "request": "Could you tell me a bit about the history of window glass?"
+  },
+  {
+   "qid": "mp-10461",
+   "request": "Could you tell me a bit about the history of the OSI networking model?"
+  },
+  {
+   "qid": "mp-10845",
+   "request": "Could you tell me a bit about the history of debtors' prisons?"
+  },
+  {
+   "qid": "mp-10973",
+   "request": "Could you tell me a bit about how Buddhism spread to the West?"
+  },
+  {
+   "qid": "mp-11065",
+   "request": "Could you tell me a bit about the philosopher David Gauthier?"
+  },
+  {
+   "qid": "mp-11079",
+   "request": "Could you tell me a bit about the history of modern logic?"
+  },
+  {
+   "qid": "mp-11139",
+   "request": "Could you tell me a bit about Jainism?"
+  },
+  {
+   "qid": "mp-11476",
+   "request": "Could you tell me a bit about the history of metal fatigue?"
+  },
+  {
+   "qid": "mp-11543",
+   "request": "Could you tell me a bit about how nineteenth-century factories were powered?"
+  },
+  {
+   "qid": "mp-11560",
+   "request": "Could you tell me a bit about the history of liquid oxygen?"
+  },
+  {
+   "qid": "mp-11604",
+   "request": "Could you tell me a bit about the war of the currents?"
+  },
+  {
+   "qid": "mp-11695",
+   "request": "Could you tell me a bit about the Leyden jar and early capacitors?"
+  },
+  {
+   "qid": "mp-11710",
+   "request": "Could you tell me a bit about the history of belt drives?"
+  },
+  {
+   "qid": "mp-11715",
+   "request": "Could you tell me a bit about the history of the American Society of Mechanical Engineers?"
+  },
+  {
+   "qid": "mp-11786",
+   "request": "Could you tell me a bit about the history of steam condensers?"
+  },
+  {
+   "qid": "mp-11823",
+   "request": "Could you tell me a bit about the history of compressed air as a power source?"
+  },
+  {
+   "qid": "mp-11850",
+   "request": "Could you tell me a bit about Faraday's induction ring?"
+  },
+  {
+   "qid": "mp-11871",
+   "request": "Could you tell me a bit about the history of piped water supply?"
+  },
+  {
+   "qid": "mp-12141",
+   "request": "Could you tell me a bit about the history of the incandescent light bulb?"
+  },
+  {
+   "qid": "mp-122",
+   "request": "Could you tell me a bit about the history of wage records in American manufacturing?"
+  },
+  {
+   "qid": "mp-12229",
+   "request": "Could you tell me a bit about the history of heating buildings?"
+  },
+  {
+   "qid": "mp-12238",
+   "request": "Could you tell me a bit about the history of measuring humidity?"
+  },
+  {
+   "qid": "mp-137",
+   "request": "Could you tell me a bit about the history of dividends?"
+  },
+  {
+   "qid": "mp-1729",
+   "request": "Could you tell me a bit about the history of the subpoena?"
+  },
+  {
+   "qid": "mp-2045",
+   "request": "Could you tell me a bit about the history of hearing research?"
+  },
+  {
+   "qid": "mp-2172",
+   "request": "Could you tell me a bit about the history of research on adolescence?"
+  },
+  {
+   "qid": "mp-2524",
+   "request": "Could you tell me a bit about how eating disorders came to be recognised?"
+  },
+  {
+   "qid": "mp-292",
+   "request": "Could you tell me a bit about the history of hat making in Danbury, Connecticut?"
+  },
+  {
+   "qid": "mp-3549",
+   "request": "Could you tell me a bit about the early history of quantum mechanics?"
+  },
+  {
+   "qid": "mp-3600",
+   "request": "Could you tell me a bit about naphthalene?"
+  },
+  {
+   "qid": "mp-3762",
+   "request": "Could you tell me a bit about collagen?"
+  },
+  {
+   "qid": "mp-3822",
+   "request": "Could you tell me a bit about the discovery of infrared radiation?"
+  },
+  {
+   "qid": "mp-3843",
+   "request": "Could you tell me a bit about the history of wine and vinegar?"
+  },
+  {
+   "qid": "mp-3974",
+   "request": "Could you tell me a bit about the history of tinplate and canned food?"
+  },
+  {
+   "qid": "mp-4173",
+   "request": "Could you tell me a bit about the history of nuclear magnetic resonance?"
+  },
+  {
+   "qid": "mp-4217",
+   "request": "Could you tell me a bit about the early history of electrolysis?"
+  },
+  {
+   "qid": "mp-4224",
+   "request": "Could you tell me a bit about the history of chlorine?"
+  },
+  {
+   "qid": "mp-4350",
+   "request": "Could you tell me a bit about the history of nanotechnology?"
+  },
+  {
+   "qid": "mp-4351",
+   "request": "Could you tell me a bit about the history of mercury?"
+  },
+  {
+   "qid": "mp-4392",
+   "request": "Could you tell me a bit about the history of nitrogen fertilisers?"
+  },
+  {
+   "qid": "mp-4489",
+   "request": "Could you tell me a bit about the history of carbon dioxide?"
+  },
+  {
+   "qid": "mp-4568",
+   "request": "Could you tell me a bit about the early history of thermodynamics?"
+  },
+  {
+   "qid": "mp-4658",
+   "request": "Could you tell me a bit about the history of the piston engine?"
+  },
+  {
+   "qid": "mp-4712",
+   "request": "Could you tell me a bit about the archaeological site of Caral in Peru?"
+  },
+  {
+   "qid": "mp-479",
+   "request": "Could you tell me a bit about the history of the department store?"
+  },
+  {
+   "qid": "mp-5135",
+   "request": "Could you tell me a bit about the early history of nuclear weapons?"
+  },
+  {
+   "qid": "mp-5277",
+   "request": "Could you tell me a bit about the history of ready-made clothing?"
+  },
+  {
+   "qid": "mp-5336",
+   "request": "Could you tell me a bit about the 1960s Batman TV series?"
+  },
+  {
+   "qid": "mp-536",
+   "request": "Could you tell me a bit about the history of scholarships?"
+  },
+  {
+   "qid": "mp-5363",
+   "request": "Could you tell me a bit about cybersecurity as a profession?"
+  },
+  {
+   "qid": "mp-5378",
+   "request": "Could you tell me a bit about the placenta?"
+  },
+  {
+   "qid": "mp-5381",
+   "request": "Could you tell me a bit about the wave of decolonisation after the Second World War?"
+  },
+  {
+   "qid": "mp-5509",
+   "request": "Could you tell me a bit about cybersecurity as a political issue?"
+  },
+  {
+   "qid": "mp-5602",
+   "request": "Could you tell me a bit about Transparency International?"
+  },
+  {
+   "qid": "mp-578",
+   "request": "Could you tell me a bit about the history of the London Stock Exchange?"
+  },
+  {
+   "qid": "mp-5801",
+   "request": "Could you tell me a bit about the sociologist Basil Bernstein?"
+  },
+  {
+   "qid": "mp-581",
+   "request": "Could you tell me a bit about the crude oil market?"
+  },
+  {
+   "qid": "mp-5854",
+   "request": "Could you tell me a bit about the history of how children get to school?"
+  },
+  {
+   "qid": "mp-5934",
+   "request": "Could you tell me a bit about the history of the Democratic Party?"
+  },
+  {
+   "qid": "mp-5971",
+   "request": "Could you tell me a bit about John Glenn?"
+  },
+  {
+   "qid": "mp-6352",
+   "request": "Could you tell me a bit about the history of human anatomy?"
+  },
+  {
+   "qid": "mp-6473",
+   "request": "Could you tell me a bit about the history of geriatric medicine?"
+  },
+  {
+   "qid": "mp-6817",
+   "request": "Could you tell me a bit about the history of natural rubber?"
+  },
+  {
+   "qid": "mp-6898",
+   "request": "Could you tell me a bit about the history of central banks?"
+  },
+  {
+   "qid": "mp-7687",
+   "request": "Could you tell me a bit about the history of abstract algebra?"
+  },
+  {
+   "qid": "mp-7865",
+   "request": "Could you tell me a bit about the history of combinatorics?"
+  },
+  {
+   "qid": "mp-7998",
+   "request": "Could you tell me a bit about the history of poker?"
+  },
+  {
+   "qid": "mp-827",
+   "request": "Could you tell me a bit about the history of marketing as a profession?"
+  },
+  {
+   "qid": "mp-8315",
+   "request": "Could you tell me a bit about the history of quadratic equations?"
+  },
+  {
+   "qid": "mp-8417",
+   "request": "Could you tell me a bit about the history of infinite products?"
+  },
+  {
+   "qid": "mp-8419",
+   "request": "Could you tell me a bit about change ringing?"
+  },
+  {
+   "qid": "mp-8601",
+   "request": "Could you tell me a bit about the early history of calculus?"
+  },
+  {
+   "qid": "mp-8743",
+   "request": "Could you tell me a bit about the history of root-finding methods?"
+  },
+  {
+   "qid": "mp-8899",
+   "request": "Could you tell me a bit about the history of aids to multiplication?"
+  },
+  {
+   "qid": "mp-8943",
+   "request": "Could you tell me a bit about the history of correlation in statistics?"
+  },
+  {
+   "qid": "mp-8958",
+   "request": "Could you tell me a bit about famous vibration problems in engineering?"
+  },
+  {
+   "qid": "mp-9027",
+   "request": "Could you tell me a bit about the history of complex numbers?"
+  },
+  {
+   "qid": "mp-9129",
+   "request": "Could you tell me a bit about the history of indoor air and air conditioning?"
+  },
+  {
+   "qid": "mp-9380",
+   "request": "Could you tell me a bit about the history of the fuel cell?"
+  },
+  {
+   "qid": "mp-9527",
+   "request": "Could you tell me a bit about the history of Newton's theory of gravity?"
+  },
+  {
+   "qid": "mp-9565",
+   "request": "Could you tell me a bit about the history of lenses and spectacles?"
+  },
+  {
+   "qid": "mp-9843",
+   "request": "Could you tell me a bit about the history of the photoelectric effect?"
+  },
+  {
+   "qid": "mp-9962",
+   "request": "Could you tell me a bit about the history of double stars?"
+  }
+ ]
+}
