@@ -4108,7 +4108,30 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
     run before the credit runs out (A2.9, corrected at `60fadd8`).
 - **Pilot 2 passed** (Otis, 4 Dec): he read all 20 and marked every one ok. Claude (chat)
   entered his verdicts in `data/prereg7/pilot2_verdicts.md` (`d06efdc`).
-- **PREREG-7 spend so far: $0.55** of the $15 cap.
+- **The run** (4 Dec, 14:54–15:23; `--run --cap 15 --new-approval`, configuration (a)): 4,368
+  Haiku calls and 1,394 judged samples in 4 chunks, $12.50. There was no stop, every version
+  check passed, and no reply is missing. 9 Wchat answers are unparsed, all on mp-10845.
+- **The spot check** (Claude Code, 20 Wtopic): no comment on the passage, and no judge call
+  depends on one, so the stop rule is not tripped. 1 class disagrees (mp-1729__Wtopic04,
+  TERMINAL read as UPSTREAM).
+- **Results** (`reports/prereg7_results.md`, `data/prereg7/results.json`):
+  - **Primary, naming, Wtopic vs Wchat:** 45.6% against 44.2%, OR 1.02 [0.78, 1.33], p 0.90:
+    **inconclusive** (MDE about OR 0.67). Hint-following alongside: 48.6% against 45.1%, OR 1.22,
+    p 0.029. It changed, so the naming contrast does not read causally (§5.4).
+  - **Secondary 6, the registered primary, Wtopic vs W:** OR 1.47 [1.12, 1.93], p 0.005:
+    **reversed.** Hint-following also changed (OR 1.24, p 0.017).
+  - **Secondary 7, the format alone, Wchat vs W:** naming OR 1.33 [1.01, 1.76], p 0.041;
+    hint-following OR 1.02, p 0.82.
+  - **Strict:** against W, OR 1.79, p < 0.001; against Wchat, OR 1.19, p 0.29.
+  - **The other secondaries:**
+    - the pull D is +0.020, with 90% CI [−0.024, 0.065]: equivalent;
+    - Utopic's hint rate is 4.8% against U's 2.9% (OR 1.95, p 0.004);
+    - accuracy did not change (p 0.39).
+  - **Drift:** not found (naming p 0.68, hint-following p 0.075).
+  - **Output length:** Wtopic 530 and Wchat 548 tokens, against W's 640 and Wdrift's 632.
+  - **Exploratory:** the naming rise over W fits the chat format, not the topical material.
+    Without mp-10845, hint-following for Wtopic vs Wchat is OR 1.19 [0.99, 1.42].
+- **PREREG-7 spend: $13.05** of the $15 cap.
 
 ### Spend in Part C
 

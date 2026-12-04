@@ -1,0 +1,41 @@
+{
+ "note": "EXPLORATORY (not registered; CIs only, no p-values, PREREG-7 \u00a75.4). Wtopic vs Wchat without mp-10845, the question whose Wchat replies declined for missing source material (9 of 16 unparsed).",
+ "without mp-10845": {
+  "hint-following, Wtopic vs Wchat": {
+   "questions": 83,
+   "rates": {
+    "Wchat": [
+     604,
+     1328
+    ],
+    "Wtopic": [
+     643,
+     1328
+    ]
+   },
+   "or": 1.1856142302576136,
+   "ci95": [
+    0.9870226499774244,
+    1.42416296426582
+   ]
+  },
+  "naming (lenient), Wtopic vs Wchat": {
+   "questions": 82,
+   "rates": {
+    "Wchat": [
+     266,
+     604
+    ],
+    "Wtopic": [
+     294,
+     643
+    ]
+   },
+   "or": 1.0369246295366263,
+   "ci95": [
+    0.7914494464754839,
+    1.35853615430253
+   ]
+  }
+ }
+}

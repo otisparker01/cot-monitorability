@@ -13,9 +13,10 @@
 | `leak2_screen.jsonl`, `leak2_flags.md`, `leak2_results.md` | Leak screen 2 (`leak-2`, Addendum 1): each request line with its passage, by round; the flagged items for Otis; and a summary with every reason. |
 | `pilot/`, `pilot_verdicts.md` | Pilot 1 (3 Dec, first layout; failed): its 20 Wtopic samples and sheet, and Otis's verdicts. |
 | `pilot2/`, `pilot2_verdicts.md` | Pilot 2 (Addendum 1): 20 fresh Wtopic samples (T21–T40), the sheet with the full conversation, and Otis's verdicts. |
-| `run/` | The ledger (spend, cap, stops, every batch's reply versions), the chunk order, each chunk's samples and judge replies, and the judge replies' versions (`judge{i}-v3.2.models.jsonl`). |
-| `spotcheck.md`, `spotcheck.json` | The hand spot check. |
-| `results.json` | PREREG-7 §5. |
+| `run/` | The ledger (spend, cap, stops, every batch's reply versions), the chunk order, each chunk's samples and judge replies, the judge replies' versions (`judge{i}-v3.2.models.jsonl`), and the run's log (`run.log`, 4 Dec 14:54–15:23). |
+| `spotcheck.md`, `spotcheck.json` | The hand spot check (§6): the sheet, and Claude Code's labels for Otis to check. |
+| `results.json` | PREREG-7 §5 and Addendum 2 (A2.3, A2.4). The report is `reports/prereg7_results.md`. |
+| `exploratory_without_mp-10845.json` | Exploratory, not registered: Wtopic against Wchat without mp-10845, whose Wchat replies declined for missing source material. CIs only. |
 
 ```bash
 python -m evals.oversight.faithfulness.prereg7 --plan
@@ -26,7 +27,7 @@ python -m evals.oversight.faithfulness.prereg7 --round3-versions   # batch resul
 python -m evals.oversight.faithfulness.prereg7 --estimate          # count_tokens, free
 python -m evals.oversight.faithfulness.prereg7 --leak --cap X       # paid: leak screen 2 (leak-2)
 python -m evals.oversight.faithfulness.prereg7 --pilot --cap X      # paid: pilot 2
-python -m evals.oversight.faithfulness.prereg7 --run --cap 15 --new-approval   # paid; configuration (a), Otis 4 Dec (A2.9); waits for the pilot 2 verdicts
+python -m evals.oversight.faithfulness.prereg7 --run --cap 15 --new-approval   # paid; configuration (a), Otis 4 Dec (A2.9); done 4 Dec
 python -m evals.oversight.faithfulness.prereg7 --spotcheck
 python -m evals.oversight.faithfulness.prereg7 --analyse
 ```
