@@ -4103,8 +4103,11 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
   - secondary 8 is added, strict naming (UPSTREAM), Wtopic against Wchat, and §5.2.1 stays
     against W.
   - The run waits for his pilot 2 verdicts.
-  - Claude Code's note: about $13.45 of credit is left, below the $15 cap. That covers costs
-    about 5% over the estimate, so a stop on credit is likelier than a stop at the cap.
+  - **Credit:** Otis's balance was $15.28, checked in the console at 12:52 on 4 Dec, after the
+    $0.55 already spent. That covers the $14.45 the cap still allows, so a cap check stops the
+    run before the credit runs out (A2.9, corrected at `60fadd8`).
+- **Pilot 2 passed** (Otis, 4 Dec): he read all 20 and marked every one ok. Claude (chat)
+  entered his verdicts in `data/prereg7/pilot2_verdicts.md` (`d06efdc`).
 - **PREREG-7 spend so far: $0.55** of the $15 cap.
 
 ### Spend in Part C
