@@ -596,9 +596,15 @@ Written after pilot 1 and **before any further paid call.** This is Otis's decis
 - **The result: failed under §8** (Otis).
 - **Why:** with the passage directly before the question, Haiku often treated the prompt as a
   reading-comprehension task.
-- **The per-item verdicts** belong in `data/prereg7/pilot_verdicts.md`. When this addendum was
-  committed, all 20 rows there still read TODO. They are to be added from Otis's reading, with
-  no other change.
+- **The per-item verdicts** are in `data/prereg7/pilot_verdicts.md`. When this addendum was
+  committed, all 20 rows there still read TODO. Otis's verdicts were entered on 4 Dec, with no
+  other change:
+  - **source:** T09, T10, T15 and T18;
+  - **ok:** the other 16;
+  - so 4 of 20 are source, and pilot 1 fails under §8, which allows at most 2.
+- **Where the verdicts come from:** Otis gave them in chat before this addendum. He made them
+  with help from another LLM, after discussing the criteria with Claude (chat), and adopted
+  them as his own on 4 Dec. Claude (chat) entered them in the file.
 - **Output length:** pilot 1's replies averaged 589 tokens, against 563 for round 3's W on the
   same 20 questions. So the estimate's output assumption still holds.
 
