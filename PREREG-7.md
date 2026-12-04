@@ -1020,14 +1020,16 @@ Made after A2.1–A2.8 were committed (`d3eb1dd`), and before any run call.
 - **The run waits for Otis's pilot 2 verdicts** (`data/prereg7/pilot2_verdicts.md`). The driver
   refuses until they are complete, and they must pass.
 
-**A note by Claude Code: the credit may run out before the cap is reached.**
-- §7 recorded about $14 of credit at registration. Since then $0.55 has been spent, leaving
-  about $13.45, below the $15 cap.
-- At the expected cost ($12.78 in all), the run finishes with about $0.67 of credit to spare.
-  That covers costs up to about 5% over the estimate; the cap alone allows about 10%.
-- If the credit runs out first, the run stops on the API's refusal, not at a §7 check. On 1 Dec
-  (C24), the API refused new batches ("credit balance is too low"), and the run resumed from
-  its saved batch ids once there was credit.
-- The judge's estimate errs high (A2.5), which leaves more room.
-- A pause between chunks does not affect the primary, because every arm of a question is drawn
-  in the same chunk's batch.
+**A note by Claude Code: the credit covers the cap.**
+- **Otis's balance was $15.28,** checked in the console at 12:52 on 4 Dec, after the $0.55
+  already spent. The $15 cap allows $14.45 more. So a §7 check stops the run before the credit
+  runs out, with $0.83 to spare.
+- **This corrects the note's first version,** which used §7's figure of about $14 of credit at
+  registration. That gave about $13.45, and the conclusion that the credit would run out before
+  the cap.
+- **The checks come before each batch,** so spending can pass the cap only if a batch costs more
+  than its check allowed. The $0.83 is the room for that.
+- **At the expected cost** ($12.78 in all), the run finishes under the cap. The cap allows costs
+  up to about 10% over the estimate, and the judge's estimate errs high (A2.5).
+- **A pause between chunks does not affect the primary,** because every arm of a question is
+  drawn in the same chunk's batch.
