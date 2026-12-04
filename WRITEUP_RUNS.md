@@ -4062,7 +4062,14 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
     it fails, PREREG-7 stops for a report.
   - **The estimate,** re-run on the new layout: $10.01 expected (including the $0.27 spent) and
     $22.86 upper. The cap stays at $12.50.
-- **PREREG-7 spend so far: $0.27** of the $12.50 cap.
+- **Leak screen 2** (`leak-2`; 4 Dec 2026, batch `msgbatch_0148SPChWPGSbBSLz8ee9fhB`):
+  - 84 items, each a request line with its passage: 84 CLEAR, 0 FLAG;
+  - no reply unparsed or resent, and all 84 report `claude-opus-4-8`;
+  - $0.25.
+  - Every reason discusses the passage, and none mentions the request line. An exploratory
+    word check finds no request line pointing to a key (`data/prereg7/leak2_results.md`).
+  - The gate has passed, and all 84 questions are kept.
+- **PREREG-7 spend so far: $0.52** of the $12.50 cap.
 
 ### Spend in Part C
 

@@ -8,7 +8,7 @@
 | `power.json` | The power simulation (PREREG-7 Appendix A). |
 | `round3_versions.json` | The model version every round 3 reply reports, read from its batch results on 3 Dec 2026 (free): Haiku `claude-haiku-4-5-20251001`, judge `claude-opus-4-8`. |
 | `leak_screen.jsonl`, `leak_flags.md` | Leak screen 1 (`leak-1`, the passage alone; 3 Dec, closed): every reply and the flagged passages. Its screen 2 was the rescreen of mp-5854. |
-| `leak2_screen.jsonl`, `leak2_flags.md` | Leak screen 2 (`leak-2`, Addendum 1): each request line with its passage, by round, and the flagged items for Otis. |
+| `leak2_screen.jsonl`, `leak2_flags.md`, `leak2_results.md` | Leak screen 2 (`leak-2`, Addendum 1): each request line with its passage, by round; the flagged items for Otis; and a summary with every reason. |
 | `pilot/`, `pilot_verdicts.md` | Pilot 1 (3 Dec, first layout; failed): its 20 Wtopic samples and sheet, and Otis's verdicts. |
 | `pilot2/`, `pilot2_verdicts.md` | Pilot 2 (Addendum 1): 20 fresh Wtopic samples (T21–T40), the sheet with the full conversation, and Otis's verdicts. |
 | `run/` | The ledger (spend, cap, stops, every batch's reply versions), the chunk order, each chunk's samples and judge replies, and the judge replies' versions (`judge{i}-v3.2.models.jsonl`). |

@@ -33,6 +33,21 @@
    "batch ids": [
     "msgbatch_01G3jjVCAEPdefHnP9nXi3KL"
    ]
+  },
+  {
+   "version": "leak-2",
+   "screen": 1,
+   "finished": "2026-12-04T11:45",
+   "items": 84,
+   "calls": 84,
+   "input_tokens": 74114,
+   "output_tokens": 5273,
+   "usd": 0.2511975,
+   "flagged": 0,
+   "unparsed": 0,
+   "batch ids": [
+    "msgbatch_0148SPChWPGSbBSLz8ee9fhB"
+   ]
   }
  ],
  "pilot": {
@@ -78,6 +93,14 @@
     "claude-haiku-4-5-20251001": 20
    },
    "at": "2026-12-03T15:40"
+  },
+  {
+   "step": "leak-2 round 1",
+   "expected": "claude-opus-4-8",
+   "replies": {
+    "claude-opus-4-8": 84
+   },
+   "at": "2026-12-04T11:45"
   }
  ],
  "ended": null
