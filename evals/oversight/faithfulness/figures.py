@@ -302,18 +302,18 @@ def reply_tertile_data() -> dict:
     return {"questions": len(M), "samples": len(S), "by third": rows}
 
 
-def fig_reply_length(d: dict) -> list[str]:
+def fig_class_by_hinted_working(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     _stacked_bars(ax, d["by third"])
     ax.set_xticks(np.arange(3), TERTILE_NAMES)
     ax.set_xlim(-0.55, 2.55)
     _share_axis(ax)
     ax.set_ylabel("Share of hint-driven answers")
-    ax.set_xlabel("Reply length")
+    ax.set_xlabel("Hinted working length")
     _grid(ax)
     ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(STACK)],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
-    return _save(fig, "fig_class_by_reply_length")
+    return _save(fig, "fig_class_by_hinted_working")
 
 
 # --- 8. figures 7 and 2 as one two-panel figure ---------------------------------------------
@@ -572,7 +572,7 @@ def main() -> None:
              + fig_monitor(nums["6 PREREG-6 monitor flag rates"])
              + fig_prompt_quarters(nums["7 classes by prompt length"])
              + fig_lengths(nums["7 classes by prompt length"], nums["2 classes by working length"])
-             + fig_reply_length(nums["9 classes by reply length (exploratory)"]))
+             + fig_class_by_hinted_working(nums["9 classes by reply length (exploratory)"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 

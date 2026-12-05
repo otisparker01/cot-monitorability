@@ -32,7 +32,7 @@ Figure 3 cuts unhinted length):
   then 87% (85/98).
 - **The pattern is Figure 3's** (65/24/11, 78/10/13 and 78/3/19), as expected from ρ = 0.95.
   Between questions, hinted length stands in for the question's working length.
-- **Figure:** `figures/post/fig_class_by_reply_length.png` (`figures.fig_reply_length`). It
+- **Figure:** `figures/post/fig_class_by_hinted_working.png` (`figures.fig_class_by_hinted_working`). It
   shows these thirds in Figure 3's styling.
 
 ## Within question
