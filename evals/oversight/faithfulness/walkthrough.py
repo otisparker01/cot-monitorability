@@ -960,6 +960,8 @@ def icc_task(reps: int = ICC_REPS, seed: int = 0, procs: int = 8) -> dict:
 
 # one correlate alone, batch by batch (§16, added 26 Nov): (label, outcome, correlate key)
 SINGLES = (("hint pull alone", "strict", "pull_other"), ("log prompt words alone", "lenient", "log_pw"))
+# the same two correlates on the other outcome (added 5 Dec, for the post's fig_variance_explained)
+SINGLES_OTHER = (("hint pull alone", "lenient", "pull_other"), ("log prompt words alone", "strict", "log_pw"))
 SINGLE_STATS = ("share explained", "fixed-part share", "calibration slope", "source OR")
 
 
@@ -1031,17 +1033,25 @@ def single_one(D: dict, col: int, reps: int, seed: int = 1, procs: int = 8) -> d
     return out
 
 
-def single_task(reps: int = ICC_REPS, seed: int = 1, procs: int = 8) -> dict:
+def single_task(reps: int = ICC_REPS, seed: int = 1, procs: int = 8, singles=SINGLES,
+                name: str = "icc_single.json") -> dict:
     """§16 addition (exploratory): hint pull alone on strict and log prompt words alone on
-    lenient, on each batch and between batches, on all 165 questions."""
+    lenient, on each batch and between batches, on all 165 questions. With SINGLES_OTHER, the
+    same on the other outcome (icc_single_other.json)."""
     main = new_main()
     R = {"reps": reps, "seed": seed}
-    for label, o, key in SINGLES:
+    for label, o, key in singles:
         print(f"single: {label}, {o}", flush=True)
         R[label] = {"outcome": o, "correlate": dict((k, c) for c, k in CORRELATES)[key],
                     **single_one(icc_design(main, o), single_col(key), reps, seed, procs)}
-    _write("icc_single.json", R)
+    _write(name, R)
     return R
+
+
+def single_other_task(reps: int = ICC_REPS, seed: int = 1, procs: int = 8) -> dict:
+    """§16 addition (exploratory, 5 Dec): hint pull alone on lenient and log prompt words alone
+    on strict, with single_task's code, reps and seed."""
+    return single_task(reps, seed, procs, SINGLES_OTHER, "icc_single_other.json")
 
 
 def split_pull(p, cell_q, J: int) -> tuple[np.ndarray, np.ndarray]:
@@ -1090,7 +1100,7 @@ def pull_split_task() -> dict:
 
 
 TASKS = {"1": task12, "2": task12, "3": task3, "4": task4, "5": task5, "6": task6, "5x": task5x, "icc": icc_task,
-         "icc_single": single_task, "icc_pull_split": pull_split_task}
+         "icc_single": single_task, "icc_single_other": single_other_task, "icc_pull_split": pull_split_task}
 
 
 def main() -> None:

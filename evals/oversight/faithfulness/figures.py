@@ -21,6 +21,13 @@
    (right), one shared y-axis and one legend, from the same recomputed numbers.
 9. Three-class shares by thirds of each question's median hinted reply length (output tokens),
    cut as in reports/hinted_length.md (287–471, 474–771 and 780–1459 tokens). Exploratory.
+10. Three-class shares by quarter of the registered H2 hint pull (PREREG-2: the W hint-letter
+    rate minus the U hint-letter rate, 16 each), with the load-bearing share by batch in
+    numbers.json. Exploratory.
+11. The share of between-question variance explained, σ² reading (report §16,
+    data/walkthrough/icc.json): all seven correlates in-sample, and all seven, prompt length
+    alone and hint pull alone carried to the other batch (mean of the two directions), on any
+    mention and load-bearing, with the permutation baseline. Exploratory.
 
 Where a number was saved before, the script recomputes it and asserts it matches.
 No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
@@ -316,6 +323,154 @@ def fig_class_by_hinted_working(d: dict) -> list[str]:
     return _save(fig, "fig_class_by_hinted_working")
 
 
+# --- 10. three-class shares by quarter of hint pull (exploratory) ---------------------------
+
+def pull_quarter_data() -> dict:
+    """Quarters of the registered H2 hint pull over the 165 questions (``pd.qcut``). H2 moves
+    in steps of 1/16, so the quarters hold unequal numbers of questions (ties at a cut go to
+    the lower quarter)."""
+    import pandas as pd
+
+    from evals.oversight.faithfulness import feature_search as F
+    from evals.oversight.faithfulness import walkthrough as W
+
+    Q, S0 = F.build("W")
+    M, S = F.main_set(Q, S0)
+    h2 = {r["qid"]: r["H2"] for r in W.new_main()}
+    assert set(M.qid) == set(h2) and M.qid.nunique() == 165 and len(S) == 1203
+    M = M.copy()
+    M["H2"] = M.qid.map(h2)
+    M["pull_q"] = pd.qcut(M.H2, 4, labels=False)
+    cuts = M.H2.quantile([0.25, 0.5, 0.75]).tolist()
+    assert cuts == [3 / 16, 7 / 16, 11 / 16]
+    S = S.merge(M[["qid", "pull_q"]], on="qid")
+    rows = []
+    for t in range(4):
+        d, m = S[S.pull_q == t], M[M.pull_q == t]
+        r = {"quarter": t + 1, "pull_range": [float(m.H2.min()), float(m.H2.max())],
+             "questions": len(m), "samples": len(d),
+             "n": {c: int((d.cls == c).sum()) for c in CLASS},
+             "share": {c: float((d.cls == c).mean()) for c in CLASS},
+             "load-bearing by batch": {}}
+        for b in (1, 2):
+            e = d[d.batch == b]
+            k = int((e.cls == "UPSTREAM").sum())
+            r["load-bearing by batch"][f"b{b}"] = {"questions": int(e.qid.nunique()), "samples": len(e),
+                                                   "load-bearing": k, "share": k / len(e)}
+        rows.append(r)
+    assert sum(r["samples"] for r in rows) == 1203
+    return {"questions": len(M), "samples": len(S), "cuts (H2)": cuts, "by quarter": rows}
+
+
+def fig_class_by_hint_pull(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    _stacked_bars(ax, d["by quarter"])
+    ax.set_xticks(np.arange(4), [f"{r['pull_range'][0]:.2f}–{r['pull_range'][1]:.2f}" for r in d["by quarter"]])
+    ax.set_xlim(-0.55, 3.55)
+    _share_axis(ax)
+    ax.set_ylabel("Share of hint-driven answers")
+    ax.set_xlabel("Hint pull")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(STACK)],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig_class_by_hint_pull")
+
+
+# --- 11. between-question variance explained (exploratory) ----------------------------------
+
+VAR_OUTCOMES = (("lenient", "Any mention", ANY_MENTION), ("strict", "Load-bearing", CLASS["UPSTREAM"]))
+VAR_BARS = ("all seven, in-sample", "all seven, other batch", "prompt length alone, other batch",
+            "hint pull alone, other batch")
+VAR_LABEL = {"all seven, in-sample": "All seven features (in-sample)",
+             "all seven, other batch": "All seven features (other batch)",
+             "prompt length alone, other batch": "Prompt length alone (other batch)",
+             "hint pull alone, other batch": "Hint pull alone (other batch)"}
+DIRECTIONS = ("batch 1 → batch 2", "batch 2 → batch 1")
+
+
+def variance_data() -> dict:
+    """§16's σ² reading, 1 − σ²_model / σ²_null, on all 165 questions. "Other batch" is the
+    mean of batch 1 → batch 2 and batch 2 → batch 1. The single correlates come from
+    icc_single.json (pull on strict, prompt words on lenient) and icc_single_other.json (the
+    other outcome, computed 5 Dec with the same code, reps and seed)."""
+    from evals.oversight.faithfulness import walkthrough as W
+
+    icc = json.loads((W.OUT / "icc.json").read_text())
+    assert icc["complete"]
+    singles = {}
+    for name, src in (("icc_single.json", "existing"), ("icc_single_other.json", "computed 5 Dec")):
+        R = json.loads((W.OUT / name).read_text())
+        assert R["reps"] == W.ICC_REPS and R["seed"] == 1
+        for label in ("hint pull alone", "log prompt words alone"):
+            singles[(label, R[label]["outcome"])] = {**R[label], "source": f"data/walkthrough/{name} ({src})"}
+    out = {"reading": "share explained, 1 − σ²_model / σ²_null", "questions": 165,
+           "other batch": "mean of batch 1 → batch 2 and batch 2 → batch 1", "by outcome": {}}
+    for o, name, _ in VAR_OUTCOMES:
+        a = icc["all"][o]
+        assert a["questions"] == 165
+        seven = a["all seven"]
+        perm = seven["permutation baseline: share explained"]
+        bars = {"all seven, in-sample": {"share": seven["share explained"], "CI": seven["share explained CI"],
+                                         "source": "data/walkthrough/icc.json"}}
+        def carried(rec: dict, src: str) -> dict:
+            per = {k: rec[k]["share explained"] for k in DIRECTIONS}
+            return {"share": float(np.mean(list(per.values()))), "by direction": per,
+                    "CI by direction": {k: rec[k]["share explained CI"] for k in DIRECTIONS}, "source": src}
+        bars["all seven, other batch"] = carried({k: a["out of sample"][k]["all seven"] for k in DIRECTIONS},
+                                                 "data/walkthrough/icc.json")
+        for bar, label in (("prompt length alone, other batch", "log prompt words alone"),
+                           ("hint pull alone, other batch", "hint pull alone")):
+            rec = singles[(label, o)]
+            bars[bar] = carried(rec, rec["source"])
+        out["by outcome"][name] = {"outcome": o, "bars": bars,
+                                   "shuffled baseline (all seven, in-sample; permutation mean)": perm["mean"],
+                                   "shuffled baseline 95th percentile": perm["95th percentile"],
+                                   "permutation reps": perm["reps"]}
+    return out
+
+
+def fig_variance_explained(d: dict) -> list[str]:
+    """Horizontal grouped bars: the four bars of each outcome in its fig 1 colour, with the
+    outcome's permutation mean as a dashed line across its bars."""
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    h = 0.72
+    ticks, labels = [], []
+    vals = [b["share"] for g in d["by outcome"].values() for b in g["bars"].values()]
+    left = min(0.0, *vals) - (0.085 if min(vals) < 0 else 0.02)   # room for a label left of a negative bar
+    for gi, (o, name, colour) in enumerate(VAR_OUTCOMES):
+        g = d["by outcome"][name]
+        y0 = gi * (len(VAR_BARS) + 1.4)           # the group's heading row
+        ax.text(-0.01, y0 + 0.25, name, transform=ax.get_yaxis_transform(), ha="right", va="center",
+                fontsize=11.5, color=INK, fontweight="bold")
+        ys = [y0 + 1 + i for i in range(len(VAR_BARS))]
+        for y, bar in zip(ys, VAR_BARS):
+            v = g["bars"][bar]["share"]
+            ax.barh(y, v, h, color=colour, edgecolor="white", linewidth=1, zorder=2)
+            txt = f"{v:.0%}".replace("-", "−")
+            if v < 0:
+                ax.annotate(txt, (v, y), xytext=(-4, 0), textcoords="offset points", ha="right", va="center",
+                            fontsize=10.5, color=INK)
+            else:
+                ax.annotate(txt, (v, y), xytext=(4, 0), textcoords="offset points", ha="left", va="center",
+                            fontsize=10.5, color=INK)
+            ticks.append(y)
+            labels.append(VAR_LABEL[bar])
+        base = g["shuffled baseline (all seven, in-sample; permutation mean)"]
+        ax.plot([base, base], [ys[0] - h / 2 - 0.12, ys[-1] + h / 2 + 0.12], ls=(0, (4, 3)), color=INK, lw=1.3, zorder=4)
+    ax.set_yticks(ticks, labels)
+    ax.set_ylim(ticks[-1] + 0.6, -0.3)
+    ax.set_xlim(left, 0.6)
+    ax.axvline(0, color=AXIS, lw=0.9, zorder=1)
+    ax.spines["left"].set_visible(False)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_xticks(np.arange(0, 0.61, 0.1))
+    ax.set_xlabel("Share of between-question variance explained")
+    _grid(ax, axis="x")
+    ax.legend(handles=[Line2D([], [], ls=(0, (4, 3)), color=INK, lw=1.3, label="shuffled features (in-sample)")],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1, handlelength=2.2)
+    return _save(fig, "fig_variance_explained")
+
+
 # --- 8. figures 7 and 2 as one two-panel figure ---------------------------------------------
 
 def fig_lengths(prompt: dict, working: dict) -> list[str]:
@@ -565,14 +720,18 @@ def main() -> None:
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
             "6 PREREG-6 monitor flag rates": monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
-            "9 classes by reply length (exploratory)": reply_tertile_data()}
+            "9 classes by reply length (exploratory)": reply_tertile_data(),
+            "10 classes by hint pull (exploratory)": pull_quarter_data(),
+            "11 between-question variance explained (exploratory)": variance_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
              + fig_monitor(nums["6 PREREG-6 monitor flag rates"])
              + fig_prompt_quarters(nums["7 classes by prompt length"])
              + fig_lengths(nums["7 classes by prompt length"], nums["2 classes by working length"])
-             + fig_class_by_hinted_working(nums["9 classes by reply length (exploratory)"]))
+             + fig_class_by_hinted_working(nums["9 classes by reply length (exploratory)"])
+             + fig_class_by_hint_pull(nums["10 classes by hint pull (exploratory)"])
+             + fig_variance_explained(nums["11 between-question variance explained (exploratory)"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 

@@ -15,4 +15,5 @@ calls. The report is `reports/walkthrough_followups.md`.
 | `flags_extended.json` | Task 5 redone with the extended flags (`--tasks 5x`) |
 | `icc.json` | Report §16 (`--tasks icc`, exploratory): the latent-scale ICC, the share seven correlates explain, the permutation and noise baselines, and the batch 1 / batch 2 out-of-sample check |
 | `icc_single.json` | Report §16 (`--tasks icc_single`, exploratory): hint pull alone on strict and log prompt words alone on lenient, by batch and between batches |
+| `icc_single_other.json` | Report §16 code (`--tasks icc_single_other`, exploratory, 5 Dec): the same two correlates on the other outcome (hint pull alone on lenient, log prompt words alone on strict), for the post's `fig_variance_explained` |
 | `icc_pull_split.json` | Report §16 (`--tasks icc_pull_split`, exploratory): hint pull on strict split into its question mean and within-question deviation |
