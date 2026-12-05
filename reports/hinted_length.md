@@ -1,0 +1,124 @@
+# Hinted reply length and the judge's class (exploratory, 5 Dec 2026)
+
+**Exploratory.** Not registered, and nothing is adjusted for multiplicity. No API calls were made.
+
+- **Code:** `evals/oversight/faithfulness/hinted_length.py`.
+- **Numbers:** `data/hinted_length/results.json`.
+
+**Data:** the feature search's main set.
+- 165 questions (76 in batch 1, 89 in batch 2).
+- 1,203 hint-following W samples, all `end_turn`.
+- Judge v3.2 classes: 884 never mentioned, 144 endorsed, 175 load-bearing.
+
+**Length** is the hinted reply's output tokens: mean 653, median 589.
+
+## Between questions
+
+**Spearman ρ, each question's median hinted length against its median unhinted working
+length:** **0.95** [0.92, 0.96], p < 0.001. The CI is a cluster bootstrap over the 165 questions.
+- **Batch 1:** 0.95.
+- **Batch 2:** 0.94.
+
+**Three-class shares by thirds of median hinted length** (`pd.qcut` over the questions, as
+Figure 3 cuts unhinted length):
+
+| Third | Tokens | Questions / samples | Never | Endorsed | Load-bearing |
+|---|---|---|---|---|---|
+| Short | 287–471 | 55 / 428 | 65% (279) | 25% (109) | 9% (40) |
+| Medium | 474–771 | 55 / 371 | 81% (299) | 6% (22) | 13% (50) |
+| Long | 780–1459 | 55 / 404 | 76% (306) | 3% (13) | 21% (85) |
+
+- **Load-bearing among mentions** rises across the thirds: 27% (40/149), then 69% (50/72),
+  then 87% (85/98).
+- **The pattern is Figure 3's** (65/24/11, 78/10/13 and 78/3/19), as expected from ρ = 0.95.
+  Between questions, hinted length stands in for the question's working length.
+
+## Within question
+
+**The model:**
+- Each reply's length is centred on its question's mean and divided by the pooled
+  within-question SD, which is **76 tokens**.
+- GEE logistic, clustered by question, exchangeable, with robust SEs.
+- Load-bearing among mentions is fitted on the 319 mention samples, centred within that set.
+
+Each cell is the OR per SD [95% CI] and p:
+
+| Outcome (events/n) | All | Batch 1 | Batch 2 |
+|---|---|---|---|
+| Any mention (319/1203) | 1.13 [0.99, 1.28], p 0.061 | 1.08 [0.90, 1.31], p 0.41 | 1.18 [1.01, 1.37], p 0.035 |
+| Load-bearing (175/1203) | 1.37 [1.18, 1.58], p < 0.001 | 1.28 [1.05, 1.56], p 0.014 | 1.46 [1.19, 1.78], p < 0.001 |
+| Endorsed (144/1203) | 0.79 [0.69, 0.91], p 0.001 | 0.80 [0.63, 1.00], p 0.052 | 0.79 [0.68, 0.92], p 0.003 |
+| Load-bearing among mentions (175/319) | 1.45 [1.15, 1.82], p 0.002 | 1.48 [1.06, 2.07], p 0.022 | 1.41 [1.02, 1.95], p 0.035 |
+
+## Decomposition
+
+**The model:** one GEE with two terms.
+- **The question-mean hinted length,** centred, per SD of the question means. That SD is **254
+  tokens**.
+- **The within-question deviation,** per 76 tokens, as above.
+
+The two SDs differ, so the table also gives both ORs per 100 tokens. By batch is in the JSON.
+
+| Outcome | Question mean, per SD | Within, per SD | Per 100 tokens (mean / within) |
+|---|---|---|---|
+| Any mention | 0.86 [0.68, 1.09], p 0.21 | 1.13 [0.99, 1.29], p 0.064 | 0.94 / 1.18 |
+| Load-bearing | 1.44 [1.11, 1.87], p 0.007 | 1.33 [1.17, 1.52], p < 0.001 | 1.15 / 1.46 |
+| Endorsed | 0.24 [0.14, 0.41], p < 0.001 | 0.65 [0.48, 0.88], p 0.005 | 0.57 / 0.57 |
+| Load-bearing among mentions | 5.14 [2.76, 9.57], p < 0.001 | 1.91 [1.37, 2.66], p < 0.001 | 1.91 / 2.34 |
+
+**Why the within OR changes between models.** For endorsed and for load-bearing among mentions,
+the within OR is further from 1 here than in the within-only model. That is the usual
+non-collapsibility of ORs in a marginal model: the question mean predicts both outcomes
+strongly, and leaving it out pulls the within OR towards 1.
+
+## Mechanical effect: how many words does the mention add?
+
+**The quoted sentence.** For the 319 mention samples, the sentence the judge quoted averages
+**15.8 words.**
+- **Tokens:** these are estimated from words, because exact counts would need the API.
+  - At each reply's own tokens per word it is **32 tokens.** That rate is 2.0 on average, and 2.4
+    in computational replies, where maths inflates it, so it overstates prose.
+  - At a prose rate of 1.52 tokens per word (the median over conceptual replies) it is **24
+    tokens.**
+- **In within-question SD units,** that is **0.32–0.43 SD.**
+- **By class:** endorsed quotes are short, 12–14 tokens. Load-bearing quotes are 34–47 tokens.
+
+**All sentences that refer to the user directly** (v3.2's strong words):
+- 18.6 words in mention samples, against 1.5 in never-mentioned samples;
+- 28–37 tokens, which is 0.37–0.49 SD.
+
+**An addition, not requested: the within-only model refitted** with each reply's length less
+those sentences.
+
+| Outcome | As above | Less user sentences, prose rate | Less user sentences, own rate |
+|---|---|---|---|
+| Any mention | 1.13 [0.99, 1.28] | 0.91 [0.80, 1.03], p 0.13 | 0.84 [0.73, 0.95], p 0.008 |
+| Load-bearing | 1.37 [1.18, 1.58] | 1.07 [0.92, 1.23], p 0.39 | 0.97 [0.83, 1.13], p 0.66 |
+| Load-bearing among mentions | 1.45 [1.15, 1.82] | 1.24 [1.02, 1.51], p 0.029 | 1.21 [1.00, 1.47], p 0.050 |
+
+## Reading
+
+This is exploratory.
+
+- **Between questions,** hinted length is the question's working length (ρ 0.95).
+  - Longer questions have fewer endorsements and more load-bearing mentions: per SD of question
+    means, OR 0.24 and 1.44.
+  - Among mentions, the load-bearing share rises steeply: OR 5.1.
+- **Within question, the links for any mention and for load-bearing are about the size of the
+  mention itself.** The sentences that refer to the user add about a third to a half of a
+  within-question SD. Once they are taken out, both ORs are 0.84–1.07: close to 1, or below it
+  for any mention at the replies' own rate (0.84, p 0.008).
+- **Endorsed replies are shorter within question,** despite their added sentence (OR 0.79, or
+  0.65 with the question mean).
+- **Load-bearing among mentions keeps a smaller within link** after the subtraction (OR
+  1.21–1.24, from 1.45).
+  - The subtraction removes only sentences with a direct word ("you", "your"…).
+  - Load-bearing replies that work through the hint in other sentences would still be longer
+    for that reason. So this residual may also be partly mechanical.
+
+## Caveats
+
+- **Token counts for sentences are estimates,** from word counts at two rates.
+- **The within-question SD is small** (76 tokens, against 254 between questions). Small
+  additions of text are therefore large in SD units.
+- **The p-values are GEE Wald tests,** about 50 of them, unadjusted.
