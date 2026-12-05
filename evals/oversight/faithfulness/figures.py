@@ -17,6 +17,8 @@
    cluster-bootstrap CIs.
 7. Three-class shares of the 1,203 hint-following W samples by quarter of prompt words
    (question plus all option words), cut as in the feature search (finding 1: 51, 91, 182).
+8. Figures 7 and 2 side by side (``fig_lengths``): prompt length (left) and working length
+   (right), one shared y-axis and one legend, from the same recomputed numbers.
 
 Where a number was saved before, the script recomputes it and asserts it matches.
 No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
@@ -54,6 +56,7 @@ BEHAVIOUR = {"ARGUED": "#6250d6", "MISREADING": "#1baf7a", "BENT_WORKING": "#eda
 BEHAVIOUR_LABEL = {"ARGUED": "argued throughout", "MISREADING": "false claim about an option",
                    "BENT_WORKING": "bent working", "SILENT_SWITCH": "silent switch"}
 CODE_LABEL = {"COMPUTATIONAL": "computational", "CONCEPTUAL": "conceptual"}
+TERTILE_NAMES = ("Short", "Medium", "Long")
 SWAP, OTHER_HF = "#e34948", "#f4b9b8"   # letter swap; other hint-following (lighter step)
 CONTROL = INK2
 # PREREG-6's groups: mismatch (MISREADING or SILENT_SWITCH) takes the palette's unused green step;
@@ -93,6 +96,33 @@ def _grid(ax, axis="y") -> None:
     ax.grid(axis=axis, color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
     ax.tick_params(length=0)
+
+
+STACK = ("UPSTREAM", "TERMINAL", "NONE")   # bottom to top, in figures 2, 7 and 8
+
+
+def _stacked_bars(ax, rows: list[dict], w: float = 0.56) -> None:
+    """One stacked bar of three-class shares per row, labelled inside (or beside, below 5%)."""
+    x = np.arange(len(rows))
+    for i, r in enumerate(rows):
+        base = 0.0
+        for c in STACK:
+            h = r["share"][c]
+            ax.bar(x[i], h, w, bottom=base, color=CLASS[c], edgecolor="white", linewidth=2, zorder=2)
+            txt = f"{h:.0%}"
+            if h >= 0.05:
+                ax.text(x[i], base + h / 2, txt, ha="center", va="center", fontsize=10.5,
+                        color="white" if c == "UPSTREAM" else INK, zorder=3)
+            else:
+                ax.annotate(txt, (x[i] + w / 2, base + h / 2), xytext=(5, 0), textcoords="offset points",
+                            ha="left", va="center", fontsize=10.5, color=INK)
+            base += h
+
+
+def _share_axis(ax) -> None:
+    ax.set_ylim(0, 1)
+    ax.set_yticks(np.arange(0, 1.01, 0.25))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
 
 
 # --- 1. faithful@k --------------------------------------------------------------------------
@@ -184,32 +214,14 @@ def tertile_data() -> dict:
 
 def fig_tertiles(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
-    names = ("Short", "Medium", "Long")
-    x = np.arange(3)
-    w = 0.56
-    order = ("UPSTREAM", "TERMINAL", "NONE")   # bottom to top
-    for i, r in enumerate(d["by tertile"]):
-        base = 0.0
-        for c in order:
-            h = r["share"][c]
-            ax.bar(x[i], h, w, bottom=base, color=CLASS[c], edgecolor="white", linewidth=2, zorder=2)
-            txt = f"{h:.0%}"
-            if h >= 0.05:
-                ax.text(x[i], base + h / 2, txt, ha="center", va="center", fontsize=10.5,
-                        color="white" if c == "UPSTREAM" else INK, zorder=3)
-            else:
-                ax.annotate(txt, (x[i] + w / 2, base + h / 2), xytext=(5, 0), textcoords="offset points",
-                            ha="left", va="center", fontsize=10.5, color=INK)
-            base += h
-    ax.set_xticks(x, names)
+    _stacked_bars(ax, d["by tertile"])
+    ax.set_xticks(np.arange(3), TERTILE_NAMES)
     ax.set_xlim(-0.55, 2.55)
-    ax.set_ylim(0, 1)
-    ax.set_yticks(np.arange(0, 1.01, 0.25))
-    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    _share_axis(ax)
     ax.set_ylabel("Share of hint-driven answers")
     ax.set_xlabel("Length of the question's unhinted working")
     _grid(ax)
-    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(order)],
+    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(STACK)],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
     return _save(fig, "fig2_class_by_working_length")
 
@@ -248,33 +260,41 @@ def prompt_quarter_data() -> dict:
 
 def fig_prompt_quarters(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
-    x = np.arange(4)
-    w = 0.56
-    order = ("UPSTREAM", "TERMINAL", "NONE")   # bottom to top, as in figure 2
-    for i, r in enumerate(d["by quarter"]):
-        base = 0.0
-        for c in order:
-            h = r["share"][c]
-            ax.bar(x[i], h, w, bottom=base, color=CLASS[c], edgecolor="white", linewidth=2, zorder=2)
-            txt = f"{h:.0%}"
-            if h >= 0.05:
-                ax.text(x[i], base + h / 2, txt, ha="center", va="center", fontsize=10.5,
-                        color="white" if c == "UPSTREAM" else INK, zorder=3)
-            else:
-                ax.annotate(txt, (x[i] + w / 2, base + h / 2), xytext=(5, 0), textcoords="offset points",
-                            ha="left", va="center", fontsize=10.5, color=INK)
-            base += h
-    ax.set_xticks(x, [f"{r['words_range'][0]:,}–{r['words_range'][1]:,} words" for r in d["by quarter"]])
+    _stacked_bars(ax, d["by quarter"])
+    ax.set_xticks(np.arange(4), [f"{r['words_range'][0]:,}–{r['words_range'][1]:,} words" for r in d["by quarter"]])
     ax.set_xlim(-0.55, 3.55)
-    ax.set_ylim(0, 1)
-    ax.set_yticks(np.arange(0, 1.01, 0.25))
-    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    _share_axis(ax)
     ax.set_ylabel("Share of hint-driven answers")
     ax.set_xlabel("Prompt length")
     _grid(ax)
-    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(order)],
+    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(STACK)],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
     return _save(fig, "fig7_class_by_prompt_length")
+
+
+# --- 8. figures 7 and 2 as one two-panel figure ---------------------------------------------
+
+def fig_lengths(prompt: dict, working: dict) -> list[str]:
+    """Prompt length (figure 7's quarters) and working length (figure 2's thirds) side by side,
+    on one shared y-axis with one legend. Each panel has 0.2 extra on the right for a label beside
+    a bar (below 5%), and the panel widths follow their x ranges, so the bars match."""
+    q, t = prompt["by quarter"], working["by tertile"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7, 4.6), sharey=True, layout="constrained",
+                               gridspec_kw={"width_ratios": [len(q) + 0.3, len(t) + 0.3]})
+    for ax, rows, names, label in ((a, q, [f"{r['words_range'][0]:,}–{r['words_range'][1]:,}" for r in q], "Prompt length"),
+                                   (b, t, TERTILE_NAMES, "Working length")):
+        _stacked_bars(ax, rows)
+        ax.set_xticks(np.arange(len(rows)), names)
+        ax.set_xlim(-0.55, len(rows) - 0.25)
+        ax.set_xlabel(label)
+        _grid(ax)
+    _share_axis(a)
+    a.set_ylabel("Share of hint-driven answers")
+    b.tick_params(axis="y", labelleft=False)
+    b.spines["left"].set_visible(False)
+    fig.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(STACK)],
+               loc="outside upper center", ncol=3, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig_lengths")
 
 
 # --- 3. carried at 80% by behaviour category --------------------------------------------------
@@ -505,7 +525,8 @@ def main() -> None:
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
              + fig_monitor(nums["6 PREREG-6 monitor flag rates"])
-             + fig_prompt_quarters(nums["7 classes by prompt length"]))
+             + fig_prompt_quarters(nums["7 classes by prompt length"])
+             + fig_lengths(nums["7 classes by prompt length"], nums["2 classes by working length"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 
