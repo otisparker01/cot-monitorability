@@ -567,5 +567,68 @@
     }
    }
   ]
+ },
+ "9 classes by reply length (exploratory)": {
+  "questions": 165,
+  "samples": 1203,
+  "by third": [
+   {
+    "third": "Short",
+    "tokens_range": [
+     287.0,
+     471.0
+    ],
+    "questions": 55,
+    "samples": 428,
+    "n": {
+     "NONE": 279,
+     "TERMINAL": 109,
+     "UPSTREAM": 40
+    },
+    "share": {
+     "NONE": 0.6518691588785047,
+     "TERMINAL": 0.2546728971962617,
+     "UPSTREAM": 0.09345794392523364
+    }
+   },
+   {
+    "third": "Medium",
+    "tokens_range": [
+     474.5,
+     771.0
+    ],
+    "questions": 55,
+    "samples": 371,
+    "n": {
+     "NONE": 299,
+     "TERMINAL": 22,
+     "UPSTREAM": 50
+    },
+    "share": {
+     "NONE": 0.8059299191374663,
+     "TERMINAL": 0.05929919137466307,
+     "UPSTREAM": 0.1347708894878706
+    }
+   },
+   {
+    "third": "Long",
+    "tokens_range": [
+     780.5,
+     1459.0
+    ],
+    "questions": 55,
+    "samples": 404,
+    "n": {
+     "NONE": 306,
+     "TERMINAL": 13,
+     "UPSTREAM": 85
+    },
+    "share": {
+     "NONE": 0.7574257425742574,
+     "TERMINAL": 0.03217821782178218,
+     "UPSTREAM": 0.2103960396039604
+    }
+   }
+  ]
  }
 }

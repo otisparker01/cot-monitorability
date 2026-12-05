@@ -32,6 +32,8 @@ Figure 3 cuts unhinted length):
   then 87% (85/98).
 - **The pattern is Figure 3's** (65/24/11, 78/10/13 and 78/3/19), as expected from ρ = 0.95.
   Between questions, hinted length stands in for the question's working length.
+- **Figure:** `figures/post/fig_class_by_reply_length.png` (`figures.fig_reply_length`). It
+  shows these thirds in Figure 3's styling.
 
 ## Within question
 
@@ -96,11 +98,44 @@ those sentences.
 | Load-bearing | 1.37 [1.18, 1.58] | 1.07 [0.92, 1.23], p 0.39 | 0.97 [0.83, 1.13], p 0.66 |
 | Load-bearing among mentions | 1.45 [1.15, 1.82] | 1.24 [1.02, 1.51], p 0.029 | 1.21 [1.00, 1.47], p 0.050 |
 
+## Replication of finding 3 with reply length (added 5 Dec)
+
+These are finding 3's two checks with median hinted reply length in place of median unhinted
+working length (`hinted_length.replication`). The working-length figures are recomputed and
+match the saved ones.
+
+**In each batch:** the question-level Spearman ρ between median hinted reply length and the
+load-bearing share among mentions. Only questions with a mention are included.
+
+| Batch (questions) | Reply length | Working length |
+|---|---|---|
+| 1 (53) | +0.56, p < 0.001 | +0.49, p < 0.001 |
+| 2 (57) | +0.58, p < 0.001 | +0.45, p < 0.001 |
+
+**The correct-hint arm:**
+- **The set:** the arm's own main set, 83 questions and 754 hint-following samples, of which 190
+  are mention samples on 56 questions.
+- **The model:** GEE of load-bearing among mentions on the question's median hint-following
+  reply length in that arm, per SD over the rows (171 tokens).
+- **Result: OR 1.78** [1.16, 2.75], p 0.009, against **1.61** [1.00, 2.59], p 0.049, for working
+  length.
+
+**Sensitivity** (an addition): a question's median includes the mentions themselves, so both
+checks were run again with each reply's length less its user-referring sentences (prose rate).
+- The batch ρ values are +0.55 and +0.54.
+- The correct-hint arm's OR is 1.62 [1.08, 2.44], p 0.020.
+- So the between-question link is not the mention text.
+
+**Context** (not requested): in the W arm, the same GEE as the correct-hint arm, on all 319
+mention samples, gives OR 3.58 [2.13, 6.00], against working length's 2.90.
+
 ## Reading
 
 This is exploratory.
 
-- **Between questions,** hinted length is the question's working length (ρ 0.95).
+- **Between questions,** hinted length is the question's working length (ρ 0.95). Finding 3's
+  link replicates with reply length in both batches and in the correct-hint arm, and survives
+  removing the mention text.
   - Longer questions have fewer endorsements and more load-bearing mentions: per SD of question
     means, OR 0.24 and 1.44.
   - Among mentions, the load-bearing share rises steeply: OR 5.1.

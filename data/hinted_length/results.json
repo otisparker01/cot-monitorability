@@ -568,5 +568,75 @@
    "TERMINAL": 144,
    "UPSTREAM": 175
   }
+ },
+ "replication": {
+  "W arm, spearman by batch": {
+   "b1": {
+    "rho": 0.5648295720177391,
+    "p": 1.0538485796708743e-05,
+    "nq": 53,
+    "sensitivity: less user sentences (prose rate)": {
+     "rho": 0.549765723581686,
+     "p": 2.0093697187523678e-05
+    },
+    "working length (finding 3)": {
+     "rho": 0.4855039609802799,
+     "p": 0.00022876094610344033
+    }
+   },
+   "b2": {
+    "rho": 0.5756401924902647,
+    "p": 2.80641229550964e-06,
+    "nq": 57,
+    "sensitivity: less user sentences (prose rate)": {
+     "rho": 0.5448522844320932,
+     "p": 1.176431789913882e-05
+    },
+    "working length (finding 3)": {
+     "rho": 0.45179228591460624,
+     "p": 0.000419075977976484
+    }
+   }
+  },
+  "W arm, GEE up|named ~ median reply length (context)": {
+   "all": {
+    "OR": 3.576565258983954,
+    "lo": 2.133427823990708,
+    "hi": 5.995899607160402,
+    "p": 1.3351385817180133e-06,
+    "nq": 110,
+    "n": 319
+   }
+  },
+  "C arm, GEE up|named ~ median reply length": {
+   "OR": 1.7831566574962634,
+   "lo": 1.1583308189525223,
+   "hi": 2.7450255256512985,
+   "p": 0.008594578326000385,
+   "nq": 56,
+   "n": 190,
+   "per SD (tokens, over the rows)": 170.81608499432224,
+   "sensitivity: less user sentences (prose rate)": {
+    "OR": 1.620814576682528,
+    "lo": 1.0773246108943877,
+    "hi": 2.4384849890374367,
+    "p": 0.020481561570576564,
+    "nq": 56,
+    "n": 190
+   },
+   "working length (finding 3)": {
+    "OR": 1.612028759884286,
+    "lo": 1.002066272265741,
+    "hi": 2.5932783036578724,
+    "p": 0.04900943221100135,
+    "nq": 56,
+    "n": 190
+   },
+   "C arm set": {
+    "questions": 83,
+    "samples": 754,
+    "mention samples": 190
+   }
+  }
  }
 }

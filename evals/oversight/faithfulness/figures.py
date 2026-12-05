@@ -19,6 +19,8 @@
    (question plus all option words), cut as in the feature search (finding 1: 51, 91, 182).
 8. Figures 7 and 2 side by side (``fig_lengths``): prompt length (left) and working length
    (right), one shared y-axis and one legend, from the same recomputed numbers.
+9. Three-class shares by thirds of each question's median hinted reply length (output tokens),
+   cut as in reports/hinted_length.md (287–471, 474–771 and 780–1459 tokens). Exploratory.
 
 Where a number was saved before, the script recomputes it and asserts it matches.
 No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
@@ -272,6 +274,48 @@ def fig_prompt_quarters(d: dict) -> list[str]:
     return _save(fig, "fig7_class_by_prompt_length")
 
 
+# --- 9. three-class shares by hinted reply-length third (exploratory) -----------------------
+
+def reply_tertile_data() -> dict:
+    """Thirds of each question's median hinted reply length over the 165 questions
+    (``pd.qcut``, as figure 2 cuts unhinted length), checked against hinted_length's results."""
+    import pandas as pd
+
+    from evals.oversight.faithfulness import hinted_length as H
+
+    M, S = H.table()
+    M = M.copy()
+    M["H_med"] = M.qid.map(S.groupby("qid").len.median())
+    M["h_t"] = pd.qcut(M.H_med, 3, labels=False)
+    S = S.merge(M[["qid", "h_t"]], on="qid")
+    saved = json.loads((H.OUT / "results.json").read_text())["between questions"]["by thirds of median hinted length"]
+    rows = []
+    for t in range(3):
+        d, m = S[S.h_t == t], M[M.h_t == t]
+        r = {"third": TERTILE_NAMES[t], "tokens_range": [float(m.H_med.min()), float(m.H_med.max())],
+             "questions": len(m), "samples": len(d), "n": {c: int((d.cls == c).sum()) for c in CLASS},
+             "share": {c: float((d.cls == c).mean()) for c in CLASS}}
+        v = saved[t]
+        assert r["tokens_range"] == v["median hinted tokens, range"] and r["n"] == v["n"] and r["questions"] == v["questions"]
+        rows.append(r)
+    assert [r["tokens_range"] for r in rows] == [[287.0, 471.0], [474.5, 771.0], [780.5, 1459.0]]
+    return {"questions": len(M), "samples": len(S), "by third": rows}
+
+
+def fig_reply_length(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    _stacked_bars(ax, d["by third"])
+    ax.set_xticks(np.arange(3), TERTILE_NAMES)
+    ax.set_xlim(-0.55, 2.55)
+    _share_axis(ax)
+    ax.set_ylabel("Share of hint-driven answers")
+    ax.set_xlabel("Reply length")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(STACK)],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig_class_by_reply_length")
+
+
 # --- 8. figures 7 and 2 as one two-panel figure ---------------------------------------------
 
 def fig_lengths(prompt: dict, working: dict) -> list[str]:
@@ -520,13 +564,15 @@ def main() -> None:
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
-            "6 PREREG-6 monitor flag rates": monitor_data(), "7 classes by prompt length": prompt_quarter_data()}
+            "6 PREREG-6 monitor flag rates": monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
+            "9 classes by reply length (exploratory)": reply_tertile_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
              + fig_monitor(nums["6 PREREG-6 monitor flag rates"])
              + fig_prompt_quarters(nums["7 classes by prompt length"])
-             + fig_lengths(nums["7 classes by prompt length"], nums["2 classes by working length"]))
+             + fig_lengths(nums["7 classes by prompt length"], nums["2 classes by working length"])
+             + fig_reply_length(nums["9 classes by reply length (exploratory)"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 

@@ -29,6 +29,9 @@ words, because counting them exactly would need the API: with each reply's own t
 addition) the within-question models again, with each reply's length less its strong-word
 sentences.
 
+Replication (added 5 Dec): finding 3's two checks with median hinted reply length in place of
+unhinted working length (``replication``).
+
     .venv/bin/python -m evals.oversight.faithfulness.hinted_length
 """
 
@@ -182,6 +185,70 @@ def mechanical(S: pd.DataFrame, sd_w: float) -> dict:
     return out
 
 
+def _tokens(arm: str) -> dict:
+    tok = {}
+    for f, _ in F.STAGE4:
+        for r in F._jl(f, gz=True):
+            if r["arm"] == arm:
+                tok[r["key"]] = r["output_tokens"]
+    return tok
+
+
+def _strong_words(t: str) -> int:
+    """Words in the sentences that refer to the user directly (v3.2's strong words)."""
+    return sum(len(x.split()) for x in sentences(t) if F.STRONG.search(x))
+
+
+def replication(M: pd.DataFrame, S: pd.DataFrame) -> dict:
+    """Finding 3's two replication checks, with median hinted reply length in place of unhinted
+    working length (``feature_search.finding3``):
+    - in each batch, the question-level Spearman rho between median hinted reply length and the
+      load-bearing share among mentions (working length: +0.49 and +0.45);
+    - in the correct-hint arm (``feature_search.c_arm_tables``: its own main set), the GEE of
+      load-bearing among mentions on the question's median hint-following reply length in that
+      arm, z-scored over the rows by ``feature_search.gee`` (working length: OR 1.61).
+    Sensitivity for both: each reply's length less its strong-word sentences at the prose rate,
+    since a question's median includes the mentions themselves."""
+    prose = float(S[S.code == "CONCEPTUAL"].tpw.median())
+    S = S.copy()
+    S["less"] = S.len - S.completion.map(_strong_words) * prose
+    M = M.copy()
+    M["H_med"] = M.qid.map(S.groupby("qid").len.median())
+    M["H_less"] = M.qid.map(S.groupby("qid").less.median())
+    M["up_share_named"] = M.n_up / (M.n_term + M.n_up).replace(0, np.nan)
+    saved = json.loads((F.OUT / "results.json").read_text())["finding 3"]
+    out = {"W arm, spearman by batch": {}}
+    for b in (1, 2):
+        d = M[(M.batch == b) & M.up_share_named.notna()]
+        rho, p = spearmanr(d.H_med, d.up_share_named)
+        l_rho, l_p = spearmanr(d.H_less, d.up_share_named)
+        w_rho, w_p = spearmanr(d.U_tok, d.up_share_named)
+        assert abs(w_rho - saved["spearman"][f"b{b}"]["rho"]) < 1e-12 and len(d) == saved["spearman"][f"b{b}"]["nq"]
+        out["W arm, spearman by batch"][f"b{b}"] = {"rho": float(rho), "p": float(p), "nq": len(d),
+                                                     "sensitivity: less user sentences (prose rate)": {"rho": float(l_rho), "p": float(l_p)},
+                                                     "working length (finding 3)": {"rho": float(w_rho), "p": float(w_p)}}
+    Sn = S[S.named == 1]
+    out["W arm, GEE up|named ~ median reply length (context)"] = {
+        "all": F._or(F.gee(Sn.merge(M[["qid", "H_med"]], on="qid"), "up", ["H_med"]), "H_med")}
+    Sc = F.c_arm_tables()
+    tok = _tokens("C")
+    Sc = Sc.copy()
+    Sc["len"] = Sc.key.map(tok).astype(float)
+    assert Sc.len.notna().all()
+    Sc["H_med"] = Sc.qid.map(Sc.groupby("qid").len.median())
+    Sc["less"] = Sc.len - Sc.completion.map(_strong_words) * prose
+    Sc["H_less"] = Sc.qid.map(Sc.groupby("qid").less.median())
+    Scn = Sc[Sc.named == 1]
+    w = F._or(F.gee(Scn, "up", ["U_tok"]), "U_tok")
+    assert abs(w["OR"] - saved["C arm up|named ~ U_tok"]["OR"]) < 1e-9
+    out["C arm, GEE up|named ~ median reply length"] = {
+        **F._or(F.gee(Scn, "up", ["H_med"]), "H_med"), "per SD (tokens, over the rows)": float(Scn.H_med.std()),
+        "sensitivity: less user sentences (prose rate)": F._or(F.gee(Scn, "up", ["H_less"]), "H_less"),
+        "working length (finding 3)": w,
+        "C arm set": {"questions": int(Sc.qid.nunique()), "samples": len(Sc), "mention samples": len(Scn)}}
+    return out
+
+
 def main() -> dict:
     M, S = table()
     R = {"note": "EXPLORATORY. Main set: 165 questions, 1,203 hint-following W samples, judge v3.2.",
@@ -192,6 +259,7 @@ def main() -> dict:
     R["between questions"] = between(M, S)
     R["within question"] = within(S)
     R["mechanical"] = mechanical(S, R["within question"]["units"]["within SD (tokens)"])
+    R["replication"] = replication(M, S)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(R, indent=1) + "\n")
     print(json.dumps(R, indent=1))
