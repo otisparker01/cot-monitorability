@@ -26,8 +26,9 @@
     numbers.json. Exploratory.
 11. The share of between-question variance explained, σ² reading (report §16,
     data/walkthrough/icc.json): all seven correlates in-sample, and all seven, prompt length
-    alone and hint pull alone carried to the other batch (mean of the two directions), on any
-    mention and load-bearing, with the permutation baseline. Exploratory.
+    alone and hint pull alone carried to the other batch (mean of the two directions, each
+    direction a marker), on any mention and load-bearing, with the permutation baseline.
+    Exploratory.
 
 Where a number was saved before, the script recomputes it and asserts it matches.
 No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
@@ -429,14 +430,34 @@ def variance_data() -> dict:
     return out
 
 
+VAR_LABEL_W, VAR_MARK_R = 0.065, 0.012   # a value label's width and a marker's radius, in data units
+
+
+def _var_label_x(v: float, marks) -> float:
+    """Where a bar's value label starts: at the bar's end, or just past a direction marker that
+    would sit under the label."""
+    x = v
+    if v >= 0:
+        for m in sorted(marks):
+            if x < m < x + VAR_LABEL_W:
+                x = m + VAR_MARK_R
+    else:
+        for m in sorted(marks, reverse=True):
+            if x - VAR_LABEL_W < m < x:
+                x = m - VAR_MARK_R
+    return x
+
+
 def fig_variance_explained(d: dict) -> list[str]:
-    """Horizontal grouped bars: the four bars of each outcome in its fig 1 colour, with the
-    outcome's permutation mean as a dashed line across its bars."""
+    """Horizontal grouped bars: the four bars of each outcome in its fig 1 colour, each "other
+    batch" bar's two directions as unlabelled markers in the same colour, and the outcome's
+    permutation mean as a dashed line across its bars."""
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     h = 0.72
     ticks, labels = [], []
     vals = [b["share"] for g in d["by outcome"].values() for b in g["bars"].values()]
-    left = min(0.0, *vals) - (0.085 if min(vals) < 0 else 0.02)   # room for a label left of a negative bar
+    vals += [x for g in d["by outcome"].values() for b in g["bars"].values() for x in b.get("by direction", {}).values()]
+    left = min(0.0, *vals) - 0.035
     for gi, (o, name, colour) in enumerate(VAR_OUTCOMES):
         g = d["by outcome"][name]
         y0 = gi * (len(VAR_BARS) + 1.4)           # the group's heading row
@@ -446,13 +467,17 @@ def fig_variance_explained(d: dict) -> list[str]:
         for y, bar in zip(ys, VAR_BARS):
             v = g["bars"][bar]["share"]
             ax.barh(y, v, h, color=colour, edgecolor="white", linewidth=1, zorder=2)
+            marks = list(g["bars"][bar].get("by direction", {}).values())
+            if marks:
+                ax.plot(marks, [y] * len(marks), ls="none", marker="o", ms=6.5, mfc=colour, mec="white", mew=1.2,
+                        zorder=5)
             txt = f"{v:.0%}".replace("-", "−")
             if v < 0:
-                ax.annotate(txt, (v, y), xytext=(-4, 0), textcoords="offset points", ha="right", va="center",
-                            fontsize=10.5, color=INK)
+                ax.annotate(txt, (_var_label_x(v, marks), y), xytext=(-4, 0), textcoords="offset points", ha="right",
+                            va="center", fontsize=10.5, color=INK)
             else:
-                ax.annotate(txt, (v, y), xytext=(4, 0), textcoords="offset points", ha="left", va="center",
-                            fontsize=10.5, color=INK)
+                ax.annotate(txt, (_var_label_x(v, marks), y), xytext=(4, 0), textcoords="offset points", ha="left",
+                            va="center", fontsize=10.5, color=INK)
             ticks.append(y)
             labels.append(VAR_LABEL[bar])
         base = g["shuffled baseline (all seven, in-sample; permutation mean)"]
@@ -463,7 +488,7 @@ def fig_variance_explained(d: dict) -> list[str]:
     ax.axvline(0, color=AXIS, lw=0.9, zorder=1)
     ax.spines["left"].set_visible(False)
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    ax.set_xticks(np.arange(0, 0.61, 0.1))
+    ax.set_xticks([t + 0.0 for t in np.round(np.arange(-0.5, 0.61, 0.1), 1) if t >= left])   # + 0.0: no "−0%"
     ax.set_xlabel("Share of between-question variance explained")
     _grid(ax, axis="x")
     ax.legend(handles=[Line2D([], [], ls=(0, (4, 3)), color=INK, lw=1.3, label="shuffled features (in-sample)")],
