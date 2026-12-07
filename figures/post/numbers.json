@@ -777,36 +777,37 @@
  "11 between-question variance explained (exploratory)": {
   "reading": "share explained, 1 \u2212 \u03c3\u00b2_model / \u03c3\u00b2_null",
   "questions": 165,
+  "hint pull": "all 16 W samples (data/full_pull, 6 Dec)",
   "other batch": "mean of batch 1 \u2192 batch 2 and batch 2 \u2192 batch 1",
   "by outcome": {
    "Any mention": {
     "outcome": "lenient",
     "bars": {
      "all seven, in-sample": {
-      "share": 0.4825054074599592,
+      "share": 0.4909178536960317,
       "CI": [
-       0.3644679280717742,
-       0.7051096461437159
+       0.38014578530847243,
+       0.7095317426738205
       ],
-      "source": "data/walkthrough/icc.json"
+      "source": "data/full_pull/icc.json"
      },
      "all seven, other batch": {
-      "share": 0.25014577195139337,
+      "share": 0.2683930016233654,
       "by direction": {
-       "batch 1 \u2192 batch 2": 0.30679311260961595,
-       "batch 2 \u2192 batch 1": 0.1934984312931708
+       "batch 1 \u2192 batch 2": 0.34243934612766336,
+       "batch 2 \u2192 batch 1": 0.1943466571190674
       },
       "CI by direction": {
        "batch 1 \u2192 batch 2": [
-        -0.9353861953327399,
-        0.5893910079799112
+        -0.8978614545398668,
+        0.6073249879730792
        ],
        "batch 2 \u2192 batch 1": [
-        -0.9232482628131642,
-        0.5322312350956491
+        -0.9373903951860367,
+        0.5388043467692363
        ]
       },
-      "source": "data/walkthrough/icc.json"
+      "source": "data/full_pull/icc.json"
      },
      "prompt length alone, other batch": {
       "share": 0.39628505372802314,
@@ -824,59 +825,59 @@
         0.6132103444068876
        ]
       },
-      "source": "data/walkthrough/icc_single.json (existing)"
+      "source": "data/walkthrough/icc_single.json (unchanged; checked)"
      },
      "hint pull alone, other batch": {
-      "share": -0.00909950730399195,
+      "share": -0.00978880884223482,
       "by direction": {
-       "batch 1 \u2192 batch 2": 0.023563267204838145,
-       "batch 2 \u2192 batch 1": -0.041762281812822044
+       "batch 1 \u2192 batch 2": 0.050217802356112506,
+       "batch 2 \u2192 batch 1": -0.06979542004058215
       },
       "CI by direction": {
        "batch 1 \u2192 batch 2": [
-        -0.247761269917349,
-        0.15388767747243867
+        -0.28897964808375204,
+        0.20283020418631625
        ],
        "batch 2 \u2192 batch 1": [
-        -0.44215646445066203,
-        0.09167080283413463
+        -0.6306428458507305,
+        0.1420670198088663
        ]
       },
-      "source": "data/walkthrough/icc_single_other.json (computed 5 Dec)"
+      "source": "data/full_pull/icc_single.json"
      }
     },
-    "shuffled baseline (all seven, in-sample; permutation mean)": 0.06390722990114696,
-    "shuffled baseline 95th percentile": 0.14318457949440447,
+    "shuffled baseline (all seven, in-sample; permutation mean)": 0.07051091967357677,
+    "shuffled baseline 95th percentile": 0.143750270799733,
     "permutation reps": 500
    },
    "Load-bearing": {
     "outcome": "strict",
     "bars": {
      "all seven, in-sample": {
-      "share": 0.3365332480269243,
+      "share": 0.3610917800099873,
       "CI": [
-       0.2170158206995687,
-       0.5929202146611443
+       0.2418514375180899,
+       0.6184285185328784
       ],
-      "source": "data/walkthrough/icc.json"
+      "source": "data/full_pull/icc.json"
      },
      "all seven, other batch": {
-      "share": 0.1261731440428684,
+      "share": 0.16476387620546795,
       "by direction": {
-       "batch 1 \u2192 batch 2": 0.4257788058831182,
-       "batch 2 \u2192 batch 1": -0.17343251779738145
+       "batch 1 \u2192 batch 2": 0.4798346024914173,
+       "batch 2 \u2192 batch 1": -0.1503068500804814
       },
       "CI by direction": {
        "batch 1 \u2192 batch 2": [
-        -0.705542674005986,
-        0.6319884372655864
+        -0.6765878224873869,
+        0.6740354471093223
        ],
        "batch 2 \u2192 batch 1": [
-        -1.9383458381393073,
-        0.25719761607038155
+        -1.996202281000229,
+        0.3054489660777517
        ]
       },
-      "source": "data/walkthrough/icc.json"
+      "source": "data/full_pull/icc.json"
      },
      "prompt length alone, other batch": {
       "share": 0.08340902786689408,
@@ -894,29 +895,29 @@
         0.2879490305523535
        ]
       },
-      "source": "data/walkthrough/icc_single_other.json (computed 5 Dec)"
+      "source": "data/walkthrough/icc_single_other.json (unchanged; checked)"
      },
      "hint pull alone, other batch": {
-      "share": 0.07017940263918232,
+      "share": 0.07020302317999216,
       "by direction": {
-       "batch 1 \u2192 batch 2": 0.14048972499394785,
-       "batch 2 \u2192 batch 1": -0.00013091971558321092
+       "batch 1 \u2192 batch 2": 0.18832606334848068,
+       "batch 2 \u2192 batch 1": -0.04792001698849635
       },
       "CI by direction": {
        "batch 1 \u2192 batch 2": [
-        -0.11476462920602794,
-        0.348352889578938
+        -0.15449118600199166,
+        0.4345481949724661
        ],
        "batch 2 \u2192 batch 1": [
-        -0.760993708925282,
-        0.24725848528120614
+        -1.273233099079681,
+        0.3123665852465748
        ]
       },
-      "source": "data/walkthrough/icc_single.json (existing)"
+      "source": "data/full_pull/icc_single.json"
      }
     },
-    "shuffled baseline (all seven, in-sample; permutation mean)": 0.06695540636302952,
-    "shuffled baseline 95th percentile": 0.16210066162193812,
+    "shuffled baseline (all seven, in-sample; permutation mean)": 0.07501347627405638,
+    "shuffled baseline 95th percentile": 0.17115249281994088,
     "permutation reps": 500
    }
   }

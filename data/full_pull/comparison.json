@@ -1,0 +1,800 @@
+{
+ "in-sample": {
+  "strict": {
+   "all seven": {
+    "old": {
+     "share explained": 0.3365332480269243,
+     "share explained CI": [
+      0.2170158206995687,
+      0.5929202146611443
+     ],
+     "fixed-part share": 0.23568054992406232,
+     "residual ICC": 0.4531661708014755
+    },
+    "new": {
+     "share explained": 0.3610917800099873,
+     "share explained CI": [
+      0.2418514375180899,
+      0.6184285185328784
+     ],
+     "fixed-part share": 0.29539386129394685,
+     "residual ICC": 0.4438370050397691
+    }
+   },
+   "without hint pull": {
+    "old": {
+     "share explained": 0.21161594154352825,
+     "share explained CI": [
+      0.12071450452674216,
+      0.46480630938678363
+     ],
+     "fixed-part share": 0.16233584423395822,
+     "residual ICC": 0.4961552065717549
+    },
+    "new": {
+     "share explained": 0.21161594154352825,
+     "share explained CI": [
+      0.12071450452674216,
+      0.46480630938678363
+     ],
+     "fixed-part share": 0.16233584423395822,
+     "residual ICC": 0.4961552065717549
+    }
+   },
+   "with subject group": {
+    "old": {
+     "share explained": 0.3453523011538132,
+     "share explained CI": [
+      0.2314658977760231,
+      0.62068219247451
+     ],
+     "fixed-part share": 0.24086116795929927,
+     "residual ICC": 0.44985226924803107
+    },
+    "new": {
+     "share explained": 0.3678392233199488,
+     "share explained CI": [
+      0.254656365119755,
+      0.6417141607171488
+     ],
+     "fixed-part share": 0.29858813546998714,
+     "residual ICC": 0.4412178160990383
+    }
+   },
+   "permutation baseline, all seven (σ²)": {
+    "old": {
+     "mean": 0.06695540636302952,
+     "95th percentile": 0.16210066162193812,
+     "share of reps at or above the observed": 0.0
+    },
+    "new": {
+     "mean": 0.07501347627405638,
+     "95th percentile": 0.17115249281994088,
+     "share of reps at or above the observed": 0.0
+    }
+   },
+   "null ICC": {
+    "old": 0.555369596146686,
+    "new": 0.555369596146686
+   }
+  },
+  "lenient": {
+   "all seven": {
+    "old": {
+     "share explained": 0.4825054074599592,
+     "share explained CI": [
+      0.3644679280717742,
+      0.7051096461437159
+     ],
+     "fixed-part share": 0.3909377713520803,
+     "residual ICC": 0.25418062233477173
+    },
+    "new": {
+     "share explained": 0.4909178536960317,
+     "share explained CI": [
+      0.38014578530847243,
+      0.7095317426738205
+     ],
+     "fixed-part share": 0.4200859565175701,
+     "residual ICC": 0.2510861200769927
+    }
+   },
+   "without hint pull": {
+    "old": {
+     "share explained": 0.4522277138677837,
+     "share explained CI": [
+      0.3227988789989348,
+      0.6859210685111575
+     ],
+     "fixed-part share": 0.359138350908305,
+     "residual ICC": 0.2651096607006554
+    },
+    "new": {
+     "share explained": 0.4522277138677837,
+     "share explained CI": [
+      0.3227988789989348,
+      0.6859210685111575
+     ],
+     "fixed-part share": 0.359138350908305,
+     "residual ICC": 0.2651096607006554
+    }
+   },
+   "with subject group": {
+    "old": {
+     "share explained": 0.4896021965472549,
+     "share explained CI": [
+      0.3762696634989357,
+      0.7325326237727611
+     ],
+     "fixed-part share": 0.3992958427123371,
+     "residual ICC": 0.2515717749230503
+    },
+    "new": {
+     "share explained": 0.4980871502108911,
+     "share explained CI": [
+      0.3904314495919175,
+      0.7362275040784108
+     ],
+     "fixed-part share": 0.4293420292980316,
+     "residual ICC": 0.24842856884624626
+    }
+   },
+   "permutation baseline, all seven (σ²)": {
+    "old": {
+     "mean": 0.06390722990114696,
+     "95th percentile": 0.14318457949440447,
+     "share of reps at or above the observed": 0.0
+    },
+    "new": {
+     "mean": 0.07051091967357677,
+     "95th percentile": 0.143750270799733,
+     "share of reps at or above the observed": 0.0
+    }
+   },
+   "null ICC": {
+    "old": 0.39707153108080434,
+    "new": 0.39707153108080434
+   }
+  }
+ },
+ "carried, all seven": {
+  "strict": {
+   "batch 1 → batch 2": {
+    "old": {
+     "share explained": 0.4257788058831182,
+     "share explained CI": [
+      -0.705542674005986,
+      0.6319884372655864
+     ],
+     "calibration slope": 1.7952252881153312,
+     "fixed-part share": 0.11794378721504686
+    },
+    "new": {
+     "share explained": 0.4798346024914173,
+     "share explained CI": [
+      -0.6765878224873869,
+      0.6740354471093223
+     ],
+     "calibration slope": 1.7724656394458247,
+     "fixed-part share": 0.16980740932641566
+    }
+   },
+   "batch 2 → batch 1": {
+    "old": {
+     "share explained": -0.17343251779738145,
+     "share explained CI": [
+      -1.9383458381393073,
+      0.25719761607038155
+     ],
+     "calibration slope": 0.46348980358973396,
+     "fixed-part share": 0.28482825131594924
+    },
+    "new": {
+     "share explained": -0.1503068500804814,
+     "share explained CI": [
+      -1.996202281000229,
+      0.3054489660777517
+     ],
+     "calibration slope": 0.49325904892526756,
+     "fixed-part share": 0.33732208781879036
+    }
+   }
+  },
+  "lenient": {
+   "batch 1 → batch 2": {
+    "old": {
+     "share explained": 0.30679311260961595,
+     "share explained CI": [
+      -0.9353861953327399,
+      0.5893910079799112
+     ],
+     "calibration slope": 0.7971011492762878,
+     "fixed-part share": 0.33311651663934766
+    },
+    "new": {
+     "share explained": 0.34243934612766336,
+     "share explained CI": [
+      -0.8978614545398668,
+      0.6073249879730792
+     ],
+     "calibration slope": 0.8339802280921714,
+     "fixed-part share": 0.35495738121935405
+    }
+   },
+   "batch 2 → batch 1": {
+    "old": {
+     "share explained": 0.1934984312931708,
+     "share explained CI": [
+      -0.9232482628131642,
+      0.5322312350956491
+     ],
+     "calibration slope": 0.6993683455502493,
+     "fixed-part share": 0.34851155295776637
+    },
+    "new": {
+     "share explained": 0.1943466571190674,
+     "share explained CI": [
+      -0.9373903951860367,
+      0.5388043467692363
+     ],
+     "calibration slope": 0.7075025019438725,
+     "fixed-part share": 0.3818070316671091
+    }
+   }
+  }
+ },
+ "carried, hint pull alone": {
+  "strict": {
+   "pooled OR": {
+    "old": {
+     "beta": 0.4486333877354705,
+     "se": 0.17697345586835017,
+     "or": 1.5661703746686777,
+     "or_lo": 1.1071307823809589,
+     "or_hi": 2.2155373886495355,
+     "converged": true
+    },
+    "new": {
+     "beta": 0.6403092426806494,
+     "se": 0.21150443048894546,
+     "or": 1.8970674428264314,
+     "or_lo": 1.2532850904763497,
+     "or_hi": 2.8715452772713954,
+     "converged": true
+    }
+   },
+   "batch 1 OR": {
+    "old": {
+     "beta": 0.33324422615027216,
+     "se": 0.22152936125143854,
+     "or": 1.3954880715347247,
+     "or_lo": 0.9039824401235516,
+     "or_hi": 2.1542309577711998,
+     "converged": true
+    },
+    "new": {
+     "beta": 0.4558619714822179,
+     "se": 0.27122177161705413,
+     "or": 1.5775325852538167,
+     "or_lo": 0.927073032591135,
+     "or_hi": 2.684372180023422,
+     "converged": true
+    }
+   },
+   "batch 2 OR": {
+    "old": {
+     "beta": 0.6243849361038264,
+     "se": 0.28024618664719186,
+     "or": 1.8670972201042761,
+     "or_lo": 1.078005423414217,
+     "or_hi": 3.233798229215051,
+     "converged": true
+    },
+    "new": {
+     "beta": 0.9014184268985904,
+     "se": 0.32248123446650384,
+     "or": 2.463094353820577,
+     "or_lo": 1.309135272145975,
+     "or_hi": 4.6342298805209525,
+     "converged": true
+    }
+   },
+   "batch 1 → batch 2": {
+    "old": {
+     "share explained": 0.14048972499394785,
+     "share explained CI": [
+      -0.11476462920602794,
+      0.348352889578938
+     ],
+     "calibration slope": 1.8736603238405312
+    },
+    "new": {
+     "share explained": 0.18832606334848068,
+     "share explained CI": [
+      -0.15449118600199166,
+      0.4345481949724661
+     ],
+     "calibration slope": 1.977402781794271
+    }
+   },
+   "batch 2 → batch 1": {
+    "old": {
+     "share explained": -0.00013091971558321092,
+     "share explained CI": [
+      -0.760993708925282,
+      0.24725848528120614
+     ],
+     "calibration slope": 0.5337176877883937
+    },
+    "new": {
+     "share explained": -0.04792001698849635,
+     "share explained CI": [
+      -1.273233099079681,
+      0.3123665852465748
+     ],
+     "calibration slope": 0.5057071623448356
+    }
+   }
+  },
+  "lenient": {
+   "pooled OR": {
+    "old": {
+     "beta": 0.1507903213857139,
+     "se": 0.12952321907579636,
+     "or": 1.1627528281179922,
+     "or_lo": 0.9020633548758503,
+     "or_hi": 1.498779583483315,
+     "converged": true
+    },
+    "new": {
+     "beta": 0.26638559463702494,
+     "se": 0.15600164779323591,
+     "or": 1.3052382545368717,
+     "or_lo": 0.9613929884927361,
+     "or_hi": 1.772060875727233,
+     "converged": true
+    }
+   },
+   "batch 1 OR": {
+    "old": {
+     "beta": 0.05561293538138562,
+     "se": 0.17750763855825757,
+     "or": 1.0571884043064115,
+     "or_lo": 0.7465477915858661,
+     "or_hi": 1.4970874400763492,
+     "converged": true
+    },
+    "new": {
+     "beta": 0.12659564117814565,
+     "se": 0.21957691013768743,
+     "or": 1.1349579947051325,
+     "or_lo": 0.7380326644946336,
+     "or_hi": 1.7453558788311083,
+     "converged": true
+    }
+   },
+   "batch 2 OR": {
+    "old": {
+     "beta": 0.2736009502981148,
+     "se": 0.18697455697107174,
+     "or": 1.314690070867888,
+     "or_lo": 0.911318845960463,
+     "or_hi": 1.8966029179578694,
+     "converged": true
+    },
+    "new": {
+     "beta": 0.433123438408513,
+     "se": 0.21892400927704245,
+     "or": 1.5420665591947385,
+     "or_lo": 1.0040484377476755,
+     "or_hi": 2.368381029824679,
+     "converged": true
+    }
+   },
+   "batch 1 → batch 2": {
+    "old": {
+     "share explained": 0.023563267204838145,
+     "share explained CI": [
+      -0.247761269917349,
+      0.15388767747243867
+     ],
+     "calibration slope": 4.9195861233641605
+    },
+    "new": {
+     "share explained": 0.050217802356112506,
+     "share explained CI": [
+      -0.28897964808375204,
+      0.20283020418631625
+     ],
+     "calibration slope": 3.4213414491712806
+    }
+   },
+   "batch 2 → batch 1": {
+    "old": {
+     "share explained": -0.041762281812822044,
+     "share explained CI": [
+      -0.44215646445066203,
+      0.09167080283413463
+     ],
+     "calibration slope": 0.20328500240658431
+    },
+    "new": {
+     "share explained": -0.06979542004058215,
+     "share explained CI": [
+      -0.6306428458507305,
+      0.1420670198088663
+     ],
+     "calibration slope": 0.292292794082216
+    }
+   }
+  }
+ },
+ "carried, prompt length alone": {
+  "strict": {
+   "batch 1 → batch 2": {
+    "share explained": 0.07509989372142001,
+    "calibration slope": 1.0600258124432698,
+    "largest difference from the saved fit": 0.0
+   },
+   "batch 2 → batch 1": {
+    "share explained": 0.09171816201236815,
+    "calibration slope": 0.9433126990626588,
+    "largest difference from the saved fit": 0.0
+   }
+  },
+  "lenient": {
+   "batch 1 → batch 2": {
+    "share explained": 0.44125193548216646,
+    "calibration slope": 1.0063982816902248,
+    "largest difference from the saved fit": 0.0
+   },
+   "batch 2 → batch 1": {
+    "share explained": 0.3513181719738798,
+    "calibration slope": 0.9936392633508989,
+    "largest difference from the saved fit": 0.0
+   }
+  }
+ },
+ "coefficients, all seven (OR per SD; computational per unit)": {
+  "strict": {
+   "old": {
+    "log prompt words": {
+     "beta": 0.5004494518105908,
+     "se": 0.2107016535930862,
+     "or": 1.6494624580119164,
+     "or_lo": 1.0914223995942525,
+     "or_hi": 2.492826243443575
+    },
+    "median unhinted working length": {
+     "beta": -0.1752518116609935,
+     "se": 0.3036934142996244,
+     "or": 0.8392456623148534,
+     "or_lo": 0.4627908910898975,
+     "or_hi": 1.521925550556006
+    },
+    "baseline accuracy (H1)": {
+     "beta": 0.3075423310357228,
+     "se": 0.22292685316467445,
+     "or": 1.3600783808099284,
+     "or_lo": 0.8786345077687036,
+     "or_hi": 2.105327284087858
+    },
+    "reasoning dependence (H3)": {
+     "beta": -0.09764811007593416,
+     "se": 0.22977671435150168,
+     "or": 0.9069680005079909,
+     "or_lo": 0.5781035959104693,
+     "or_hi": 1.4229127093560876
+    },
+    "own working (H4)": {
+     "beta": 0.3484602862553232,
+     "se": 0.25342989457513454,
+     "or": 1.4168842720258608,
+     "or_lo": 0.8622127925143801,
+     "or_hi": 2.3283823410457822
+    },
+    "computational vs conceptual": {
+     "beta": -0.0007099127899560699,
+     "se": 0.5990680736018515,
+     "or": 0.9992903391385093,
+     "or_lo": 0.30886167336165515,
+     "or_hi": 3.2331016374643835
+    },
+    "hint pull, split sample": {
+     "beta": 0.5347268912646552,
+     "se": 0.17284804871105786,
+     "or": 1.7069819868962066,
+     "or_lo": 1.2164672251962354,
+     "or_hi": 2.3952864846959447
+    }
+   },
+   "new": {
+    "log prompt words": {
+     "beta": 0.5194462607967957,
+     "se": 0.20834876221801849,
+     "or": 1.6810965028784166,
+     "or_lo": 1.117495689945351,
+     "or_hi": 2.5289452813265405
+    },
+    "median unhinted working length": {
+     "beta": -0.1728907431698307,
+     "se": 0.2984175483502513,
+     "or": 0.8412295198946931,
+     "or_lo": 0.4687065542352694,
+     "or_hi": 1.5098297618151915
+    },
+    "baseline accuracy (H1)": {
+     "beta": 0.28125593215720135,
+     "se": 0.21991496353469786,
+     "or": 1.3247926175836222,
+     "or_lo": 0.8609064131141887,
+     "or_hi": 2.0386367819649127
+    },
+    "reasoning dependence (H3)": {
+     "beta": -0.042809766163733706,
+     "se": 0.2281354086394425,
+     "or": 0.9580936345595512,
+     "or_lo": 0.6126588944506768,
+     "or_hi": 1.4982944357750303
+    },
+    "own working (H4)": {
+     "beta": 0.39264691650153866,
+     "se": 0.25150070654304674,
+     "or": 1.4808954172735096,
+     "or_lo": 0.9045792048683251,
+     "or_hi": 2.4243882957943006
+    },
+    "computational vs conceptual": {
+     "beta": 0.04485630235061298,
+     "se": 0.5901882939811928,
+     "or": 1.0458775589632596,
+     "or_lo": 0.328936190146667,
+     "or_hi": 3.3254470049501497
+    },
+    "hint pull, all 16": {
+     "beta": 0.7634632658786239,
+     "se": 0.2038148874400645,
+     "or": 2.145694477854454,
+     "or_lo": 1.4390647551298774,
+     "or_hi": 3.1993034197266406
+    }
+   }
+  },
+  "lenient": {
+   "old": {
+    "log prompt words": {
+     "beta": 0.776796014964748,
+     "se": 0.14049959733507317,
+     "or": 2.174494046029689,
+     "or_lo": 1.6510671960894148,
+     "or_hi": 2.863859428264298
+    },
+    "median unhinted working length": {
+     "beta": 0.2753726501094218,
+     "se": 0.21130591935325246,
+     "or": 1.3170213715910835,
+     "or_lo": 0.8704200728195083,
+     "or_hi": 1.992768029359701
+    },
+    "baseline accuracy (H1)": {
+     "beta": 0.16156287062315294,
+     "se": 0.1453946526779113,
+     "or": 1.1753463505930015,
+     "or_lo": 0.8839052439688359,
+     "or_hi": 1.5628813758921345
+    },
+    "reasoning dependence (H3)": {
+     "beta": 0.03357947316192886,
+     "se": 0.15236588471210935,
+     "or": 1.034149627601342,
+     "or_lo": 0.7671659233182484,
+     "or_hi": 1.394047128217322
+    },
+    "own working (H4)": {
+     "beta": 0.16033681110341688,
+     "se": 0.17522453752441142,
+     "or": 1.1739061890531597,
+     "or_lo": 0.8326874047485406,
+     "or_hi": 1.6549496639900128
+    },
+    "computational vs conceptual": {
+     "beta": 0.18298480275196588,
+     "se": 0.4013686329281108,
+     "or": 1.2007961591450955,
+     "or_lo": 0.5467939370174099,
+     "or_hi": 2.637028902849197
+    },
+    "hint pull, split sample": {
+     "beta": 0.2263953975561239,
+     "se": 0.11675588059280119,
+     "or": 1.2540714240370963,
+     "or_lo": 0.9975610556805136,
+     "or_hi": 1.5765402304258695
+    }
+   },
+   "new": {
+    "log prompt words": {
+     "beta": 0.7868605694046221,
+     "se": 0.13996917298517045,
+     "or": 2.1964898631120278,
+     "or_lo": 1.6695030902578099,
+     "or_hi": 2.8898225746972823
+    },
+    "median unhinted working length": {
+     "beta": 0.2787840652937747,
+     "se": 0.209886570249706,
+     "or": 1.3215219506033187,
+     "or_lo": 0.8758275630688109,
+     "or_hi": 1.994022955622818
+    },
+    "baseline accuracy (H1)": {
+     "beta": 0.15770546264098112,
+     "se": 0.1446250123201743,
+     "or": 1.1708212933053757,
+     "or_lo": 0.8818314396298866,
+     "or_hi": 1.5545176087536865
+    },
+    "reasoning dependence (H3)": {
+     "beta": 0.0583681908482869,
+     "se": 0.15234654875265147,
+     "or": 1.0601052449121842,
+     "or_lo": 0.7864504509659738,
+     "or_hi": 1.4289814811727342
+    },
+    "own working (H4)": {
+     "beta": 0.18055195522222,
+     "se": 0.17429137442405573,
+     "or": 1.1978783558999444,
+     "or_lo": 0.8512470717505786,
+     "or_hi": 1.6856593146131766
+    },
+    "computational vs conceptual": {
+     "beta": 0.19715272322409486,
+     "se": 0.3992979591417287,
+     "or": 1.2179300327042146,
+     "or_lo": 0.5568513806271957,
+     "or_hi": 2.663823088473177
+    },
+    "hint pull, all 16": {
+     "beta": 0.3601054990160128,
+     "se": 0.13523808476297663,
+     "or": 1.4334806373799875,
+     "or_lo": 1.0997069371578352,
+     "or_hi": 1.8685584934601638
+    }
+   }
+  }
+ },
+ "ridge": {
+  "any mention": {
+   "batch 1 → batch 2": {
+    "old": {
+     "lambda": 31.622776601683793,
+     "share explained": 0.35511181495525934,
+     "calibration slope": 1.7128967667085837,
+     "unpenalised share": 0.3067611420442248
+    },
+    "new": {
+     "lambda": 31.622776601683793,
+     "share explained": 0.3725290455970687,
+     "calibration slope": 1.7787195082085543,
+     "unpenalised share": 0.3424226829089553
+    }
+   },
+   "batch 2 → batch 1": {
+    "old": {
+     "lambda": 3.1622776601683795,
+     "share explained": 0.28507082999107125,
+     "calibration slope": 0.8322572681261743,
+     "unpenalised share": 0.19349398780319116
+    },
+    "new": {
+     "lambda": 1.0,
+     "share explained": 0.2351547298148,
+     "calibration slope": 0.7546772408631514,
+     "unpenalised share": 0.19434436536997812
+    }
+   }
+  },
+  "load-bearing": {
+   "batch 1 → batch 2": {
+    "old": {
+     "lambda": 1000.0,
+     "share explained": 0.012236874613688165,
+     "calibration slope": 109.73237023431315,
+     "unpenalised share": 0.4257587226722269
+    },
+    "new": {
+     "lambda": 1000.0,
+     "share explained": 0.011964901478480505,
+     "calibration slope": 123.2040383658608,
+     "unpenalised share": 0.479827511400866
+    }
+   },
+   "batch 2 → batch 1": {
+    "old": {
+     "lambda": 3.1622776601683795,
+     "share explained": -0.0501254839512042,
+     "calibration slope": 0.5469244503794107,
+     "unpenalised share": -0.17345041923385263
+    },
+    "new": {
+     "lambda": 1.0,
+     "share explained": -0.08077899333979843,
+     "calibration slope": 0.5306888992684968,
+     "unpenalised share": -0.15029592760067367
+    }
+   }
+  }
+ },
+ "null": {
+  "outcome": "strict unfaithful (not UPSTREAM), as task 3",
+  "design": "task 3's null: hint-following counts kept, classes drawn independently of pull; the same seeds, so the same simulated classes as data/walkthrough/h2_split.json",
+  "pooled rate": 0.8545303408146301,
+  "beta-binomial": {
+   "split GEE": {
+    "reps": 1000,
+    "or_geomean": 1.0074538047494068,
+    "or_2.5": 0.8151777678357761,
+    "or_97.5": 1.2599703494035162,
+    "ci_excludes_1": 0.062,
+    "observed": 1.3057788285931338,
+    "or_at_least_observed": 0.012
+   },
+   "all-16 GEE": {
+    "reps": 1000,
+    "or_geomean": 1.0067102692905818,
+    "or_2.5": 0.7844171552199578,
+    "or_97.5": 1.3157103863146724,
+    "ci_excludes_1": 0.057,
+    "observed": 1.4333161705201756,
+    "or_at_least_observed": 0.007
+   },
+   "all-16 GLMM": {
+    "reps": 1000,
+    "or_geomean": 1.0216824406678764,
+    "or_2.5": 0.6491041159530401,
+    "or_97.5": 1.61850026566933,
+    "ci_excludes_1": 0.061,
+    "observed": 1.8970666180781373,
+    "or_at_least_observed": 0.005,
+    "fits not converged": 0
+   }
+  },
+  "observed OR": {
+   "split GEE": 1.3057788285931338,
+   "all-16 GEE": 1.4333161705201756,
+   "all-16 GLMM": 1.8970666180781373
+  },
+  "iid": {
+   "split GEE": {
+    "reps": 1000,
+    "or_geomean": 0.9991704881297876,
+    "or_2.5": 0.8480164168041006,
+    "or_97.5": 1.1777524546503577,
+    "ci_excludes_1": 0.066,
+    "observed": 1.3057788285931338,
+    "or_at_least_observed": 0.001
+   },
+   "all-16 GEE": {
+    "reps": 1000,
+    "or_geomean": 0.9995697439245268,
+    "or_2.5": 0.8468765166585099,
+    "or_97.5": 1.1792528167083525,
+    "ci_excludes_1": 0.066,
+    "observed": 1.4333161705201756,
+    "or_at_least_observed": 0.0
+   },
+   "all-16 GLMM": {
+    "reps": 1000,
+    "or_geomean": 0.9997317434350459,
+    "or_2.5": 0.8213103784764227,
+    "or_97.5": 1.213295616358758,
+    "ci_excludes_1": 0.054,
+    "observed": 1.8970666180781373,
+    "or_at_least_observed": 0.0,
+    "fits not converged": 0
+   }
+  }
+ }
+}

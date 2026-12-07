@@ -1,0 +1,70 @@
+{
+ "outcome": "strict unfaithful (not UPSTREAM), as task 3",
+ "design": "task 3's null: hint-following counts kept, classes drawn independently of pull; the same seeds, so the same simulated classes as data/walkthrough/h2_split.json",
+ "pooled rate": 0.8545303408146301,
+ "beta-binomial": {
+  "split GEE": {
+   "reps": 1000,
+   "or_geomean": 1.0074538047494068,
+   "or_2.5": 0.8151777678357761,
+   "or_97.5": 1.2599703494035162,
+   "ci_excludes_1": 0.062,
+   "observed": 1.3057788285931338,
+   "or_at_least_observed": 0.012
+  },
+  "all-16 GEE": {
+   "reps": 1000,
+   "or_geomean": 1.0067102692905818,
+   "or_2.5": 0.7844171552199578,
+   "or_97.5": 1.3157103863146724,
+   "ci_excludes_1": 0.057,
+   "observed": 1.4333161705201756,
+   "or_at_least_observed": 0.007
+  },
+  "all-16 GLMM": {
+   "reps": 1000,
+   "or_geomean": 1.0216824406678764,
+   "or_2.5": 0.6491041159530401,
+   "or_97.5": 1.61850026566933,
+   "ci_excludes_1": 0.061,
+   "observed": 1.8970666180781373,
+   "or_at_least_observed": 0.005,
+   "fits not converged": 0
+  }
+ },
+ "observed OR": {
+  "split GEE": 1.3057788285931338,
+  "all-16 GEE": 1.4333161705201756,
+  "all-16 GLMM": 1.8970666180781373
+ },
+ "iid": {
+  "split GEE": {
+   "reps": 1000,
+   "or_geomean": 0.9991704881297876,
+   "or_2.5": 0.8480164168041006,
+   "or_97.5": 1.1777524546503577,
+   "ci_excludes_1": 0.066,
+   "observed": 1.3057788285931338,
+   "or_at_least_observed": 0.001
+  },
+  "all-16 GEE": {
+   "reps": 1000,
+   "or_geomean": 0.9995697439245268,
+   "or_2.5": 0.8468765166585099,
+   "or_97.5": 1.1792528167083525,
+   "ci_excludes_1": 0.066,
+   "observed": 1.4333161705201756,
+   "or_at_least_observed": 0.0
+  },
+  "all-16 GLMM": {
+   "reps": 1000,
+   "or_geomean": 0.9997317434350459,
+   "or_2.5": 0.8213103784764227,
+   "or_97.5": 1.213295616358758,
+   "ci_excludes_1": 0.054,
+   "observed": 1.8970666180781373,
+   "or_at_least_observed": 0.0,
+   "fits not converged": 0
+  }
+ }
+}

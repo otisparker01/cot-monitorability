@@ -1,0 +1,31 @@
+{
+ "what": "log prompt words alone, carried to the other batch, recomputed under the all-16 design",
+ "strict": {
+  "design identical to §16's": true,
+  "saved in": "icc_single_other.json",
+  "batch 1 → batch 2": {
+   "share explained": 0.07509989372142001,
+   "calibration slope": 1.0600258124432698,
+   "largest difference from the saved fit": 0.0
+  },
+  "batch 2 → batch 1": {
+   "share explained": 0.09171816201236815,
+   "calibration slope": 0.9433126990626588,
+   "largest difference from the saved fit": 0.0
+  }
+ },
+ "lenient": {
+  "design identical to §16's": true,
+  "saved in": "icc_single.json",
+  "batch 1 → batch 2": {
+   "share explained": 0.44125193548216646,
+   "calibration slope": 1.0063982816902248,
+   "largest difference from the saved fit": 0.0
+  },
+  "batch 2 → batch 1": {
+   "share explained": 0.3513181719738798,
+   "calibration slope": 0.9936392633508989,
+   "largest difference from the saved fit": 0.0
+  }
+ }
+}

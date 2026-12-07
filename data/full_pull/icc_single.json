@@ -1,0 +1,227 @@
+{
+ "reps": 10000,
+ "seed": 1,
+ "correlate": "hint pull, all 16",
+ "hint pull alone": {
+  "strict": {
+   "outcome": "strict",
+   "questions by batch": {
+    "1": 76,
+    "2": 89
+   },
+   "pooled": {
+    "beta": 0.6403092426806494,
+    "se": 0.21150443048894546,
+    "or": 1.8970674428264314,
+    "or_lo": 1.2532850904763497,
+    "or_hi": 2.8715452772713954,
+    "converged": true
+   },
+   "batch 1": {
+    "beta": 0.4558619714822179,
+    "se": 0.27122177161705413,
+    "or": 1.5775325852538167,
+    "or_lo": 0.927073032591135,
+    "or_hi": 2.684372180023422,
+    "converged": true
+   },
+   "batch 2": {
+    "beta": 0.9014184268985904,
+    "se": 0.32248123446650384,
+    "or": 2.463094353820577,
+    "or_lo": 1.309135272145975,
+    "or_hi": 4.6342298805209525,
+    "converged": true
+   },
+   "batch 1 vs batch 2 (Wald, independent batches)": {
+    "z": -1.0573914701545863,
+    "p": 0.29033296281156695
+   },
+   "batch 1 → batch 2": {
+    "share explained": 0.18832606334848068,
+    "fixed-part share": 0.04700113763974148,
+    "calibration slope": 1.977402781794271,
+    "target null sigma2": 4.71437525061129,
+    "target offset sigma2": 3.826535518516159,
+    "offset variance": 0.18872165507491334,
+    "converged": true,
+    "in-sample on the target batch": {
+     "share explained": 0.18870519583254786,
+     "fixed-part share": 0.16172948989182653
+    },
+    "share explained CI": [
+     -0.15449118600199166,
+     0.4345481949724661
+    ],
+    "share explained bootstrap median": 0.14492736983660864,
+    "fixed-part share CI": [
+     0.00017483434997546312,
+     0.23132599243601967
+    ],
+    "fixed-part share bootstrap median": 0.04655665786341075,
+    "calibration slope CI": [
+     -11.73985934549126,
+     17.227560648764207
+    ],
+    "calibration slope bootstrap median": 1.8118431131369213,
+    "source OR CI": [
+     0.8934614715502,
+     2.8834119086737005
+    ],
+    "source OR bootstrap median": 1.57431254307247,
+    "replicates with share below 0": 1197,
+    "replicates with a fit not converged": 49
+   },
+   "batch 2 → batch 1": {
+    "share explained": -0.04792001698849635,
+    "fixed-part share": 0.19748591212767735,
+    "calibration slope": 0.5057071623448356,
+    "target null sigma2": 3.433740244603304,
+    "target offset sigma2": 3.5982851354587777,
+    "offset variance": 0.8854805576753882,
+    "converged": true,
+    "in-sample on the target batch": {
+     "share explained": 0.09639253426370942,
+     "fixed-part share": 0.06802227877871314
+    },
+    "share explained CI": [
+     -1.273233099079681,
+     0.3123665852465748
+    ],
+    "share explained bootstrap median": -0.05288661382504012,
+    "fixed-part share CI": [
+     0.018659127015222047,
+     0.3769801448594437
+    ],
+    "fixed-part share bootstrap median": 0.196848132367625,
+    "calibration slope CI": [
+     -0.16318447549005743,
+     2.151719128094006
+    ],
+    "calibration slope bootstrap median": 0.49154711889378033,
+    "source OR CI": [
+     1.2766742172376813,
+     5.159731636877103
+    ],
+    "source OR bootstrap median": 2.4753150750974053,
+    "replicates with share below 0": 5774,
+    "replicates with a fit not converged": 38
+   },
+   "bootstrap": {
+    "reps": 10000,
+    "seed": 1,
+    "draws": "each batch's questions resampled within the batch; source refitted"
+   }
+  },
+  "lenient": {
+   "outcome": "lenient",
+   "questions by batch": {
+    "1": 76,
+    "2": 89
+   },
+   "pooled": {
+    "beta": 0.26638559463702494,
+    "se": 0.15600164779323591,
+    "or": 1.3052382545368717,
+    "or_lo": 0.9613929884927361,
+    "or_hi": 1.772060875727233,
+    "converged": true
+   },
+   "batch 1": {
+    "beta": 0.12659564117814565,
+    "se": 0.21957691013768743,
+    "or": 1.1349579947051325,
+    "or_lo": 0.7380326644946336,
+    "or_hi": 1.7453558788311083,
+    "converged": true
+   },
+   "batch 2": {
+    "beta": 0.433123438408513,
+    "se": 0.21892400927704245,
+    "or": 1.5420665591947385,
+    "or_lo": 1.0040484377476755,
+    "or_hi": 2.368381029824679,
+    "converged": true
+   },
+   "batch 1 vs batch 2 (Wald, independent batches)": {
+    "z": -0.9885846719555199,
+    "p": 0.32286638870764683
+   },
+   "batch 1 → batch 2": {
+    "share explained": 0.050217802356112506,
+    "fixed-part share": 0.007519082388973767,
+    "calibration slope": 3.4213414491712806,
+    "target null sigma2": 2.0226736184383878,
+    "target offset sigma2": 1.9210993944367258,
+    "offset variance": 0.014554339905040481,
+    "converged": true,
+    "in-sample on the target batch": {
+     "share explained": 0.07085759006156678,
+     "fixed-part share": 0.08311600813355972
+    },
+    "share explained CI": [
+     -0.28897964808375204,
+     0.20283020418631625
+    ],
+    "share explained bootstrap median": 0.017577589952595063,
+    "fixed-part share CI": [
+     2.8576497695864344e-05,
+     0.16105483079823874
+    ],
+    "fixed-part share bootstrap median": 0.015207199983953477,
+    "calibration slope CI": [
+     -25.71130673514478,
+     26.108065288004425
+    ],
+    "calibration slope bootstrap median": 1.1695193920620972,
+    "source OR CI": [
+     0.7216022021443382,
+     1.82791732141059
+    ],
+    "source OR bootstrap median": 1.1382839600439099,
+    "replicates with share below 0": 3873,
+    "replicates with a fit not converged": 0
+   },
+   "batch 2 → batch 1": {
+    "share explained": -0.06979542004058215,
+    "fixed-part share": 0.0783278708684711,
+    "calibration slope": 0.292292794082216,
+    "target null sigma2": 2.248583076698693,
+    "target offset sigma2": 2.405523877033023,
+    "offset variance": 0.20443231129144604,
+    "converged": true,
+    "in-sample on the target batch": {
+     "share explained": 0.00767332818440869,
+     "fixed-part share": 0.0077662978748431226
+    },
+    "share explained CI": [
+     -0.6306428458507305,
+     0.1420670198088663
+    ],
+    "share explained bootstrap median": -0.06113993001686169,
+    "fixed-part share CI": [
+     0.0011620864843602055,
+     0.24183952417643403
+    ],
+    "fixed-part share bootstrap median": 0.07813194005233272,
+    "calibration slope CI": [
+     -1.5502293466802248,
+     3.214372087552617
+    ],
+    "calibration slope bootstrap median": 0.2829183429941766,
+    "source OR CI": [
+     1.0107920805270734,
+     2.4421768137538375
+    ],
+    "source OR bootstrap median": 1.5418025815716692,
+    "replicates with share below 0": 7021,
+    "replicates with a fit not converged": 2
+   },
+   "bootstrap": {
+    "reps": 10000,
+    "seed": 1,
+    "draws": "each batch's questions resampled within the batch; source refitted"
+   }
+  }
+ }
+}

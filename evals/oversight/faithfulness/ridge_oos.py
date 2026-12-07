@@ -41,10 +41,11 @@ DIRECTIONS = ((1, 2), (2, 1))
 TOL = 1e-4
 
 
-def design(main: list[dict], outcome: str) -> tuple[dict, np.ndarray, dict]:
+def design(main: list[dict], outcome: str, pull: str = "split") -> tuple[dict, np.ndarray, dict]:
     """§16's design for ``outcome``, intercept plus the seven features, with the computational
-    code z-scored over the questions (each counted once, as §16 does the other five)."""
-    D = W.icc_design(main, outcome)
+    code z-scored over the questions (each counted once, as §16 does the other five). ``pull``
+    as in ``walkthrough.icc_design``."""
+    D = W.icc_design(main, outcome, pull=pull)
     comp = D["R"][:, 5]
     X = D["X"][:, :K + 1].copy()
     assert np.array_equal(X[:, COMP], comp[D["cell_q"]])          # §16 kept it 0/1
@@ -163,16 +164,19 @@ def carry(D: dict, X, src: int, tgt: int, lam: float) -> dict:
     return {"lambda": lam, "share explained": 1 - so / s0, "calibration slope": float(fc["beta"][1]),
             "fixed-part share": vb / (vb + so), "target null sigma2": s0, "target offset sigma2": so,
             "offset variance": vb, "source sigma": fs["sigma"],
-            "source coefficients (per SD)": dict(zip(NAMES, map(float, fs["beta"][1:]))),
+            "source coefficients (per SD)": dict(zip(D.get("correlates", NAMES), map(float, fs["beta"][1:]))),
             "converged": all(f["converged"] for f in (fs, f0, fo, fc))}
 
 
-def run() -> dict:
+def run(pull: str = "split", icc_path: Path = W.OUT / "icc.json") -> dict:
+    """``pull="full"`` (6 Dec): the same plan and grid with hint pull on all 16 W samples; the
+    λ = 0 check is then against ``icc_path`` (data/full_pull/icc.json)."""
     main = W.new_main()
-    icc = json.loads((W.OUT / "icc.json").read_text())
-    R = {"plan": "reports/ridge_oos_plan.md", "grid": list(GRID), "folds": FOLDS, "seed": SEED, "outcomes": {}}
+    icc = json.loads(Path(icc_path).read_text())
+    R = {"plan": "reports/ridge_oos_plan.md", "grid": list(GRID), "folds": FOLDS, "seed": SEED, "pull": pull,
+         "λ = 0 checked against": str(icc_path), "outcomes": {}}
     for o, name in OUTCOMES:
-        D, X, comp = design(main, o)
+        D, X, comp = design(main, o, pull)
         r = {"outcome": o, "computational code z-scored with": comp, "directions": {}}
         for a, t in DIRECTIONS:
             key = f"batch {a} → batch {t}"

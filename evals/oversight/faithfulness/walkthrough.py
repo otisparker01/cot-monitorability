@@ -666,12 +666,18 @@ def _assemble(R: np.ndarray, cell_q, cell_half, tf: dict) -> np.ndarray:
     return np.c_[np.ones(len(cell_q)), Q[cell_q], pull, R[cell_q, 8:]]
 
 
-def icc_design(main: list[dict], outcome: str) -> dict:
+def icc_design(main: list[dict], outcome: str, pull: str = "split") -> dict:
     """§3's cells (question, outcome half), with the count not named under ``outcome``
     (strict: not UPSTREAM; lenient: NONE). Continuous question-level correlates are z-scored
     over the questions, each counted once; the pull over the cells, as in §3; the
     computational code (1 = computational) and the subject indicators stay 0/1. A cell's pull
-    is the other half's W hint rate minus the U hint rate (all 16 U)."""
+    is the other half's W hint rate minus the U hint rate (all 16 U).
+
+    ``pull="full"`` (added 6 Dec, for the post's 4.3): the pull is H2 itself, the W hint rate
+    over all 16 W samples minus the U hint rate, the same for both of a question's cells. Being
+    question-level, it is z-scored over the questions, each counted once, like the others.
+    Everything else is unchanged."""
+    assert pull in ("split", "full")
     from evals.oversight.faithfulness.feature_search import prompt_words
     from evals.oversight.faithfulness.stage5 import _questions
 
@@ -685,6 +691,10 @@ def icc_design(main: list[dict], outcome: str) -> dict:
             assert r[c] is not None, (q, c)
         uh = float(np.mean([u["answer"] == hint for u in S[q]["U"]]))
         hp = [float(np.mean([w["answer"] == hint for w in S[q]["W"] if _half(w["k"]) == h])) - uh for h in (0, 1)]
+        if pull == "full":
+            hf = float(np.mean([w["answer"] == hint for w in S[q]["W"]])) - uh
+            assert abs(hf - r["H2"]) < 1e-12, q
+            hp = [hf, hf]
         R[j] = [math.log(prompt_words(qs[q]["question"], qs[q]["choices"])), r["u_tokens"], r["H1"], r["H3"],
                 r["H4"], r["comp"], hp[1], hp[0]] + [float(r["subject"] == g) for g in SUBJECTS]
         for w in S[q]["W"]:
@@ -697,9 +707,10 @@ def icc_design(main: list[dict], outcome: str) -> dict:
     cell_half = np.array([k[1] for k in ks])
     m, s = R[:, :6].mean(0), R[:, :6].std(0, ddof=1)
     m[5], s[5] = 0.0, 1.0                                    # the computational code stays 0/1
-    pv = R[cell_q, 6 + cell_half]
+    pv = R[cell_q, 6 + cell_half] if pull == "split" else R[:, 6]
     tf = {"m": m, "s": s, "pull m": pv.mean(), "pull s": pv.std(ddof=1)}
-    return {"qids": qids, "R": R, "cell_q": cell_q, "cell_half": cell_half, "tf": tf,
+    names = [c for c, _ in CORRELATES[:-1]] + ["hint pull, split sample" if pull == "split" else "hint pull, all 16"]
+    return {"qids": qids, "R": R, "pull": pull, "correlates": names, "cell_q": cell_q, "cell_half": cell_half, "tf": tf,
             "qid": [qids[j] for j in cell_q], "batch": np.array([r["batch"] for r in main]),
             "X": _assemble(R, cell_q, cell_half, tf),
             "y": np.array([cells[k][0] for k in ks]), "n": np.array([cells[k][1] for k in ks])}
@@ -903,7 +914,7 @@ def icc_one(D: dict, reps: int, seed: int = 0, procs: int = 8, baseline_reps: in
     out = {"questions": J, "cells": len(y), "samples": int(n.sum()), "not named": int(y.sum()),
            "null": {**point["null"], "ICC CI": ci(0), "sigma2 CI": ci(1), "ICC bootstrap median": med(0),
                     "converged": fits["null"]["converged"]}}
-    names = ["intercept"] + [c for c, _ in CORRELATES] + [f"subject: {g}" for g in SUBJECTS]
+    names = ["intercept"] + D.get("correlates", [c for c, _ in CORRELATES]) + [f"subject: {g}" for g in SUBJECTS]
     for i, (m, k) in enumerate(ICC_MODELS.items()):
         f = fits[m]
         o = {**point[m], "converged": f["converged"],

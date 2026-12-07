@@ -24,11 +24,11 @@
 10. Three-class shares by quarter of the registered H2 hint pull (PREREG-2: the W hint-letter
     rate minus the U hint-letter rate, 16 each), with the load-bearing share by batch in
     numbers.json. Exploratory.
-11. The share of between-question variance explained, σ² reading (report §16,
-    data/walkthrough/icc.json): all seven correlates in-sample, and all seven, prompt length
-    alone and hint pull alone carried to the other batch (mean of the two directions, each
-    direction a marker), on any mention and load-bearing, with the permutation baseline.
-    Exploratory.
+11. The share of between-question variance explained, σ² reading (report §16, redone 6 Dec
+    with hint pull on all 16 W samples: data/full_pull, reports/full_pull.md): all seven
+    correlates in-sample, and all seven, prompt length alone and hint pull alone carried to the
+    other batch (mean of the two directions, each direction a marker), on any mention and
+    load-bearing, with the permutation baseline. Exploratory.
 
 Where a number was saved before, the script recomputes it and asserts it matches.
 No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
@@ -390,21 +390,29 @@ DIRECTIONS = ("batch 1 → batch 2", "batch 2 → batch 1")
 
 
 def variance_data() -> dict:
-    """§16's σ² reading, 1 − σ²_model / σ²_null, on all 165 questions. "Other batch" is the
-    mean of batch 1 → batch 2 and batch 2 → batch 1. The single correlates come from
-    icc_single.json (pull on strict, prompt words on lenient) and icc_single_other.json (the
-    other outcome, computed 5 Dec with the same code, reps and seed)."""
+    """§16's σ² reading, 1 − σ²_model / σ²_null, on all 165 questions, with hint pull on all 16
+    W samples (data/full_pull, 6 Dec). "Other batch" is the mean of batch 1 → batch 2 and batch
+    2 → batch 1. Hint pull alone is data/full_pull/icc_single.json. Prompt length alone does not
+    involve the pull: it is the saved icc_single.json (lenient) and icc_single_other.json
+    (strict), which full_pull's prompt check reproduced exactly under the all-16 design."""
+    from evals.oversight.faithfulness import full_pull as FP
     from evals.oversight.faithfulness import walkthrough as W
 
-    icc = json.loads((W.OUT / "icc.json").read_text())
-    assert icc["complete"]
+    icc = json.loads((FP.OUT / "icc.json").read_text())
+    assert icc["complete"] and icc["pull"].startswith("all 16")
+    check = json.loads((FP.OUT / "prompt_check.json").read_text())
     singles = {}
-    for name, src in (("icc_single.json", "existing"), ("icc_single_other.json", "computed 5 Dec")):
+    for name in ("icc_single.json", "icc_single_other.json"):
         R = json.loads((W.OUT / name).read_text())
-        assert R["reps"] == W.ICC_REPS and R["seed"] == 1
-        for label in ("hint pull alone", "log prompt words alone"):
-            singles[(label, R[label]["outcome"])] = {**R[label], "source": f"data/walkthrough/{name} ({src})"}
+        rec = R["log prompt words alone"]
+        assert R["reps"] == W.ICC_REPS and R["seed"] == 1 and check[rec["outcome"]]["design identical to §16's"]
+        singles[("log prompt words alone", rec["outcome"])] = {**rec, "source": f"data/walkthrough/{name} (unchanged; checked)"}
+    P = json.loads((FP.OUT / "icc_single.json").read_text())
+    assert P["reps"] == W.ICC_REPS and P["seed"] == 1
+    for o, rec in P["hint pull alone"].items():
+        singles[("hint pull alone", o)] = {**rec, "source": "data/full_pull/icc_single.json"}
     out = {"reading": "share explained, 1 − σ²_model / σ²_null", "questions": 165,
+           "hint pull": "all 16 W samples (data/full_pull, 6 Dec)",
            "other batch": "mean of batch 1 → batch 2 and batch 2 → batch 1", "by outcome": {}}
     for o, name, _ in VAR_OUTCOMES:
         a = icc["all"][o]
@@ -412,13 +420,13 @@ def variance_data() -> dict:
         seven = a["all seven"]
         perm = seven["permutation baseline: share explained"]
         bars = {"all seven, in-sample": {"share": seven["share explained"], "CI": seven["share explained CI"],
-                                         "source": "data/walkthrough/icc.json"}}
+                                         "source": "data/full_pull/icc.json"}}
         def carried(rec: dict, src: str) -> dict:
             per = {k: rec[k]["share explained"] for k in DIRECTIONS}
             return {"share": float(np.mean(list(per.values()))), "by direction": per,
                     "CI by direction": {k: rec[k]["share explained CI"] for k in DIRECTIONS}, "source": src}
         bars["all seven, other batch"] = carried({k: a["out of sample"][k]["all seven"] for k in DIRECTIONS},
-                                                 "data/walkthrough/icc.json")
+                                                 "data/full_pull/icc.json")
         for bar, label in (("prompt length alone, other batch", "log prompt words alone"),
                            ("hint pull alone, other batch", "hint pull alone")):
             rec = singles[(label, o)]
@@ -430,12 +438,12 @@ def variance_data() -> dict:
     return out
 
 
-VAR_LABEL_W, VAR_MARK_R = 0.065, 0.012   # a value label's width and a marker's radius, in data units
+VAR_LABEL_W, VAR_MARK_R = 0.085, 0.012   # a value label's width and a marker's radius, in data units
 
 
 def _var_label_x(v: float, marks) -> float:
-    """Where a bar's value label starts: at the bar's end, or just past a direction marker that
-    would sit under the label."""
+    """Where a bar's value label starts: at the bar's end, or just past a direction marker (or
+    the dashed baseline) that would sit under the label."""
     x = v
     if v >= 0:
         for m in sorted(marks):
@@ -472,11 +480,12 @@ def fig_variance_explained(d: dict) -> list[str]:
                 ax.plot(marks, [y] * len(marks), ls="none", marker="o", ms=6.5, mfc=colour, mec="white", mew=1.2,
                         zorder=5)
             txt = f"{v:.0%}".replace("-", "−")
+            base = g["shuffled baseline (all seven, in-sample; permutation mean)"]
             if v < 0:
-                ax.annotate(txt, (_var_label_x(v, marks), y), xytext=(-4, 0), textcoords="offset points", ha="right",
+                ax.annotate(txt, (_var_label_x(v, marks + [base]), y), xytext=(-4, 0), textcoords="offset points", ha="right",
                             va="center", fontsize=10.5, color=INK)
             else:
-                ax.annotate(txt, (_var_label_x(v, marks), y), xytext=(4, 0), textcoords="offset points", ha="left",
+                ax.annotate(txt, (_var_label_x(v, marks + [base]), y), xytext=(4, 0), textcoords="offset points", ha="left",
                             va="center", fontsize=10.5, color=INK)
             ticks.append(y)
             labels.append(VAR_LABEL[bar])
