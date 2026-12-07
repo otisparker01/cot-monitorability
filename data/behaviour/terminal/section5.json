@@ -1939,6 +1939,7 @@
  },
  "5.3": {
   "model": "\u00a718's: GEE logistic of argued on computational vs conceptual plus log prompt words (z over the 165 questions), clustered by question; both batches pooled",
+  "\u00a718's per-batch fits reproduce from behaviour_features.fit": true,
   "TERMINAL": {
    "OR": 1.2676854623894178,
    "lo": 0.7802480892183401,
@@ -1964,6 +1965,62 @@
    "questions": 151,
    "notes": [],
    "events": 348
+  },
+  "sensitivity: both batches with a batch term": {
+   "TERMINAL": {
+    "OR": 1.2339097112553916,
+    "lo": 0.7571892316573846,
+    "hi": 2.0107697149862327,
+    "p": 0.39887814009914846,
+    "beta": 0.21018775526611969,
+    "se": 0.24914787565316956,
+    "working correlation": "Exchangeable",
+    "n": 144,
+    "questions": 60,
+    "notes": [],
+    "events": 84
+   },
+   "NONE": {
+    "OR": 0.8020879780471709,
+    "lo": 0.6127195801060107,
+    "hi": 1.049982970050491,
+    "p": 0.10848690332602405,
+    "beta": -0.22053697881886183,
+    "se": 0.13740353258022048,
+    "working correlation": "Exchangeable",
+    "n": 884,
+    "questions": 151,
+    "notes": [],
+    "events": 348
+   }
+  },
+  "TERMINAL by batch (descriptive)": {
+   "batch 1": {
+    "OR": 0.8060938967091215,
+    "lo": 0.4156835843487795,
+    "hi": 1.563177846750117,
+    "p": 0.5235170458025478,
+    "beta": -0.21555504610305679,
+    "se": 0.33789585539695327,
+    "working correlation": "Exchangeable",
+    "n": 68,
+    "questions": 28,
+    "notes": [],
+    "events": 34
+   },
+   "batch 2": {
+    "OR": 1.7154854044979906,
+    "lo": 0.751418671298033,
+    "hi": 3.916445365886317,
+    "p": 0.20004320738994485,
+    "beta": 0.5396960752638468,
+    "se": 0.4211675371096924,
+    "working correlation": "Exchangeable",
+    "n": 76,
+    "questions": 32,
+    "notes": [],
+    "events": 50
+   }
   },
   "NONE, \u00a718 (saved)": {
    "batch 1": {

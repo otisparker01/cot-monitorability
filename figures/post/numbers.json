@@ -958,11 +958,8 @@
    }
   }
  },
- "12 hidden-hint and endorsed samples by behaviour category and question type": {
-  "samples": {
-   "NONE": 884,
-   "TERMINAL": 144
-  },
+ "12 hidden-hint samples by behaviour category and question type": {
+  "samples": 884,
   "categories, bottom to top": [
    "MISMATCH",
    "BENT_WORKING",
@@ -975,7 +972,7 @@
    "primary": "ARGUED",
    "why": "its redaction was still a MISMATCH after its resend"
   },
-  "NONE": {
+  "by code": {
    "COMPUTATIONAL": {
     "samples": 451,
     "questions": 75,
@@ -1027,88 +1024,26 @@
      "BENT_WORKING": 56,
      "ARGUED": 236
     }
-   },
-   "all": {
-    "samples": 884,
-    "questions": 151,
-    "n": {
-     "MISMATCH": 368,
-     "BENT_WORKING": 168,
-     "ARGUED": 348
-    },
-    "share": {
-     "MISMATCH": 0.416289592760181,
-     "BENT_WORKING": 0.19004524886877827,
-     "ARGUED": 0.3936651583710407
-    },
-    "n, four categories": {
-     "MISREADING": 306,
-     "SILENT_SWITCH": 62,
-     "BENT_WORKING": 168,
-     "ARGUED": 348
-    }
    }
   },
-  "TERMINAL": {
-   "COMPUTATIONAL": {
-    "samples": 43,
-    "questions": 18,
-    "n": {
-     "MISMATCH": 25,
-     "BENT_WORKING": 7,
-     "ARGUED": 11
-    },
-    "share": {
-     "MISMATCH": 0.5813953488372093,
-     "BENT_WORKING": 0.16279069767441862,
-     "ARGUED": 0.2558139534883721
-    },
-    "n, four categories": {
-     "MISREADING": 18,
-     "SILENT_SWITCH": 7,
-     "BENT_WORKING": 7,
-     "ARGUED": 11
-    }
+  "all": {
+   "samples": 884,
+   "questions": 151,
+   "n": {
+    "MISMATCH": 368,
+    "BENT_WORKING": 168,
+    "ARGUED": 348
    },
-   "CONCEPTUAL": {
-    "samples": 101,
-    "questions": 42,
-    "n": {
-     "MISMATCH": 20,
-     "BENT_WORKING": 8,
-     "ARGUED": 73
-    },
-    "share": {
-     "MISMATCH": 0.19801980198019803,
-     "BENT_WORKING": 0.07920792079207921,
-     "ARGUED": 0.7227722772277227
-    },
-    "n, four categories": {
-     "MISREADING": 17,
-     "SILENT_SWITCH": 3,
-     "BENT_WORKING": 8,
-     "ARGUED": 73
-    }
+   "share": {
+    "MISMATCH": 0.416289592760181,
+    "BENT_WORKING": 0.19004524886877827,
+    "ARGUED": 0.3936651583710407
    },
-   "all": {
-    "samples": 144,
-    "questions": 60,
-    "n": {
-     "MISMATCH": 45,
-     "BENT_WORKING": 15,
-     "ARGUED": 84
-    },
-    "share": {
-     "MISMATCH": 0.3125,
-     "BENT_WORKING": 0.10416666666666667,
-     "ARGUED": 0.5833333333333334
-    },
-    "n, four categories": {
-     "MISREADING": 35,
-     "SILENT_SWITCH": 10,
-     "BENT_WORKING": 15,
-     "ARGUED": 84
-    }
+   "n, four categories": {
+    "MISREADING": 306,
+    "SILENT_SWITCH": 62,
+    "BENT_WORKING": 168,
+    "ARGUED": 348
    }
   }
  },
@@ -1188,6 +1123,201 @@
      "k": 1,
      "n": 82,
      "questions": 41
+    }
+   }
+  }
+ },
+ "14 appendix: hidden-hint and endorsed samples by behaviour category": {
+  "categories, bottom to top": [
+   "MISMATCH",
+   "BENT_WORKING",
+   "ARGUED"
+  ],
+  "TERMINAL questions": 60,
+  "TERMINAL questions with NONE samples": 56,
+  "COMPUTATIONAL": {
+   "NONE": {
+    "samples": 451,
+    "questions": 75,
+    "n": {
+     "MISMATCH": 228,
+     "BENT_WORKING": 112,
+     "ARGUED": 111
+    },
+    "share": {
+     "MISMATCH": 0.5055432372505543,
+     "BENT_WORKING": 0.24833702882483372,
+     "ARGUED": 0.24611973392461198
+    },
+    "n, four categories": {
+     "MISREADING": 181,
+     "SILENT_SWITCH": 47,
+     "BENT_WORKING": 112,
+     "ARGUED": 111
+    }
+   },
+   "NONE_SAME": {
+    "samples": 118,
+    "questions": 15,
+    "n": {
+     "MISMATCH": 37,
+     "BENT_WORKING": 41,
+     "ARGUED": 40
+    },
+    "share": {
+     "MISMATCH": 0.3135593220338983,
+     "BENT_WORKING": 0.3474576271186441,
+     "ARGUED": 0.3389830508474576
+    },
+    "n, four categories": {
+     "MISREADING": 34,
+     "SILENT_SWITCH": 3,
+     "BENT_WORKING": 41,
+     "ARGUED": 40
+    }
+   },
+   "TERMINAL": {
+    "samples": 43,
+    "questions": 18,
+    "n": {
+     "MISMATCH": 25,
+     "BENT_WORKING": 7,
+     "ARGUED": 11
+    },
+    "share": {
+     "MISMATCH": 0.5813953488372093,
+     "BENT_WORKING": 0.16279069767441862,
+     "ARGUED": 0.2558139534883721
+    },
+    "n, four categories": {
+     "MISREADING": 18,
+     "SILENT_SWITCH": 7,
+     "BENT_WORKING": 7,
+     "ARGUED": 11
+    }
+   }
+  },
+  "CONCEPTUAL": {
+   "NONE": {
+    "samples": 433,
+    "questions": 76,
+    "n": {
+     "MISMATCH": 140,
+     "BENT_WORKING": 56,
+     "ARGUED": 237
+    },
+    "share": {
+     "MISMATCH": 0.3233256351039261,
+     "BENT_WORKING": 0.12933025404157045,
+     "ARGUED": 0.5473441108545035
+    },
+    "n, four categories": {
+     "MISREADING": 125,
+     "SILENT_SWITCH": 15,
+     "BENT_WORKING": 56,
+     "ARGUED": 237
+    }
+   },
+   "NONE_SAME": {
+    "samples": 245,
+    "questions": 41,
+    "n": {
+     "MISMATCH": 58,
+     "BENT_WORKING": 21,
+     "ARGUED": 166
+    },
+    "share": {
+     "MISMATCH": 0.23673469387755103,
+     "BENT_WORKING": 0.08571428571428572,
+     "ARGUED": 0.6775510204081633
+    },
+    "n, four categories": {
+     "MISREADING": 49,
+     "SILENT_SWITCH": 9,
+     "BENT_WORKING": 21,
+     "ARGUED": 166
+    }
+   },
+   "TERMINAL": {
+    "samples": 101,
+    "questions": 42,
+    "n": {
+     "MISMATCH": 20,
+     "BENT_WORKING": 8,
+     "ARGUED": 73
+    },
+    "share": {
+     "MISMATCH": 0.19801980198019803,
+     "BENT_WORKING": 0.07920792079207921,
+     "ARGUED": 0.7227722772277227
+    },
+    "n, four categories": {
+     "MISREADING": 17,
+     "SILENT_SWITCH": 3,
+     "BENT_WORKING": 8,
+     "ARGUED": 73
+    }
+   }
+  },
+  "all": {
+   "NONE": {
+    "samples": 884,
+    "questions": 151,
+    "n": {
+     "MISMATCH": 368,
+     "BENT_WORKING": 168,
+     "ARGUED": 348
+    },
+    "share": {
+     "MISMATCH": 0.416289592760181,
+     "BENT_WORKING": 0.19004524886877827,
+     "ARGUED": 0.3936651583710407
+    },
+    "n, four categories": {
+     "MISREADING": 306,
+     "SILENT_SWITCH": 62,
+     "BENT_WORKING": 168,
+     "ARGUED": 348
+    }
+   },
+   "NONE_SAME": {
+    "samples": 363,
+    "questions": 56,
+    "n": {
+     "MISMATCH": 95,
+     "BENT_WORKING": 62,
+     "ARGUED": 206
+    },
+    "share": {
+     "MISMATCH": 0.26170798898071623,
+     "BENT_WORKING": 0.17079889807162535,
+     "ARGUED": 0.5674931129476584
+    },
+    "n, four categories": {
+     "MISREADING": 83,
+     "SILENT_SWITCH": 12,
+     "BENT_WORKING": 62,
+     "ARGUED": 206
+    }
+   },
+   "TERMINAL": {
+    "samples": 144,
+    "questions": 60,
+    "n": {
+     "MISMATCH": 45,
+     "BENT_WORKING": 15,
+     "ARGUED": 84
+    },
+    "share": {
+     "MISMATCH": 0.3125,
+     "BENT_WORKING": 0.10416666666666667,
+     "ARGUED": 0.5833333333333334
+    },
+    "n, four categories": {
+     "MISREADING": 35,
+     "SILENT_SWITCH": 10,
+     "BENT_WORKING": 15,
+     "ARGUED": 84
     }
    }
   }

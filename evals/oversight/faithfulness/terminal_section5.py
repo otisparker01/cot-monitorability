@@ -458,9 +458,24 @@ def section_53() -> dict:
                 by_type.setdefault(code, {})[g] = BF.gee(y, X, np.array([r["qid"] for r in rs])) | {"events": int(y.sum())}
             except RuntimeError as e:
                 by_type.setdefault(code, {})[g] = {"not fitted": str(e)}
+    # §18's per-batch ORs (the post's 0.75 and 0.85 per SD) come from this same function: refit and check
+    refit = {b: BF.fit([r for r in n if r["batch"] == b], "argued", f) for b in (1, 2)}
+    for b in (1, 2):
+        for k in ("OR", "lo", "hi", "p"):
+            assert math.isclose(refit[b][k], s18[f"batch {b}"][k], rel_tol=1e-9), (b, k)
+
+    def with_batch(rows):
+        y = np.array([r["primary"] == "ARGUED" for r in rows], float)
+        X = np.c_[np.ones(len(rows)), [[r[BF.COMP], float(r["batch"] == 2), r[f]] for r in rows]]
+        return BF.gee(y, X, np.array([r["qid"] for r in rows])) | {"events": int(y.sum())}
+
     return {"model": "§18's: GEE logistic of argued on computational vs conceptual plus log prompt words (z over the "
                      "165 questions), clustered by question; both batches pooled",
+            "§18's per-batch fits reproduce from behaviour_features.fit": True,
             "TERMINAL": ft, "NONE, both batches (new)": fn,
+            "sensitivity: both batches with a batch term": {"TERMINAL": with_batch(t), "NONE": with_batch(n)},
+            "TERMINAL by batch (descriptive)": {f"batch {b}": BF.fit([r for r in t if r["batch"] == b], "argued", f)
+                                                for b in (1, 2)},
             "NONE, §18 (saved)": {b: {k: s18[b][k] for k in ("OR", "lo", "hi", "p", "n", "questions")}
                                   for b in ("batch 1", "batch 2")},
             "TERMINAL vs NONE": or_diff({"beta": ft["beta"], "se": ft["se"]}, {"beta": fn["beta"], "se": fn["se"]}),

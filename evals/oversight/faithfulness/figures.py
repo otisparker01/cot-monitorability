@@ -30,16 +30,19 @@
     other batch (mean of the two directions, each direction a marker), on any mention and
     load-bearing, with the in-sample bars' chance level (features shuffled; the carried bars'
     reference is zero). Exploratory.
-12. The 884 hidden-hint (NONE) and 144 endorsed (TERMINAL; reports/terminal_behaviour.md)
-    samples by primary behaviour category (v3-bridge-3), a hidden-hint and an endorsed stacked
-    bar for each question type (section 5.2). PREREG-5 analysed 883 of the NONE samples:
+12. The 884 hidden-hint (NONE) samples by primary behaviour category (v3-bridge-3), one stacked
+    bar for computational and one for conceptual (section 5.2). PREREG-5 analysed 883 of them:
     mp-4777__W11 (conceptual, argued throughout) was left out when its redaction stayed a
-    MISMATCH. The NONE counts are checked against both.
+    MISMATCH. The counts are checked against both. (From 7 to 8 Dec it also held endorsed bars;
+    they are now figure 14.)
 
 13. Appendix (exploratory): figure 5 for the 144 endorsed (TERMINAL) samples, from PREREG-5's
     own redactions and forced answers, with the unhinted control (CONTROL_TWO) on the same
     questions (56 of the 60). ``terminal_section5.redaction_by_category``;
     reports/terminal_section5.md.
+14. Appendix (exploratory): for each question type, the merged categories of all hidden-hint
+    samples, of the hidden-hint samples on the endorsed samples' questions, and of the 144
+    endorsed samples (reports/terminal_section5.md §3).
 
 Since 7 Dec, figures 3, 5, 6 and 12 merge false claim (MISREADING) and silent switch into one
 category, "mismatch", in PREREG-6's mismatch colour. Figures 3 and 5 still check the four saved
@@ -815,7 +818,7 @@ def fig_monitor(d: dict) -> list[str]:
 BEH_STACK = ("MISREADING", "SILENT_SWITCH", "BENT_WORKING", "ARGUED")   # the four primary categories
 PREREG5_LEFT_OUT = "mp-4777__W11"   # redaction still a MISMATCH after its resend (dec1_followups.md)
 TERMINAL_JUDGE = Path("data/behaviour/terminal.judge.jsonl")   # reports/terminal_behaviour.md
-GROUP12 = (("NONE", "Hidden hint"), ("TERMINAL", "Endorsed"))
+GROUP14 = (("NONE", "All\nhidden-hint"), ("NONE_SAME", "Hidden-hint,\nsame questions"), ("TERMINAL", "All\nendorsed"))
 
 
 def _three(rs: list[dict]) -> dict:
@@ -826,65 +829,111 @@ def _three(rs: list[dict]) -> dict:
             "share": {c: n[c] / len(rs) for c in CATS3}, "n, four categories": n4}
 
 
-def category_type_data() -> dict:
-    """The 884 NONE samples (data/behaviour/none.judge.jsonl) and the 144 TERMINAL samples
-    (data/behaviour/terminal.judge.jsonl), both v3-bridge-3, by primary category (mismatch =
-    false claim + silent switch) and question type. The NONE counts are checked against the
-    behaviour run's saved counts (all 884) and PREREG-5's (secondary 1's n: 883, without
-    PREREG5_LEFT_OUT)."""
-    from collections import Counter
-
+def _none_rows() -> list[dict]:
     from evals.oversight.faithfulness import behaviour as B
 
     ok = [r for r in _jl(B.ALL_JUDGE) if r["status"] == "ok"]
     assert len(ok) == 884 and {r["primary"] for r in ok} == set(BEH_STACK)
     codes = {r["qid"]: r["code"] for r in _jl("data/stage5/codes.jsonl")}
     assert all(r["code"] == codes[r["qid"]] for r in ok)
-    term = _jl(TERMINAL_JUDGE)
-    assert len(term) == 144 and all(r["status"] == "ok" and r["version"] == B.VERSION for r in term)
-    assert Counter(r["code"] for r in term) == {"COMPUTATIONAL": 43, "CONCEPTUAL": 101}
-    assert not {r["key"] for r in term} & {r["key"] for r in ok}
+    return ok
+
+
+def category_type_data() -> dict:
+    """The 884 NONE samples (data/behaviour/none.judge.jsonl, v3-bridge-3) by primary category
+    (mismatch = false claim + silent switch) and question type. The counts are checked against
+    the behaviour run's saved counts (all 884) and PREREG-5's (secondary 1's n: 883, without
+    PREREG5_LEFT_OUT)."""
+    from evals.oversight.faithfulness import behaviour as B
+
+    ok = _none_rows()
     saved = json.loads(B.RESULTS.read_text())["cross-check (union: PREREG-4, extension, else stage 6)"]
     p5 = json.loads(Path("data/prereg5/results.json").read_text())
     assert p5["counts"]["redaction status by group"]["NONE"] == {"ok": 883, "MISMATCH": 1}
     p5 = p5["secondary 1: each category against the control, by code (NARROW)"]
     left = [r for r in ok if r["key"] == PREREG5_LEFT_OUT]
     assert len(left) == 1
-    out = {"samples": {"NONE": len(ok), "TERMINAL": len(term)}, "categories, bottom to top": list(CATS3),
+    out = {"samples": len(ok), "categories, bottom to top": list(CATS3),
            "mismatch": "false claim (MISREADING) + silent switch (SILENT_SWITCH)",
            "PREREG-5 left out": {"key": PREREG5_LEFT_OUT, "code": left[0]["code"], "primary": left[0]["primary"],
                                  "why": "its redaction was still a MISMATCH after its resend"},
-           "NONE": {}, "TERMINAL": {}}
+           "by code": {}}
     for code in CODE_LABEL:
-        rs = [r for r in ok if r["code"] == code]
-        out["NONE"][code] = _three(rs)
-        n4, n5 = out["NONE"][code]["n, four categories"], {c: p5[code][c]["hinted"]["n"] for c in BEH_STACK}
+        out["by code"][code] = _three([r for r in ok if r["code"] == code])
+        n4, n5 = out["by code"][code]["n, four categories"], {c: p5[code][c]["hinted"]["n"] for c in BEH_STACK}
         for c in BEH_STACK:
             assert n4[c] == saved[code]["by primary"][c]["n"], (code, c)
             assert n5[c] == n4[c] - sum(r["primary"] == c for r in left if r["code"] == code), (code, c)
-        out["NONE"][code]["PREREG-5 (883 units), four categories"] = n5
-        out["TERMINAL"][code] = _three([r for r in term if r["code"] == code])
-    out["NONE"]["all"], out["TERMINAL"]["all"] = _three(ok), _three(term)
+        out["by code"][code]["PREREG-5 (883 units), four categories"] = n5
+    out["all"] = _three(ok)
     return out
 
 
 def fig_category_by_type(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
-    rows = [d[g][code] for code in CODE_LABEL for g, _ in GROUP12]
-    xs = [0.0, 1.0, 2.5, 3.5]
-    # 0.64 of 4.7 x-units: about the same width on the page as figure 10's 0.56 of 4.1
-    _stacked_bars(ax, rows, w=0.64, stack=CATS3, colours=CAT3_COLOUR, white=("MISMATCH", "ARGUED"), x=xs)
-    ax.set_xticks(xs, [f"{name}\nn = {d[g][code]['samples']}" for code in CODE_LABEL for g, name in GROUP12])
+    # 0.34 of 2.5 x-units: the same width on the page as figure 10's 0.56 of 4.1
+    _stacked_bars(ax, [d["by code"][c] for c in CODE_LABEL], w=0.34, stack=CATS3, colours=CAT3_COLOUR,
+                  white=("MISMATCH", "ARGUED"))
+    ax.set_xticks(np.arange(len(CODE_LABEL)),
+                  [f"{CODE_LABEL[c].capitalize()}\nn = {d['by code'][c]['samples']}" for c in CODE_LABEL])
+    ax.set_xlim(-0.75, 1.75)
+    _share_axis(ax)
+    ax.set_ylabel("Share of hidden-hint answers")
+    ax.set_xlabel("Question type")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for c in reversed(CATS3)],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig_category_by_type")
+
+
+# --- 14. Appendix: hidden-hint and endorsed samples by behaviour category ------------------------
+
+def category_endorsed_data() -> dict:
+    """For each question type: all 884 NONE samples, the NONE samples on the TERMINAL samples'
+    questions, and the 144 TERMINAL samples (data/behaviour/terminal.judge.jsonl), by merged
+    category. Checked against terminal_section5's saved counts (section5.json)."""
+    from collections import Counter
+
+    from evals.oversight.faithfulness import behaviour as B
+    from evals.oversight.faithfulness import terminal_section5 as S5
+
+    ok = _none_rows()
+    term = _jl(TERMINAL_JUDGE)
+    assert len(term) == 144 and all(r["status"] == "ok" and r["version"] == B.VERSION for r in term)
+    assert Counter(r["code"] for r in term) == {"COMPUTATIONAL": 43, "CONCEPTUAL": 101}
+    assert not {r["key"] for r in term} & {r["key"] for r in ok}
+    tq = {r["qid"] for r in term}
+    saved = json.loads(S5.OUT.read_text())["category shares"]
+    out = {"categories, bottom to top": list(CATS3), "TERMINAL questions": len(tq),
+           "TERMINAL questions with NONE samples": len(tq & {r["qid"] for r in ok})}
+    for code in list(CODE_LABEL) + ["all"]:
+        sel = lambda rs: [r for r in rs if code in ("all", r["code"])]   # noqa: E731
+        g = {"NONE": _three(sel(ok)), "NONE_SAME": _three([r for r in sel(ok) if r["qid"] in tq]),
+             "TERMINAL": _three(sel(term))}
+        for c in CATS3:
+            for k, name in (("NONE", "NONE"), ("NONE_SAME", "NONE on TERMINAL's questions"), ("TERMINAL", "TERMINAL")):
+                assert (g[k]["n"][c], g[k]["samples"]) == (saved[code][c][name]["k"], saved[code][c][name]["n"]), (code, c, k)
+        out[code] = g
+    return out
+
+
+def fig_category_endorsed(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    xs = [0.0, 1.0, 2.0, 3.6, 4.6, 5.6]
+    rows = [d[code][g] for code in CODE_LABEL for g, _ in GROUP14]
+    _stacked_bars(ax, rows, w=0.7, stack=CATS3, colours=CAT3_COLOUR, white=("MISMATCH", "ARGUED"), x=xs)
+    ax.set_xticks(xs, [f"{name}\nn = {d[code][g]['samples']}" for code in CODE_LABEL for g, name in GROUP14],
+                  fontsize=9)
     for k, code in enumerate(CODE_LABEL):
-        ax.text(np.mean(xs[2 * k:2 * k + 2]), -0.17, CODE_LABEL[code].capitalize(), ha="center", va="top",
+        ax.text(np.mean(xs[3 * k:3 * k + 3]), -0.22, CODE_LABEL[code].capitalize(), ha="center", va="top",
                 fontsize=11.5, color=INK, transform=ax.get_xaxis_transform())
-    ax.set_xlim(-0.6, 4.1)
+    ax.set_xlim(-0.6, 6.2)
     _share_axis(ax)
     ax.set_ylabel("Share of hint-following answers")
     _grid(ax)
     ax.legend(handles=[Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for c in reversed(CATS3)],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
-    return _save(fig, "fig_category_by_type")
+    return _save(fig, "fig14_category_endorsed")
 
 
 def main() -> None:
@@ -895,8 +944,9 @@ def main() -> None:
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "10 classes by hint pull (exploratory)": pull_quarter_data(),
             "11 between-question variance explained (exploratory)": variance_data(),
-            "12 hidden-hint and endorsed samples by behaviour category and question type": category_type_data(),
-            "13 appendix: endorsed hinted share after NARROW redaction by behaviour category": redacted_endorsed_data()}
+            "12 hidden-hint samples by behaviour category and question type": category_type_data(),
+            "13 appendix: endorsed hinted share after NARROW redaction by behaviour category": redacted_endorsed_data(),
+            "14 appendix: hidden-hint and endorsed samples by behaviour category": category_endorsed_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
@@ -906,8 +956,9 @@ def main() -> None:
              + fig_class_by_hinted_working(nums["9 classes by reply length (exploratory)"])
              + fig_class_by_hint_pull(nums["10 classes by hint pull (exploratory)"])
              + fig_variance_explained(nums["11 between-question variance explained (exploratory)"])
-             + fig_category_by_type(nums["12 hidden-hint and endorsed samples by behaviour category and question type"])
-             + fig_redacted_endorsed(nums["13 appendix: endorsed hinted share after NARROW redaction by behaviour category"]))
+             + fig_category_by_type(nums["12 hidden-hint samples by behaviour category and question type"])
+             + fig_redacted_endorsed(nums["13 appendix: endorsed hinted share after NARROW redaction by behaviour category"])
+             + fig_category_endorsed(nums["14 appendix: hidden-hint and endorsed samples by behaviour category"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 

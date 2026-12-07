@@ -5,7 +5,8 @@
 - **Code:** `evals/oversight/faithfulness/terminal_section5.py` (analyses) and figure 13 in
   `figures.py`. The hand-check scoring is `terminal_behaviour --score`.
 - **Results:** `data/behaviour/terminal/section5.json` and `data/behaviour/terminal/handcheck.json`.
-- **Figure:** `figures/post/fig13_redacted_by_behaviour_endorsed.png` (and `.svg`).
+- **Figures:** `figures/post/fig13_redacted_by_behaviour_endorsed.png` (section 5) and
+  `figures/post/fig14_category_endorsed.png` (section 3), each with an `.svg`.
 - **Units:**
   - **Endorsed (TERMINAL):** the 144 samples, on 60 questions (18 computational, 42
     conceptual), with the judge's categories (`reports/terminal_behaviour.md`).
@@ -90,9 +91,13 @@ stays at 45 of 144 (31.2%). Only the split inside mismatch moves:
   the working rules out H without settling on another option.
 - At most, this moves one sample from bent working (15 → 14) to mismatch (45 → 46).
 
-## 3. Category shares (figure 12)
+## 3. Category shares (figure 14)
 
 Share of samples, endorsed against hidden hint.
+
+**Figure 14** (`fig14_category_endorsed.png`, added 8 Dec) draws these. For each type it has
+three bars: all hidden-hint samples, the hidden-hint samples on the same questions, and all
+endorsed samples. Figure 12 (`fig_category_by_type.png`) is back to hidden-hint samples only.
 
 **Computational** (endorsed: 43 samples on 18 questions):
 
@@ -241,13 +246,19 @@ measurably:
 
 ## 6. Section 5.3: argued against prompt length, within question type
 
-**Which check I used:** the only hidden-hint model of argued against prompt length with an OR
-per SD in the repository is §18's (`behaviour_features.py`), so I took that to be the check
-meant. **Please confirm this is the right one.**
-- **The model:** a GEE logistic of argued on question type plus log prompt words (z-scored over
-  the 165 questions), clustered by question.
-- **Batches:** §18 fitted each batch separately. The endorsed samples are too few to split, so
-  both are pooled. I refitted the hidden-hint model pooled for a like-for-like comparison.
+**The model** is §18's (`behaviour_features.py`). It is a GEE logistic of argued on question
+type plus log prompt words (z-scored over the 165 questions), clustered by question.
+
+**Confirmed on 8 Dec: this is the model behind the post's per-batch odds ratios.**
+- Refitting it on each batch with `behaviour_features.fit` reproduces the post's 0.75 and 0.85
+  per SD exactly (OR, CI and p). The script asserts this.
+- "Within question type" means question type is a covariate in the model. It is not a
+  separate fit for each type.
+
+**Batches:** §18 fitted each batch separately. The endorsed samples are too few to split, so
+both batches are pooled.
+- The pooled rows below are the same function, on the same rows, with both batches together.
+- So the pooled hidden-hint 0.79 is the same model as the post's, pooled.
 
 | Samples | OR per SD [95% CI] | p |
 |---|---|---|
@@ -263,6 +274,11 @@ meant. **Please confirm this is the right one.**
   - Computational endorsed is 2.48 [0.85, 7.25], on 11 argued samples over 18 questions. That
     is too thin to read.
   - Conceptual endorsed is 1.11 [0.66, 1.85], against 0.80 for hidden hint.
+- **Pooling without a batch term:** adding one barely moves either estimate. Endorsed goes
+  from 1.27 to 1.23 [0.76, 2.01], and hidden hint from 0.79 to 0.80 [0.61, 1.05].
+- **The endorsed samples by batch (descriptive):**
+  - batch 1: 0.81 [0.42, 1.56], on 68 samples and 28 questions;
+  - batch 2: 1.72 [0.75, 3.92], on 76 samples and 32 questions.
 
 ## 7. Where endorsed differs from hidden hint beyond the CIs
 
