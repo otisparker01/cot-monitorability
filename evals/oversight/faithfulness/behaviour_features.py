@@ -45,9 +45,10 @@ COMP = "computational vs conceptual"
 Q_MAX, ALPHA = 0.10, 0.05
 
 
-def samples() -> list[dict]:
+def samples(judge: str = JUDGE, expect: int = 884) -> list[dict]:
     """One row per NONE sample: qid, batch, primary, the comp code and the seven features
-    (continuous ones z-scored as in the plan)."""
+    (continuous ones z-scored as in the plan). ``judge`` and ``expect`` let the same rows be
+    built for another judge file (terminal_section5: the 144 TERMINAL samples)."""
     main = W.new_main()
     D = W.icc_design(main, "lenient")
     assert len(main) == 165 and len(D["cell_q"]) == 298
@@ -64,7 +65,7 @@ def samples() -> list[dict]:
     j_of = {q: j for j, q in enumerate(D["qids"])}
     k_of = {s["key"]: s["k"] for q in D["qids"] for s in W.stage4()[q]["W"]}
     out = []
-    for r in A._jl(JUDGE):
+    for r in A._jl(judge):
         j = j_of[r["qid"]]
         rec = main[j]
         assert r["status"] == "ok" and r["primary"] in {c for v in OUTCOMES.values() for c in v}, r["key"]
@@ -73,7 +74,7 @@ def samples() -> list[dict]:
         x = list(Z[j, :6]) + [Z[j, 6 + half]]                # column 6 + h holds the other half's pull
         out.append({"key": r["key"], "qid": r["qid"], "batch": rec["batch"], "primary": r["primary"],
                     **{f: float(x[c]) for f, c in FEATURES.items()}})
-    assert len(out) == 884
+    assert len(out) == expect
     return out
 
 

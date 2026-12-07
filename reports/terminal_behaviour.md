@@ -80,6 +80,9 @@ The detector is the working-length analysis's: `judge_v31.sentences` plus
     claim. NONE samples have no such sentence.
   - This touches at most those 9 items (6% of the 144), so the shares above would move by a few
     points at most. The two categories most affected are false claim and silent switch.
+  - **Read item by item on 7 Dec** (`reports/terminal_section5.md` §2): with the user-addressed
+    sentence ignored, 6 stay false claims and 3 become silent switches. The merged mismatch
+    share is unchanged.
 - **The secondary measure:** 13 primary quotes fall in the sentence holding v3.2's endorsement
   quote. The extra 2 are argued-throughout quotes inside a long v3.2 quote that spans several
   sentences (mp-5602).
@@ -106,6 +109,9 @@ and 10 conceptual.
   `.venv/bin/python -m evals.oversight.faithfulness.terminal_behaviour --score <labelled.jsonl>`.
   This is `behaviour.score` as sheet 3: derived-primary agreement and κ, and per-category κ.
   It is not a gate.
+- **Scored on 7 Dec** (Otis's labels, `data/behaviour/terminal/handcheck.json`): agreement 0.70,
+  κ 0.57 on four categories; 0.85, κ 0.77 with false claim and silent switch merged. See
+  `reports/terminal_section5.md` §1.
 
 ## 4. PREREG-5's redaction of the endorsement (existing data, no calls)
 

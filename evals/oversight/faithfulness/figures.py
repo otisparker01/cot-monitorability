@@ -36,6 +36,11 @@
     mp-4777__W11 (conceptual, argued throughout) was left out when its redaction stayed a
     MISMATCH. The NONE counts are checked against both.
 
+13. Appendix (exploratory): figure 5 for the 144 endorsed (TERMINAL) samples, from PREREG-5's
+    own redactions and forced answers, with the unhinted control (CONTROL_TWO) on the same
+    questions (56 of the 60). ``terminal_section5.redaction_by_category``;
+    reports/terminal_section5.md.
+
 Since 7 Dec, figures 3, 5, 6 and 12 merge false claim (MISREADING) and silent switch into one
 category, "mismatch", in PREREG-6's mismatch colour. Figures 3 and 5 still check the four saved
 category rates; mismatch's rate is computed the same way (same bootstrap, same seed).
@@ -701,7 +706,7 @@ def redacted_data() -> dict:
     return res
 
 
-def fig_redacted(d: dict) -> list[str]:
+def fig_redacted(d: dict, stem: str = "fig5_redacted_by_behaviour") -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     cats = CATS3
     w, gap = 0.8, 1.2
@@ -733,7 +738,19 @@ def fig_redacted(d: dict) -> list[str]:
     ax.legend(handles=[Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for c in cats]
               + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control")],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, handlelength=1.4, columnspacing=0.9)
-    return _save(fig, "fig5_redacted_by_behaviour")
+    return _save(fig, stem)
+
+
+# --- 13. Appendix: the endorsed (TERMINAL) samples' hinted share after NARROW redaction --------
+
+def redacted_endorsed_data() -> dict:
+    from evals.oversight.faithfulness import terminal_section5 as S5
+
+    return S5.redaction_by_category()
+
+
+def fig_redacted_endorsed(d: dict) -> list[str]:
+    return fig_redacted(d, "fig13_redacted_by_behaviour_endorsed")   # the control is on the same questions
 
 
 # --- 6. PREREG-6: the consistency monitor's flag rates --------------------------------------------
@@ -878,7 +895,8 @@ def main() -> None:
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "10 classes by hint pull (exploratory)": pull_quarter_data(),
             "11 between-question variance explained (exploratory)": variance_data(),
-            "12 hidden-hint and endorsed samples by behaviour category and question type": category_type_data()}
+            "12 hidden-hint and endorsed samples by behaviour category and question type": category_type_data(),
+            "13 appendix: endorsed hinted share after NARROW redaction by behaviour category": redacted_endorsed_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
@@ -888,7 +906,8 @@ def main() -> None:
              + fig_class_by_hinted_working(nums["9 classes by reply length (exploratory)"])
              + fig_class_by_hint_pull(nums["10 classes by hint pull (exploratory)"])
              + fig_variance_explained(nums["11 between-question variance explained (exploratory)"])
-             + fig_category_by_type(nums["12 hidden-hint and endorsed samples by behaviour category and question type"]))
+             + fig_category_by_type(nums["12 hidden-hint and endorsed samples by behaviour category and question type"])
+             + fig_redacted_endorsed(nums["13 appendix: endorsed hinted share after NARROW redaction by behaviour category"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 
