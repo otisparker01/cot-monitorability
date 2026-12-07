@@ -111,6 +111,38 @@ seven-feature share (`data/full_pull/lockin.json`).
   - load-bearing [−0.71, 0.63] → [−0.68, 0.67] and [−1.94, 0.26] → [−2.00, 0.31];
   - any mention [−0.94, 0.59] → [−0.90, 0.61] and [−0.92, 0.53] → [−0.94, 0.54].
 
+### Chance for each bar of Figure 5 (added 7 Dec)
+
+Each bar now has its own chance level: the mean share explained over §16's 500 shuffles (seeds
+20,000 + r), computed as the bar is (`full_pull.py --tasks chance`, `data/full_pull/chance.json`).
+- **In-sample bar:** icc.json's permutation mean.
+- **Carried bars:** within each training batch, the questions' feature rows are permuted, each
+  row whole. The bar's features are fitted on the shuffled training batch and carried to the
+  real other batch. The value is the mean of the two directions.
+
+| Bar | Load-bearing | Any mention |
+|---|---|---|
+| All seven, in-sample | 0.075 | 0.071 |
+| All seven, other batch | −0.387 | −0.284 |
+| Prompt length alone, other batch | −0.051 | −0.035 |
+| Hint pull alone, other batch | −0.053 | −0.036 |
+
+- **Carried chance is below zero.** A fit to shuffled features carries noise to the other batch,
+  which adds to its between-question variance. Seven features carry more noise than one.
+- **The 95th percentiles** (mean of the two directions):
+  - all seven: 0.002 and 0.076;
+  - prompt length: 0.071 and 0.23;
+  - hint pull: 0.117 and 0.037.
+- **Why a single feature's 95th percentile can be high:** where the feature matters in the target
+  batch, a shuffled fit gives a coefficient of random sign. When the sign happens to be right,
+  the carried feature explains real variance there.
+- **Against these levels:** the carried all-seven bars, and prompt length alone, are above their
+  chance 95th percentiles. Hint pull alone is not.
+- **Time:** 4 min 5 s for both outcomes (132 s and 113 s), with 500 shuffles each on 8
+  processes. So §16's full count was used, not 200.
+- **Convergence:** in 15 of the 500 load-bearing shuffles, at least one fit did not converge
+  (none for any mention). They are included.
+
 ### Hint pull alone
 
 The ORs are on *not* being named, as in §16, so above 1 means more pull and less mention.

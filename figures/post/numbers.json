@@ -789,7 +789,9 @@
        0.38014578530847243,
        0.7095317426738205
       ],
-      "source": "data/full_pull/icc.json"
+      "source": "data/full_pull/icc.json",
+      "chance": 0.07051091967357677,
+      "chance source": "data/full_pull/icc.json (permutation mean, 500 shuffles)"
      },
      "all seven, other batch": {
       "share": 0.2683930016233654,
@@ -807,7 +809,9 @@
         0.5388043467692363
        ]
       },
-      "source": "data/full_pull/icc.json"
+      "source": "data/full_pull/icc.json",
+      "chance": -0.2838640378173835,
+      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
      },
      "prompt length alone, other batch": {
       "share": 0.39628505372802314,
@@ -825,7 +829,9 @@
         0.6132103444068876
        ]
       },
-      "source": "data/walkthrough/icc_single.json (unchanged; checked)"
+      "source": "data/walkthrough/icc_single.json (unchanged; checked)",
+      "chance": -0.03457930850472837,
+      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
      },
      "hint pull alone, other batch": {
       "share": -0.00978880884223482,
@@ -843,7 +849,9 @@
         0.1420670198088663
        ]
       },
-      "source": "data/full_pull/icc_single.json"
+      "source": "data/full_pull/icc_single.json",
+      "chance": -0.03569409680514933,
+      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
      }
     },
     "shuffled baseline (all seven, in-sample; permutation mean)": 0.07051091967357677,
@@ -859,7 +867,9 @@
        0.2418514375180899,
        0.6184285185328784
       ],
-      "source": "data/full_pull/icc.json"
+      "source": "data/full_pull/icc.json",
+      "chance": 0.07501347627405638,
+      "chance source": "data/full_pull/icc.json (permutation mean, 500 shuffles)"
      },
      "all seven, other batch": {
       "share": 0.16476387620546795,
@@ -877,7 +887,9 @@
         0.3054489660777517
        ]
       },
-      "source": "data/full_pull/icc.json"
+      "source": "data/full_pull/icc.json",
+      "chance": -0.3872314424537349,
+      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
      },
      "prompt length alone, other batch": {
       "share": 0.08340902786689408,
@@ -895,7 +907,9 @@
         0.2879490305523535
        ]
       },
-      "source": "data/walkthrough/icc_single_other.json (unchanged; checked)"
+      "source": "data/walkthrough/icc_single_other.json (unchanged; checked)",
+      "chance": -0.0513987873165116,
+      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
      },
      "hint pull alone, other batch": {
       "share": 0.07020302317999216,
@@ -913,7 +927,9 @@
         0.3123665852465748
        ]
       },
-      "source": "data/full_pull/icc_single.json"
+      "source": "data/full_pull/icc_single.json",
+      "chance": -0.05342861704055556,
+      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
      }
     },
     "shuffled baseline (all seven, in-sample; permutation mean)": 0.07501347627405638,

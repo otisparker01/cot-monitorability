@@ -22,6 +22,7 @@ Tasks (``--tasks``, run in this order by default):
   λ = 0 check against this icc.json.
 - lockin: the gain from adding lock-in and no-reasoning pull (``lockin.icc_step``), both
   §16 readings (added 7 Dec).
+- chance: chance for each of Figure 5's carried bars, from §16's 500 shuffles (added 7 Dec).
 - compare: old and new side by side (comparison.json), for reports/full_pull.md.
 
 No API calls.
@@ -233,6 +234,86 @@ def lockin_task() -> dict:
     return R
 
 
+# --- chance for each carried bar of Figure 5 (added 7 Dec) -----------------------------------------
+
+CHANCE_BARS = (("all seven", tuple(range(1, W.ICC_MODELS["all seven"] + 1))),
+               ("prompt length alone", (W.single_col("log_pw"),)),
+               ("hint pull alone", (W.single_col("pull_other"),)))
+CHANCE_SEED = 20_000          # §16's permutation seeds: seed (0) + 20,000 + r
+
+
+def _chance_rep(r: int) -> list[float]:
+    """One shuffle: within each batch, the questions' feature rows permuted (each row whole, as
+    §16's permutation baseline). For each bar and direction, the bar's features are fitted on the
+    shuffled training batch and carried, as an offset with a free intercept, to the real other
+    batch: 1 − σ²_offset / σ²_null there. Then whether every fit converged."""
+    d = W._ICC_DATA
+    rng = np.random.default_rng(CHANCE_SEED + r)
+    perm = np.arange(len(d["R"]))
+    for b in W.BATCHES:
+        qs = d["qs"][b]
+        perm[qs] = rng.permutation(qs)
+    Xp = W._assemble(d["R"][perm], d["cell_q"], d["cell_half"], d["tf"])
+    X, y, n, cq, cb = d["X"], d["y"], d["n"], d["cell_q"], d["cell_batch"]
+    out, ok = [], True
+    for _, cols in CHANCE_BARS:
+        c = [0, *cols]
+        for a, t in DIRECTIONS:
+            s, g = cb == a, cb == t
+            fs = glmm.fit(Xp[s][:, c], y[s], n[s], cq[s], start=W._null_start(d["null theta"][a], len(cols)), se=False)
+            off = X[g][:, list(cols)] @ fs["beta"][1:]
+            fo = glmm.fit(np.ones((int(g.sum()), 1)), y[g], n[g], cq[g], start=d["null theta"][t], se=False, offset=off)
+            out.append(1 - fo["sigma"] ** 2 / d["null sigma2"][t])
+            ok &= fs["converged"] and fo["converged"]
+    return out + [float(ok)]
+
+
+def chance_task(reps: int = W.ICC_BASELINE_REPS, procs: int = 8) -> dict:
+    """Chance for each carried bar of Figure 5: the mean share explained over §16's 500
+    shuffles (the same seeds), each computed as the bar is (fitted on the training batch, carried
+    to the other, averaged over the two directions). The in-sample bar's chance is icc.json's
+    permutation mean."""
+    import time
+
+    main = W.new_main()
+    icc = _read(OUT / "icc.json")
+    R = {"reps": reps, "seeds": f"{CHANCE_SEED} + r, r = 0 … {reps - 1} (§16's permutation seeds)",
+         "shuffle": "within each training batch, each question's feature row whole; the target batch is real",
+         "pull": "all 16", "outcomes": {}}
+    t_all = time.time()
+    for o in OUTCOMES:
+        t0 = time.time()
+        D = W.icc_design(main, o, pull="full")
+        X, y, n, cq = D["X"], D["y"], D["n"], D["cell_q"]
+        cb = D["batch"][cq]
+        nulls = {b: glmm.fit(np.ones((int((cb == b).sum()), 1)), y[cb == b], n[cb == b], cq[cb == b], se=False)
+                 for b in W.BATCHES}
+        for (a, t), key in zip(DIRECTIONS, DKEYS):      # the target null is the one the bars used
+            want = icc["all"][o]["out of sample"][key]["all seven"]["target null sigma2"]
+            assert abs(nulls[t]["sigma"] ** 2 - want) < 1e-9, (o, key)
+        kw = dict(R=D["R"], X=X, y=y, n=n, cell_q=cq, cell_half=D["cell_half"], tf=D["tf"], cell_batch=cb,
+                  qs={b: np.flatnonzero(D["batch"] == b) for b in W.BATCHES},
+                  **{"null theta": {b: f["theta"] for b, f in nulls.items()},
+                     "null sigma2": {b: f["sigma"] ** 2 for b, f in nulls.items()}})
+        with Pool(procs, initializer=W._icc_init, initargs=(kw,)) as pool:
+            B = np.array(pool.map(_chance_rep, range(reps), chunksize=5))
+        res = {}
+        for i, (bar, _) in enumerate(CHANCE_BARS):
+            per = {key: B[:, 2 * i + j] for j, key in enumerate(DKEYS)}
+            both = (per[DKEYS[0]] + per[DKEYS[1]]) / 2
+            res[bar] = {"chance (mean of the two directions)": float(both.mean()),
+                        "95th percentile (mean of the two directions)": float(np.percentile(both, 95)),
+                        **{f"{key}: mean": float(v.mean()) for key, v in per.items()}}
+        res["all seven, in-sample (icc.json permutation mean)"] = icc["all"][o]["all seven"]["permutation baseline: share explained"]["mean"]
+        res["replicates with a fit not converged"] = int((B[:, -1] < 1).sum())
+        res["seconds"] = round(time.time() - t0, 1)
+        R["outcomes"][o] = res
+        print(f"chance: {o}, {res['seconds']} s", flush=True)
+    R["seconds, total"] = round(time.time() - t_all, 1)
+    _write("chance.json", R)
+    return R
+
+
 # --- old and new side by side ------------------------------------------------------------------
 
 def compare() -> dict:
@@ -284,7 +365,7 @@ def compare() -> dict:
 
 
 TASKS = {"prompt": prompt_task, "null": null_task, "icc": icc_task, "single": single_task, "ridge": ridge_task,
-         "lockin": lockin_task, "compare": compare}
+         "lockin": lockin_task, "chance": chance_task, "compare": compare}
 
 
 def main() -> None:

@@ -11,4 +11,5 @@ Written by `python -m evals.oversight.faithfulness.full_pull`. No API calls. The
 | `icc_single.json` | Hint pull alone (all 16), strict and lenient: by batch, and carried to the other batch (`walkthrough.single_one`, 10,000 reps, seed 1) |
 | `ridge.json` | The ridge check (`reports/ridge_oos_plan.md`, the same grid, folds and seed) with the all-16 pull |
 | `lockin.json` | The gain from adding lock-in and no-reasoning pull to the all-seven model (`lockin.icc_step`), both readings, old and new (7 Dec) |
+| `chance.json` | Chance for each of Figure 5's carried bars: §16's 500 shuffles (seeds 20,000 + r) within the training batch, fitted, carried to the real other batch, the mean of the two directions; with timings (7 Dec) |
 | `comparison.json` | Old (split pull) and new (all 16) side by side |

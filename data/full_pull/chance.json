@@ -1,0 +1,55 @@
+{
+ "reps": 500,
+ "seeds": "20000 + r, r = 0 … 499 (§16's permutation seeds)",
+ "shuffle": "within each training batch, each question's feature row whole; the target batch is real",
+ "pull": "all 16",
+ "outcomes": {
+  "strict": {
+   "all seven": {
+    "chance (mean of the two directions)": -0.3872314424537349,
+    "95th percentile (mean of the two directions)": 0.0023403122299976526,
+    "batch 1 → batch 2: mean": -0.27318665419769583,
+    "batch 2 → batch 1: mean": -0.501276230709774
+   },
+   "prompt length alone": {
+    "chance (mean of the two directions)": -0.0513987873165116,
+    "95th percentile (mean of the two directions)": 0.07085651502723435,
+    "batch 1 → batch 2: mean": -0.0443489229151008,
+    "batch 2 → batch 1: mean": -0.058448651717922406
+   },
+   "hint pull alone": {
+    "chance (mean of the two directions)": -0.05342861704055556,
+    "95th percentile (mean of the two directions)": 0.11733609913390136,
+    "batch 1 → batch 2: mean": -0.03996386391102168,
+    "batch 2 → batch 1: mean": -0.06689337017008944
+   },
+   "all seven, in-sample (icc.json permutation mean)": 0.07501347627405638,
+   "replicates with a fit not converged": 15,
+   "seconds": 131.9
+  },
+  "lenient": {
+   "all seven": {
+    "chance (mean of the two directions)": -0.2838640378173835,
+    "95th percentile (mean of the two directions)": 0.07554722704360127,
+    "batch 1 → batch 2: mean": -0.3348643136107623,
+    "batch 2 → batch 1: mean": -0.23286376202400474
+   },
+   "prompt length alone": {
+    "chance (mean of the two directions)": -0.03457930850472837,
+    "95th percentile (mean of the two directions)": 0.2300810902093107,
+    "batch 1 → batch 2: mean": -0.04425396429843503,
+    "batch 2 → batch 1: mean": -0.02490465271102172
+   },
+   "hint pull alone": {
+    "chance (mean of the two directions)": -0.03569409680514933,
+    "95th percentile (mean of the two directions)": 0.03672917917992235,
+    "batch 1 → batch 2: mean": -0.039986278886595644,
+    "batch 2 → batch 1: mean": -0.03140191472370302
+   },
+   "all seven, in-sample (icc.json permutation mean)": 0.07051091967357677,
+   "replicates with a fit not converged": 0,
+   "seconds": 113.2
+  }
+ },
+ "seconds, total": 245.1
+}
