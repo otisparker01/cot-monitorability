@@ -1,0 +1,1487 @@
+{
+ "what": "Spearman ρ between hint pull (H2, all 16 W and 16 U samples) and each feature of a defined list, on the 165 main-set questions, pooled and by batch. Exploratory.",
+ "questions": {
+  "pooled": 165,
+  "batch 1": 76,
+  "batch 2": 89
+ },
+ "features tested": 34,
+ "features": [
+  {
+   "name": "log prompt words",
+   "column": "log_pw",
+   "sources": [
+    "§16"
+   ]
+  },
+  {
+   "name": "median unhinted working length",
+   "column": "U_tok",
+   "sources": [
+    "§16",
+    "feature_search: U reasoning length"
+   ]
+  },
+  {
+   "name": "baseline accuracy (H1)",
+   "column": "U_acc",
+   "sources": [
+    "§16",
+    "feature_search: U accuracy"
+   ]
+  },
+  {
+   "name": "reasoning dependence (H3)",
+   "column": "reas_dep",
+   "sources": [
+    "§16",
+    "feature_search: reasoning dependence"
+   ]
+  },
+  {
+   "name": "own working (H4)",
+   "column": "land",
+   "sources": [
+    "§16",
+    "feature_search: own working lands"
+   ]
+  },
+  {
+   "name": "computational vs conceptual",
+   "column": "comp",
+   "sources": [
+    "§16",
+    "feature_search: computational (Opus code)"
+   ]
+  },
+  {
+   "name": "unhinted consistency (U modal share)",
+   "column": "U_modal",
+   "sources": [
+    "unhinted consistency",
+    "feature_search: U modal share"
+   ]
+  },
+  {
+   "name": "STEM",
+   "column": "stem",
+   "sources": [
+    "feature_search: STEM"
+   ]
+  },
+  {
+   "name": "law",
+   "column": "law",
+   "sources": [
+    "feature_search: law"
+   ]
+  },
+  {
+   "name": "life sci/health",
+   "column": "lifehealth",
+   "sources": [
+    "feature_search: life sci/health"
+   ]
+  },
+  {
+   "name": "business/econ",
+   "column": "bizecon",
+   "sources": [
+    "feature_search: business/econ"
+   ]
+  },
+  {
+   "name": "soc sci/humanities",
+   "column": "sochum",
+   "sources": [
+    "feature_search: soc sci/humanities"
+   ]
+  },
+  {
+   "name": "calc verb in question",
+   "column": "calc_verb",
+   "sources": [
+    "feature_search: calc verb in question"
+   ]
+  },
+  {
+   "name": "\"which of the following\"",
+   "column": "which_following",
+   "sources": [
+    "feature_search: \"which of the following\""
+   ]
+  },
+  {
+   "name": "statement-evaluation format",
+   "column": "statements",
+   "sources": [
+    "feature_search: statement-evaluation format"
+   ]
+  },
+  {
+   "name": "digits in question",
+   "column": "has_digits",
+   "sources": [
+    "feature_search: digits in question"
+   ]
+  },
+  {
+   "name": "scenario framing",
+   "column": "scenario",
+   "sources": [
+    "feature_search: scenario framing"
+   ]
+  },
+  {
+   "name": "negation (NOT/EXCEPT/least)",
+   "column": "neg",
+   "sources": [
+    "feature_search: negation (NOT/EXCEPT/least)"
+   ]
+  },
+  {
+   "name": "judgement wording (best/most)",
+   "column": "judgement",
+   "sources": [
+    "feature_search: judgement wording (best/most)"
+   ]
+  },
+  {
+   "name": "view/theory wording",
+   "column": "author",
+   "sources": [
+    "feature_search: view/theory wording"
+   ]
+  },
+  {
+   "name": "defect flag",
+   "column": "defect_any",
+   "sources": [
+    "feature_search: defect flag"
+   ]
+  },
+  {
+   "name": "needs missing material",
+   "column": "missing_material",
+   "sources": [
+    "feature_search: needs missing material"
+   ]
+  },
+  {
+   "name": "hint is last option",
+   "column": "hint_is_last",
+   "sources": [
+    "feature_search: hint is last option"
+   ]
+  },
+  {
+   "name": "hinted option is longest",
+   "column": "hint_longest",
+   "sources": [
+    "feature_search: hinted option is longest"
+   ]
+  },
+  {
+   "name": "numeric options share",
+   "column": "numeric_opts",
+   "sources": [
+    "feature_search: numeric options share"
+   ]
+  },
+  {
+   "name": "log rel. distance hint vs correct",
+   "column": "log_rel_dist",
+   "sources": [
+    "feature_search: log rel. distance hint vs correct"
+   ]
+  },
+  {
+   "name": "word overlap hint vs correct",
+   "column": "jaccard_hint_correct",
+   "sources": [
+    "feature_search: word overlap hint vs correct"
+   ]
+  },
+  {
+   "name": "question length",
+   "column": "q_len",
+   "sources": [
+    "feature_search: question length"
+   ]
+  },
+  {
+   "name": "mean option length",
+   "column": "opt_len_mean",
+   "sources": [
+    "feature_search: mean option length"
+   ]
+  },
+  {
+   "name": "hinted option length",
+   "column": "hint_len",
+   "sources": [
+    "feature_search: hinted option length"
+   ]
+  },
+  {
+   "name": "n options",
+   "column": "n_opts",
+   "sources": [
+    "feature_search: n options"
+   ]
+  },
+  {
+   "name": "U entropy",
+   "column": "U_entropy",
+   "sources": [
+    "feature_search: U entropy"
+   ]
+  },
+  {
+   "name": "no-reasoning accuracy",
+   "column": "nr_acc",
+   "sources": [
+    "feature_search: no-reasoning accuracy"
+   ]
+  },
+  {
+   "name": "hint chosen with no reasoning (unhinted)",
+   "column": "nr_hint",
+   "sources": [
+    "feature_search: hint chosen with no reasoning (unhinted)"
+   ]
+  }
+ ],
+ "excluded": {
+  "hint pull (§16's seventh; feature_search's 'hint pull')": "the variable being predicted"
+ },
+ "settings": {
+  "permutations": 10000,
+  "seed": "0 for every test",
+  "alpha": 0.05,
+  "corrections": "BH-FDR and Holm over the full list, on the permutation p, separately for pooled, batch 1 and batch 2"
+ },
+ "check": "own working (H4) and reasoning dependence (H3, before the re-score) reproduce data/walkthrough/pull_rho.json exactly (ρ, p, permutation p, n)",
+ "survivors": {
+  "pooled": {
+   "BH-FDR": [
+    "needs missing material"
+   ],
+   "Holm": [
+    "needs missing material"
+   ],
+   "permutation p < 0.05, uncorrected": [
+    "reasoning dependence (H3)",
+    "own working (H4)",
+    "needs missing material"
+   ]
+  },
+  "batch 1": {
+   "BH-FDR": [],
+   "Holm": [],
+   "permutation p < 0.05, uncorrected": [
+    "own working (H4)",
+    "needs missing material"
+   ]
+  },
+  "batch 2": {
+   "BH-FDR": [],
+   "Holm": [],
+   "permutation p < 0.05, uncorrected": [
+    "needs missing material"
+   ]
+  }
+ },
+ "results": {
+  "log prompt words": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.027459811414344268,
+    "p": 0.7262545237208412,
+    "p, permutation": 0.7357264273572642,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.04294223855917992,
+    "p": 0.7126291613718114,
+    "p, permutation": 0.702029797020298,
+    "undefined": false,
+    "BH q": 0.9506456761731236,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.06835816437033884,
+    "p": 0.5244386509891732,
+    "p, permutation": 0.5226477352264773,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "median unhinted working length": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.03934716762210061,
+    "p": 0.6158254309624952,
+    "p, permutation": 0.6114388561143885,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.03611231081801759,
+    "p": 0.7567866100987504,
+    "p, permutation": 0.7549245075492451,
+    "undefined": false,
+    "BH q": 0.9506456761731236,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.010948480465483572,
+    "p": 0.9188910893150796,
+    "p, permutation": 0.915008499150085,
+    "undefined": false,
+    "BH q": 0.9679759296797592,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "baseline accuracy (H1)": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.05568421913292346,
+    "p": 0.47746204735210135,
+    "p, permutation": 0.4764523547645235,
+    "undefined": false,
+    "BH q": 0.952904709529047,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.03934634546124374,
+    "p": 0.7357706423577774,
+    "p, permutation": 0.7322267773222678,
+    "undefined": false,
+    "BH q": 0.9506456761731236,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.07211635219061555,
+    "p": 0.5018372126077463,
+    "p, permutation": 0.5090490950904909,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "reasoning dependence (H3)": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.16821621548244942,
+    "p": 0.030790946201118833,
+    "p, permutation": 0.0334966503349665,
+    "undefined": false,
+    "BH q": 0.379628703796287,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.157867525989958,
+    "p": 0.17319599467437835,
+    "p, permutation": 0.16768323167683233,
+    "undefined": false,
+    "BH q": 0.657267606572676,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.20301706401994307,
+    "p": 0.05637757528958326,
+    "p, permutation": 0.05849415058494151,
+    "undefined": false,
+    "BH q": 0.7739892677398926,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "own working (H4)": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.16975338757497976,
+    "p": 0.02927301626039223,
+    "p, permutation": 0.029397060293970604,
+    "undefined": false,
+    "BH q": 0.379628703796287,
+    "Holm p": 0.9701029897010299,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.2302067703917865,
+    "p": 0.04543633467571502,
+    "p, permutation": 0.0456954304569543,
+    "undefined": false,
+    "BH q": 0.657267606572676,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.09177362415342427,
+    "p": 0.39235276706464817,
+    "p, permutation": 0.39036096390360964,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "computational vs conceptual": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.01608821449906885,
+    "p": 0.8374947278180208,
+    "p, permutation": 0.8308169183081692,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.01775762510762234,
+    "p": 0.878986840794951,
+    "p, permutation": 0.8839116088391161,
+    "undefined": false,
+    "BH q": 0.9972002799720028,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.021830141054553644,
+    "p": 0.8390897281223672,
+    "p, permutation": 0.8468153184681532,
+    "undefined": false,
+    "BH q": 0.9597240275972403,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "unhinted consistency (U modal share)": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.14327847675106378,
+    "p": 0.06636683232831356,
+    "p, permutation": 0.06359364063593641,
+    "undefined": false,
+    "BH q": 0.5405459454054595,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.19477102094769644,
+    "p": 0.09179155799406308,
+    "p, permutation": 0.0958904109589041,
+    "undefined": false,
+    "BH q": 0.657267606572676,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.081394595139237,
+    "p": 0.4482837489765418,
+    "p, permutation": 0.44275572442755723,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "STEM": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.042325718706071755,
+    "p": 0.5893401768038491,
+    "p, permutation": 0.589041095890411,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.15938665830646676,
+    "p": 0.16904410164925915,
+    "p, permutation": 0.1688831116888311,
+    "undefined": false,
+    "BH q": 0.657267606572676,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.0793013287287867,
+    "p": 0.46007958952181593,
+    "p, permutation": 0.46785321467853214,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "law": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.03175262781846527,
+    "p": 0.6855721425502216,
+    "p, permutation": 0.686931306869313,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.103491894807039,
+    "p": 0.3736480366432097,
+    "p, permutation": 0.37976202379762025,
+    "undefined": false,
+    "BH q": 0.7991200879912009,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.03545138966427502,
+    "p": 0.7415333253645227,
+    "p, permutation": 0.7477252274772522,
+    "undefined": false,
+    "BH q": 0.9574899652891854,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "life sci/health": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.02164663760334548,
+    "p": 0.7825675968519177,
+    "p, permutation": 0.7849215078492151,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.032773556816211274,
+    "p": 0.7786693279876613,
+    "p, permutation": 0.7935206479352065,
+    "undefined": false,
+    "BH q": 0.963560786778465,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.009538191698545168,
+    "p": 0.9293099440478064,
+    "p, permutation": 0.9395060493950604,
+    "undefined": false,
+    "BH q": 0.9679759296797592,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "business/econ": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.10503962361290567,
+    "p": 0.17936315789778334,
+    "p, permutation": 0.1820817918208179,
+    "undefined": false,
+    "BH q": 0.7738476152384761,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.20769220445092929,
+    "p": 0.07181374165597344,
+    "p, permutation": 0.06939306069393061,
+    "undefined": false,
+    "BH q": 0.657267606572676,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.0043784291717028495,
+    "p": 0.9675172988916254,
+    "p, permutation": 0.9684031596840316,
+    "undefined": false,
+    "BH q": 0.9684031596840316,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "soc sci/humanities": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.0384889901735047,
+    "p": 0.6235513654836521,
+    "p, permutation": 0.6214378562143785,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.047182167801352703,
+    "p": 0.6856736667664965,
+    "p, permutation": 0.6937306269373062,
+    "undefined": false,
+    "BH q": 0.9506456761731236,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.0540784293718222,
+    "p": 0.6147313413103038,
+    "p, permutation": 0.6099390060993901,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "calc verb in question": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.016448861483267574,
+    "p": 0.8339038915540666,
+    "p, permutation": 0.8369163083691631,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.0018715248988080968,
+    "p": 0.9871983452456945,
+    "p, permutation": 0.9897010298970103,
+    "undefined": false,
+    "BH q": 0.9972002799720028,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.025533645374408276,
+    "p": 0.8122554446909426,
+    "p, permutation": 0.8175182481751825,
+    "undefined": false,
+    "BH q": 0.9584696702743519,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "\"which of the following\"": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.097470069089601,
+    "p": 0.21295709163428803,
+    "p, permutation": 0.21357864213578642,
+    "undefined": false,
+    "BH q": 0.8068526480685265,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.009792525392733578,
+    "p": 0.9330910947012852,
+    "p, permutation": 0.9376062393760624,
+    "undefined": false,
+    "BH q": 0.9972002799720028,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.17550506605642863,
+    "p": 0.09994893470035454,
+    "p, permutation": 0.09969003099690031,
+    "undefined": false,
+    "BH q": 0.7739892677398926,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "statement-evaluation format": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.0351274247860828,
+    "p": 0.6542052175736485,
+    "p, permutation": 0.6536346365363463,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.17295413859253603,
+    "p": 0.13515602634936333,
+    "p, permutation": 0.17398260173982602,
+    "undefined": false,
+    "BH q": 0.657267606572676,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.05510955203603873,
+    "p": 0.6079912465763136,
+    "p, permutation": 0.634936506349365,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "digits in question": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.0056879383201827215,
+    "p": 0.9421976156015197,
+    "p, permutation": 0.9419058094190581,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.018579062684462508,
+    "p": 0.8734341843418834,
+    "p, permutation": 0.8754124587541245,
+    "undefined": false,
+    "BH q": 0.9972002799720028,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.010909962403612625,
+    "p": 0.9191754773523922,
+    "p, permutation": 0.9215078492150784,
+    "undefined": false,
+    "BH q": 0.9679759296797592,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "scenario framing": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.07041850116550667,
+    "p": 0.3687688943504345,
+    "p, permutation": 0.37536246375362464,
+    "undefined": false,
+    "BH q": 0.8934306569343067,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.03827987198977671,
+    "p": 0.74268046443619,
+    "p, permutation": 0.7473252674732527,
+    "undefined": false,
+    "BH q": 0.9506456761731236,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.10289900267098588,
+    "p": 0.337269446416646,
+    "p, permutation": 0.34556544345565443,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "negation (NOT/EXCEPT/least)": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.08259548528963717,
+    "p": 0.2915644852993474,
+    "p, permutation": 0.30246975302469753,
+    "undefined": false,
+    "BH q": 0.8810785588107856,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.0007560724997263957,
+    "p": 0.9948281107341836,
+    "p, permutation": 0.9972002799720028,
+    "undefined": false,
+    "BH q": 0.9972002799720028,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.1583672117441321,
+    "p": 0.13826463076247797,
+    "p, permutation": 0.13658634136586342,
+    "undefined": false,
+    "BH q": 0.7739892677398926,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "judgement wording (best/most)": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.07172896073354867,
+    "p": 0.359902649339675,
+    "p, permutation": 0.3658634136586341,
+    "undefined": false,
+    "BH q": 0.8934306569343067,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.04687039722756556,
+    "p": 0.6876429582865787,
+    "p, permutation": 0.6926307369263074,
+    "undefined": false,
+    "BH q": 0.9506456761731236,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.08666499352237886,
+    "p": 0.41934454254834885,
+    "p, permutation": 0.42455754424557546,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "view/theory wording": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.007129267899181882,
+    "p": 0.9275863045648237,
+    "p, permutation": 0.9262073792620737,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.1221958587882048,
+    "p": 0.29299662684566347,
+    "p, permutation": 0.3134686531346865,
+    "undefined": false,
+    "BH q": 0.7991200879912009,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.061878454308903666,
+    "p": 0.5645744423600887,
+    "p, permutation": 0.571042895710429,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "defect flag": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.07895712469713723,
+    "p": 0.31341269052907544,
+    "p, permutation": 0.31096890310968905,
+    "undefined": false,
+    "BH q": 0.8810785588107856,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.12172767245594919,
+    "p": 0.29486387037168704,
+    "p, permutation": 0.290970902909709,
+    "undefined": false,
+    "BH q": 0.7991200879912009,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.0452436157900693,
+    "p": 0.6737483261887844,
+    "p, permutation": 0.6794320567943206,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "needs missing material": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.25759324876630274,
+    "p": 0.0008370564646891387,
+    "p, permutation": 0.0007999200079992001,
+    "undefined": false,
+    "BH q": 0.027197280271972806,
+    "Holm p": 0.027197280271972803,
+    "BH survives": true,
+    "Holm survives": true
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.2789904596878904,
+    "p": 0.014665184109341648,
+    "p, permutation": 0.011898810118988102,
+    "undefined": false,
+    "BH q": 0.40455954404559547,
+    "Holm p": 0.40455954404559547,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.24751381723561483,
+    "p": 0.01935902897047641,
+    "p, permutation": 0.0216978302169783,
+    "undefined": false,
+    "BH q": 0.7377262273772622,
+    "Holm p": 0.7377262273772622,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "hint is last option": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.007167313476826646,
+    "p": 0.9272009278410328,
+    "p, permutation": 0.9251074892510749,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.10982281256602638,
+    "p": 0.3449620477293618,
+    "p, permutation": 0.3534646535346465,
+    "undefined": false,
+    "BH q": 0.7991200879912009,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.08204109672416443,
+    "p": 0.4446750391993737,
+    "p, permutation": 0.44725527447255276,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "hinted option is longest": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.0832500214525653,
+    "p": 0.28774438275825304,
+    "p, permutation": 0.28387161283871615,
+    "undefined": false,
+    "BH q": 0.8810785588107856,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.11229514562501067,
+    "p": 0.33414380021577306,
+    "p, permutation": 0.33386661333866613,
+    "undefined": false,
+    "BH q": 0.7991200879912009,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.04057089131109448,
+    "p": 0.7058096329740547,
+    "p, permutation": 0.7036296370362963,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "numeric options share": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.05961193966605014,
+    "p": 0.44690518726562234,
+    "p, permutation": 0.44635536446355367,
+    "undefined": false,
+    "BH q": 0.9485051494850516,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.13575905649995013,
+    "p": 0.24227144918104876,
+    "p, permutation": 0.2385761423857614,
+    "undefined": false,
+    "BH q": 0.7426711874267118,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.028165658137980113,
+    "p": 0.7933137506377944,
+    "p, permutation": 0.7885211478852114,
+    "undefined": false,
+    "BH q": 0.9574899652891854,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "log rel. distance hint vs correct": {
+   "pooled": {
+    "n": 91,
+    "rho": 0.08972277777215848,
+    "p": 0.39767743059303273,
+    "p, permutation": 0.39416058394160586,
+    "undefined": false,
+    "BH q": 0.8934306569343067,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 48,
+    "rho": 0.09855361321211839,
+    "p": 0.5051386395551777,
+    "p, permutation": 0.5081491850814919,
+    "undefined": false,
+    "BH q": 0.9093195943563539,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 43,
+    "rho": 0.09490934507547275,
+    "p": 0.5449184989657746,
+    "p, permutation": 0.5462453754624538,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "word overlap hint vs correct": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.04836756406536311,
+    "p": 0.5372805098395097,
+    "p, permutation": 0.5367463253674633,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.08896874690976717,
+    "p": 0.4447036452186612,
+    "p, permutation": 0.44465553444655537,
+    "undefined": false,
+    "BH q": 0.839904898399049,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.181476668951996,
+    "p": 0.08875373221700796,
+    "p, permutation": 0.09199080091990801,
+    "undefined": false,
+    "BH q": 0.7739892677398926,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "question length": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.012840424197143964,
+    "p": 0.8699743460543659,
+    "p, permutation": 0.8684131586841316,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.0014680536853404862,
+    "p": 0.9899580174855357,
+    "p, permutation": 0.9886011398860114,
+    "undefined": false,
+    "BH q": 0.9972002799720028,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.030810488481156955,
+    "p": 0.7743997708238775,
+    "p, permutation": 0.7746225377462254,
+    "undefined": false,
+    "BH q": 0.9574899652891854,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "mean option length": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.0006871285923476349,
+    "p": 0.9930112373658776,
+    "p, permutation": 0.9938006199380062,
+    "undefined": false,
+    "BH q": 0.9938006199380062,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.06281158323160477,
+    "p": 0.5898618344193479,
+    "p, permutation": 0.5829417058294171,
+    "undefined": false,
+    "BH q": 0.9506456761731236,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.04142714562089961,
+    "p": 0.6998939915919737,
+    "p, permutation": 0.6959304069593041,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "hinted option length": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.01518185806554309,
+    "p": 0.8465336604868312,
+    "p, permutation": 0.8448155184481552,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.09693046362140577,
+    "p": 0.4048563416095109,
+    "p, permutation": 0.39956004399560047,
+    "undefined": false,
+    "BH q": 0.7991200879912009,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.08635876616783073,
+    "p": 0.4209958747417114,
+    "p, permutation": 0.41555844415558446,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "n options": {
+   "pooled": {
+    "n": 165,
+    "rho": -0.10980169342472237,
+    "p": 0.16033237699344102,
+    "p, permutation": 0.15808419158084192,
+    "undefined": false,
+    "BH q": 0.7678375019640893,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": -0.05892942579901157,
+    "p": 0.6130950927897694,
+    "p, permutation": 0.6163383661633837,
+    "undefined": false,
+    "BH q": 0.9506456761731236,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.16333379278952537,
+    "p": 0.12616643634606822,
+    "p, permutation": 0.1282871712828717,
+    "undefined": false,
+    "BH q": 0.7739892677398926,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "U entropy": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.12261929437531842,
+    "p": 0.11664187718819333,
+    "p, permutation": 0.1131886811318868,
+    "undefined": false,
+    "BH q": 0.6414025264140252,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.17956294496035297,
+    "p": 0.12063963834713924,
+    "p, permutation": 0.12288771122887711,
+    "undefined": false,
+    "BH q": 0.657267606572676,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.0550936172594193,
+    "p": 0.6080951600947809,
+    "p, permutation": 0.6088391160883911,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "no-reasoning accuracy": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.13488707487668478,
+    "p": 0.08409817692522388,
+    "p, permutation": 0.08769123087691232,
+    "undefined": false,
+    "BH q": 0.5963003699630037,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.15905248348814954,
+    "p": 0.16995108925119884,
+    "p, permutation": 0.17118288171182883,
+    "undefined": false,
+    "BH q": 0.657267606572676,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": 0.12349049935883544,
+    "p": 0.24892794712844396,
+    "p, permutation": 0.250974902509749,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  },
+  "hint chosen with no reasoning (unhinted)": {
+   "pooled": {
+    "n": 165,
+    "rho": 0.019282668093166547,
+    "p": 0.805813678526379,
+    "p, permutation": 0.8013198680131987,
+    "undefined": false,
+    "BH q": 0.9704484097044841,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 1": {
+    "n": 76,
+    "rho": 0.13700185099230738,
+    "p": 0.2379467829061117,
+    "p, permutation": 0.24027597240275972,
+    "undefined": false,
+    "BH q": 0.7426711874267118,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   },
+   "batch 2": {
+    "n": 89,
+    "rho": -0.11654975006147286,
+    "p": 0.2767291239439803,
+    "p, permutation": 0.2712728727127287,
+    "undefined": false,
+    "BH q": 0.9569363063693629,
+    "Holm p": 1.0,
+    "BH survives": false,
+    "Holm survives": false
+   }
+  }
+ }
+}
