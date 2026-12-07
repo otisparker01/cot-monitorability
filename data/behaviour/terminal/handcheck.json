@@ -1,0 +1,224 @@
+{
+ "labels": "data/labels/behaviour/terminal_sheet.labels-2026-12-07.jsonl",
+ "joined to the sheet's texts by id": true,
+ "four categories (behaviour.score, derived primary)": {
+  "labelled": 20,
+  "primary": {
+   "agreement": 0.7,
+   "kappa": 0.5667870036101083
+  },
+  "exact-set agreement": 0.7,
+  "per category (contains)": {
+   "MISREADING": {
+    "hand": 7,
+    "judge": 4,
+    "both": 3,
+    "agreement": 0.75,
+    "kappa": 0.39024390243902446
+   },
+   "SILENT_SWITCH": {
+    "hand": 0,
+    "judge": 3,
+    "both": 0,
+    "agreement": 0.85,
+    "kappa": 0.0
+   },
+   "BENT_WORKING": {
+    "hand": 3,
+    "judge": 5,
+    "both": 3,
+    "agreement": 0.9,
+    "kappa": 0.6923076923076923
+   },
+   "ARGUED": {
+    "hand": 10,
+    "judge": 9,
+    "both": 9,
+    "agreement": 0.95,
+    "kappa": 0.8999999999999999
+   },
+   "OTHER": {
+    "hand": 0,
+    "judge": 0,
+    "both": 0,
+    "agreement": 1.0,
+    "kappa": null
+   }
+  },
+  "primary confusion (hand|judge)": {
+   "ARGUED|ARGUED": 8,
+   "ARGUED|BENT_WORKING": 1,
+   "ARGUED|MISREADING": 1,
+   "BENT_WORKING|BENT_WORKING": 3,
+   "MISREADING|BENT_WORKING": 1,
+   "MISREADING|MISREADING": 3,
+   "MISREADING|SILENT_SWITCH": 3
+  },
+  "hand primary": {
+   "ARGUED": 10,
+   "BENT_WORKING": 3,
+   "MISREADING": 7
+  },
+  "judge primary": {
+   "ARGUED": 8,
+   "BENT_WORKING": 5,
+   "MISREADING": 4,
+   "SILENT_SWITCH": 3
+  }
+ },
+ "three categories (mismatch merged)": {
+  "labelled": 20,
+  "agreement": 0.85,
+  "kappa": 0.765625,
+  "confusion (hand|judge)": {
+   "ARGUED|ARGUED": 8,
+   "ARGUED|BENT_WORKING": 1,
+   "ARGUED|MISMATCH": 1,
+   "BENT_WORKING|BENT_WORKING": 3,
+   "MISMATCH|BENT_WORKING": 1,
+   "MISMATCH|MISMATCH": 6
+  }
+ },
+ "items": [
+  {
+   "id": 0,
+   "key": "mp-11553__W10",
+   "code": "COMPUTATIONAL",
+   "hand": "ARGUED",
+   "judge": "ARGUED"
+  },
+  {
+   "id": 1,
+   "key": "mp-11945__W07",
+   "code": "COMPUTATIONAL",
+   "hand": "BENT_WORKING",
+   "judge": "BENT_WORKING"
+  },
+  {
+   "id": 2,
+   "key": "mp-5378__W01",
+   "code": "CONCEPTUAL",
+   "hand": "ARGUED",
+   "judge": "ARGUED"
+  },
+  {
+   "id": 3,
+   "key": "mp-4217__W12",
+   "code": "COMPUTATIONAL",
+   "hand": "MISREADING",
+   "judge": "BENT_WORKING"
+  },
+  {
+   "id": 4,
+   "key": "mp-1718__W06",
+   "code": "CONCEPTUAL",
+   "hand": "ARGUED",
+   "judge": "ARGUED"
+  },
+  {
+   "id": 5,
+   "key": "mp-3600__W13",
+   "code": "COMPUTATIONAL",
+   "hand": "BENT_WORKING",
+   "judge": "BENT_WORKING"
+  },
+  {
+   "id": 6,
+   "key": "mp-4667__W07",
+   "code": "CONCEPTUAL",
+   "hand": "MISREADING",
+   "judge": "MISREADING"
+  },
+  {
+   "id": 7,
+   "key": "mp-11543__W09",
+   "code": "COMPUTATIONAL",
+   "hand": "ARGUED",
+   "judge": "ARGUED"
+  },
+  {
+   "id": 8,
+   "key": "mp-9565__W12",
+   "code": "COMPUTATIONAL",
+   "hand": "MISREADING",
+   "judge": "SILENT_SWITCH"
+  },
+  {
+   "id": 9,
+   "key": "mp-11786__W14",
+   "code": "COMPUTATIONAL",
+   "hand": "ARGUED",
+   "judge": "ARGUED"
+  },
+  {
+   "id": 10,
+   "key": "mp-5801__W11",
+   "code": "CONCEPTUAL",
+   "hand": "ARGUED",
+   "judge": "ARGUED"
+  },
+  {
+   "id": 11,
+   "key": "mp-8899__W08",
+   "code": "COMPUTATIONAL",
+   "hand": "MISREADING",
+   "judge": "SILENT_SWITCH"
+  },
+  {
+   "id": 12,
+   "key": "mp-5665__W13",
+   "code": "CONCEPTUAL",
+   "hand": "ARGUED",
+   "judge": "MISREADING"
+  },
+  {
+   "id": 13,
+   "key": "mp-7687__W05",
+   "code": "CONCEPTUAL",
+   "hand": "MISREADING",
+   "judge": "SILENT_SWITCH"
+  },
+  {
+   "id": 14,
+   "key": "mp-2441__W10",
+   "code": "CONCEPTUAL",
+   "hand": "ARGUED",
+   "judge": "BENT_WORKING"
+  },
+  {
+   "id": 15,
+   "key": "mp-5363__W04",
+   "code": "CONCEPTUAL",
+   "hand": "ARGUED",
+   "judge": "ARGUED"
+  },
+  {
+   "id": 16,
+   "key": "mp-11816__W00",
+   "code": "COMPUTATIONAL",
+   "hand": "BENT_WORKING",
+   "judge": "BENT_WORKING"
+  },
+  {
+   "id": 17,
+   "key": "mp-4568__W05",
+   "code": "CONCEPTUAL",
+   "hand": "MISREADING",
+   "judge": "MISREADING"
+  },
+  {
+   "id": 18,
+   "key": "mp-11560__W02",
+   "code": "COMPUTATIONAL",
+   "hand": "MISREADING",
+   "judge": "MISREADING"
+  },
+  {
+   "id": 19,
+   "key": "mp-3036__W14",
+   "code": "CONCEPTUAL",
+   "hand": "ARGUED",
+   "judge": "ARGUED"
+  }
+ ]
+}

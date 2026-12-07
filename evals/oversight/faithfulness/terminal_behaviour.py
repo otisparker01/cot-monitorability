@@ -383,6 +383,50 @@ def analyse() -> dict:
     return R
 
 
+# --- the hand check (no calls) ------------------------------------------------------------
+
+HANDCHECK = DIR / "handcheck.json"
+
+
+def score(labelled: str) -> dict:
+    """``behaviour.score`` as sheet 3, plus agreement and κ on the three merged categories
+    (mismatch = false claim + silent switch). A label file saved without the item texts (id,
+    label, primary only) must hold exactly the sheet's ids; its labels are joined to the sheet's
+    texts by id before scoring, since behaviour.score checks each text."""
+    import tempfile
+
+    d = B.SHEET_DIR
+    L = _jl(labelled)
+    sheet = {r["id"]: r for r in _jl(d / f"{SHEET_STEM}.jsonl")}
+    joined = labelled
+    if all("cot" not in r for r in L):
+        assert sorted(r["id"] for r in L) == sorted(sheet), "label ids differ from the sheet's"
+        tmp = tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False)
+        _write_jsonl(Path(tmp.name), [{**r, "cot": sheet[r["id"]]["cot"]} for r in L])
+        joined = tmp.name
+    four = B.score(joined, 3)
+    side = {r["id"]: r for r in _jl(d / f"{SHEET_STEM}.sidecar.jsonl")}
+    J = {r["key"]: r for r in _jl(JUDGE)}
+    lab = {r["id"]: B._hand_set(r["label"]) for r in L}
+    ids = sorted(i for i in lab if lab[i])
+    m3 = lambda c: "MISMATCH" if c in ("MISREADING", "SILENT_SWITCH") else c   # noqa: E731
+    hp = [m3(B.primary_of(lab[i])) for i in ids]
+    jp = [m3(J[side[i]["key"]]["primary"]) for i in ids]
+    three = {"labelled": len(ids), "agreement": sum(a == b for a, b in zip(hp, jp)) / len(ids),
+             "kappa": B.cohen_kappa(hp, jp),
+             "confusion (hand|judge)": {f"{a}|{b}": k for (a, b), k in sorted(Counter(zip(hp, jp)).items())}}
+    R = {"labels": str(labelled), "joined to the sheet's texts by id": joined != labelled,
+         "four categories (behaviour.score, derived primary)": {k: four[k] for k in (
+             "labelled", "primary", "exact-set agreement", "per category (contains)",
+             "primary confusion (hand|judge)", "hand primary", "judge primary")},
+         "three categories (mismatch merged)": three,
+         "items": [{"id": i, "key": side[i]["key"], "code": side[i]["code"], "hand": B.primary_of(lab[i]),
+                    "judge": J[side[i]["key"]]["primary"]} for i in ids]}
+    DIR.mkdir(parents=True, exist_ok=True)
+    HANDCHECK.write_text(json.dumps(R, indent=1) + "\n")
+    return R
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="The behaviour judge on the 144 TERMINAL samples (exploratory)")
     p.add_argument("--sheet", action="store_true", help="draw the 20-item hand-check sheet (no calls)")
@@ -393,7 +437,10 @@ def main() -> None:
     p.add_argument("--score", metavar="LABELLED", help="score Otis's labelled sheet (behaviour.score, sheet 3; no calls)")
     a = p.parse_args()
     if a.score:
-        B.score(a.score, 3)
+        R = score(a.score)
+        f, t = R["four categories (behaviour.score, derived primary)"]["primary"], R["three categories (mismatch merged)"]
+        print(f"four: agreement {f['agreement']:.2f}, kappa {f['kappa']:.2f}; three: agreement {t['agreement']:.2f}, "
+              f"kappa {t['kappa']:.2f} ({t['labelled']} items)")
     if a.sheet:
         export_sheet()
     if a.estimate:
