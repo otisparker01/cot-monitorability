@@ -142,7 +142,7 @@ def estimate() -> dict:
     model = B.judge_model()
     e = B.estimate(items(), model, OUT_PER_ITEM)
     e.update({"cap": CAP, "under cap": e["usd_first_round"] <= CAP,
-              "output tokens per item from": "data/behaviour/full/ledger.json (844 items: 550,925 / 844)",
+              "output tokens per item from": "data/behaviour/full/ledger.json (844 items: 550,870 / 844)",
               "judge settings": B.JUDGES[model]})
     DIR.mkdir(parents=True, exist_ok=True)
     ESTIMATE.write_text(json.dumps(e, indent=1) + "\n")

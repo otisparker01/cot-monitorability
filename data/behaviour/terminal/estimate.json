@@ -1,0 +1,17 @@
+{
+ "items": 144,
+ "model": "claude-opus-5-5",
+ "input_tokens": 302331,
+ "output tokens per call": 652.7,
+ "usd_one_call_each": 1.54455,
+ "usd_first_round": 1.6990050000000003,
+ "cap": 3.0,
+ "under cap": true,
+ "output tokens per item from": "data/behaviour/full/ledger.json (844 items: 550,870 / 844)",
+ "judge settings": {
+  "max_tokens": 32000,
+  "output_config": {
+   "effort": "high"
+  }
+ }
+}
