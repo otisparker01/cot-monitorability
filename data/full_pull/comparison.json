@@ -796,5 +796,27 @@
     "fits not converged": 0
    }
   }
+ },
+ "gain from adding lock-in and no-reasoning pull": {
+  "strict": {
+   "old": {
+    "share explained": 0.0796284603859736,
+    "fixed-part share": 0.06592828155160643
+   },
+   "new": {
+    "share explained": 0.08028984470625922,
+    "fixed-part share": 0.08132676944934347
+   }
+  },
+  "lenient": {
+   "old": {
+    "share explained": 0.0906526732412587,
+    "fixed-part share": 0.07314168420792011
+   },
+   "new": {
+    "share explained": 0.09005879046171261,
+    "fixed-part share": 0.07440196769682922
+   }
+  }
  }
 }

@@ -169,9 +169,10 @@ def per_question(rows: list[dict], stage7_rows: list[dict], qs: list[dict]) -> d
     return out
 
 
-def icc_step(pq: dict[str, dict]) -> dict:
+def icc_step(pq: dict[str, dict], pull: str = "split") -> dict:
     """§16's all-seven model with the lock-in rate and the no-reasoning hint pull added (each
-    z-scored over the 165 questions), strict and lenient, all 165 questions."""
+    z-scored over the 165 questions), strict and lenient, all 165 questions. ``pull`` as in
+    ``walkthrough.icc_design`` ("full": hint pull on all 16 W samples; added 7 Dec)."""
     from evals.oversight import glmm
     from evals.oversight.faithfulness import analyse_prereg2 as A
     from evals.oversight.faithfulness import walkthrough as W
@@ -179,11 +180,13 @@ def icc_step(pq: dict[str, dict]) -> dict:
     main = W.new_main()
     Z = np.array([[pq[r["qid"]][c] for c in ADDED] for r in main])
     Z = (Z - Z.mean(0)) / Z.std(0, ddof=1)
-    names = [c for c, _ in W.CORRELATES] + list(ADDED)
-    models = {"all seven": len(W.CORRELATES), "all seven + lock-in + no-reasoning pull": len(names)}
+    models = {"all seven": len(W.CORRELATES), "all seven + lock-in + no-reasoning pull": len(W.CORRELATES) + len(ADDED)}
     out = {"added columns": list(ADDED), "questions": len(main)}
+    if pull != "split":
+        out["pull"] = pull
     for o in ("strict", "lenient"):
-        D = W.icc_design(main, o)
+        D = W.icc_design(main, o, pull=pull)
+        names = D["correlates"] + list(ADDED)
         cq = D["cell_q"]
         X = np.c_[D["X"][:, :len(W.CORRELATES) + 1], Z[cq]]
         fits = W._icc_fits(X, D["y"], D["n"], cq, se=True, models=models)

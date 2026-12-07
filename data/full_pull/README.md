@@ -10,4 +10,5 @@ Written by `python -m evals.oversight.faithfulness.full_pull`. No API calls. The
 | `icc.json` | `walkthrough.icc_one` with the all-16 pull, all 165 questions, strict and lenient. Same models, reps, permutation and noise baselines, out-of-sample check and seed as `data/walkthrough/icc.json` |
 | `icc_single.json` | Hint pull alone (all 16), strict and lenient: by batch, and carried to the other batch (`walkthrough.single_one`, 10,000 reps, seed 1) |
 | `ridge.json` | The ridge check (`reports/ridge_oos_plan.md`, the same grid, folds and seed) with the all-16 pull |
+| `lockin.json` | The gain from adding lock-in and no-reasoning pull to the all-seven model (`lockin.icc_step`), both readings, old and new (7 Dec) |
 | `comparison.json` | Old (split pull) and new (all 16) side by side |

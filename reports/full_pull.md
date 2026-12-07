@@ -78,6 +78,25 @@ Each draw is refitted with the all-16 pull, 1,000 draws per null.
 - **No shuffle reaches the observed share,** old or new.
 - **With subject group:** 0.35 → 0.37 (load-bearing) and 0.49 → 0.50 (any mention).
 
+### Gain from adding lock-in and no-reasoning pull (added 7 Dec)
+
+This is `lockin.icc_step`: the all-seven model with the lock-in rate and the no-reasoning hint
+pull added, in-sample, on all 165 questions. The gain is the nine-feature share minus the
+seven-feature share (`data/full_pull/lockin.json`).
+
+| Outcome | Reading | Old | New |
+|---|---|---|---|
+| Load-bearing | σ² | +0.080 | +0.080 |
+| | Second | +0.066 | +0.081 |
+| Any mention | σ² | +0.091 | +0.090 |
+| | Second | +0.073 | +0.074 |
+
+- **The likelihood-ratio test of the two added columns:** p 0.027 → 0.010 (load-bearing) and
+  0.020 → 0.011 (any mention).
+- **The two added ORs barely move.** Lock-in is 0.56 → 0.50 (load-bearing) and 0.63 → 0.60 (any
+  mention); no-reasoning pull is 0.94 → 0.99 and 1.04 → 1.08.
+- **Check:** the split version reproduces `data/lockin/results.json` exactly.
+
 ### Carried to the other batch, all seven
 
 | Outcome | Direction | Share, old → new | Slope, old → new |

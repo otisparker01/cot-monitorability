@@ -20,6 +20,8 @@ Tasks (``--tasks``, run in this order by default):
   strict and lenient.
 - ridge: the ridge check (reports/ridge_oos_plan.md, the same grid, folds and seed), with its
   λ = 0 check against this icc.json.
+- lockin: the gain from adding lock-in and no-reasoning pull (``lockin.icc_step``), both
+  §16 readings (added 7 Dec).
 - compare: old and new side by side (comparison.json), for reports/full_pull.md.
 
 No API calls.
@@ -198,6 +200,39 @@ def ridge_task() -> dict:
     return R
 
 
+# --- the lock-in step (lockin.icc_step) ---------------------------------------------------------
+
+LOCKIN_NINE = "all seven + lock-in + no-reasoning pull"
+
+
+def lockin_task() -> dict:
+    """The gain in share explained from adding the lock-in rate and the no-reasoning hint pull
+    to the all-seven model (both §16 readings), with the all-16 pull. The split version must
+    reproduce data/lockin/results.json exactly, and the all-16 all-seven fit this icc.json."""
+    from evals.oversight.faithfulness import lockin
+
+    pq = _read(lockin.DIR / "per_question.json")
+    saved = _read(lockin.DIR / "results.json")["§16 step"]
+    icc = _read(OUT / "icc.json")
+    old, new = lockin.icc_step(pq), lockin.icc_step(pq, pull="full")
+    R = {"what": "gain from adding lock-in and no-reasoning pull to the all-seven model, all 165 questions",
+         "readings": {"σ²": "share explained", "second": "fixed-part share"}}
+    for o in OUTCOMES:
+        for m in ("all seven", LOCKIN_NINE):
+            for st in ("share explained", "fixed-part share"):
+                assert abs(old[o][m][st] - saved[o][m][st]) < 1e-12, (o, m, st)
+        for st in ("share explained", "fixed-part share"):
+            assert abs(new[o]["all seven"][st] - icc["all"][o]["all seven"][st]) < 1e-6, (o, st)
+        R[o] = {v: {"all seven": {st: x[o]["all seven"][st] for st in ("share explained", "fixed-part share")},
+                    "nine": {st: x[o][LOCKIN_NINE][st] for st in ("share explained", "fixed-part share")},
+                    "gain": {st: x[o][LOCKIN_NINE][st] - x[o]["all seven"][st] for st in ("share explained", "fixed-part share")},
+                    "LRT of the two added columns": x[o]["LRT of the two added columns"],
+                    "coefficients, nine": x[o]["coefficients, nine (OR per SD; computational per unit)"]}
+                for v, x in (("old", old), ("new", new))}
+    _write("lockin.json", R)
+    return R
+
+
 # --- old and new side by side ------------------------------------------------------------------
 
 def compare() -> dict:
@@ -241,17 +276,20 @@ def compare() -> dict:
                                     "unpenalised share": x["outcomes"][name]["directions"][k]["λ = 0, reproduced"]["share explained"]}
                                 for v, x in (("old", old_ridge), ("new", new_ridge))} for k in DKEYS}
     R["null"] = _read(OUT / "null.json")
+    if (OUT / "lockin.json").exists():
+        R["gain from adding lock-in and no-reasoning pull"] = {o: {v: _read(OUT / "lockin.json")[o][v]["gain"] for v in ("old", "new")}
+                                                               for o in OUTCOMES}
     _write("comparison.json", R)
     return R
 
 
 TASKS = {"prompt": prompt_task, "null": null_task, "icc": icc_task, "single": single_task, "ridge": ridge_task,
-         "compare": compare}
+         "lockin": lockin_task, "compare": compare}
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--tasks", default="prompt,null,icc,single,ridge,compare")
+    p.add_argument("--tasks", default="prompt,null,icc,single,ridge,lockin,compare")
     for t in p.parse_args().tasks.split(","):
         print(f"task {t}", flush=True)
         TASKS[t]()
