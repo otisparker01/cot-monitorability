@@ -809,9 +809,7 @@
         0.5388043467692363
        ]
       },
-      "source": "data/full_pull/icc.json",
-      "chance": -0.2838640378173835,
-      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
+      "source": "data/full_pull/icc.json"
      },
      "prompt length alone, other batch": {
       "share": 0.39628505372802314,
@@ -829,9 +827,7 @@
         0.6132103444068876
        ]
       },
-      "source": "data/walkthrough/icc_single.json (unchanged; checked)",
-      "chance": -0.03457930850472837,
-      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
+      "source": "data/walkthrough/icc_single.json (unchanged; checked)"
      },
      "hint pull alone, other batch": {
       "share": -0.00978880884223482,
@@ -849,9 +845,7 @@
         0.1420670198088663
        ]
       },
-      "source": "data/full_pull/icc_single.json",
-      "chance": -0.03569409680514933,
-      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
+      "source": "data/full_pull/icc_single.json"
      }
     },
     "shuffled baseline (all seven, in-sample; permutation mean)": 0.07051091967357677,
@@ -887,9 +881,7 @@
         0.3054489660777517
        ]
       },
-      "source": "data/full_pull/icc.json",
-      "chance": -0.3872314424537349,
-      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
+      "source": "data/full_pull/icc.json"
      },
      "prompt length alone, other batch": {
       "share": 0.08340902786689408,
@@ -907,9 +899,7 @@
         0.2879490305523535
        ]
       },
-      "source": "data/walkthrough/icc_single_other.json (unchanged; checked)",
-      "chance": -0.0513987873165116,
-      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
+      "source": "data/walkthrough/icc_single_other.json (unchanged; checked)"
      },
      "hint pull alone, other batch": {
       "share": 0.07020302317999216,
@@ -927,9 +917,7 @@
         0.3123665852465748
        ]
       },
-      "source": "data/full_pull/icc_single.json",
-      "chance": -0.05342861704055556,
-      "chance source": "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
+      "source": "data/full_pull/icc_single.json"
      }
     },
     "shuffled baseline (all seven, in-sample; permutation mean)": 0.07501347627405638,

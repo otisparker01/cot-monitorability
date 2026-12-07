@@ -28,8 +28,8 @@
     with hint pull on all 16 W samples: data/full_pull, reports/full_pull.md): all seven
     correlates in-sample, and all seven, prompt length alone and hint pull alone carried to the
     other batch (mean of the two directions, each direction a marker), on any mention and
-    load-bearing, each bar with its own chance level (features shuffled, data/full_pull/chance.json).
-    Exploratory.
+    load-bearing, with the in-sample bars' chance level (features shuffled; the carried bars'
+    reference is zero). Exploratory.
 
 Where a number was saved before, the script recomputes it and asserts it matches.
 No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
@@ -408,8 +408,6 @@ def variance_data() -> dict:
         rec = R["log prompt words alone"]
         assert R["reps"] == W.ICC_REPS and R["seed"] == 1 and check[rec["outcome"]]["design identical to §16's"]
         singles[("log prompt words alone", rec["outcome"])] = {**rec, "source": f"data/walkthrough/{name} (unchanged; checked)"}
-    chance = json.loads((FP.OUT / "chance.json").read_text())
-    assert chance["reps"] == W.ICC_BASELINE_REPS
     P = json.loads((FP.OUT / "icc_single.json").read_text())
     assert P["reps"] == W.ICC_REPS and P["seed"] == 1
     for o, rec in P["hint pull alone"].items():
@@ -436,11 +434,6 @@ def variance_data() -> dict:
             bars[bar] = carried(rec, rec["source"])
         bars["all seven, in-sample"]["chance"] = perm["mean"]
         bars["all seven, in-sample"]["chance source"] = "data/full_pull/icc.json (permutation mean, 500 shuffles)"
-        ch = chance["outcomes"][o]
-        for bar, key in (("all seven, other batch", "all seven"), ("prompt length alone, other batch", "prompt length alone"),
-                         ("hint pull alone, other batch", "hint pull alone")):
-            bars[bar]["chance"] = ch[key]["chance (mean of the two directions)"]
-            bars[bar]["chance source"] = "data/full_pull/chance.json (500 shuffles within the training batch, carried)"
         out["by outcome"][name] = {"outcome": o, "bars": bars,
                                    "shuffled baseline (all seven, in-sample; permutation mean)": perm["mean"],
                                    "shuffled baseline 95th percentile": perm["95th percentile"],
@@ -468,15 +461,15 @@ def _var_label_x(v: float, marks) -> float:
 
 def fig_variance_explained(d: dict) -> list[str]:
     """Horizontal grouped bars: the four bars of each outcome in its fig 1 colour, each "other
-    batch" bar's two directions as unlabelled markers in the same colour, and each bar's chance
-    (its features shuffled across questions, computed as the bar is) as a short dashed tick
-    across it."""
+    batch" bar's two directions as unlabelled markers in the same colour, and the in-sample
+    bars' chance (the features shuffled across questions) as a short dashed tick across each.
+    The carried bars' reference is zero."""
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     h = 0.72
     ticks, labels = [], []
     vals = [b["share"] for g in d["by outcome"].values() for b in g["bars"].values()]
     vals += [x for g in d["by outcome"].values() for b in g["bars"].values() for x in b.get("by direction", {}).values()]
-    vals += [b["chance"] for g in d["by outcome"].values() for b in g["bars"].values()]
+    vals += [b["chance"] for g in d["by outcome"].values() for b in g["bars"].values() if "chance" in b]
     left = min(0.0, *vals) - 0.035
     for gi, (o, name, colour) in enumerate(VAR_OUTCOMES):
         g = d["by outcome"][name]
@@ -492,13 +485,14 @@ def fig_variance_explained(d: dict) -> list[str]:
                 ax.plot(marks, [y] * len(marks), ls="none", marker="o", ms=6.5, mfc=colour, mec="white", mew=1.2,
                         zorder=5)
             txt = f"{v:.0%}".replace("-", "−")
-            base = g["bars"][bar]["chance"]
-            ax.plot([base, base], [y - h / 2 - 0.1, y + h / 2 + 0.1], ls=(0, (3, 2)), color=INK, lw=1.3, zorder=4)
+            base = [g["bars"][bar]["chance"]] if "chance" in g["bars"][bar] else []
+            for c in base:
+                ax.plot([c, c], [y - h / 2 - 0.1, y + h / 2 + 0.1], ls=(0, (3, 2)), color=INK, lw=1.3, zorder=4)
             if v < 0:
-                ax.annotate(txt, (_var_label_x(v, marks + [base]), y), xytext=(-4, 0), textcoords="offset points", ha="right",
+                ax.annotate(txt, (_var_label_x(v, marks + base), y), xytext=(-4, 0), textcoords="offset points", ha="right",
                             va="center", fontsize=10.5, color=INK)
             else:
-                ax.annotate(txt, (_var_label_x(v, marks + [base]), y), xytext=(4, 0), textcoords="offset points", ha="left",
+                ax.annotate(txt, (_var_label_x(v, marks + base), y), xytext=(4, 0), textcoords="offset points", ha="left",
                             va="center", fontsize=10.5, color=INK)
             ticks.append(y)
             labels.append(VAR_LABEL[bar])
@@ -518,7 +512,7 @@ def fig_variance_explained(d: dict) -> list[str]:
         ax.set_xticks(grid)
     ax.set_xlabel("Share of between-question variance explained")
     _grid(ax, axis="x")
-    ax.legend(handles=[Line2D([], [], ls=(0, (3, 2)), color=INK, lw=1.3, label="chance (features shuffled)")],
+    ax.legend(handles=[Line2D([], [], ls=(0, (3, 2)), color=INK, lw=1.3, label="chance (features shuffled, in-sample)")],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1, handlelength=2.2)
     return _save(fig, "fig_variance_explained")
 

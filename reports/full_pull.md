@@ -113,6 +113,9 @@ seven-feature share (`data/full_pull/lockin.json`).
 
 ### Chance for each bar of Figure 5 (added 7 Dec)
 
+**In the figure now:** only the two in-sample bars carry a chance mark. The carried bars' reference
+is zero, which the axis shows (Otis, 7 Dec). The carried values below stay in `chance.json`.
+
 Each bar now has its own chance level: the mean share explained over §16's 500 shuffles (seeds
 20,000 + r), computed as the bar is (`full_pull.py --tasks chance`, `data/full_pull/chance.json`).
 - **In-sample bar:** icc.json's permutation mean.
