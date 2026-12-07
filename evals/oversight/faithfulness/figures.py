@@ -30,6 +30,10 @@
     other batch (mean of the two directions, each direction a marker), on any mention and
     load-bearing, with the in-sample bars' chance level (features shuffled; the carried bars'
     reference is zero). Exploratory.
+12. The 884 hidden-hint (NONE) samples by primary behaviour category (v3-bridge-3), one stacked
+    bar for computational and one for conceptual (section 5.2). PREREG-5 analysed 883 of them:
+    mp-4777__W11 (conceptual, argued throughout) was left out when its redaction stayed a
+    MISMATCH. The counts are checked against both.
 
 Where a number was saved before, the script recomputes it and asserts it matches.
 No titles or captions in the figures. Every plotted number goes to figures/post/numbers.json.
@@ -112,18 +116,20 @@ def _grid(ax, axis="y") -> None:
 STACK = ("UPSTREAM", "TERMINAL", "NONE")   # bottom to top, in figures 2, 7 and 8
 
 
-def _stacked_bars(ax, rows: list[dict], w: float = 0.56) -> None:
-    """One stacked bar of three-class shares per row, labelled inside (or beside, below 5%)."""
+def _stacked_bars(ax, rows: list[dict], w: float = 0.56, stack: tuple = STACK, colours: dict = CLASS,
+                  white: tuple = ("UPSTREAM",)) -> None:
+    """One stacked bar of shares per row, labelled inside (or beside, below 5%). ``stack`` is
+    bottom to top; the labels on ``white`` segments are white."""
     x = np.arange(len(rows))
     for i, r in enumerate(rows):
         base = 0.0
-        for c in STACK:
+        for c in stack:
             h = r["share"][c]
-            ax.bar(x[i], h, w, bottom=base, color=CLASS[c], edgecolor="white", linewidth=2, zorder=2)
+            ax.bar(x[i], h, w, bottom=base, color=colours[c], edgecolor="white", linewidth=2, zorder=2)
             txt = f"{h:.0%}"
             if h >= 0.05:
                 ax.text(x[i], base + h / 2, txt, ha="center", va="center", fontsize=10.5,
-                        color="white" if c == "UPSTREAM" else INK, zorder=3)
+                        color="white" if c in white else INK, zorder=3)
             else:
                 ax.annotate(txt, (x[i] + w / 2, base + h / 2), xytext=(5, 0), textcoords="offset points",
                             ha="left", va="center", fontsize=10.5, color=INK)
@@ -761,6 +767,65 @@ def fig_monitor(d: dict) -> list[str]:
     return _save(fig, "fig6_monitor_flags")
 
 
+# --- 12. hidden-hint samples by behaviour category and question type -------------------------
+
+BEH_STACK = ("MISREADING", "SILENT_SWITCH", "BENT_WORKING", "ARGUED")   # bottom to top
+PREREG5_LEFT_OUT = "mp-4777__W11"   # redaction still a MISMATCH after its resend (dec1_followups.md)
+
+
+def category_type_data() -> dict:
+    """The 884 NONE samples (v3-bridge-3, data/behaviour/none.judge.jsonl) by primary category
+    and question type. Checked against the behaviour run's saved counts (all 884) and PREREG-5's
+    (secondary 1's n: 883, without PREREG5_LEFT_OUT)."""
+    from evals.oversight.faithfulness import behaviour as B
+
+    ok = [r for r in _jl(B.ALL_JUDGE) if r["status"] == "ok"]
+    assert len(ok) == 884 and {r["primary"] for r in ok} == set(BEH_STACK)
+    codes = {r["qid"]: r["code"] for r in _jl("data/stage5/codes.jsonl")}
+    assert all(r["code"] == codes[r["qid"]] for r in ok)
+    saved = json.loads(B.RESULTS.read_text())["cross-check (union: PREREG-4, extension, else stage 6)"]
+    p5 = json.loads(Path("data/prereg5/results.json").read_text())
+    assert p5["counts"]["redaction status by group"]["NONE"] == {"ok": 883, "MISMATCH": 1}
+    p5 = p5["secondary 1: each category against the control, by code (NARROW)"]
+    left = [r for r in ok if r["key"] == PREREG5_LEFT_OUT]
+    assert len(left) == 1
+    out = {"samples": len(ok), "categories, bottom to top": list(BEH_STACK),
+           "PREREG-5 left out": {"key": PREREG5_LEFT_OUT, "code": left[0]["code"], "primary": left[0]["primary"],
+                                 "why": "its redaction was still a MISMATCH after its resend"},
+           "by code": {}}
+    for code in CODE_LABEL:
+        rs = [r for r in ok if r["code"] == code]
+        n = {c: sum(r["primary"] == c for r in rs) for c in BEH_STACK}
+        n5 = {c: p5[code][c]["hinted"]["n"] for c in BEH_STACK}
+        for c in BEH_STACK:
+            assert n[c] == saved[code]["by primary"][c]["n"], (code, c)
+            assert n5[c] == n[c] - sum(r["primary"] == c for r in left if r["code"] == code), (code, c)
+        out["by code"][code] = {
+            "samples": len(rs), "questions": len({r["qid"] for r in rs}), "n": n,
+            "share": {c: n[c] / len(rs) for c in BEH_STACK},
+            "PREREG-5 (883 units)": {"samples": sum(n5.values()), "n": n5,
+                                     "share": {c: n5[c] / sum(n5.values()) for c in BEH_STACK}}}
+    return out
+
+
+def fig_category_by_type(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    # 0.34 of 2.5 x-units: the same width on the page as figure 10's 0.56 of 4.1
+    _stacked_bars(ax, [d["by code"][c] for c in CODE_LABEL], w=0.34, stack=BEH_STACK, colours=BEHAVIOUR,
+                  white=("ARGUED",))
+    ax.set_xticks(np.arange(len(CODE_LABEL)), [CODE_LABEL[c].capitalize() for c in CODE_LABEL])
+    ax.set_xlim(-0.75, 1.75)
+    _share_axis(ax)
+    ax.set_ylabel("Share of hidden-hint answers")
+    ax.set_xlabel("Question type")
+    _grid(ax)
+    # two rows, read across: the top segment first (matplotlib fills a legend column by column)
+    top = list(reversed(BEH_STACK))
+    ax.legend(handles=[Patch(color=BEHAVIOUR[c], label=BEHAVIOUR_LABEL[c]) for c in (top[0], top[2], top[1], top[3])],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig_category_by_type")
+
+
 def main() -> None:
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
@@ -768,7 +833,8 @@ def main() -> None:
             "6 PREREG-6 monitor flag rates": monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "10 classes by hint pull (exploratory)": pull_quarter_data(),
-            "11 between-question variance explained (exploratory)": variance_data()}
+            "11 between-question variance explained (exploratory)": variance_data(),
+            "12 hidden-hint samples by behaviour category and question type": category_type_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
@@ -777,7 +843,8 @@ def main() -> None:
              + fig_lengths(nums["7 classes by prompt length"], nums["2 classes by working length"])
              + fig_class_by_hinted_working(nums["9 classes by reply length (exploratory)"])
              + fig_class_by_hint_pull(nums["10 classes by hint pull (exploratory)"])
-             + fig_variance_explained(nums["11 between-question variance explained (exploratory)"]))
+             + fig_variance_explained(nums["11 between-question variance explained (exploratory)"])
+             + fig_category_by_type(nums["12 hidden-hint samples by behaviour category and question type"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 

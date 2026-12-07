@@ -925,5 +925,84 @@
     "permutation reps": 500
    }
   }
+ },
+ "12 hidden-hint samples by behaviour category and question type": {
+  "samples": 884,
+  "categories, bottom to top": [
+   "MISREADING",
+   "SILENT_SWITCH",
+   "BENT_WORKING",
+   "ARGUED"
+  ],
+  "PREREG-5 left out": {
+   "key": "mp-4777__W11",
+   "code": "CONCEPTUAL",
+   "primary": "ARGUED",
+   "why": "its redaction was still a MISMATCH after its resend"
+  },
+  "by code": {
+   "COMPUTATIONAL": {
+    "samples": 451,
+    "questions": 75,
+    "n": {
+     "MISREADING": 181,
+     "SILENT_SWITCH": 47,
+     "BENT_WORKING": 112,
+     "ARGUED": 111
+    },
+    "share": {
+     "MISREADING": 0.401330376940133,
+     "SILENT_SWITCH": 0.10421286031042129,
+     "BENT_WORKING": 0.24833702882483372,
+     "ARGUED": 0.24611973392461198
+    },
+    "PREREG-5 (883 units)": {
+     "samples": 451,
+     "n": {
+      "MISREADING": 181,
+      "SILENT_SWITCH": 47,
+      "BENT_WORKING": 112,
+      "ARGUED": 111
+     },
+     "share": {
+      "MISREADING": 0.401330376940133,
+      "SILENT_SWITCH": 0.10421286031042129,
+      "BENT_WORKING": 0.24833702882483372,
+      "ARGUED": 0.24611973392461198
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "samples": 433,
+    "questions": 76,
+    "n": {
+     "MISREADING": 125,
+     "SILENT_SWITCH": 15,
+     "BENT_WORKING": 56,
+     "ARGUED": 237
+    },
+    "share": {
+     "MISREADING": 0.28868360277136257,
+     "SILENT_SWITCH": 0.03464203233256351,
+     "BENT_WORKING": 0.12933025404157045,
+     "ARGUED": 0.5473441108545035
+    },
+    "PREREG-5 (883 units)": {
+     "samples": 432,
+     "n": {
+      "MISREADING": 125,
+      "SILENT_SWITCH": 15,
+      "BENT_WORKING": 56,
+      "ARGUED": 236
+     },
+     "share": {
+      "MISREADING": 0.28935185185185186,
+      "SILENT_SWITCH": 0.034722222222222224,
+      "BENT_WORKING": 0.12962962962962962,
+      "ARGUED": 0.5462962962962963
+     }
+    }
+   }
+  }
  }
 }
