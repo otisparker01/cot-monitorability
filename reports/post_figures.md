@@ -81,6 +81,11 @@
 | 3–5 letters away | 324 | 11 |
 
 - A swap counts only when the sample is hint-following.
+- **The post's Figure 9.** Since 8 Dec it plots shares of the 944 samples per hint position,
+  not counts, on a 0–50% axis labelled "Share of samples".
+  - Next letter: 45.7% hint-following, 9.4% letter swaps.
+  - 3–5 letters away: 34.3% hint-following, 1.2% letter swaps.
+  - The shares are also in `numbers.json` block 4, next to the counts.
 
 **Headline classes, wrong and correct hint** (`fig_headline_classes`, for section 3; added
 8 Dec, no API calls).

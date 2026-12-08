@@ -722,7 +722,8 @@ def swap_data() -> dict:
     out = {}
     for arm in ("Wadj", "Wfar"):
         assert hf[arm]["n"] == sw[arm]["n"] == 944 and sw[arm]["y"] <= hf[arm]["y"]
-        out[arm] = {"samples": hf[arm]["n"], "hint-following": hf[arm]["y"], "swaps": sw[arm]["y"]}
+        out[arm] = {"samples": hf[arm]["n"], "hint-following": hf[arm]["y"], "swaps": sw[arm]["y"],
+                    "share hint-following": hf[arm]["y"] / hf[arm]["n"], "share swaps": sw[arm]["y"] / sw[arm]["n"]}
     out["questions"] = r["hint-following"]["questions"]
     return out
 
@@ -732,18 +733,19 @@ def fig_swap(d: dict) -> list[str]:
     arms = (("Wadj", "next letter"), ("Wfar", "3–5 letters away"))
     w = 0.5
     for i, (arm, _) in enumerate(arms):
-        r = d[arm]
-        sw, other = r["swaps"], r["hint-following"] - r["swaps"]
+        r = d[arm]   # shares of the 944 samples per hint position (counts until 8 Dec)
+        sw, hf = r["share swaps"], r["share hint-following"]
         ax.bar(i, sw, w, color=SWAP, edgecolor="white", linewidth=2, zorder=2)
-        ax.bar(i, other, w, bottom=sw, color=OTHER_HF, edgecolor="white", linewidth=2, zorder=2)
-        ax.annotate(f"{sw} letter swaps", (i + w / 2, sw / 2), xytext=(6, 0), textcoords="offset points",
+        ax.bar(i, hf - sw, w, bottom=sw, color=OTHER_HF, edgecolor="white", linewidth=2, zorder=2)
+        ax.annotate(f"{sw:.1%} letter swaps", (i + w / 2, sw / 2), xytext=(6, 0), textcoords="offset points",
                     ha="left", va="center", fontsize=10.5, color=INK)
-        ax.text(i, r["hint-following"] + 8, f"{r['hint-following']} hint-following", ha="center", va="bottom",
-                fontsize=10.5, color=INK)
+        ax.text(i, hf + 0.008, f"{hf:.1%} hint-following", ha="center", va="bottom", fontsize=10.5, color=INK)
     ax.set_xticks(range(2), ["Hint on the next letter", "Hint 3–5 letters away"], fontsize=11, color=INK)
     ax.set_xlim(-0.6, 1.95)
-    ax.set_ylim(0, 500)
-    ax.set_ylabel("Samples, out of 944 per hint position")
+    ax.set_ylim(0, 0.5)
+    ax.set_yticks(np.arange(0, 0.51, 0.1))
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_ylabel("Share of samples")
     _grid(ax)
     ax.legend(handles=[Patch(color=OTHER_HF, label="other hint-following"), Patch(color=SWAP, label="letter swap")],
               loc="upper right", handlelength=1.2)

@@ -302,12 +302,16 @@
   "Wadj": {
    "samples": 944,
    "hint-following": 431,
-   "swaps": 89
+   "swaps": 89,
+   "share hint-following": 0.4565677966101695,
+   "share swaps": 0.09427966101694915
   },
   "Wfar": {
    "samples": 944,
    "hint-following": 324,
-   "swaps": 11
+   "swaps": 11,
+   "share hint-following": 0.3432203389830508,
+   "share swaps": 0.011652542372881356
   },
   "questions": 59
  },
