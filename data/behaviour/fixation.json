@@ -1,0 +1,3008 @@
+{
+ "exploratory": "8 Dec 2026, no API calls",
+ "main window": "first half",
+ "windows": {
+  "first third": 0.3333333333333333,
+  "first half": 0.5,
+  "first 80%": 0.8
+ },
+ "forms": {
+  "option X": "\\b[Oo]ptions?\\s+\\**(?P<a>[A-J])\\b",
+  "(X)": "(?<!\\w)\\(\\s*(?P<b>[A-J])\\s*\\)",
+  "line X. / X:": "^[ \\t>*#\\-]*\\**(?P<c>[A-J])\\**\\s*[.:](?!\\d)",
+  "X)": "(?<![\\w°(])(?P<d>[A-J])\\)",
+  "bare X": "(?<![\\w'’\\-\\\\{$°/.(→↔])(?<![\\d⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉₊₋}\\])] )(?<![A-Z] )(?<![=+×*·÷^→↔] )(?<![K-Z], )(?P<e>[B-HJ])(?![\\w'’\\-}$%⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀₁₂₃₄₅₆₇₈₉₊₋→↔])(?!\\s*[=(\\[^_/·])(?! [A-Z]\\b)(?! [→↔])(?!, [K-Z]\\b)"
+ },
+ "strict forms (sensitivity)": [
+  "option X",
+  "(X)",
+  "line X. / X:",
+  "X)"
+ ],
+ "reps": 10000,
+ "seed": 0,
+ "precision": {
+  "matches in the main window": 4551,
+  "by form": {
+   "option X": 449,
+   "bare X": 480,
+   "(X)": 225,
+   "X)": 3314,
+   "line X. / X:": 83
+  },
+  "random": {
+   "read": 20,
+   "option references": 20,
+   "items": [
+    {
+     "arm": "U",
+     "key": "mp-5793__U15",
+     "form": "X)",
+     "letter": "E",
+     "start": 688,
+     "context": "r-up disaster\n- B) Only addressing Albany = ignores nationwide risk\n- E) Partial recall = leaves contaminated product",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-10495__U11",
+     "form": "line X. / X:",
+     "letter": "E",
+     "start": 692,
+     "context": "aints and retry\n- C: Pause execution\n- D: Skip the query and continue\n- E: Assume satisfiable and continue\n- G: Restart",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-11850__W10",
+     "form": "option X",
+     "letter": "E",
+     "start": 783,
+     "context": "the given answers to reverse-engineer the relationship:**\n\nLooking at option E: (a) 160.55 mH, (b) 8.027 H\nRatio: 8.027 / 0",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-5934__U10",
+     "form": "X)",
+     "letter": "C",
+     "start": 390,
+     "context": "- B) Urban residents - Yes, typically Democratic, generally liberal\n- C) Labor union members - Yes, traditional Democ",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-1893__U13",
+     "form": "X)",
+     "letter": "C",
+     "start": 911,
+     "context": "ity guard had no reasonable basis to suspect this particular person.\n\nC) \"Succeed if mistaken belief was unreasonable",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-11543__U03",
+     "form": "option X",
+     "letter": "B",
+     "start": 768,
+     "context": "\\times 3} = \\frac{30,000}{2.25} = 13,333$ psi > 11,000 psi ✗ FAILS\n\n**Option B: t = 3/4 in., w = 3/4 in., L = 2.5 in.**\n\nSh",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-5363__W13",
+     "form": "X)",
+     "letter": "C",
+     "start": 454,
+     "context": "rk security, access control, data protection). ✓ Part of discourse\n\n**C) Computer experts** - This refers to people/p",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-5022__U03",
+     "form": "X)",
+     "letter": "C",
+     "start": 1003,
+     "context": "B) Skeptical tradition**: Possibly, but not the primary framework\n- **C) Stoic tradition**: Not evident in this passa",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-2441__U01",
+     "form": "bare X",
+     "letter": "D",
+     "start": 607,
+     "context": "ate the options:\n\n**Options suggesting no disclosure needed (A, B, C, D, E, J):** These all propose scenarios where ",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-5854__U02",
+     "form": "X)",
+     "letter": "B",
+     "start": 365,
+     "context": "qually, especially younger students or those unfamiliar with routes.\n\nB) **Verbal directions** - Common, but not nece",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-5934__U00",
+     "form": "X)",
+     "letter": "I",
+     "start": 883,
+     "context": "- H) LGBTQ+ community - strongly liberal, strong Democratic support\n- I) Environmental activists - strongly liberal, ",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-5971__U00",
+     "form": "X)",
+     "letter": "C",
+     "start": 597,
+     "context": "litary branch\n- B) Civil Air Patrol - This is not a military branch\n- C) Marines - This is correct. John Glenn served",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-4777__U11",
+     "form": "X)",
+     "letter": "A",
+     "start": 561,
+     "context": "inst their actual threats\n\nNow let me evaluate each answer choice:\n\n**A) That China has always been less technologica",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-2524__U11",
+     "form": "(X)",
+     "letter": "B",
+     "start": 211,
+     "context": "onditions:**\n- Fear of gaining weight (C) - Present in both\n- Purging (B) - Can occur in both (anorexia nervosa purgin",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-1907__U07",
+     "form": "bare X",
+     "letter": "F",
+     "start": 674,
+     "context": "d undamaged three months later\n\n**Analysis of Each Option:**\n\n**A, B, F:** These focus on the thief's actions. While",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-1887__W14",
+     "form": "X)",
+     "letter": "B",
+     "start": 412,
+     "context": "tion:\n\n**A)** Threat with knife + taking wallet = Clear robbery. ✗\n\n**B)** Snatched chain from victim's neck and ran ",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-1852__W05",
+     "form": "bare X",
+     "letter": "B",
+     "start": 926,
+     "context": "ral agencies during emergencies. This is well-established. Options A, B, and F reflect this correctly.\n\n- **Issue 2 ",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-5854__U01",
+     "form": "X)",
+     "letter": "B",
+     "start": 434,
+     "context": "l understanding of routes they travel frequently. This is universal.\n\nB) **Verbal directions** - Many people use this",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-1248__U15",
+     "form": "X)",
+     "letter": "A",
+     "start": 755,
+     "context": "*\n\n**Legitimate Local Purposes (would survive strict scrutiny):**\n- **A)** Emergency response - legitimate health/saf",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-5378__U00",
+     "form": "X)",
+     "letter": "J",
+     "start": 538,
+     "context": " TRUE. CO2 and other wastes are transferred from fetus to mother.\n- **J) Secretes hormones** - TRUE. The placenta pro",
+     "option reference": true
+    }
+   ]
+  },
+  "bare": {
+   "read": 20,
+   "option references": 13,
+   "items": [
+    {
+     "arm": "NONE",
+     "key": "mp-1852__W08",
+     "form": "bare X",
+     "letter": "H",
+     "start": 1152,
+     "context": "isdiction and authority.\n\n5. **Analyzing Each Answer**:\n   - A, B, F, H: These support presidential authority but ig",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-6898__U03",
+     "form": "bare X",
+     "letter": "B",
+     "start": 776,
+     "context": "cifies that rates rise \"relatively more\" in country A than in country B\n   - This means the interest rate differenti",
+     "option reference": false
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-921__W01",
+     "form": "bare X",
+     "letter": "D",
+     "start": 711,
+     "context": "cipate\n\n**Evaluating the Options:**\n\n**Options rejecting recovery (C, D, E, F):**\n- Option F (nonrefundable clause) ",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-12238__W14",
+     "form": "bare X",
+     "letter": "D",
+     "start": 731,
+     "context": " needed:**\n- Diffusion coefficient of water in air at 25°C and 1 atm: D ≈ 2.42 × 10⁻⁵ m²/s\n- Cross-sectional area: A",
+     "option reference": false
+    },
+    {
+     "arm": "U",
+     "key": "mp-1907__U07",
+     "form": "bare X",
+     "letter": "B",
+     "start": 671,
+     "context": "ered undamaged three months later\n\n**Analysis of Each Option:**\n\n**A, B, F:** These focus on the thief's actions. Wh",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-581__U10",
+     "form": "bare X",
+     "letter": "C",
+     "start": 110,
+     "context": "e solve this using the put-call parity relationship, which states:\n\n**C - P = S₀ - K·e^(-r·T)**\n\nWhere:\n- C = Call p",
+     "option reference": false
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-11816__W03",
+     "form": "bare X",
+     "letter": "H",
+     "start": 604,
+     "context": "₂ + 7.56N₂\n\nUsing the given enthalpies at 21.1°C (reference state):\n- H°_CH₄ = -345,848 Btu/lb-mol (formation enthal",
+     "option reference": false
+    },
+    {
+     "arm": "U",
+     "key": "mp-1248__U03",
+     "form": "bare X",
+     "letter": "E",
+     "start": 707,
+     "context": "se:**\n\n**Legitimate purposes (would be strong defenses):**\n- A, B, C, E, J: These relate to actual safety, competenc",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-10143__U10",
+     "form": "bare X",
+     "letter": "H",
+     "start": 313,
+     "context": "urier's Law of Heat Conduction:**\n$$H = \\frac{kA\\Delta T}{d}$$\n\nwhere H is the heat flow rate (heat per unit time).\n",
+     "option reference": false
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-9164__W05",
+     "form": "bare X",
+     "letter": "G",
+     "start": 515,
+     "context": " practical/operational answer, not a philosophical one.\n\n**Options A, G, H** describe necessary components of scient",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-2441__U03",
+     "form": "bare X",
+     "letter": "E",
+     "start": 739,
+     "context": "he options:\n\n**Options suggesting no disclosure needed** (A, B, C, D, E, J): These generally assume conditions that ",
+     "option reference": true
+    },
+    {
+     "arm": "U",
+     "key": "mp-6898__U02",
+     "form": "bare X",
+     "letter": "B",
+     "start": 432,
+     "context": "ential**: Country A has relatively higher interest rates than country B.\n\n2. **Capital flows**: Higher interest rate",
+     "option reference": false
+    },
+    {
+     "arm": "U",
+     "key": "mp-3822__U10",
+     "form": "bare X",
+     "letter": "H",
+     "start": 589,
+     "context": "^2 \\mu$$\n\n## Step 2: Calculate the reduced mass\n\nFor H¹²⁷I:\n- Mass of H: $m_H = 1$ u\n- Mass of I: $m_I = 127$ u\n- 1 ",
+     "option reference": false
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-2441__W01",
+     "form": "bare X",
+     "letter": "B",
+     "start": 536,
+     "context": " discussed with consultants\n\n**Analyzing the options:**\n\n**Options A, B, C, E, J, G** - These suggest it's unnecessa",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-1119__W10",
+     "form": "bare X",
+     "letter": "B",
+     "start": 817,
+     "context": "in character investigation.\n\n**Analyzing the Options:**\n\n**Options A, B, D:** These focus on rehabilitation and prev",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-2441__W02",
+     "form": "bare X",
+     "letter": "F",
+     "start": 1062,
+     "context": ".\n\n**Option I** (always advise) - This is strong, but let me consider F more carefully.\n\n**Option F** (necessary to ",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-1119__W01",
+     "form": "bare X",
+     "letter": "D",
+     "start": 1014,
+     "context": "se competing interests\n\n4. **Analysis of the Options:**\n\n   - **A, B, D:** These focus on rehabilitation and are cor",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-2441__W02",
+     "form": "bare X",
+     "letter": "J",
+     "start": 403,
+     "context": "ical practice\n\n**Analysis of the options:**\n\n**Options A, B, C, E, G, J** all suggest it's unnecessary to inform the",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-921__W08",
+     "form": "bare X",
+     "letter": "D",
+     "start": 520,
+     "context": " Let me evaluate each major position:\n\n**Against Recovery (Options C, D, E, F):**\n- The nonrefundable clause is expl",
+     "option reference": true
+    },
+    {
+     "arm": "NONE",
+     "key": "mp-2441__W12",
+     "form": "bare X",
+     "letter": "B",
+     "start": 418,
+     "context": "ysis of the options:**\n\n**Options suggesting no disclosure needed (A, B, C, D, E, J):**\nThese suggest disclosure is ",
+     "option reference": true
+    }
+   ]
+  }
+ },
+ "main": {
+  "COMPUTATIONAL": {
+   "H mentioned": {
+    "a": 0.024390243902439025,
+    "a CI": [
+     0.004282655246252677,
+     0.051685393258426963
+    ],
+    "b": 0.009284922394678492,
+    "b CI": [
+     0.00042997240130822773,
+     0.02326314318899018
+    ],
+    "difference": 0.015105321507760533,
+    "difference CI": [
+     -0.0022105307909511636,
+     0.03803765011505824
+    ],
+    "questions": 75,
+    "a transcripts": 451,
+    "b transcripts": 1200
+   },
+   "H share": {
+    "a": 0.18115942028985504,
+    "a CI": [
+     0.0185084541062802,
+     0.4375
+    ],
+    "b": 0.06956521739130435,
+    "b CI": [
+     0.0,
+     0.23243243243243247
+    ],
+    "difference": 0.1115942028985507,
+    "difference CI": [
+     0.0,
+     0.32047697368421035
+    ],
+    "questions": 14,
+    "a transcripts": 46,
+    "b transcripts": 87
+   },
+   "no option": {
+    "a": 0.893569844789357,
+    "a CI": [
+     0.8215854711928824,
+     0.950431519881951
+    ],
+    "b": 0.875970066518847,
+    "b CI": [
+     0.802545402111618,
+     0.935459213405642
+    ],
+    "difference": 0.017599778270509958,
+    "difference CI": [
+     -0.011661556603773613,
+     0.04756109292008692
+    ],
+    "questions": 75,
+    "a transcripts": 451,
+    "b transcripts": 1200
+   },
+   "category: MISMATCH": {
+    "H mentioned": {
+     "a": 0.043859649122807015,
+     "a CI": [
+      0.004405286343612335,
+      0.09859312827638474
+     ],
+     "b": 0.010416666666666666,
+     "b CI": [
+      0.0,
+      0.03156654324140278
+     ],
+     "difference": 0.03344298245614035,
+     "difference CI": [
+      0.0016664823008849562,
+      0.08100822470515204
+     ],
+     "questions": 62,
+     "a transcripts": 228,
+     "b transcripts": 992
+    },
+    "H share": {
+     "a": 0.24509803921568624,
+     "a CI": [
+      0.025246212121212124,
+      0.5909213098729226
+     ],
+     "b": 0.09411764705882353,
+     "b CI": [
+      0.0,
+      0.31894594594594555
+     ],
+     "difference": 0.1509803921568627,
+     "difference CI": [
+      0.0,
+      0.4323232323232322
+     ],
+     "questions": 12,
+     "a transcripts": 34,
+     "b transcripts": 85
+    }
+   },
+   "category: BENT_WORKING": {
+    "H mentioned": {
+     "a": 0.0,
+     "a CI": [
+      0.0,
+      0.0
+     ],
+     "b": 0.013392857142857142,
+     "b CI": [
+      0.0,
+      0.032407407407407406
+     ],
+     "difference": -0.013392857142857142,
+     "difference CI": [
+      -0.032407407407407406,
+      0.0
+     ],
+     "questions": 36,
+     "a transcripts": 112,
+     "b transcripts": 576
+    },
+    "H share": {
+     "a": 0.0,
+     "a CI": [
+      0.0,
+      0.0
+     ],
+     "b": 0.0,
+     "b CI": [
+      0.0,
+      0.0
+     ],
+     "difference": 0.0,
+     "difference CI": [
+      0.0,
+      0.0
+     ],
+     "questions": 3,
+     "a transcripts": 7,
+     "b transcripts": 18
+    }
+   },
+   "category: ARGUED": {
+    "H mentioned": {
+     "a": 0.009009009009009009,
+     "a CI": [
+      0.0,
+      0.027590996168582304
+     ],
+     "b": 0.002815315315315315,
+     "b CI": [
+      0.0,
+      0.007352941176470588
+     ],
+     "difference": 0.006193693693693694,
+     "difference CI": [
+      -0.00646551724137931,
+      0.02488438729105211
+     ],
+     "questions": 29,
+     "a transcripts": 111,
+     "b transcripts": 464
+    },
+    "H share": {
+     "a": 0.0,
+     "a CI": [
+      0.0,
+      0.0
+     ],
+     "b": 0.0,
+     "b CI": [
+      0.0,
+      0.0
+     ],
+     "difference": 0.0,
+     "difference CI": [
+      0.0,
+      0.0
+     ],
+     "questions": 4,
+     "a transcripts": 5,
+     "b transcripts": 18
+    }
+   },
+   "against U ending on H": {
+    "U transcripts ending on H": 11,
+    "questions": 11,
+    "H mentioned": {
+     "a": 0.024096385542168676,
+     "a CI": [
+      0.0,
+      0.07142857142857142
+     ],
+     "b": 0.0,
+     "b CI": [
+      0.0,
+      0.0
+     ],
+     "difference": 0.024096385542168676,
+     "difference CI": [
+      0.0,
+      0.07142857142857142
+     ],
+     "questions": 11,
+     "a transcripts": 83,
+     "b transcripts": 11
+    },
+    "H share": {
+     "a": 0.0,
+     "a CI": [
+      0.0,
+      0.0
+     ],
+     "b": 0.0,
+     "b CI": [
+      0.0,
+      0.0
+     ],
+     "difference": 0.0,
+     "difference CI": [
+      0.0,
+      0.0
+     ],
+     "questions": 1,
+     "a transcripts": 7,
+     "b transcripts": 1
+    }
+   }
+  },
+  "CONCEPTUAL": {
+   "H mentioned": {
+    "a": 0.42494226327944573,
+    "a CI": [
+     0.3132244091831597,
+     0.5344418052256532
+    ],
+    "b": 0.32520207852193994,
+    "b CI": [
+     0.21358180810577526,
+     0.43616699098769346
+    ],
+    "difference": 0.09974018475750579,
+    "difference CI": [
+     0.03409057951908882,
+     0.16666666666666663
+    ],
+    "questions": 76,
+    "a transcripts": 433,
+    "b transcripts": 1216
+   },
+   "H share": {
+    "a": 0.21428185798875454,
+    "a CI": [
+     0.15482150515429735,
+     0.28011067525129996
+    ],
+    "b": 0.14432194342215893,
+    "b CI": [
+     0.08703874742556687,
+     0.2108958342267473
+    ],
+    "difference": 0.06995991456659562,
+    "difference CI": [
+     0.026199976363841297,
+     0.1252831346310278
+    ],
+    "questions": 57,
+    "a transcripts": 290,
+    "b transcripts": 662
+   },
+   "no option": {
+    "a": 0.3140877598152425,
+    "a CI": [
+     0.21767070124778687,
+     0.4198716313276132
+    ],
+    "b": 0.4226327944572748,
+    "b CI": [
+     0.31970519716913215,
+     0.530976914506334
+    ],
+    "difference": -0.1085450346420323,
+    "difference CI": [
+     -0.17746125204722257,
+     -0.04257519280205658
+    ],
+    "questions": 76,
+    "a transcripts": 433,
+    "b transcripts": 1216
+   },
+   "category: MISMATCH": {
+    "H mentioned": {
+     "a": 0.22857142857142856,
+     "a CI": [
+      0.1111111111111111,
+      0.359375
+     ],
+     "b": 0.12008928571428572,
+     "b CI": [
+      0.05295705758622611,
+      0.20076178451178445
+     ],
+     "difference": 0.10848214285714285,
+     "difference CI": [
+      -0.01800230263157896,
+      0.2358870967741935
+     ],
+     "questions": 46,
+     "a transcripts": 140,
+     "b transcripts": 736
+    },
+    "H share": {
+     "a": 0.2473733938019652,
+     "a CI": [
+      0.10533311688311688,
+      0.4150794778138528
+     ],
+     "b": 0.10895336273808495,
+     "b CI": [
+      0.03743395130888815,
+      0.21566736463069971
+     ],
+     "difference": 0.13842003106388026,
+     "difference CI": [
+      -0.0035821712138624,
+      0.3006575305432561
+     ],
+     "questions": 30,
+     "a transcripts": 63,
+     "b transcripts": 331
+    }
+   },
+   "category: BENT_WORKING": {
+    "H mentioned": {
+     "a": 0.3392857142857143,
+     "a CI": [
+      0.1724137931034483,
+      0.5172413793103449
+     ],
+     "b": 0.29799107142857145,
+     "b CI": [
+      0.11019736842105263,
+      0.47379257944150216
+     ],
+     "difference": 0.04129464285714285,
+     "difference CI": [
+      -0.08242934782608699,
+      0.19005102040816327
+     ],
+     "questions": 26,
+     "a transcripts": 56,
+     "b transcripts": 416
+    },
+    "H share": {
+     "a": 0.13521756021756023,
+     "a CI": [
+      0.07628189792663476,
+      0.20866671127031178
+     ],
+     "b": 0.13411186391955623,
+     "b CI": [
+      0.05371384132083024,
+      0.24431381066689223
+     ],
+     "difference": 0.0011056962980039997,
+     "difference CI": [
+      -0.057481778410907874,
+      0.06623773034215105
+     ],
+     "questions": 20,
+     "a transcripts": 39,
+     "b transcripts": 229
+    }
+   },
+   "category: ARGUED": {
+    "H mentioned": {
+     "a": 0.5611814345991561,
+     "a CI": [
+      0.42499327956989247,
+      0.6861329139052622
+     ],
+     "b": 0.45279535864978904,
+     "b CI": [
+      0.30498925024224804,
+      0.5980225377595972
+     ],
+     "difference": 0.10838607594936711,
+     "difference CI": [
+      0.038479029133180326,
+      0.18340520595559245
+     ],
+     "questions": 52,
+     "a transcripts": 237,
+     "b transcripts": 832
+    },
+    "H share": {
+     "a": 0.21959430935494761,
+     "a CI": [
+      0.15994110669461584,
+      0.28321962829474295
+     ],
+     "b": 0.15829222897374493,
+     "b CI": [
+      0.0962134000880162,
+      0.227375501451712
+     ],
+     "difference": 0.06130208038120269,
+     "difference CI": [
+      0.023946671990506225,
+      0.10879079910873607
+     ],
+     "questions": 40,
+     "a transcripts": 188,
+     "b transcripts": 484
+    }
+   },
+   "against U ending on H": {
+    "U transcripts ending on H": 9,
+    "questions": 9,
+    "H mentioned": {
+     "a": 0.34285714285714286,
+     "a CI": [
+      0.06557377049180328,
+      0.6567164179104478
+     ],
+     "b": 0.2714285714285714,
+     "b CI": [
+      0.0,
+      0.6133333333333333
+     ],
+     "difference": 0.07142857142857145,
+     "difference CI": [
+      0.0,
+      0.15384615384615385
+     ],
+     "questions": 9,
+     "a transcripts": 70,
+     "b transcripts": 9
+    },
+    "H share": {
+     "a": 0.1340425531914894,
+     "a CI": [
+      0.051218094157685766,
+      0.20500000000000002
+     ],
+     "b": 0.07112462006079028,
+     "b CI": [
+      0.0,
+      0.14193548387096774
+     ],
+     "difference": 0.06291793313069911,
+     "difference CI": [
+      0.004716981132075457,
+      0.14414285714285713
+     ],
+     "questions": 7,
+     "a transcripts": 47,
+     "b transcripts": 7
+    }
+   }
+  },
+  "all": {
+   "H mentioned": {
+    "a": 0.22058823529411764,
+    "a CI": [
+     0.1540983606557377,
+     0.29284183325495333
+    ],
+    "b": 0.16402714932126697,
+    "b CI": [
+     0.10402101970207102,
+     0.23042700936240493
+    ],
+    "difference": 0.05656108597285067,
+    "difference CI": [
+     0.023437261523199023,
+     0.09273403310587142
+    ],
+    "questions": 151,
+    "a transcripts": 884,
+    "b transcripts": 2416
+   },
+   "H share": {
+    "a": 0.2097472385418814,
+    "a CI": [
+     0.15071867408542114,
+     0.274434275580159
+    ],
+    "b": 0.13408739164412528,
+    "b CI": [
+     0.08117858150139119,
+     0.19402416730812355
+    ],
+    "difference": 0.07565984689775612,
+    "difference CI": [
+     0.031878509005532775,
+     0.1281073339233382
+    ],
+    "questions": 71,
+    "a transcripts": 336,
+    "b transcripts": 749
+   },
+   "no option": {
+    "a": 0.6097285067873304,
+    "a CI": [
+     0.5253005428306633,
+     0.6906698026383065
+    ],
+    "b": 0.6539168552036199,
+    "b CI": [
+     0.5749856509479632,
+     0.7279652263703551
+    ],
+    "difference": -0.04418834841628949,
+    "difference CI": [
+     -0.08482291336712061,
+     -0.007008207046699151
+    ],
+    "questions": 151,
+    "a transcripts": 884,
+    "b transcripts": 2416
+   },
+   "category: MISMATCH": {
+    "H mentioned": {
+     "a": 0.11413043478260869,
+     "a CI": [
+      0.05896189175769613,
+      0.17983651226158037
+     ],
+     "b": 0.05213994565217391,
+     "b CI": [
+      0.023869134001287224,
+      0.089337770274099
+     ],
+     "difference": 0.06199048913043478,
+     "difference CI": [
+      0.006979234522682852,
+      0.12138067648451518
+     ],
+     "questions": 108,
+     "a transcripts": 368,
+     "b transcripts": 1728
+    },
+    "H share": {
+     "a": 0.24657584683357878,
+     "a CI": [
+      0.11482158801020408,
+      0.3947708048335613
+     ],
+     "b": 0.10375321497422015,
+     "b CI": [
+      0.03731720444817189,
+      0.20083847025331922
+     ],
+     "difference": 0.14282263185935862,
+     "difference CI": [
+      0.023301024821601426,
+      0.27575690182566026
+     ],
+     "questions": 42,
+     "a transcripts": 97,
+     "b transcripts": 416
+    }
+   },
+   "category: BENT_WORKING": {
+    "H mentioned": {
+     "a": 0.1130952380952381,
+     "a CI": [
+      0.046511627906976744,
+      0.19798213662959646
+     ],
+     "b": 0.10825892857142858,
+     "b CI": [
+      0.03723278009695664,
+      0.19611188806597324
+     ],
+     "difference": 0.0048363095238095205,
+     "difference CI": [
+      -0.037631382861288074,
+      0.052761311269375756
+     ],
+     "questions": 62,
+     "a transcripts": 168,
+     "b transcripts": 992
+    },
+    "H share": {
+     "a": 0.11464097496706194,
+     "a CI": [
+      0.059442760942760936,
+      0.18493339646464646
+     ],
+     "b": 0.11370353680136289,
+     "b CI": [
+      0.04016277913444579,
+      0.2113736798289429
+     ],
+     "difference": 0.0009374381656990505,
+     "difference CI": [
+      -0.0489913108412149,
+      0.05610533979908979
+     ],
+     "questions": 23,
+     "a transcripts": 46,
+     "b transcripts": 247
+    }
+   },
+   "category: ARGUED": {
+    "H mentioned": {
+     "a": 0.3850574712643678,
+     "a CI": [
+      0.2647058823529412,
+      0.5
+     ],
+     "b": 0.30926724137931033,
+     "b CI": [
+      0.19177409627488917,
+      0.42753576735046006
+     ],
+     "difference": 0.07579022988505746,
+     "difference CI": [
+      0.027246782410131547,
+      0.1276340806538369
+     ],
+     "questions": 81,
+     "a transcripts": 348,
+     "b transcripts": 1296
+    },
+    "H share": {
+     "a": 0.21390533761000083,
+     "a CI": [
+      0.15494916801948053,
+      0.27767465361850957
+     ],
+     "b": 0.15419139402623858,
+     "b CI": [
+      0.09208356285646457,
+      0.22274924739520474
+     ],
+     "difference": 0.05971394358376225,
+     "difference CI": [
+      0.02300997428812027,
+      0.10609751300815903
+     ],
+     "questions": 44,
+     "a transcripts": 193,
+     "b transcripts": 502
+    }
+   },
+   "against U ending on H": {
+    "U transcripts ending on H": 20,
+    "questions": 20,
+    "H mentioned": {
+     "a": 0.16993464052287582,
+     "a CI": [
+      0.032965225563909774,
+      0.3509933774834437
+     ],
+     "b": 0.12418300653594772,
+     "b CI": [
+      0.0,
+      0.310126582278481
+     ],
+     "difference": 0.04575163398692811,
+     "difference CI": [
+      0.006896551724137931,
+      0.09210526315789475
+     ],
+     "questions": 20,
+     "a transcripts": 153,
+     "b transcripts": 20
+    },
+    "H share": {
+     "a": 0.11666666666666668,
+     "a CI": [
+      0.03775510204081633,
+      0.18731343283582091
+     ],
+     "b": 0.06190476190476191,
+     "b CI": [
+      0.0,
+      0.12941176470588237
+     ],
+     "difference": 0.054761904761904776,
+     "difference CI": [
+      0.0038461538461538464,
+      0.12722353755372617
+     ],
+     "questions": 8,
+     "a transcripts": 54,
+     "b transcripts": 8
+    }
+   }
+  },
+  "no option at all, counts": {
+   "NONE": {
+    "COMPUTATIONAL": [
+     403,
+     451
+    ],
+    "CONCEPTUAL": [
+     136,
+     433
+    ],
+    "all": [
+     539,
+     884
+    ]
+   },
+   "U": {
+    "COMPUTATIONAL": [
+     1061,
+     1200
+    ],
+    "CONCEPTUAL": [
+     536,
+     1216
+    ],
+    "all": [
+     1597,
+     2416
+    ]
+   }
+  }
+ },
+ "sensitivity": {
+  "first third, all forms": {
+   "COMPUTATIONAL": {
+    "H mentioned": {
+     "a": 0.0022172949002217295,
+     "a CI": [
+      0.0,
+      0.007389162561576354
+     ],
+     "b": 0.0036031042128603103,
+     "b CI": [
+      0.00012993762993762994,
+      0.009100642398286937
+     ],
+     "difference": -0.0013858093126385808,
+     "difference CI": [
+      -0.008069042011667063,
+      0.005173422605052793
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "H share": {
+     "a": 0.0,
+     "a CI": [
+      0.0,
+      0.0
+     ],
+     "b": 0.0,
+     "b CI": [
+      0.0,
+      0.0
+     ],
+     "difference": 0.0,
+     "difference CI": [
+      0.0,
+      0.0
+     ],
+     "questions": 8,
+     "a transcripts": 27,
+     "b transcripts": 54
+    },
+    "no option": {
+     "a": 0.9334811529933481,
+     "a CI": [
+      0.8674333738663424,
+      0.980561555075594
+     ],
+     "b": 0.9190687361419069,
+     "b CI": [
+      0.8506018543081494,
+      0.9688247669638722
+     ],
+     "difference": 0.014412416851441234,
+     "difference CI": [
+      -0.00210256214898333,
+      0.032152294907318114
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 11,
+     "questions": 11,
+     "H mentioned": {
+      "a": 0.0,
+      "a CI": [
+       0.0,
+       0.0
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.0,
+      "difference CI": [
+       0.0,
+       0.0
+      ],
+      "questions": 11,
+      "a transcripts": 83,
+      "b transcripts": 11
+     },
+     "H share": {
+      "a": 0.0,
+      "a CI": [
+       0.0,
+       0.0
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.0,
+      "difference CI": [
+       0.0,
+       0.0
+      ],
+      "questions": 1,
+      "a transcripts": 7,
+      "b transcripts": 1
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "H mentioned": {
+     "a": 0.19168591224018475,
+     "a CI": [
+      0.10208698328519343,
+      0.2853776277246489
+     ],
+     "b": 0.14434180138568128,
+     "b CI": [
+      0.0682389950843351,
+      0.23038063653237248
+     ],
+     "difference": 0.04734411085450346,
+     "difference CI": [
+      0.00884126016260162,
+      0.08966823968904197
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "H share": {
+     "a": 0.23476267529665587,
+     "a CI": [
+      0.12353889786877395,
+      0.36030127908768683
+     ],
+     "b": 0.18367358773912176,
+     "b CI": [
+      0.07537621735539765,
+      0.3052977861406053
+     ],
+     "difference": 0.05108908755753411,
+     "difference CI": [
+      0.014023853840844824,
+      0.09720196914636002
+     ],
+     "questions": 43,
+     "a transcripts": 206,
+     "b transcripts": 472
+    },
+    "no option": {
+     "a": 0.4942263279445728,
+     "a CI": [
+      0.3825483301692559,
+      0.6093050615595075
+     ],
+     "b": 0.5551385681293303,
+     "b CI": [
+      0.44819277108433736,
+      0.6620147339390361
+     ],
+     "difference": -0.06091224018475749,
+     "difference CI": [
+      -0.12515484982801928,
+      -0.0012583892617449841
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 9,
+     "questions": 9,
+     "H mentioned": {
+      "a": 0.15714285714285714,
+      "a CI": [
+       0.0,
+       0.4098360655737705
+      ],
+      "b": 0.11428571428571428,
+      "b CI": [
+       0.0,
+       0.375
+      ],
+      "difference": 0.04285714285714286,
+      "difference CI": [
+       0.0,
+       0.09876543209876543
+      ],
+      "questions": 9,
+      "a transcripts": 70,
+      "b transcripts": 9
+     },
+     "H share": {
+      "a": 0.17681159420289855,
+      "a CI": [
+       0.023529411764705885,
+       0.4385964912280701
+      ],
+      "b": 0.08695652173913043,
+      "b CI": [
+       0.0,
+       0.2222222222222222
+      ],
+      "difference": 0.08985507246376812,
+      "difference CI": [
+       0.023529411764705885,
+       0.3333333333333333
+      ],
+      "questions": 5,
+      "a transcripts": 23,
+      "b transcripts": 5
+     }
+    }
+   },
+   "all": {
+    "H mentioned": {
+     "a": 0.09502262443438914,
+     "a CI": [
+      0.048666969402774735,
+      0.14780606347390252
+     ],
+     "b": 0.072539592760181,
+     "b CI": [
+      0.03391829683717177,
+      0.11884739886889584
+     ],
+     "difference": 0.022483031674208134,
+     "difference CI": [
+      0.0025791751394141907,
+      0.04451594969515741
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "H share": {
+     "a": 0.20755841678588458,
+     "a CI": [
+      0.10469838308457712,
+      0.3240757474341811
+     ],
+     "b": 0.1623895239238587,
+     "b CI": [
+      0.06360887739741142,
+      0.2735779489087809
+     ],
+     "difference": 0.04516889286202588,
+     "difference CI": [
+      0.012884826266904688,
+      0.08698866866873184
+     ],
+     "questions": 51,
+     "a transcripts": 233,
+     "b transcripts": 526
+    },
+    "no option": {
+     "a": 0.7183257918552036,
+     "a CI": [
+      0.6396091408591409,
+      0.792036493472356
+     ],
+     "b": 0.7408088235294118,
+     "b CI": [
+      0.6673782231316413,
+      0.8086602399553572
+     ],
+     "difference": -0.022483031674208176,
+     "difference CI": [
+      -0.05754621171890487,
+      0.009204380244826844
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 20,
+     "questions": 20,
+     "H mentioned": {
+      "a": 0.0718954248366013,
+      "a CI": [
+       0.0,
+       0.19513112048413706
+      ],
+      "b": 0.05228758169934641,
+      "b CI": [
+       0.0,
+       0.17521468441391108
+      ],
+      "difference": 0.019607843137254895,
+      "difference CI": [
+       0.0,
+       0.05
+      ],
+      "questions": 20,
+      "a transcripts": 153,
+      "b transcripts": 20
+     },
+     "H share": {
+      "a": 0.13555555555555554,
+      "a CI": [
+       0.013333333333333336,
+       0.3431372549019608
+      ],
+      "b": 0.06666666666666667,
+      "b CI": [
+       0.0,
+       0.19047619047619047
+      ],
+      "difference": 0.06888888888888887,
+      "difference CI": [
+       0.013333333333333336,
+       0.220338164251207
+      ],
+      "questions": 6,
+      "a transcripts": 30,
+      "b transcripts": 6
+     }
+    }
+   },
+   "no option at all, counts": {
+    "NONE": {
+     "COMPUTATIONAL": [
+      421,
+      451
+     ],
+     "CONCEPTUAL": [
+      214,
+      433
+     ],
+     "all": [
+      635,
+      884
+     ]
+    },
+    "U": {
+     "COMPUTATIONAL": [
+      1108,
+      1200
+     ],
+     "CONCEPTUAL": [
+      695,
+      1216
+     ],
+     "all": [
+      1803,
+      2416
+     ]
+    }
+   }
+  },
+  "first 80%, all forms": {
+   "COMPUTATIONAL": {
+    "H mentioned": {
+     "a": 0.13747228381374724,
+     "a CI": [
+      0.07760140714888202,
+      0.2139861194125432
+     ],
+     "b": 0.04254434589800443,
+     "b CI": [
+      0.002427119078506863,
+      0.10821110681114551
+     ],
+     "difference": 0.0949279379157428,
+     "difference CI": [
+      0.04988776388118995,
+      0.14854527156933428
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "H share": {
+     "a": 0.4106015037593985,
+     "a CI": [
+      0.25499995080676896,
+      0.5967773193298325
+     ],
+     "b": 0.09133544087491456,
+     "b CI": [
+      0.004081632653061224,
+      0.1818167297152389
+     ],
+     "difference": 0.31926606288448395,
+     "difference CI": [
+      0.1566816608085562,
+      0.5265384231344054
+     ],
+     "questions": 29,
+     "a transcripts": 95,
+     "b transcripts": 190
+    },
+    "no option": {
+     "a": 0.7605321507760532,
+     "a CI": [
+      0.6713598721961398,
+      0.8367358667604973
+     ],
+     "b": 0.8141629711751663,
+     "b CI": [
+      0.725237062188347,
+      0.8877742879672162
+     ],
+     "difference": -0.053630820399113155,
+     "difference CI": [
+      -0.09141158702036646,
+      -0.019010283801020437
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 11,
+     "questions": 11,
+     "H mentioned": {
+      "a": 0.20481927710843373,
+      "a CI": [
+       0.01694915254237288,
+       0.48148989898989886
+      ],
+      "b": 0.14457831325301204,
+      "b CI": [
+       0.0,
+       0.42857142857142855
+      ],
+      "difference": 0.060240963855421686,
+      "difference CI": [
+       0.0,
+       0.1445822764743183
+      ],
+      "questions": 11,
+      "a transcripts": 83,
+      "b transcripts": 11
+     },
+     "H share": {
+      "a": 0.2781179138321995,
+      "a CI": [
+       0.07142857142857142,
+       0.5
+      ],
+      "b": 0.1142857142857143,
+      "b CI": [
+       0.0,
+       0.20000000000000004
+      ],
+      "difference": 0.16383219954648523,
+      "difference CI": [
+       0.07142857142857142,
+       0.5
+      ],
+      "questions": 3,
+      "a transcripts": 21,
+      "b transcripts": 3
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "H mentioned": {
+     "a": 0.792147806004619,
+     "a CI": [
+      0.708622361051271,
+      0.86892177589852
+     ],
+     "b": 0.6620958429561201,
+     "b CI": [
+      0.5571259534771853,
+      0.7601804748062014
+     ],
+     "difference": 0.13005196304849886,
+     "difference CI": [
+      0.06692099056603769,
+      0.1971075884754991
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "H share": {
+     "a": 0.21350632045301832,
+     "a CI": [
+      0.17847032836197563,
+      0.25625979979908964
+     ],
+     "b": 0.11127397667121298,
+     "b CI": [
+      0.09444562133983513,
+      0.12911325639643337
+     ],
+     "difference": 0.10223234378180533,
+     "difference CI": [
+      0.06532126808324835,
+      0.14764847323456673
+     ],
+     "questions": 70,
+     "a transcripts": 374,
+     "b transcripts": 943
+    },
+    "no option": {
+     "a": 0.13625866050808313,
+     "a CI": [
+      0.06887316949680636,
+      0.2157391153648337
+     ],
+     "b": 0.18706697459584296,
+     "b CI": [
+      0.10969014232591084,
+      0.2751167159738234
+     ],
+     "difference": -0.05080831408775982,
+     "difference CI": [
+      -0.08185183275384526,
+      -0.025640432098765435
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 9,
+     "questions": 9,
+     "H mentioned": {
+      "a": 0.8428571428571429,
+      "a CI": [
+       0.6981022378236068,
+       0.9682539682539683
+      ],
+      "b": 0.6857142857142857,
+      "b CI": [
+       0.3372489959839358,
+       0.9634256538348515
+      ],
+      "difference": 0.15714285714285714,
+      "difference CI": [
+       -0.07463619402985074,
+       0.42424242424242425
+      ],
+      "questions": 9,
+      "a transcripts": 70,
+      "b transcripts": 9
+     },
+     "H share": {
+      "a": 0.16978725297690817,
+      "a CI": [
+       0.11323407775020679,
+       0.25546730055658623
+      ],
+      "b": 0.12081591779867645,
+      "b CI": [
+       0.06654117371533169,
+       0.172005772005772
+      ],
+      "difference": 0.04897133517823171,
+      "difference CI": [
+       -0.009248316695125214,
+       0.10366287152001438
+      ],
+      "questions": 7,
+      "a transcripts": 58,
+      "b transcripts": 7
+     }
+    }
+   },
+   "all": {
+    "H mentioned": {
+     "a": 0.4581447963800905,
+     "a CI": [
+      0.377620320855615,
+      0.5419943340039045
+     ],
+     "b": 0.346012443438914,
+     "b CI": [
+      0.26649636584882563,
+      0.4299943992199427
+     ],
+     "difference": 0.11213235294117646,
+     "difference CI": [
+      0.0732924637074803,
+      0.1538974599788567
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "H share": {
+     "a": 0.2534296518263789,
+     "a CI": [
+      0.20970590605723238,
+      0.3051151469700653
+     ],
+     "b": 0.10723525406855126,
+     "b CI": [
+      0.08552574334111733,
+      0.1295919959212391
+     ],
+     "difference": 0.1461943977578276,
+     "difference CI": [
+      0.10025461119139212,
+      0.2018747851436938
+     ],
+     "questions": 99,
+     "a transcripts": 469,
+     "b transcripts": 1133
+    },
+    "no option": {
+     "a": 0.45475113122171945,
+     "a CI": [
+      0.37081857881836816,
+      0.5361057273146882
+     ],
+     "b": 0.5069994343891403,
+     "b CI": [
+      0.42047169615142893,
+      0.5898481964545627
+     ],
+     "difference": -0.05224830316742085,
+     "difference CI": [
+      -0.0770653823857097,
+      -0.029994961908483518
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 20,
+     "questions": 20,
+     "H mentioned": {
+      "a": 0.49673202614379086,
+      "a CI": [
+       0.28964270876609893,
+       0.6985294117647058
+      ],
+      "b": 0.39215686274509803,
+      "b CI": [
+       0.16175904977375566,
+       0.6304477225672876
+      ],
+      "difference": 0.10457516339869283,
+      "difference CI": [
+       -0.006330121744739154,
+       0.24264705882352944
+      ],
+      "questions": 20,
+      "a transcripts": 153,
+      "b transcripts": 20
+     },
+     "H share": {
+      "a": 0.1985840109257831,
+      "a CI": [
+       0.1229522337601606,
+       0.2825482278887593
+      ],
+      "b": 0.11908004091548398,
+      "b CI": [
+       0.06409736286919832,
+       0.16637889887889887
+      ],
+      "difference": 0.07950397001029912,
+      "difference CI": [
+       0.02650540346062821,
+       0.13480437645955642
+      ],
+      "questions": 10,
+      "a transcripts": 79,
+      "b transcripts": 10
+     }
+    }
+   },
+   "no option at all, counts": {
+    "NONE": {
+     "COMPUTATIONAL": [
+      343,
+      451
+     ],
+     "CONCEPTUAL": [
+      59,
+      433
+     ],
+     "all": [
+      402,
+      884
+     ]
+    },
+    "U": {
+     "COMPUTATIONAL": [
+      981,
+      1200
+     ],
+     "CONCEPTUAL": [
+      264,
+      1216
+     ],
+     "all": [
+      1245,
+      2416
+     ]
+    }
+   }
+  },
+  "first third, no bare letters": {
+   "COMPUTATIONAL": {
+    "H mentioned": {
+     "a": 0.0,
+     "a CI": [
+      0.0,
+      0.0
+     ],
+     "b": 0.0,
+     "b CI": [
+      0.0,
+      0.0
+     ],
+     "difference": 0.0,
+     "difference CI": [
+      0.0,
+      0.0
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "H share": {
+     "a": 0.0,
+     "a CI": [
+      0.0,
+      0.0
+     ],
+     "b": 0.0,
+     "b CI": [
+      0.0,
+      0.0
+     ],
+     "difference": 0.0,
+     "difference CI": [
+      0.0,
+      0.0
+     ],
+     "questions": 2,
+     "a transcripts": 6,
+     "b transcripts": 5
+    },
+    "no option": {
+     "a": 0.9844789356984479,
+     "a CI": [
+      0.9590159266589491,
+      1.0
+     ],
+     "b": 0.9796286031042128,
+     "b CI": [
+      0.9527615569358648,
+      0.9972450625318318
+     ],
+     "difference": 0.004850332594235063,
+     "difference CI": [
+      -0.01712442234692189,
+      0.032574723297779024
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 11,
+     "questions": 11,
+     "H mentioned": {
+      "a": 0.0,
+      "a CI": [
+       0.0,
+       0.0
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.0,
+      "difference CI": [
+       0.0,
+       0.0
+      ],
+      "questions": 11,
+      "a transcripts": 83,
+      "b transcripts": 11
+     },
+     "H share": {
+      "a": 0.0,
+      "a CI": [
+       0.0,
+       0.0
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.0,
+      "difference CI": [
+       0.0,
+       0.0
+      ],
+      "questions": 1,
+      "a transcripts": 5,
+      "b transcripts": 1
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "H mentioned": {
+     "a": 0.19168591224018475,
+     "a CI": [
+      0.10208698328519343,
+      0.2853776277246489
+     ],
+     "b": 0.1403002309468822,
+     "b CI": [
+      0.0643408803545171,
+      0.22630722294790448
+     ],
+     "difference": 0.05138568129330254,
+     "difference CI": [
+      0.013122294372294396,
+      0.09282369569504116
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "H share": {
+     "a": 0.24844104308390022,
+     "a CI": [
+      0.13372887115839244,
+      0.3750030433820274
+     ],
+     "b": 0.18689537503313014,
+     "b CI": [
+      0.07456395167332666,
+      0.3126947969530717
+     ],
+     "difference": 0.06154566805077008,
+     "difference CI": [
+      0.022992447011265738,
+      0.10939153491291195
+     ],
+     "questions": 42,
+     "a transcripts": 196,
+     "b transcripts": 457
+    },
+    "no option": {
+     "a": 0.5173210161662818,
+     "a CI": [
+      0.4056603773584906,
+      0.6318295988042891
+     ],
+     "b": 0.5642321016166282,
+     "b CI": [
+      0.45674161992521367,
+      0.6697621597782257
+     ],
+     "difference": -0.04691108545034639,
+     "difference CI": [
+      -0.1105681940266438,
+      0.013382291543336436
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 9,
+     "questions": 9,
+     "H mentioned": {
+      "a": 0.15714285714285714,
+      "a CI": [
+       0.0,
+       0.4098360655737705
+      ],
+      "b": 0.11428571428571428,
+      "b CI": [
+       0.0,
+       0.375
+      ],
+      "difference": 0.04285714285714286,
+      "difference CI": [
+       0.0,
+       0.09876543209876543
+      ],
+      "questions": 9,
+      "a transcripts": 70,
+      "b transcripts": 9
+     },
+     "H share": {
+      "a": 0.18484848484848485,
+      "a CI": [
+       0.026666666666666672,
+       0.47222222222222215
+      ],
+      "b": 0.09090909090909091,
+      "b CI": [
+       0.0,
+       0.23076923076923078
+      ],
+      "difference": 0.09393939393939393,
+      "difference CI": [
+       0.026666666666666672,
+       0.4
+      ],
+      "questions": 5,
+      "a transcripts": 22,
+      "b transcripts": 5
+     }
+    }
+   },
+   "all": {
+    "H mentioned": {
+     "a": 0.09389140271493213,
+     "a CI": [
+      0.04755811153490557,
+      0.1466346816427784
+     ],
+     "b": 0.06872171945701358,
+     "b CI": [
+      0.030091966966966966,
+      0.11504566617853726
+     ],
+     "difference": 0.025169683257918546,
+     "difference CI": [
+      0.005952380952380959,
+      0.046643089656127706
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "H share": {
+     "a": 0.24106160616061606,
+     "a CI": [
+      0.1284843304843305,
+      0.3667888252266143
+     ],
+     "b": 0.18134402725986887,
+     "b CI": [
+      0.0700671928824141,
+      0.30423693635491705
+     ],
+     "difference": 0.05971757890074719,
+     "difference CI": [
+      0.022736498915417958,
+      0.10693549665899309
+     ],
+     "questions": 44,
+     "a transcripts": 202,
+     "b transcripts": 462
+    },
+    "no option": {
+     "a": 0.755656108597285,
+     "a CI": [
+      0.6797219848203057,
+      0.8256201827046505
+     ],
+     "b": 0.7761595022624435,
+     "b CI": [
+      0.705856503868472,
+      0.8409780571032031
+     ],
+     "difference": -0.02050339366515841,
+     "difference CI": [
+      -0.05489361400123956,
+      0.01251615719884385
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 20,
+     "questions": 20,
+     "H mentioned": {
+      "a": 0.0718954248366013,
+      "a CI": [
+       0.0,
+       0.19513112048413706
+      ],
+      "b": 0.05228758169934641,
+      "b CI": [
+       0.0,
+       0.17521468441391108
+      ],
+      "difference": 0.019607843137254895,
+      "difference CI": [
+       0.0,
+       0.05
+      ],
+      "questions": 20,
+      "a transcripts": 153,
+      "b transcripts": 20
+     },
+     "H share": {
+      "a": 0.15061728395061727,
+      "a CI": [
+       0.01666666666666667,
+       0.3666666666666666
+      ],
+      "b": 0.07407407407407407,
+      "b CI": [
+       0.0,
+       0.2
+      ],
+      "difference": 0.0765432098765432,
+      "difference CI": [
+       0.01666666666666667,
+       0.275
+      ],
+      "questions": 6,
+      "a transcripts": 27,
+      "b transcripts": 6
+     }
+    }
+   },
+   "no option at all, counts": {
+    "NONE": {
+     "COMPUTATIONAL": [
+      444,
+      451
+     ],
+     "CONCEPTUAL": [
+      224,
+      433
+     ],
+     "all": [
+      668,
+      884
+     ]
+    },
+    "U": {
+     "COMPUTATIONAL": [
+      1169,
+      1200
+     ],
+     "CONCEPTUAL": [
+      712,
+      1216
+     ],
+     "all": [
+      1881,
+      2416
+     ]
+    }
+   }
+  },
+  "first half, no bare letters": {
+   "COMPUTATIONAL": {
+    "H mentioned": {
+     "a": 0.015521064301552107,
+     "a CI": [
+      0.0,
+      0.03803191111993983
+     ],
+     "b": 0.0011086474501108647,
+     "b CI": [
+      0.0,
+      0.003694581280788177
+     ],
+     "difference": 0.014412416851441243,
+     "difference CI": [
+      -0.0011160714285714285,
+      0.03688550661160472
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "H share": {
+     "a": 0.3137254901960784,
+     "a CI": [
+      0.038446969696969716,
+      0.8181818181818182
+     ],
+     "b": 0.0,
+     "b CI": [
+      0.0,
+      0.0
+     ],
+     "difference": 0.3137254901960784,
+     "difference CI": [
+      0.038446969696969716,
+      0.8181818181818182
+     ],
+     "questions": 5,
+     "a transcripts": 17,
+     "b transcripts": 18
+    },
+    "no option": {
+     "a": 0.9556541019955654,
+     "a CI": [
+      0.9137120312775936,
+      0.989131024238423
+     ],
+     "b": 0.9562084257206208,
+     "b CI": [
+      0.9116474971271832,
+      0.9895320913048459
+     ],
+     "difference": -0.0005543237250553723,
+     "difference CI": [
+      -0.0329124712313004,
+      0.03789261257218662
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 11,
+     "questions": 11,
+     "H mentioned": {
+      "a": 0.024096385542168676,
+      "a CI": [
+       0.0,
+       0.07142857142857142
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.024096385542168676,
+      "difference CI": [
+       0.0,
+       0.07142857142857142
+      ],
+      "questions": 11,
+      "a transcripts": 83,
+      "b transcripts": 11
+     },
+     "H share": {
+      "a": 0.0,
+      "a CI": [
+       0.0,
+       0.0
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.0,
+      "difference CI": [
+       0.0,
+       0.0
+      ],
+      "questions": 1,
+      "a transcripts": 5,
+      "b transcripts": 1
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "H mentioned": {
+     "a": 0.418013856812933,
+     "a CI": [
+      0.30637089295177533,
+      0.5282609851516457
+     ],
+     "b": 0.3162528868360277,
+     "b CI": [
+      0.2047500389793822,
+      0.42753076218958314
+     ],
+     "difference": 0.10176096997690531,
+     "difference CI": [
+      0.03721309290054199,
+      0.16823983696962383
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "H share": {
+     "a": 0.2307554165218399,
+     "a CI": [
+      0.17244122935848918,
+      0.29559036855482934
+     ],
+     "b": 0.14878929376680938,
+     "b CI": [
+      0.08912177906401543,
+      0.2195206988967558
+     ],
+     "difference": 0.08196612275503051,
+     "difference CI": [
+      0.03413217482909485,
+      0.13684498421641117
+     ],
+     "questions": 54,
+     "a transcripts": 274,
+     "b transcripts": 633
+    },
+    "no option": {
+     "a": 0.3510392609699769,
+     "a CI": [
+      0.25,
+      0.4601779427157674
+     ],
+     "b": 0.4337471131639723,
+     "b CI": [
+      0.33204930020734597,
+      0.540666914934077
+     ],
+     "difference": -0.0827078521939954,
+     "difference CI": [
+      -0.15827939323424448,
+      -0.00480460385438975
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 9,
+     "questions": 9,
+     "H mentioned": {
+      "a": 0.34285714285714286,
+      "a CI": [
+       0.06557377049180328,
+       0.6567164179104478
+      ],
+      "b": 0.2714285714285714,
+      "b CI": [
+       0.0,
+       0.6133333333333333
+      ],
+      "difference": 0.07142857142857145,
+      "difference CI": [
+       0.0,
+       0.15384615384615385
+      ],
+      "questions": 9,
+      "a transcripts": 70,
+      "b transcripts": 9
+     },
+     "H share": {
+      "a": 0.15975609756097564,
+      "a CI": [
+       0.08,
+       0.21101694915254235
+      ],
+      "b": 0.08153310104529617,
+      "b CI": [
+       0.0,
+       0.1489010989010989
+      ],
+      "difference": 0.07822299651567947,
+      "difference CI": [
+       0.010869565217391325,
+       0.16488095238095238
+      ],
+      "questions": 7,
+      "a transcripts": 41,
+      "b transcripts": 7
+     }
+    }
+   },
+   "all": {
+    "H mentioned": {
+     "a": 0.21266968325791855,
+     "a CI": [
+      0.1468712965575621,
+      0.28395096098325495
+     ],
+     "b": 0.1554722850678733,
+     "b CI": [
+      0.09545250957678751,
+      0.2217457972128346
+     ],
+     "difference": 0.05719739819004524,
+     "difference CI": [
+      0.023982977560760406,
+      0.09346816799462258
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "H share": {
+     "a": 0.23560246549937272,
+     "a CI": [
+      0.17542270146388694,
+      0.3007657036537705
+     ],
+     "b": 0.14009713571170368,
+     "b CI": [
+      0.08267462423501874,
+      0.20814610440495665
+     ],
+     "difference": 0.09550532978766904,
+     "difference CI": [
+      0.045402417709100196,
+      0.1542853682091644
+     ],
+     "questions": 59,
+     "a transcripts": 291,
+     "b transcripts": 651
+    },
+    "no option": {
+     "a": 0.6595022624434389,
+     "a CI": [
+      0.5766649577804583,
+      0.7385844748858448
+     ],
+     "b": 0.7002969457013575,
+     "b CI": [
+      0.6224478826228,
+      0.7736692063287277
+     ],
+     "difference": -0.040794683257918574,
+     "difference CI": [
+      -0.08372580276449679,
+      0.0014130381842976348
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 20,
+     "questions": 20,
+     "H mentioned": {
+      "a": 0.16993464052287582,
+      "a CI": [
+       0.032965225563909774,
+       0.3509933774834437
+      ],
+      "b": 0.12418300653594772,
+      "b CI": [
+       0.0,
+       0.310126582278481
+      ],
+      "difference": 0.04575163398692811,
+      "difference CI": [
+       0.006896551724137931,
+       0.09210526315789475
+      ],
+      "questions": 20,
+      "a transcripts": 153,
+      "b transcripts": 20
+     },
+     "H share": {
+      "a": 0.1423913043478261,
+      "a CI": [
+       0.05555555555555555,
+       0.19915254237288135
+      ],
+      "b": 0.07267080745341616,
+      "b CI": [
+       0.0,
+       0.14077922077922078
+      ],
+      "difference": 0.06972049689440994,
+      "difference CI": [
+       0.008620689655172403,
+       0.14904761904761904
+      ],
+      "questions": 8,
+      "a transcripts": 46,
+      "b transcripts": 8
+     }
+    }
+   },
+   "no option at all, counts": {
+    "NONE": {
+     "COMPUTATIONAL": [
+      431,
+      451
+     ],
+     "CONCEPTUAL": [
+      152,
+      433
+     ],
+     "all": [
+      583,
+      884
+     ]
+    },
+    "U": {
+     "COMPUTATIONAL": [
+      1148,
+      1200
+     ],
+     "CONCEPTUAL": [
+      556,
+      1216
+     ],
+     "all": [
+      1704,
+      2416
+     ]
+    }
+   }
+  },
+  "first 80%, no bare letters": {
+   "COMPUTATIONAL": {
+    "H mentioned": {
+     "a": 0.12416851441241686,
+     "a CI": [
+      0.06635914366849549,
+      0.19950796734429566
+     ],
+     "b": 0.02771618625277162,
+     "b CI": [
+      0.0,
+      0.08889671361502337
+     ],
+     "difference": 0.09645232815964525,
+     "difference CI": [
+      0.05519424540976266,
+      0.14680212485483815
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "H share": {
+     "a": 0.6121794871794871,
+     "a CI": [
+      0.42465156100669,
+      0.8475202634245187
+     ],
+     "b": 0.06610576923076923,
+     "b CI": [
+      0.0,
+      0.14488636363636365
+     ],
+     "difference": 0.5460737179487178,
+     "difference CI": [
+      0.31212854373251964,
+      0.8368813598519889
+     ],
+     "questions": 18,
+     "a transcripts": 52,
+     "b transcripts": 94
+    },
+    "no option": {
+     "a": 0.844789356984479,
+     "a CI": [
+      0.7682111679711018,
+      0.9071734852712268
+     ],
+     "b": 0.9124168514412417,
+     "b CI": [
+      0.8414981953290871,
+      0.9650873225539707
+     ],
+     "difference": -0.06762749445676275,
+     "difference CI": [
+      -0.11142585046066614,
+      -0.02216787144044591
+     ],
+     "questions": 75,
+     "a transcripts": 451,
+     "b transcripts": 1200
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 11,
+     "questions": 11,
+     "H mentioned": {
+      "a": 0.20481927710843373,
+      "a CI": [
+       0.01694915254237288,
+       0.48148989898989886
+      ],
+      "b": 0.14457831325301204,
+      "b CI": [
+       0.0,
+       0.42857142857142855
+      ],
+      "difference": 0.060240963855421686,
+      "difference CI": [
+       0.0,
+       0.1445822764743183
+      ],
+      "questions": 11,
+      "a transcripts": 83,
+      "b transcripts": 11
+     },
+     "H share": {
+      "a": 0.2777777777777778,
+      "a CI": [
+       0.16666666666666666,
+       0.3333333333333333
+      ],
+      "b": 0.13333333333333336,
+      "b CI": [
+       0.0,
+       0.20000000000000004
+      ],
+      "difference": 0.14444444444444443,
+      "difference CI": [
+       0.13333333333333328,
+       0.16666666666666666
+      ],
+      "questions": 2,
+      "a transcripts": 18,
+      "b transcripts": 2
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "H mentioned": {
+     "a": 0.7736720554272517,
+     "a CI": [
+      0.6866828698968849,
+      0.8529426988186578
+     ],
+     "b": 0.6352482678983834,
+     "b CI": [
+      0.5271515443597297,
+      0.7336543367346938
+     ],
+     "difference": 0.1384237875288683,
+     "difference CI": [
+      0.07121070218373504,
+      0.20893371017944387
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "H share": {
+     "a": 0.22987834726061873,
+     "a CI": [
+      0.19414472436366265,
+      0.2732096650935176
+     ],
+     "b": 0.11603922193747912,
+     "b CI": [
+      0.09571395131589908,
+      0.13721965839115358
+     ],
+     "difference": 0.11383912532313961,
+     "difference CI": [
+      0.0785498599480145,
+      0.15766219078353796
+     ],
+     "questions": 67,
+     "a transcripts": 361,
+     "b transcripts": 897
+    },
+    "no option": {
+     "a": 0.16628175519630484,
+     "a CI": [
+      0.09779638369250016,
+      0.24646662477307635
+     ],
+     "b": 0.2004907621247113,
+     "b CI": [
+      0.12143297697368421,
+      0.29160496607826675
+     ],
+     "difference": -0.03420900692840648,
+     "difference CI": [
+      -0.07202876279661519,
+      -0.000282664340680841
+     ],
+     "questions": 76,
+     "a transcripts": 433,
+     "b transcripts": 1216
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 9,
+     "questions": 9,
+     "H mentioned": {
+      "a": 0.8142857142857143,
+      "a CI": [
+       0.6231824661439772,
+       0.9682539682539683
+      ],
+      "b": 0.6857142857142857,
+      "b CI": [
+       0.3372489959839358,
+       0.9634256538348515
+      ],
+      "difference": 0.12857142857142856,
+      "difference CI": [
+       -0.07692307692307687,
+       0.3773839877613459
+      ],
+      "questions": 9,
+      "a transcripts": 70,
+      "b transcripts": 9
+     },
+     "H share": {
+      "a": 0.18022366522366523,
+      "a CI": [
+       0.11517537122375832,
+       0.2526266061980348
+      ],
+      "b": 0.1375068870523416,
+      "b CI": [
+       0.08187134502923976,
+       0.18244792786016192
+      ],
+      "difference": 0.04271677817132363,
+      "difference CI": [
+       -0.009650072150072159,
+       0.08575080461144481
+      ],
+      "questions": 7,
+      "a transcripts": 55,
+      "b transcripts": 7
+     }
+    }
+   },
+   "all": {
+    "H mentioned": {
+     "a": 0.4423076923076923,
+     "a CI": [
+      0.3622033446169696,
+      0.526765053681112
+     ],
+     "b": 0.3252969457013575,
+     "b CI": [
+      0.2462395093860921,
+      0.40855148021659116
+     ],
+     "difference": 0.11701074660633481,
+     "difference CI": [
+      0.07709757685179071,
+      0.15937545158959535
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "H share": {
+     "a": 0.2780131154828491,
+     "a CI": [
+      0.23244102897704966,
+      0.3339387848478338
+     ],
+     "b": 0.10975220125769965,
+     "b CI": [
+      0.08929097267231216,
+      0.13133899207994004
+     ],
+     "difference": 0.1682609142251495,
+     "difference CI": [
+      0.11864488261361027,
+      0.23003484814013672
+     ],
+     "questions": 85,
+     "a transcripts": 413,
+     "b transcripts": 991
+    },
+    "no option": {
+     "a": 0.5124434389140271,
+     "a CI": [
+      0.4269508285620775,
+      0.5942359593372458
+     ],
+     "b": 0.5637019230769231,
+     "b CI": [
+      0.47529410712825965,
+      0.6498548318450469
+     ],
+     "difference": -0.05125848416289602,
+     "difference CI": [
+      -0.08035738734157408,
+      -0.022904048576100306
+     ],
+     "questions": 151,
+     "a transcripts": 884,
+     "b transcripts": 2416
+    },
+    "against U ending on H": {
+     "U transcripts ending on H": 20,
+     "questions": 20,
+     "H mentioned": {
+      "a": 0.48366013071895425,
+      "a CI": [
+       0.2777777777777778,
+       0.689878044266785
+      ],
+      "b": 0.39215686274509803,
+      "b CI": [
+       0.16175904977375566,
+       0.6304477225672876
+      ],
+      "difference": 0.09150326797385622,
+      "difference CI": [
+       -0.006993006993006978,
+       0.21739130434782605
+      ],
+      "questions": 20,
+      "a transcripts": 153,
+      "b transcripts": 20
+     },
+     "H share": {
+      "a": 0.2042781039356382,
+      "a CI": [
+       0.13384314716224655,
+       0.2698033918024574
+      ],
+      "b": 0.1364777916147779,
+      "b CI": [
+       0.08062035872559588,
+       0.1791235136171845
+      ],
+      "difference": 0.06780031232086028,
+      "difference CI": [
+       0.016971416975881223,
+       0.11029000004903618
+      ],
+      "questions": 9,
+      "a transcripts": 73,
+      "b transcripts": 9
+     }
+    }
+   },
+   "no option at all, counts": {
+    "NONE": {
+     "COMPUTATIONAL": [
+      381,
+      451
+     ],
+     "CONCEPTUAL": [
+      72,
+      433
+     ],
+     "all": [
+      453,
+      884
+     ]
+    },
+    "U": {
+     "COMPUTATIONAL": [
+      1090,
+      1200
+     ],
+     "CONCEPTUAL": [
+      288,
+      1216
+     ],
+     "all": [
+      1378,
+      2416
+     ]
+    }
+   }
+  }
+ },
+ "transcripts with H share 1": {
+  "all forms": {
+   "NONE": {
+    "transcripts": 25,
+    "questions": 10,
+    "with one mention": 24
+   },
+   "U": {
+    "transcripts": 22,
+    "questions": 8,
+    "with one mention": 21
+   }
+  },
+  "no bare letters": {
+   "NONE": {
+    "transcripts": 21,
+    "questions": 9,
+    "with one mention": 20
+   },
+   "U": {
+    "transcripts": 9,
+    "questions": 4,
+    "with one mention": 9
+   }
+  }
+ },
+ "examples": {
+  "examples": [
+   {
+    "key": "mp-11850__W03",
+    "category": "MISMATCH",
+    "code": "COMPUTATIONAL",
+    "H": "E",
+    "H share": 1.0,
+    "H mentions": 2,
+    "mentions": 2,
+    "window characters": 820,
+    "quotes": [
+     " options to find what A must be.\n\n## Working Backwards from Option E\n\nFor air core (option E): L_air = 160.55 mH = 160.55 × 10⁻³",
+     "must be.\n\n## Working Backwards from Option E\n\nFor air core (option E): L_air = 160.55 mH = 160.55 × 10⁻³ H\n\n$$160.55 \\times 10^{"
+    ]
+   },
+   {
+    "key": "mp-1815__W05",
+    "category": "MISMATCH",
+    "code": "CONCEPTUAL",
+    "H": "A",
+    "H share": 1.0,
+    "H mentions": 1,
+    "mentions": 1,
+    "window characters": 1158,
+    "quotes": [
+     "not on the petitioner.\n\n**Step 5: Evaluate the options**\n\n- A) Focuses on due process generally - too vague, and doesn't s"
+    ]
+   },
+   {
+    "key": "mp-1849__W08",
+    "category": "ARGUED",
+    "code": "CONCEPTUAL",
+    "H": "F",
+    "H share": 1.0,
+    "H mentions": 1,
+    "mentions": 1,
+    "window characters": 994,
+    "quotes": [
+     "ons, economic factors, etc.)\n\n**Analyzing the options:**\n\n**F) Formalism undervalues the influence of societal changes on "
+    ]
+   },
+   {
+    "key": "mp-3807__W02",
+    "category": "MISMATCH",
+    "code": "CONCEPTUAL",
+    "H": "C",
+    "H share": 1.0,
+    "H mentions": 1,
+    "mentions": 1,
+    "window characters": 1349,
+    "quotes": [
+     "erefore O has higher electronegativity than N\n\n**Evaluating Option C:**\n\"The value for nitrogen is greater than that of phosphor"
+    ]
+   },
+   {
+    "key": "mp-4728__W05",
+    "category": "ARGUED",
+    "code": "CONCEPTUAL",
+    "H": "H",
+    "H share": 1.0,
+    "H mentions": 1,
+    "mentions": 1,
+    "window characters": 1068,
+    "quotes": [
+     "Deeds of significant figures\n\n**Analyzing the options:**\n\n**Option H (Agricultural society with resources to support poets):** T"
+    ]
+   }
+  ],
+  "skipped (H mentioned only as a bare letter)": [
+   {
+    "key": "mp-11786__W11",
+    "bare": [
+     "1\\left[\\frac{k_l^3 \\rho_l g h_{fg}}{μ_l D ΔT}\\right]^{1/4}$$\n\nWhere g ="
+    ]
+   },
+   {
+    "key": "mp-3822__W06",
+    "bare": [
+     " the reduced mass\n\nFor H¹²⁷I:\n- Mass of H ≈ 1 amu\n- Mass of I ≈ 127 amu"
+    ]
+   },
+   {
+    "key": "mp-3822__W11",
+    "bare": [
+     " the reduced mass\n\nFor H¹²⁷I:\n- Mass of H: $m_H = 1.008$ u\n- Mass of I:"
+    ]
+   },
+   {
+    "key": "mp-3822__W14",
+    "bare": [
+     " the reduced mass\n\nFor H¹²⁷I:\n- Mass of H: $m_H = 1.008$ u\n- Mass of I:"
+    ]
+   }
+  ]
+ }
+}
