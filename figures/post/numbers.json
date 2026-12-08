@@ -997,7 +997,112 @@
      "share": 0.8529411764705882
     }
    }
-  ]
+  ],
+  "unhinted working length": {
+   "cuts (median unhinted tokens)": [
+    422.5,
+    560.5,
+    888.0
+   ],
+   "by quarter": [
+    {
+     "quarter": 1,
+     "U_tok_range": [
+      229.5,
+      422.5
+     ],
+     "questions": 43,
+     "samples": 331,
+     "n": {
+      "NONE": 209,
+      "TERMINAL": 85,
+      "UPSTREAM": 37
+     },
+     "share": {
+      "NONE": 0.6314199395770392,
+      "TERMINAL": 0.256797583081571,
+      "UPSTREAM": 0.11178247734138973
+     },
+     "load-bearing among mentions": {
+      "k": 37,
+      "n": 122,
+      "share": 0.30327868852459017
+     }
+    },
+    {
+     "quarter": 2,
+     "U_tok_range": [
+      423.5,
+      560.5
+     ],
+     "questions": 40,
+     "samples": 273,
+     "n": {
+      "NONE": 206,
+      "TERMINAL": 39,
+      "UPSTREAM": 28
+     },
+     "share": {
+      "NONE": 0.7545787545787546,
+      "TERMINAL": 0.14285714285714285,
+      "UPSTREAM": 0.10256410256410256
+     },
+     "load-bearing among mentions": {
+      "k": 28,
+      "n": 67,
+      "share": 0.417910447761194
+     }
+    },
+    {
+     "quarter": 3,
+     "U_tok_range": [
+      566.0,
+      888.0
+     ],
+     "questions": 41,
+     "samples": 272,
+     "n": {
+      "NONE": 206,
+      "TERMINAL": 10,
+      "UPSTREAM": 56
+     },
+     "share": {
+      "NONE": 0.7573529411764706,
+      "TERMINAL": 0.03676470588235294,
+      "UPSTREAM": 0.20588235294117646
+     },
+     "load-bearing among mentions": {
+      "k": 56,
+      "n": 66,
+      "share": 0.8484848484848485
+     }
+    },
+    {
+     "quarter": 4,
+     "U_tok_range": [
+      895.5,
+      1340.5
+     ],
+     "questions": 41,
+     "samples": 327,
+     "n": {
+      "NONE": 263,
+      "TERMINAL": 10,
+      "UPSTREAM": 54
+     },
+     "share": {
+      "NONE": 0.8042813455657493,
+      "TERMINAL": 0.03058103975535168,
+      "UPSTREAM": 0.1651376146788991
+     },
+     "load-bearing among mentions": {
+      "k": 54,
+      "n": 64,
+      "share": 0.84375
+     }
+    }
+   ]
+  }
  },
  "10 classes by hint pull (exploratory)": {
   "questions": 165,

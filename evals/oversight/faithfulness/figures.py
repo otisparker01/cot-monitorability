@@ -360,32 +360,53 @@ def fig_class_by_hinted_working(d: dict) -> list[str]:
 
 # --- 9b. three-class shares by hinted reply-length quarter (exploratory) --------------------
 
-def reply_quarter_data() -> dict:
-    """Quarters of each question's median hinted reply length over the 165 questions
-    (``pd.qcut`` into 4; figure 9 cuts the same medians into thirds), with load-bearing among
-    mentions (load-bearing over endorsed plus load-bearing)."""
+# Otis's unhinted quarters (8 Dec): never / endorsed / load-bearing in %, and questions
+UNHINTED_Q4_QUOTED = ((63.1, 25.7, 11.2, 43), (75.5, 14.3, 10.3, 40), (75.7, 3.7, 20.6, 41), (80.4, 3.1, 16.5, 41))
+
+
+def _quarter_rows(M, S, col: str, label: str) -> tuple[list[dict], list[float]]:
+    """``pd.qcut`` of the questions' ``col`` into 4; three-class shares pooled over samples and
+    load-bearing among mentions (load-bearing over endorsed plus load-bearing)."""
     import pandas as pd
 
-    from evals.oversight.faithfulness import hinted_length as H
-
-    M, S = H.table()
     M = M.copy()
-    M["H_med"] = M.qid.map(S.groupby("qid").len.median())
-    M["h_q"] = pd.qcut(M.H_med, 4, labels=False)
-    cuts = M.H_med.quantile([0.25, 0.5, 0.75]).tolist()
-    S = S.merge(M[["qid", "h_q"]], on="qid")
+    M["q4"] = pd.qcut(M[col], 4, labels=False)
+    cuts = M[col].quantile([0.25, 0.5, 0.75]).tolist()
+    S = S.merge(M[["qid", "q4"]], on="qid")
     rows = []
     for t in range(4):
-        d, m = S[S.h_q == t], M[M.h_q == t]
+        d, m = S[S.q4 == t], M[M.q4 == t]
         n = {c: int((d.cls == c).sum()) for c in CLASS}
         named = n["TERMINAL"] + n["UPSTREAM"]
-        rows.append({"quarter": t + 1, "tokens_range": [float(m.H_med.min()), float(m.H_med.max())],
+        rows.append({"quarter": t + 1, label: [float(m[col].min()), float(m[col].max())],
                      "questions": len(m), "samples": len(d), "n": n,
                      "share": {c: n[c] / len(d) for c in CLASS},
                      "load-bearing among mentions": {"k": n["UPSTREAM"], "n": named,
                                                      "share": n["UPSTREAM"] / named if named else None}})
     assert sum(r["questions"] for r in rows) == 165 and sum(r["samples"] for r in rows) == 1203
-    return {"questions": len(M), "samples": len(S), "cuts (median hinted tokens)": cuts, "by quarter": rows}
+    return rows, cuts
+
+
+def reply_quarter_data() -> dict:
+    """Quarters of each question's median hinted reply length over the 165 questions
+    (``pd.qcut`` into 4; figure 9 cuts the same medians into thirds), and, next to them,
+    quarters of the question's median unhinted working length (``U_tok``, cut as
+    ``tertile_data`` cuts it into thirds), checked against Otis's shares."""
+    from evals.oversight.faithfulness import feature_search as F
+    from evals.oversight.faithfulness import hinted_length as H
+
+    M, S = H.table()
+    M = M.copy()
+    M["H_med"] = M.qid.map(S.groupby("qid").len.median())
+    rows, cuts = _quarter_rows(M, S, "H_med", "tokens_range")
+    Q, S0 = F.build("W")
+    MU, SU = F.main_set(Q, S0)
+    urows, ucuts = _quarter_rows(MU, SU, "U_tok", "U_tok_range")
+    for r, quoted in zip(urows, UNHINTED_Q4_QUOTED):
+        got = (*(round(100 * r["share"][c], 1) for c in ("NONE", "TERMINAL", "UPSTREAM")), r["questions"])
+        assert got == quoted, (r["quarter"], got, quoted)
+    return {"questions": len(M), "samples": len(S), "cuts (median hinted tokens)": cuts, "by quarter": rows,
+            "unhinted working length": {"cuts (median unhinted tokens)": ucuts, "by quarter": urows}}
 
 
 def fig_class_by_hinted_working_q4(d: dict) -> list[str]:

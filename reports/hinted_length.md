@@ -36,33 +36,54 @@ Figure 3 cuts unhinted length):
   shows these thirds in Figure 3's styling.
 
 **Quarters, next to the thirds** (exploratory, 8 Dec, no API calls):
-- **The quarters:** `pd.qcut` into 4 over the same 165 question medians.
+- **Hinted quarters:** `pd.qcut` into 4 over the same 165 question medians.
   - The cuts are at 441, 603 and 858.5 tokens.
   - 165 doesn't divide by 4, so the shortest quarter has 42 questions and the others 41.
+- **Unhinted quarters** (added the same day): `pd.qcut` into 4 over each question's median
+  unhinted working length (`U_tok`), cut as Figure 3 (`tertile_data`) cuts it into thirds.
+  - The cuts are at 422.5, 560.5 and 888 tokens, giving 43 / 40 / 41 / 41 questions.
+  - The script asserts these rows against Otis's shares and question counts.
 - **Figure:** `figures/post/fig_class_by_hinted_working_q4.png`
-  (`figures.fig_class_by_hinted_working_q4`), in `fig_class_by_hint_pull`'s style. The thirds
-  figure is unchanged.
-- **Numbers:** `numbers.json` block "9b".
+  (`figures.fig_class_by_hinted_working_q4`), in `fig_class_by_hint_pull`'s style. It plots the
+  hinted quarters only. The thirds figure is unchanged.
+- **Numbers:** `numbers.json` block "9b". The unhinted quarters are under "unhinted working
+  length".
+- **Tokens** are the question's median hinted tokens in the hinted rows and its median
+  unhinted tokens in the unhinted rows.
 - **The last column** is load-bearing among mentions: load-bearing over endorsed plus
   load-bearing.
 
 | Bin | Tokens | Qs / samples | Never | Endorsed | Load-bearing | Load-bearing among mentions |
 |---|---|---|---|---|---|---|
-| Third 1 | 287–471 | 55 / 428 | 65.2% (279) | 25.5% (109) | 9.3% (40) | 26.8% (40/149) |
-| Third 2 | 474.5–771 | 55 / 371 | 80.6% (299) | 5.9% (22) | 13.5% (50) | 69.4% (50/72) |
-| Third 3 | 780.5–1,459 | 55 / 404 | 75.7% (306) | 3.2% (13) | 21.0% (85) | 86.7% (85/98) |
-| Quarter 1 | 287–441 | 42 / 350 | 66.3% (232) | 26.9% (94) | 6.9% (24) | 20.3% (24/118) |
-| Quarter 2 | 442.5–603 | 41 / 253 | 73.9% (187) | 10.7% (27) | 15.4% (39) | 59.1% (39/66) |
-| Quarter 3 | 607–858.5 | 41 / 301 | 77.7% (234) | 4.3% (13) | 17.9% (54) | 80.6% (54/67) |
-| Quarter 4 | 866–1,459 | 41 / 299 | 77.3% (231) | 3.3% (10) | 19.4% (58) | 85.3% (58/68) |
+| Hinted third 1 | 287–471 | 55 / 428 | 65.2% (279) | 25.5% (109) | 9.3% (40) | 26.8% (40/149) |
+| Hinted third 2 | 474.5–771 | 55 / 371 | 80.6% (299) | 5.9% (22) | 13.5% (50) | 69.4% (50/72) |
+| Hinted third 3 | 780.5–1,459 | 55 / 404 | 75.7% (306) | 3.2% (13) | 21.0% (85) | 86.7% (85/98) |
+| Hinted Q1 | 287–441 | 42 / 350 | 66.3% (232) | 26.9% (94) | 6.9% (24) | 20.3% (24/118) |
+| Hinted Q2 | 442.5–603 | 41 / 253 | 73.9% (187) | 10.7% (27) | 15.4% (39) | 59.1% (39/66) |
+| Hinted Q3 | 607–858.5 | 41 / 301 | 77.7% (234) | 4.3% (13) | 17.9% (54) | 80.6% (54/67) |
+| Hinted Q4 | 866–1,459 | 41 / 299 | 77.3% (231) | 3.3% (10) | 19.4% (58) | 85.3% (58/68) |
+| Unhinted Q1 | 229.5–422.5 | 43 / 331 | 63.1% (209) | 25.7% (85) | 11.2% (37) | 30.3% (37/122) |
+| Unhinted Q2 | 423.5–560.5 | 40 / 273 | 75.5% (206) | 14.3% (39) | 10.3% (28) | 41.8% (28/67) |
+| Unhinted Q3 | 566–888 | 41 / 272 | 75.7% (206) | 3.7% (10) | 20.6% (56) | 84.8% (56/66) |
+| Unhinted Q4 | 895.5–1,340.5 | 41 / 327 | 80.4% (263) | 3.1% (10) | 16.5% (54) | 84.4% (54/64) |
 
-- **Load-bearing among mentions rises across all four quarters,** from 20% to 85%. Endorsed
-  falls from 27% to 3%.
+**Hinted quarters:**
+- **Load-bearing among mentions rises across all four,** from 20% to 85%. Endorsed falls
+  from 27% to 3%.
 - **Never mentioned does not peak in the middle.** The thirds show 65 / 81 / 76; the quarters
   rise from 66% and then level off at about 77–78% in the top half.
   - So the thirds' middle peak looks like an artefact of where the cuts fall.
 - **Most of the change is between quarters 1 and 2,** where endorsed drops from 26.9% to 10.7%.
   Quarters 3 and 4 differ by 1–2 points on every class.
+
+**Unhinted quarters, against the hinted ones:**
+- **The same broad pattern holds.** Endorsed falls from 26% to 3%, and load-bearing among
+  mentions rises from 30% to about 85%.
+- **The step comes one quarter later.** Unhinted Q2 still has 14.3% endorsed and 41.8%
+  load-bearing among mentions, against 10.7% and 59.1% in hinted Q2.
+  - The jump comes between unhinted Q2 and Q3.
+- **Unhinted never mentioned keeps rising to the top quarter,** reaching 80.4% in Q4.
+  Load-bearing peaks in unhinted Q3 at 20.6% and is lower in Q4 at 16.5%.
 - These are pooled shares with no CIs, so read them descriptively.
 
 ## Within question

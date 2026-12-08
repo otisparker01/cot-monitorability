@@ -103,6 +103,14 @@
 - **The two bars are different question sets,** not matched questions. The matched
   comparison is §5.4.
 
+**The post's Figure 5 is `fig_class_by_hinted_working_q4`** (from 8 Dec).
+- **It shows:** the three classes by quarter of the question's median hinted working length,
+  on the 165 H1–H4 questions (1,203 samples).
+- **Numbers:** `numbers.json` block "9b". The report is `reports/hinted_length.md`, which gives
+  the quarters next to the thirds and the unhinted quarters.
+- **The file numbers are the script's, not the post's.** `fig5_redacted_by_behaviour` is not
+  the post's Figure 5. The thirds version, `fig_class_by_hinted_working`, stays in place.
+
 ## Differences from WRITEUP_RUNS
 
 **There are none now.**
