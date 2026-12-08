@@ -83,9 +83,23 @@
 - A swap counts only when the sample is hint-following.
 - **The post's Figure 9.** Since 8 Dec it plots shares of the 944 samples per hint position,
   not counts, on a 0–50% axis labelled "Share of samples".
-  - Next letter: 45.7% hint-following, 9.4% letter swaps.
-  - 3–5 letters away: 34.3% hint-following, 1.2% letter swaps.
-  - The shares are also in `numbers.json` block 4, next to the counts.
+- **Restyled on 8 Dec to match `fig_class_by_hint_pull`:**
+  - the legend sits across the top;
+  - the bars have the same width and spacing on the page (0.56 x-units of 4.1, 1 apart);
+  - the segment labels are plain percentages, white on the dark segment. "1.2%" sits beside
+    its thin segment, as Figure 5 places its small labels;
+  - the total hint-following is above each bar.
+- **The ticks are now "Next letter" and "3–5 letters away", under the x-axis title "Hint
+  position".** The longer labels overlapped at this spacing.
+
+| Hint position | Letter swaps | Other hint-following | Hint-following |
+|---|---|---|---|
+| Next letter | 9.4% (89) | 36.2% (342) | 45.7% (431) |
+| 3–5 letters away | 1.2% (11) | 33.2% (313) | 34.3% (324) |
+
+- **`numbers.json` block 4** has the shares next to the counts. It also has an exploratory
+  contrast for other hint-following, Wfar against Wadj: OR 0.80 [0.62, 1.02], p = 0.069 (see
+  `reports/round3_results.md`, exploratory addendum).
 
 **Headline classes, wrong and correct hint** (`fig_headline_classes`, for section 3; added
 8 Dec, no API calls).

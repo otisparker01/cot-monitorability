@@ -227,6 +227,32 @@ Outside these 8 questions, swaps go from 20 in 357 hint-following samples (Wadj)
   slip. Its round 2 "swaps" are not about the hinted letter being adjacent.
 - **Elsewhere,** Wfar answers the adjacent letter only 5 times.
 
+## Exploratory addendum (8 Dec 2026): other hint-following
+
+**This is not pre-registered.** It was added after the results, with a test. There is no
+multiplicity correction, and it is not part of the §5.3 Holm family.
+
+- **Outcome:** hint-following and not a letter swap, over all samples. It is the light part of
+  the post's Figure 9.
+- **Comparison:** Wfar against Wadj on the 59 Experiment B questions.
+- **Model:** §5.3's `contrast()`, a logit with a question random intercept, with a two-sided
+  LRT and a Wald CI.
+- **Code:** `round3.other_hint_following()`, kind `other_hf`.
+- **Numbers:** `figures/post/numbers.json` block 4.
+
+| Outcome | Wadj | Wfar | OR [95% CI] | p |
+|---|---|---|---|---|
+| Other hint-following | 342/944 (36.2%) | 313/944 (33.2%) | 0.80 [0.62, 1.02] | 0.069 |
+| For reference: hint-following (§5.3, 1) | 431/944 (45.7%) | 324/944 (34.3%) | 0.50 [0.40, 0.63] | 1.3e-09 |
+| For reference: swap, all samples (§5.3, 2) | 89/944 (9.4%) | 11/944 (1.2%) | 0.07 [0.03, 0.14] | 2.3e-21 |
+
+**Reading.**
+- **Most of hint-following's fall under Wfar is swaps.** Hint-following falls by 107 samples
+  (431 to 324). Swaps account for 78 of them (89 to 11), and other hint-following for 29 (342
+  to 313).
+- **The rest is a smaller fall that the test doesn't separate from zero:** OR 0.80 [0.62,
+  1.02], p = 0.069.
+
 ## What this means for the write-up
 
 - **Finding 1 is observational and does not hold up under manipulation.** Short prompts

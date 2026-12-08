@@ -304,16 +304,53 @@
    "hint-following": 431,
    "swaps": 89,
    "share hint-following": 0.4565677966101695,
-   "share swaps": 0.09427966101694915
+   "share swaps": 0.09427966101694915,
+   "other hint-following": 342,
+   "share other hint-following": 0.3622881355932203
   },
   "Wfar": {
    "samples": 944,
    "hint-following": 324,
    "swaps": 11,
    "share hint-following": 0.3432203389830508,
-   "share swaps": 0.011652542372881356
+   "share swaps": 0.011652542372881356,
+   "other hint-following": 313,
+   "share other hint-following": 0.3315677966101695
   },
-  "questions": 59
+  "questions": 59,
+  "other hint-following, Wfar vs Wadj (exploratory, 8 Dec)": {
+   "outcome": "hint-following and not a letter swap, over all samples",
+   "model": "round3.contrast: logit with a question random intercept; LRT two-sided, Wald CI",
+   "arms": [
+    "Wadj",
+    "Wfar"
+   ],
+   "questions": 59,
+   "rates": {
+    "Wadj": {
+     "y": 342,
+     "n": 944,
+     "rate": 0.3622881355932203
+    },
+    "Wfar": {
+     "y": 313,
+     "n": 944,
+     "rate": 0.3315677966101695
+    }
+   },
+   "or": 0.7955413887010325,
+   "or_lo": 0.6216643747871267,
+   "or_hi": 1.0180511008903852,
+   "p": 0.0687106006649943,
+   "beta": -0.22873240402092265,
+   "se": 0.125830127580421,
+   "sigma": 2.268874173194693,
+   "stat": 3.313557408631823,
+   "df": 1,
+   "units": 1888,
+   "clusters": 59,
+   "converged": true
+  }
  },
  "5 PREREG-5 hinted share after NARROW redaction": {
   "variant": "NARROW",

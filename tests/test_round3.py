@@ -90,6 +90,11 @@ def test_cells_kinds():
     assert n[0] == 16 and y[0] == sum(r["hf"] and r["swap"] for r in by[("q1", "W")])
     y, n, _, _ = r3._cells(by, ["q1"], ("W", "Wpad"), "swap_share")
     assert n[0] == len(hf)
+    y, n, _, _ = r3._cells(by, ["q1"], ("W", "Wpad"), "other_hf")
+    assert n[0] == 16 and y[0] == sum(r["hf"] and not r["swap"] for r in by[("q1", "W")])
+    ys, _, _, _ = r3._cells(by, ["q1"], ("W", "Wpad"), "swap_all")
+    yh, _, _, _ = r3._cells(by, ["q1"], ("W", "Wpad"), "hf")
+    assert y[0] + ys[0] == yh[0]                                       # other + swaps = hint-following
 
 
 def test_pull_identical_arms_is_zero():
