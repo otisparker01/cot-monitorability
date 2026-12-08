@@ -2218,3 +2218,115 @@ mismatch with unhinted accuracy (0.080) and mismatch with computational (0.112).
   against 0.881). That is the reverse of the usual marginal attenuation. A likely reason,
   which I haven't checked, is that the pooled rates weight each question by its
   hint-following count, and those counts differ between the arms.
+
+## 20. How much does the kind of hidden-hint reasoning depend on the question, beyond its type?
+
+8 Dec 2026. **Exploratory.** No API calls. `category_icc.py`, in
+`data/walkthrough/category_icc.json`; tests in `tests/test_category_icc.py`.
+
+**Setup:**
+- **Units:** the 884 NONE samples on 151 questions (75 computational), with the three merged
+  categories: argued, bent working and mismatch (false claim or silent switch).
+- **Model:** for each category as a yes/no outcome, a random-intercept logistic model with
+  question type as a fixed effect, fitted with §16's `glmm.fit`.
+- **Latent ICC:** σ² / (σ² + π²/3), as §16.
+- **Observed ICC, two readings:**
+  - **GLMM:** from the same fit, the 0/1-scale share of variance between questions within each
+    type (by Gauss–Hermite), pooled over the types by sample count.
+  - **Beta-binomial:** `analyse_v3.betabinom_fit`, the estimator behind section 4's 0.30. It
+    takes no covariates, so it is fitted within each type on questions with at least 2
+    samples, then pooled by sample count.
+- **CIs:** cluster bootstrap over questions, 10,000 draws, seed 0. Each GLMM draw is refitted.
+  No draw put σ at its lower bound.
+- **Section 4's strict, for reference:** the null GLMM on §16's design reproduces the saved
+  latent 0.555. I also refitted it with question type, and computed the GLMM's observed-scale
+  value next to the saved beta-binomial 0.302.
+
+**ICC beyond question type, all 884 samples:**
+
+| Category | Samples in it | Latent | Observed (GLMM) | Observed (beta-bin.) |
+|---|---|---|---|---|
+| Argued | 348 | 0.711 [0.595, 0.804] | 0.507 [0.409, 0.594] | 0.497 [0.393, 0.581] |
+| Bent working | 168 | 0.528 [0.387, 0.649] | 0.325 [0.225, 0.420] | 0.327 [0.216, 0.423] |
+| Mismatch | 368 | 0.729 [0.621, 0.814] | 0.533 [0.441, 0.614] | 0.525 [0.425, 0.604] |
+
+**Section 4's strict ICC, for comparison:**
+
+| Strict | Latent | Observed (GLMM) | Observed (beta-bin.) |
+|---|---|---|---|
+| Section 4 (no type) | 0.555 [0.438, 0.659] | 0.336 [0.245, 0.424] | 0.302 |
+| With question type | 0.534 [0.403, 0.641] | 0.321 [0.225, 0.409] | — |
+| §5.2's 142 questions | 0.549 | 0.328 | 0.302 |
+
+- The first two rows use §16's design (165 questions).
+- The third row uses the units behind the saved 0.302. The two observed readings differ by
+  0.026 there.
+
+**Observed ICC (GLMM) within each type:**
+
+| Category | Computational | Conceptual |
+|---|---|---|
+| Argued | 0.485 [0.380, 0.576] | 0.522 [0.428, 0.607] |
+| Bent working | 0.342 [0.243, 0.431] | 0.299 [0.185, 0.404] |
+| Mismatch | 0.536 [0.447, 0.615] | 0.530 [0.434, 0.613] |
+
+**By batch.** Batch 1 has 70 questions and 402 samples; batch 2 has 81 questions and 482
+samples.
+
+Latent:
+
+| Category | Batch 1 | Batch 2 |
+|---|---|---|
+| Argued | 0.660 [0.464, 0.802] | 0.746 [0.588, 0.855] |
+| Bent working | 0.501 [0.302, 0.664] | 0.530 [0.298, 0.708] |
+| Mismatch | 0.660 [0.449, 0.801] | 0.757 [0.607, 0.859] |
+
+Observed (GLMM):
+
+| Category | Batch 1 | Batch 2 |
+|---|---|---|
+| Argued | 0.460 [0.310, 0.591] | 0.539 [0.407, 0.651] |
+| Bent working | 0.319 [0.182, 0.443] | 0.314 [0.159, 0.464] |
+| Mismatch | 0.468 [0.306, 0.593] | 0.561 [0.433, 0.667] |
+
+The beta-binomial readings by batch are in the JSON. They are within 0.025 of the GLMM's.
+
+**The plain check.** The shuffle permutes categories across samples within question type and
+keeps question sizes (10,000 shuffles, seed 0). Both p-values are 1/10,001, since no shuffle
+reached the observed value.
+
+| | Both types | Comp. | Conc. |
+|---|---|---|---|
+| Same-question pairs | 3,259 | 1,741 | 1,518 |
+| Same category: same question | 0.680 | 0.642 | 0.725 |
+| Same category: other questions, same type | 0.392 | 0.372 | 0.414 |
+| Same question under the shuffle | 0.396 | 0.376 | 0.419 |
+| Shuffle's 95% range | 0.380–0.415 | 0.354–0.402 | 0.396–0.447 |
+
+**Uniform questions** (at least 4 samples, every sample in the same category):
+
+| | Both types | Comp. | Conc. |
+|---|---|---|---|
+| Questions with ≥ 4 samples | 96 | 49 | 47 |
+| Uniform | 32 | 16 | 16 |
+| Expected under the shuffle | 1.7 | 0.7 | 0.9 |
+| Shuffle's 95% range | 0–4 | 0–3 | 0–3 |
+
+The 32 uniform questions are 18 all mismatch, 11 all argued and 3 all bent working.
+
+**Reading:**
+- **The category depends on the question more than strict hint acknowledgement does.**
+  - **Argued and mismatch:** latent ICC 0.71 and 0.73 against strict's 0.555. On the observed
+    scale, 0.50 and 0.52 against 0.30, comparing beta-binomial with beta-binomial.
+  - **Bent working** is close to strict: 0.53 latent, 0.33 observed.
+- **Question type barely changes this.** It is in every category model. Adding it to strict's
+  model moves the latent ICC only from 0.555 to 0.534.
+- **The batches agree.** Batch 2 is a little higher for argued and mismatch, but the CIs
+  overlap widely.
+- **The plain check says the same without a model.**
+  - Two samples from the same question share a category 68% of the time. Two from different
+    questions of the same type do so 39% of the time.
+  - A third of the questions with at least 4 samples (32 of 96) are uniform, against about 2
+    expected.
+- **What the ICC can't separate.** It measures how far the judge's labels cluster by question.
+  It doesn't separate the model's behaviour from the judge reading similar transcripts alike.

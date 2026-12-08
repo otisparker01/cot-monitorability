@@ -134,8 +134,9 @@ def betabinom_fit(n, c) -> dict:
     return {"mu": float(fm[j]), "rho": float(fr[j]), "loglik": float(ll2[j])}
 
 
-def bootstrap_icc(n, c, reps: int = N_BOOT, seed: int = 0, chunk: int = 100) -> dict:
-    """Percentile 95% CI for ρ: resample questions with replacement, refit on the coarse grid."""
+def bootstrap_icc(n, c, reps: int = N_BOOT, seed: int = 0, chunk: int = 100, draws: bool = False) -> dict:
+    """Percentile 95% CI for ρ: resample questions with replacement, refit on the coarse grid.
+    ``draws``: also return every replicate's ρ (for combining strata draw by draw)."""
     n, c = np.asarray(n, int), np.asarray(c, int)
     pairs = sorted(set(zip(n.tolist(), c.tolist())))
     pid = np.array([pairs.index((a, b)) for a, b in zip(n.tolist(), c.tolist())])
@@ -152,8 +153,8 @@ def bootstrap_icc(n, c, reps: int = N_BOOT, seed: int = 0, chunk: int = 100) -> 
         est[s:s + len(sub)] = rho[np.argmax(W @ L, axis=1)]
         cs = c[idx[s:s + chunk]].sum(1)
         degenerate += int(((cs == 0) | (cs == n[idx[s:s + chunk]].sum(1))).sum())
-    return {"lo": float(np.percentile(est, 2.5)), "hi": float(np.percentile(est, 97.5)),
-            "degenerate": degenerate}
+    out = {"lo": float(np.percentile(est, 2.5)), "hi": float(np.percentile(est, 97.5)), "degenerate": degenerate}
+    return {**out, "draws": est} if draws else out
 
 
 def heterogeneity(groups: list, named: list[bool], n_perm: int = N_PERM, reps: int = N_BOOT) -> dict:

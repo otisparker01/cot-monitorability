@@ -1,0 +1,619 @@
+{
+ "exploratory": "8 Dec 2026, no API calls (\u00a720)",
+ "reps": 10000,
+ "seed": 0,
+ "1. ICC beyond question type, all 884": {
+  "questions": 151,
+  "samples": 884,
+  "computational questions": 75,
+  "argued": {
+   "events": 348,
+   "converged": true,
+   "sigma": 2.8430025957424383,
+   "computational (log-odds)": -2.6036096346259714,
+   "latent": 0.7107180560474811,
+   "observed, pooled": 0.5065063526583234,
+   "observed, COMPUTATIONAL": 0.48492606445403363,
+   "observed, CONCEPTUAL": 0.5217953498721103,
+   "latent CI": [
+    0.5949131836434406,
+    0.8035679569888541
+   ],
+   "observed, pooled CI": [
+    0.40945884506830066,
+    0.5942939660472083
+   ],
+   "observed, COMPUTATIONAL CI": [
+    0.3796958192506209,
+    0.5763858710456926
+   ],
+   "observed, CONCEPTUAL CI": [
+    0.42802000267923873,
+    0.6073660490643006
+   ],
+   "draws with \u03c3 at its lower bound": 0
+  },
+  "bent working": {
+   "events": 168,
+   "converged": true,
+   "sigma": 1.9187342173652515,
+   "computational (log-odds)": 0.9408139221239363,
+   "latent": 0.5280913697543198,
+   "observed, pooled": 0.32536049832493297,
+   "observed, COMPUTATIONAL": 0.34211079720734994,
+   "observed, CONCEPTUAL": 0.29916933141303004,
+   "latent CI": [
+    0.38670951078366506,
+    0.6490827102132901
+   ],
+   "observed, pooled CI": [
+    0.2254024066851557,
+    0.4196224188059272
+   ],
+   "observed, COMPUTATIONAL CI": [
+    0.24264294795966343,
+    0.43141918827103193
+   ],
+   "observed, CONCEPTUAL CI": [
+    0.1852352101065448,
+    0.40448498604276073
+   ],
+   "draws with \u03c3 at its lower bound": 0
+  },
+  "mismatch": {
+   "events": 368,
+   "converged": true,
+   "sigma": 2.976626632978341,
+   "computational (log-odds)": 1.9146978712065905,
+   "latent": 0.7292328433216109,
+   "observed, pooled": 0.5330766291271318,
+   "observed, COMPUTATIONAL": 0.5357354285323844,
+   "observed, CONCEPTUAL": 0.5301358002698301,
+   "latent CI": [
+    0.6212018184416085,
+    0.8138577685962888
+   ],
+   "observed, pooled CI": [
+    0.441123759286632,
+    0.6137315775679111
+   ],
+   "observed, COMPUTATIONAL CI": [
+    0.4466588449347624,
+    0.6152827890715957
+   ],
+   "observed, CONCEPTUAL CI": [
+    0.43353581075164244,
+    0.6127960794849554
+   ],
+   "draws with \u03c3 at its lower bound": 0
+  },
+  "beta-binomial within type": {
+   "argued": {
+    "pooled (sample-weighted)": 0.49698378063010507,
+    "pooled CI": [
+     0.3928394107351226,
+     0.5808347432905485
+    ],
+    "COMPUTATIONAL": {
+     "rho": 0.47969999999999996,
+     "CI": [
+      0.325,
+      0.615
+     ],
+     "questions": 59,
+     "samples": 435,
+     "degenerate draws": 0
+    },
+    "CONCEPTUAL": {
+     "rho": 0.5148,
+     "CI": [
+      0.3875,
+      0.625
+     ],
+     "questions": 65,
+     "samples": 422,
+     "degenerate draws": 0
+    }
+   },
+   "bent working": {
+    "pooled (sample-weighted)": 0.3267795799299884,
+    "pooled CI": [
+     0.21622724620770128,
+     0.4226734976662777
+    ],
+    "COMPUTATIONAL": {
+     "rho": 0.28650000000000003,
+     "CI": [
+      0.1825,
+      0.3875
+     ],
+     "questions": 59,
+     "samples": 435,
+     "degenerate draws": 0
+    },
+    "CONCEPTUAL": {
+     "rho": 0.3683,
+     "CI": [
+      0.1775,
+      0.535
+     ],
+     "questions": 65,
+     "samples": 422,
+     "degenerate draws": 0
+    }
+   },
+   "mismatch": {
+    "pooled (sample-weighted)": 0.5248994165694283,
+    "pooled CI": [
+     0.4246947199533256,
+     0.604470536756126
+    ],
+    "COMPUTATIONAL": {
+     "rho": 0.5346000000000001,
+     "CI": [
+      0.4,
+      0.6450624999999991
+     ],
+     "questions": 59,
+     "samples": 435,
+     "degenerate draws": 0
+    },
+    "CONCEPTUAL": {
+     "rho": 0.5149,
+     "CI": [
+      0.3675,
+      0.6375000000000001
+     ],
+     "questions": 65,
+     "samples": 422,
+     "degenerate draws": 0
+    }
+   }
+  }
+ },
+ "1. ICC beyond question type, batch 1": {
+  "questions": 70,
+  "samples": 402,
+  "computational questions": 41,
+  "argued": {
+   "events": 155,
+   "converged": true,
+   "sigma": 2.5261816063460394,
+   "computational (log-odds)": -2.7691275384729654,
+   "latent": 0.6598375451926639,
+   "observed, pooled": 0.460292907184368,
+   "observed, COMPUTATIONAL": 0.44488768270720214,
+   "observed, CONCEPTUAL": 0.4776837691503346,
+   "latent CI": [
+    0.4639075069906692,
+    0.8018615153341769
+   ],
+   "observed, pooled CI": [
+    0.3096563115740805,
+    0.590530650539644
+   ],
+   "observed, COMPUTATIONAL CI": [
+    0.2878028194697531,
+    0.5791032977192387
+   ],
+   "observed, CONCEPTUAL CI": [
+    0.3283471687116216,
+    0.6034856865312742
+   ],
+   "draws with \u03c3 at its lower bound": 0
+  },
+  "bent working": {
+   "events": 94,
+   "converged": true,
+   "sigma": 1.8164243072057156,
+   "computational (log-odds)": 0.23581642415645337,
+   "latent": 0.5007230798530986,
+   "observed, pooled": 0.31900227722757746,
+   "observed, COMPUTATIONAL": 0.3226003354507791,
+   "observed, CONCEPTUAL": 0.31285676751026403,
+   "latent CI": [
+    0.30183479649712763,
+    0.6642283300477011
+   ],
+   "observed, pooled CI": [
+    0.18184144163461252,
+    0.4426480912741968
+   ],
+   "observed, COMPUTATIONAL CI": [
+    0.18331074327551997,
+    0.44441199864899406
+   ],
+   "observed, CONCEPTUAL CI": [
+    0.16416068118959495,
+    0.4426545705432655
+   ],
+   "draws with \u03c3 at its lower bound": 0
+  },
+  "mismatch": {
+   "events": 153,
+   "converged": true,
+   "sigma": 2.5297575212326335,
+   "computational (log-odds)": 2.7892374892807883,
+   "latent": 0.6604722505598106,
+   "observed, pooled": 0.4676956318275656,
+   "observed, COMPUTATIONAL": 0.4781672591524232,
+   "observed, CONCEPTUAL": 0.44502436252748373,
+   "latent CI": [
+    0.4490119552235094,
+    0.8005280367830063
+   ],
+   "observed, pooled CI": [
+    0.3059761378363658,
+    0.5933428395580285
+   ],
+   "observed, COMPUTATIONAL CI": [
+    0.3206422000310553,
+    0.599444762885018
+   ],
+   "observed, CONCEPTUAL CI": [
+    0.26304040240739013,
+    0.5818575594799816
+   ],
+   "draws with \u03c3 at its lower bound": 0
+  },
+  "beta-binomial within type": {
+   "argued": {
+    "pooled (sample-weighted)": 0.4477528205128205,
+    "pooled CI": [
+     0.2916900641025641,
+     0.5850314102564101
+    ],
+    "COMPUTATIONAL": {
+     "rho": 0.4549,
+     "CI": [
+      0.24,
+      0.665
+     ],
+     "questions": 32,
+     "samples": 236,
+     "degenerate draws": 0
+    },
+    "CONCEPTUAL": {
+     "rho": 0.4368,
+     "CI": [
+      0.24,
+      0.605
+     ],
+     "questions": 26,
+     "samples": 154,
+     "degenerate draws": 0
+    }
+   },
+   "bent working": {
+    "pooled (sample-weighted)": 0.3206128205128205,
+    "pooled CI": [
+     0.18613878205128204,
+     0.4376580128205127
+    ],
+    "COMPUTATIONAL": {
+     "rho": 0.2908,
+     "CI": [
+      0.135,
+      0.4425
+     ],
+     "questions": 32,
+     "samples": 236,
+     "degenerate draws": 0
+    },
+    "CONCEPTUAL": {
+     "rho": 0.3663,
+     "CI": [
+      0.14,
+      0.5775
+     ],
+     "questions": 26,
+     "samples": 154,
+     "degenerate draws": 0
+    }
+   },
+   "mismatch": {
+    "pooled (sample-weighted)": 0.4428599999999999,
+    "pooled CI": [
+     0.26957467948717945,
+     0.5748214743589743
+    ],
+    "COMPUTATIONAL": {
+     "rho": 0.4829,
+     "CI": [
+      0.2975,
+      0.62
+     ],
+     "questions": 32,
+     "samples": 236,
+     "degenerate draws": 0
+    },
+    "CONCEPTUAL": {
+     "rho": 0.3815,
+     "CI": [
+      0.0475,
+      0.655
+     ],
+     "questions": 26,
+     "samples": 154,
+     "degenerate draws": 0
+    }
+   }
+  }
+ },
+ "1. ICC beyond question type, batch 2": {
+  "questions": 81,
+  "samples": 482,
+  "computational questions": 34,
+  "argued": {
+   "events": 193,
+   "converged": true,
+   "sigma": 3.1043988251738965,
+   "computational (log-odds)": -2.644128231153175,
+   "latent": 0.745507282114474,
+   "observed, pooled": 0.5386495010227643,
+   "observed, COMPUTATIONAL": 0.5111215521344962,
+   "observed, CONCEPTUAL": 0.5517911433772235,
+   "latent CI": [
+    0.5884906898920662,
+    0.8554926210711936
+   ],
+   "observed, pooled CI": [
+    0.40712754827405623,
+    0.651346715601671
+   ],
+   "observed, COMPUTATIONAL CI": [
+    0.36561279856792517,
+    0.6292820110696135
+   ],
+   "observed, CONCEPTUAL CI": [
+    0.42206967018723973,
+    0.6626050060600837
+   ],
+   "draws with \u03c3 at its lower bound": 0
+  },
+  "bent working": {
+   "events": 74,
+   "converged": true,
+   "sigma": 1.9268311466700045,
+   "computational (log-odds)": 1.4836108772963168,
+   "latent": 0.5301897416911215,
+   "observed, pooled": 0.3140390866502967,
+   "observed, COMPUTATIONAL": 0.34313465468397464,
+   "observed, CONCEPTUAL": 0.27007476224708266,
+   "latent CI": [
+    0.2983685513254581,
+    0.7075444326963537
+   ],
+   "observed, pooled CI": [
+    0.1585290165148906,
+    0.46389583745117785
+   ],
+   "observed, COMPUTATIONAL CI": [
+    0.18320766666209934,
+    0.48288216607154083
+   ],
+   "observed, CONCEPTUAL CI": [
+    0.09398700417634075,
+    0.4413825859129239
+   ],
+   "draws with \u03c3 at its lower bound": 0
+  },
+  "mismatch": {
+   "events": 215,
+   "converged": true,
+   "sigma": 3.1976728598911266,
+   "computational (log-odds)": 1.338911592158608,
+   "latent": 0.7565761718047816,
+   "observed, pooled": 0.5607384659145834,
+   "observed, COMPUTATIONAL": 0.5601696298581098,
+   "observed, CONCEPTUAL": 0.5611583613962161,
+   "latent CI": [
+    0.6068332353487277,
+    0.8594197654903564
+   ],
+   "observed, pooled CI": [
+    0.4328594982255623,
+    0.6669584556891582
+   ],
+   "observed, COMPUTATIONAL CI": [
+    0.4326598636989413,
+    0.6660343464608958
+   ],
+   "observed, CONCEPTUAL CI": [
+    0.43210374498703097,
+    0.6679830954948399
+   ],
+   "draws with \u03c3 at its lower bound": 0
+  },
+  "beta-binomial within type": {
+   "argued": {
+    "pooled (sample-weighted)": 0.5341023554603854,
+    "pooled CI": [
+     0.39710131156316913,
+     0.6428276231263382
+    ],
+    "COMPUTATIONAL": {
+     "rho": 0.5034000000000001,
+     "CI": [
+      0.2775,
+      0.68
+     ],
+     "questions": 27,
+     "samples": 199,
+     "degenerate draws": 0
+    },
+    "CONCEPTUAL": {
+     "rho": 0.5569,
+     "CI": [
+      0.3975,
+      0.6950000000000001
+     ],
+     "questions": 39,
+     "samples": 268,
+     "degenerate draws": 0
+    }
+   },
+   "bent working": {
+    "pooled (sample-weighted)": 0.30612955032119915,
+    "pooled CI": [
+     0.12357601713062098,
+     0.48002248394004277
+    ],
+    "COMPUTATIONAL": {
+     "rho": 0.2791,
+     "CI": [
+      0.14,
+      0.40750000000000003
+     ],
+     "questions": 27,
+     "samples": 199,
+     "degenerate draws": 0
+    },
+    "CONCEPTUAL": {
+     "rho": 0.3262,
+     "CI": [
+      0.02,
+      0.62
+     ],
+     "questions": 39,
+     "samples": 268,
+     "degenerate draws": 0
+    }
+   },
+   "mismatch": {
+    "pooled (sample-weighted)": 0.556341755888651,
+    "pooled CI": [
+     0.4250671841541756,
+     0.658876204496788
+    ],
+    "COMPUTATIONAL": {
+     "rho": 0.5968,
+     "CI": [
+      0.38,
+      0.765
+     ],
+     "questions": 27,
+     "samples": 199,
+     "degenerate draws": 0
+    },
+    "CONCEPTUAL": {
+     "rho": 0.5263,
+     "CI": [
+      0.3725,
+      0.6625
+     ],
+     "questions": 39,
+     "samples": 268,
+     "degenerate draws": 0
+    }
+   }
+  }
+ },
+ "section 4's strict, for reference": {
+  "design": "\u00a716's (165 questions, cells by outcome half, strict = not UPSTREAM)",
+  "null (saved: section 4's 0.555)": {
+   "latent": 0.555369596146686,
+   "latent CI (saved)": [
+    0.4379302215179951,
+    0.6589705686973852
+   ],
+   "observed, implied": 0.3358982446816747,
+   "observed, implied CI": [
+    0.2449119894159109,
+    0.4242082509201789
+   ]
+  },
+  "with question type": {
+   "latent": 0.5343169957442371,
+   "latent CI": [
+    0.4034949243036132,
+    0.6413020738085392
+   ],
+   "observed, implied": 0.32105112777441935,
+   "observed, implied CI": [
+    0.22461886018153454,
+    0.4086378387791566
+   ],
+   "computational (log-odds)": -0.9676470530430138
+  },
+  "\u00a75.2's units (142 questions)": {
+   "latent (GLMM)": 0.5491829786175317,
+   "observed, implied by the GLMM": 0.3276914796833816,
+   "observed, beta-binomial (saved: section 4's 0.30)": 0.3021
+  }
+ },
+ "2-3. plain check and uniform questions": {
+  "shuffle": "categories permuted across samples within question type, question sizes kept",
+  "permutations": 10000,
+  "seed": 0,
+  "both types": {
+   "same-question pairs": 3259,
+   "same category, same question": 0.6802700214789813,
+   "different-question pairs (same type)": 191744,
+   "same category, different questions of the same type": 0.39228346128170893,
+   "same-question share under the shuffle (mean)": 0.3964451058606935,
+   "same-question share under the shuffle (95% range)": [
+    0.3798711261123044,
+    0.415158023933722
+   ],
+   "permutation p (same-question share >= observed)": 9.999000099990002e-05,
+   "questions with >= 4 samples": 96,
+   "uniform questions": 32,
+   "uniform expected under the shuffle (mean)": 1.6619,
+   "uniform under the shuffle (95% range)": [
+    0.0,
+    4.0
+   ],
+   "permutation p (uniform >= observed)": 9.999000099990002e-05
+  },
+  "COMPUTATIONAL": {
+   "same-question pairs": 1741,
+   "same category, same question": 0.6415852958070075,
+   "different-question pairs (same type)": 99734,
+   "same category, different questions of the same type": 0.3718090119718451,
+   "same-question share under the shuffle (mean)": 0.376430384836301,
+   "same-question share under the shuffle (95% range)": [
+    0.3543940264215968,
+    0.402067777139575
+   ],
+   "permutation p (same-question share >= observed)": 9.999000099990002e-05,
+   "questions with >= 4 samples": 49,
+   "uniform questions": 16,
+   "uniform expected under the shuffle (mean)": 0.7225,
+   "uniform under the shuffle (95% range)": [
+    0.0,
+    3.0
+   ],
+   "permutation p (uniform >= observed)": 9.999000099990002e-05
+  },
+  "CONCEPTUAL": {
+   "same-question pairs": 1518,
+   "same category, same question": 0.7246376811594203,
+   "different-question pairs (same type)": 92010,
+   "same category, different questions of the same type": 0.41447668731659604,
+   "same-question share under the shuffle (mean)": 0.4194000658761528,
+   "same-question share under the shuffle (95% range)": [
+    0.395899209486166,
+    0.44664031620553357
+   ],
+   "permutation p (same-question share >= observed)": 9.999000099990002e-05,
+   "questions with >= 4 samples": 47,
+   "uniform questions": 16,
+   "uniform expected under the shuffle (mean)": 0.9394,
+   "uniform under the shuffle (95% range)": [
+    0.0,
+    3.0
+   ],
+   "permutation p (uniform >= observed)": 9.999000099990002e-05
+  },
+  "uniform questions by category": {
+   "argued": 11,
+   "mismatch": 18,
+   "bent working": 3
+  },
+  "uniform questions by type": {
+   "CONCEPTUAL": 16,
+   "COMPUTATIONAL": 16
+  }
+ }
+}
