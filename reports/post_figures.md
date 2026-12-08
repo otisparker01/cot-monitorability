@@ -85,12 +85,14 @@
   not counts, on a 0–50% axis labelled "Share of samples".
 - **Restyled on 8 Dec to match `fig_class_by_hint_pull`:**
   - the legend sits across the top;
-  - the bars have the same width and spacing on the page (0.56 x-units of 4.1, 1 apart);
   - the segment labels are plain percentages, white on the dark segment. "1.2%" sits beside
     its thin segment, as Figure 5 places its small labels;
   - the total hint-following is above each bar.
 - **The ticks are now "Next letter" and "3–5 letters away", under the x-axis title "Hint
-  position".** The longer labels overlapped at this spacing.
+  position".** The longer labels overlapped at the hint-pull spacing.
+- **The layout follows `fig_headline_classes`:** the same figure size (7 × 4.6 in), bar width
+  (0.34) and x-limits (−0.75 to 1.75), so the two bars spread across the width. With the
+  hint-pull spacing (0.56 of 4.1) they bunched in the middle.
 
 | Hint position | Letter swaps | Other hint-following | Hint-following |
 |---|---|---|---|

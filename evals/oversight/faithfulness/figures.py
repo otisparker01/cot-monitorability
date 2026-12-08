@@ -744,19 +744,19 @@ def swap_data() -> dict:
 
 
 def fig_swap(d: dict) -> list[str]:
-    """Styled as fig_class_by_hint_pull: legend across the top, shares inside the segments
-    (beside them below 5%), the same bar width and spacing on the page (0.56 x-units of 4.1,
-    bars 1 apart), and the total hint-following above each bar."""
+    """Styled as fig_class_by_hint_pull (legend across the top, shares inside the segments,
+    beside them below 5%), laid out as fig_headline_classes (0.34 x-units of 2.5, so the two
+    bars spread across the width), with the total hint-following above each bar."""
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     arms = (("Wadj", "Next letter"), ("Wfar", "3–5 letters away"))   # short, as figure 10's ticks
     rows = [{"share": {"SWAP": d[a]["share swaps"], "OTHER": d[a]["share other hint-following"]}} for a, _ in arms]
-    _stacked_bars(ax, rows, stack=("SWAP", "OTHER"), colours={"SWAP": SWAP, "OTHER": OTHER_HF}, white=("SWAP",),
-                  fmt="{:.1%}")
+    _stacked_bars(ax, rows, w=0.34, stack=("SWAP", "OTHER"), colours={"SWAP": SWAP, "OTHER": OTHER_HF},
+                  white=("SWAP",), fmt="{:.1%}")
     for i, (a, _) in enumerate(arms):
         ax.text(i, d[a]["share hint-following"] + 0.008, f"{d[a]['share hint-following']:.1%}", ha="center",
                 va="bottom", fontsize=10.5, color=INK)
     ax.set_xticks(range(2), [name for _, name in arms])
-    ax.set_xlim(-1.55, 2.55)
+    ax.set_xlim(-0.75, 1.75)
     ax.set_ylim(0, 0.5)
     ax.set_yticks(np.arange(0, 0.51, 0.1))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
