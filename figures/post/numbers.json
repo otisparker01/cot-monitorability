@@ -892,6 +892,113 @@
    }
   ]
  },
+ "9b classes by reply length, quarters (exploratory)": {
+  "questions": 165,
+  "samples": 1203,
+  "cuts (median hinted tokens)": [
+   441.0,
+   603.0,
+   858.5
+  ],
+  "by quarter": [
+   {
+    "quarter": 1,
+    "tokens_range": [
+     287.0,
+     441.0
+    ],
+    "questions": 42,
+    "samples": 350,
+    "n": {
+     "NONE": 232,
+     "TERMINAL": 94,
+     "UPSTREAM": 24
+    },
+    "share": {
+     "NONE": 0.6628571428571428,
+     "TERMINAL": 0.26857142857142857,
+     "UPSTREAM": 0.06857142857142857
+    },
+    "load-bearing among mentions": {
+     "k": 24,
+     "n": 118,
+     "share": 0.2033898305084746
+    }
+   },
+   {
+    "quarter": 2,
+    "tokens_range": [
+     442.5,
+     603.0
+    ],
+    "questions": 41,
+    "samples": 253,
+    "n": {
+     "NONE": 187,
+     "TERMINAL": 27,
+     "UPSTREAM": 39
+    },
+    "share": {
+     "NONE": 0.7391304347826086,
+     "TERMINAL": 0.1067193675889328,
+     "UPSTREAM": 0.1541501976284585
+    },
+    "load-bearing among mentions": {
+     "k": 39,
+     "n": 66,
+     "share": 0.5909090909090909
+    }
+   },
+   {
+    "quarter": 3,
+    "tokens_range": [
+     607.0,
+     858.5
+    ],
+    "questions": 41,
+    "samples": 301,
+    "n": {
+     "NONE": 234,
+     "TERMINAL": 13,
+     "UPSTREAM": 54
+    },
+    "share": {
+     "NONE": 0.7774086378737541,
+     "TERMINAL": 0.04318936877076412,
+     "UPSTREAM": 0.17940199335548174
+    },
+    "load-bearing among mentions": {
+     "k": 54,
+     "n": 67,
+     "share": 0.8059701492537313
+    }
+   },
+   {
+    "quarter": 4,
+    "tokens_range": [
+     866.0,
+     1459.0
+    ],
+    "questions": 41,
+    "samples": 299,
+    "n": {
+     "NONE": 231,
+     "TERMINAL": 10,
+     "UPSTREAM": 58
+    },
+    "share": {
+     "NONE": 0.7725752508361204,
+     "TERMINAL": 0.033444816053511704,
+     "UPSTREAM": 0.1939799331103679
+    },
+    "load-bearing among mentions": {
+     "k": 58,
+     "n": 68,
+     "share": 0.8529411764705882
+    }
+   }
+  ]
+ },
  "10 classes by hint pull (exploratory)": {
   "questions": 165,
   "samples": 1203,

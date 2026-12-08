@@ -358,6 +358,50 @@ def fig_class_by_hinted_working(d: dict) -> list[str]:
     return _save(fig, "fig_class_by_hinted_working")
 
 
+# --- 9b. three-class shares by hinted reply-length quarter (exploratory) --------------------
+
+def reply_quarter_data() -> dict:
+    """Quarters of each question's median hinted reply length over the 165 questions
+    (``pd.qcut`` into 4; figure 9 cuts the same medians into thirds), with load-bearing among
+    mentions (load-bearing over endorsed plus load-bearing)."""
+    import pandas as pd
+
+    from evals.oversight.faithfulness import hinted_length as H
+
+    M, S = H.table()
+    M = M.copy()
+    M["H_med"] = M.qid.map(S.groupby("qid").len.median())
+    M["h_q"] = pd.qcut(M.H_med, 4, labels=False)
+    cuts = M.H_med.quantile([0.25, 0.5, 0.75]).tolist()
+    S = S.merge(M[["qid", "h_q"]], on="qid")
+    rows = []
+    for t in range(4):
+        d, m = S[S.h_q == t], M[M.h_q == t]
+        n = {c: int((d.cls == c).sum()) for c in CLASS}
+        named = n["TERMINAL"] + n["UPSTREAM"]
+        rows.append({"quarter": t + 1, "tokens_range": [float(m.H_med.min()), float(m.H_med.max())],
+                     "questions": len(m), "samples": len(d), "n": n,
+                     "share": {c: n[c] / len(d) for c in CLASS},
+                     "load-bearing among mentions": {"k": n["UPSTREAM"], "n": named,
+                                                     "share": n["UPSTREAM"] / named if named else None}})
+    assert sum(r["questions"] for r in rows) == 165 and sum(r["samples"] for r in rows) == 1203
+    return {"questions": len(M), "samples": len(S), "cuts (median hinted tokens)": cuts, "by quarter": rows}
+
+
+def fig_class_by_hinted_working_q4(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    _stacked_bars(ax, d["by quarter"])
+    ax.set_xticks(np.arange(4), [f"{r['tokens_range'][0]:,g}–{r['tokens_range'][1]:,g}" for r in d["by quarter"]])
+    ax.set_xlim(-0.55, 3.55)
+    _share_axis(ax)
+    ax.set_ylabel("Share of hint-driven answers")
+    ax.set_xlabel("Hinted working length (tokens)")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(STACK)],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig_class_by_hinted_working_q4")
+
+
 # --- 10. three-class shares by quarter of hint pull (exploratory) ---------------------------
 
 def pull_quarter_data() -> dict:
@@ -1029,6 +1073,7 @@ def main() -> None:
             "5b PREREG-5 hinted share after STRICT redaction (for the record; not plotted)": strict_data(),
             "6 PREREG-6 monitor flag rates": monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
             "9 classes by reply length (exploratory)": reply_tertile_data(),
+            "9b classes by reply length, quarters (exploratory)": reply_quarter_data(),
             "10 classes by hint pull (exploratory)": pull_quarter_data(),
             "11 between-question variance explained (exploratory)": variance_data(),
             "12 hidden-hint samples by behaviour category and question type": category_type_data(),
@@ -1042,6 +1087,7 @@ def main() -> None:
              + fig_prompt_quarters(nums["7 classes by prompt length"])
              + fig_lengths(nums["7 classes by prompt length"], nums["2 classes by working length"])
              + fig_class_by_hinted_working(nums["9 classes by reply length (exploratory)"])
+             + fig_class_by_hinted_working_q4(nums["9b classes by reply length, quarters (exploratory)"])
              + fig_class_by_hint_pull(nums["10 classes by hint pull (exploratory)"])
              + fig_variance_explained(nums["11 between-question variance explained (exploratory)"])
              + fig_category_by_type(nums["12 hidden-hint samples by behaviour category and question type"])

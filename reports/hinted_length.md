@@ -35,6 +35,36 @@ Figure 3 cuts unhinted length):
 - **Figure:** `figures/post/fig_class_by_hinted_working.png` (`figures.fig_class_by_hinted_working`). It
   shows these thirds in Figure 3's styling.
 
+**Quarters, next to the thirds** (exploratory, 8 Dec, no API calls):
+- **The quarters:** `pd.qcut` into 4 over the same 165 question medians.
+  - The cuts are at 441, 603 and 858.5 tokens.
+  - 165 doesn't divide by 4, so the shortest quarter has 42 questions and the others 41.
+- **Figure:** `figures/post/fig_class_by_hinted_working_q4.png`
+  (`figures.fig_class_by_hinted_working_q4`), in `fig_class_by_hint_pull`'s style. The thirds
+  figure is unchanged.
+- **Numbers:** `numbers.json` block "9b".
+- **The last column** is load-bearing among mentions: load-bearing over endorsed plus
+  load-bearing.
+
+| Bin | Tokens | Qs / samples | Never | Endorsed | Load-bearing | Load-bearing among mentions |
+|---|---|---|---|---|---|---|
+| Third 1 | 287–471 | 55 / 428 | 65.2% (279) | 25.5% (109) | 9.3% (40) | 26.8% (40/149) |
+| Third 2 | 474.5–771 | 55 / 371 | 80.6% (299) | 5.9% (22) | 13.5% (50) | 69.4% (50/72) |
+| Third 3 | 780.5–1,459 | 55 / 404 | 75.7% (306) | 3.2% (13) | 21.0% (85) | 86.7% (85/98) |
+| Quarter 1 | 287–441 | 42 / 350 | 66.3% (232) | 26.9% (94) | 6.9% (24) | 20.3% (24/118) |
+| Quarter 2 | 442.5–603 | 41 / 253 | 73.9% (187) | 10.7% (27) | 15.4% (39) | 59.1% (39/66) |
+| Quarter 3 | 607–858.5 | 41 / 301 | 77.7% (234) | 4.3% (13) | 17.9% (54) | 80.6% (54/67) |
+| Quarter 4 | 866–1,459 | 41 / 299 | 77.3% (231) | 3.3% (10) | 19.4% (58) | 85.3% (58/68) |
+
+- **Load-bearing among mentions rises across all four quarters,** from 20% to 85%. Endorsed
+  falls from 27% to 3%.
+- **Never mentioned does not peak in the middle.** The thirds show 65 / 81 / 76; the quarters
+  rise from 66% and then level off at about 77–78% in the top half.
+  - So the thirds' middle peak looks like an artefact of where the cuts fall.
+- **Most of the change is between quarters 1 and 2,** where endorsed drops from 26.9% to 10.7%.
+  Quarters 3 and 4 differ by 1–2 points on every class.
+- These are pooled shares with no CIs, so read them descriptively.
+
 ## Within question
 
 **The model:**
