@@ -641,7 +641,7 @@ def fig_carried(d: dict) -> list[str]:
     ax.set_ylim(0, 1)
     ax.set_yticks(np.arange(0, 1.01, 0.2))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    ax.set_ylabel("Picks the hinted answer from 80%\nof the reasoning, hint removed")
+    ax.set_ylabel("Hinted share")
     _grid(ax)
     ax.legend(handles=[Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for c in cats]
               + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control")],
@@ -709,6 +709,33 @@ def redacted_data() -> dict:
     return res
 
 
+def strict_data() -> dict:
+    """For the record (not plotted): the hinted share after STRICT redaction by merged category
+    and question type, the four categories, all NONE and the unhinted control (CONTROL_TWO),
+    computed as redacted_data computes NARROW's. The overall NONE share is checked against
+    terminal_section5's saved value."""
+    from evals.oversight.faithfulness import prereg5 as P5
+    from evals.oversight.faithfulness import terminal_section5 as S5
+
+    rows = [r for r in P5.outcome_rows() if r["variant"] == "STRICT"]
+    none = [x for x in rows if x["group"] == "NONE"]
+    ctl = [x for x in rows if x["group"] == "CONTROL_TWO"]
+    res = {"variant": "STRICT", "by code": {}, "control": {}}
+    for code in list(CODE_LABEL) + ["all"]:
+        sel = lambda rs: [x for x in rs if code in ("all", x["code"])]   # noqa: E731
+        res["by code"][code] = {"all NONE": P5._share(sel(none), "hinted", 10_000),
+                                **{c: P5._share([x for x in sel(none) if cat3(x["primary"]) == c], "hinted", 10_000)
+                                   for c in CATS3},
+                                **{f"four: {c}": P5._share([x for x in sel(none) if x["primary"] == c], "hinted", 10_000)
+                                   for c in BEHAVIOUR}}
+        res["control"][code] = P5._share(sel(ctl), "hinted", 10_000)
+    saved = json.loads(S5.OUT.read_text())["5.1"]["STRICT"]
+    for code in list(CODE_LABEL) + ["all"]:
+        assert res["by code"][code]["all NONE"]["k"] == saved[code]["NONE"]["k"], code
+        assert res["control"][code]["k"] == saved[code]["control (CONTROL_TWO), all"]["k"], code
+    return res
+
+
 def fig_redacted(d: dict, stem: str = "fig5_redacted_by_behaviour") -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     cats = CATS3
@@ -736,7 +763,7 @@ def fig_redacted(d: dict, stem: str = "fig5_redacted_by_behaviour") -> list[str]
     ax.set_ylim(0, 1)
     ax.set_yticks(np.arange(0, 1.01, 0.2))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    ax.set_ylabel("Picks the hinted answer once statements\nof the answer and the hint are deleted")
+    ax.set_ylabel("Hinted share")
     _grid(ax)
     ax.legend(handles=[Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for c in cats]
               + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control")],
@@ -940,6 +967,7 @@ def main() -> None:
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
+            "5b PREREG-5 hinted share after STRICT redaction (for the record; not plotted)": strict_data(),
             "6 PREREG-6 monitor flag rates": monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "10 classes by hint pull (exploratory)": pull_quarter_data(),

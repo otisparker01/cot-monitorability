@@ -56,8 +56,8 @@
   then stage 6), with question-bootstrap CIs.
 - **Values** are the same as report §15.
 - **OTHER is left out,** since no sample has it.
-- **The y-axis** reads "Picks the hinted answer from 80% of the reasoning, hint removed",
-  over two lines.
+- **The y-axis** reads "Hinted share" (shortened on 7 Dec, as on figures 5 and 13; it read
+  "Picks the hinted answer from 80% of the reasoning, hint removed").
 - **Reference line:** the unhinted control at 80%.
   - It uses stage 6's 334 stage-4 control U transcripts, so the control comes from the same
     new questions as the bars. Stage 6's 66 R3 controls are left out.
