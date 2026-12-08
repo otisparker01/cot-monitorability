@@ -143,17 +143,17 @@ STACK = ("UPSTREAM", "TERMINAL", "NONE")   # bottom to top, in figures 2, 7 and 
 
 
 def _stacked_bars(ax, rows: list[dict], w: float = 0.56, stack: tuple = STACK, colours: dict = CLASS,
-                  white: tuple = ("UPSTREAM",), x=None) -> None:
+                  white: tuple = ("UPSTREAM",), x=None, fmt: str = "{:.0%}") -> None:
     """One stacked bar of shares per row, labelled inside (or beside, below 5%). ``stack`` is
     bottom to top; the labels on ``white`` segments are white; ``x`` the bar positions (default
-    0, 1, …)."""
+    0, 1, …); ``fmt`` the label format (whole percentages by default)."""
     x = np.arange(len(rows)) if x is None else np.asarray(x, float)
     for i, r in enumerate(rows):
         base = 0.0
         for c in stack:
             h = r["share"][c]
             ax.bar(x[i], h, w, bottom=base, color=colours[c], edgecolor="white", linewidth=2, zorder=2)
-            txt = f"{h:.0%}"
+            txt = fmt.format(h)
             if h >= 0.05:
                 ax.text(x[i], base + h / 2, txt, ha="center", va="center", fontsize=10.5,
                         color="white" if c in white else INK, zorder=3)
@@ -1010,7 +1010,7 @@ def headline_data() -> dict:
 def fig_headline_classes(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     # 0.34 of 2.5 x-units, as figure 12: the same width on the page as figure 10's 0.56 of 4.1
-    _stacked_bars(ax, d["bars"], w=0.34)
+    _stacked_bars(ax, d["bars"], w=0.34, fmt="{:.1%}")   # one decimal, as the post quotes them
     ax.set_xticks(np.arange(len(d["bars"])),
                   [f"{r['label']}\n{r['samples']:,} answers\n{r['questions']} questions" for r in d["bars"]])
     ax.set_xlim(-0.75, 1.75)

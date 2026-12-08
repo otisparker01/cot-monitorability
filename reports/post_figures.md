@@ -98,8 +98,8 @@
 | Wrong hint | 165 | 1,203 | 884 (73.5%) | 144 (12.0%) | 175 (14.5%) | 85.5% |
 | Correct hint | 83 | 754 | 564 (74.8%) | 98 (13.0%) | 92 (12.2%) | 87.8% |
 
-- **The bar labels are whole percentages,** as in the other class figures. So the wrong-hint
-  bar reads 73% / 12% / 15% and the correct-hint bar 75% / 13% / 12%.
+- **The bar labels have one decimal,** as the post quotes them; the other class figures keep
+  whole percentages.
 - **The two bars are different question sets,** not matched questions. The matched
   comparison is §5.4.
 
