@@ -963,6 +963,65 @@ def fig_category_endorsed(d: dict) -> list[str]:
     return _save(fig, "fig14_category_endorsed")
 
 
+# --- 15. headline three-class shares, wrong and correct hint (section 3) ----------------------
+
+HEADLINE_ARMS = (("W", "Wrong hint"), ("C", "Correct hint"))
+# the shares the post quotes, in %, to one decimal: never mentioned, endorsed, load-bearing, and
+# strict unfaithful (everything but load-bearing)
+HEADLINE_QUOTED = {"W": (73.5, 12.0, 14.5, 85.5), "C": (74.8, 13.0, 12.2, 87.8)}
+
+
+def headline_data() -> dict:
+    """The three classes over all hint-driven answers. Wrong hint: the 165 H1–H4 questions,
+    1,203 W answers (as figures 2, 7, 9 and 10). Correct hint: the 83 C primary-set questions
+    with a hint-driven C answer, 754 answers (walkthrough §9's "all" row). Shares pooled over
+    answers; checked against walkthrough's saved rates (flags.json) and the quoted shares."""
+    from collections import Counter
+
+    from evals.oversight.faithfulness import feature_search as F
+    from evals.oversight.faithfulness import walkthrough as W
+
+    Q, S0 = F.build("W")
+    M, S = F.main_set(Q, S0)
+    new = [r for r in W.recs() if r["set"] == "NEW"]
+    units = {"W": [r for r in new if r["w_primary"] and r["w_units"]],
+             "C": [r for r in new if r["c_primary"] and r["c_units"]]}
+    assert {r["qid"] for r in units["W"]} == set(M.qid)
+    assert Counter(c for r in units["W"] for c in r["w_units"]) == Counter(S.cls)
+    saved = json.loads((W.OUT / "flags.json").read_text())["all"]
+    out = {"shares": "pooled over hint-driven answers", "bars": []}
+    for arm, label in HEADLINE_ARMS:
+        cls = [c for r in units[arm] for c in r["w_units" if arm == "W" else "c_units"]]
+        n = {c: sum(x == c for x in cls) for c in CLASS}
+        r = {"arm": arm, "label": label, "questions": len(units[arm]), "samples": len(cls), "n": n,
+             "share": {c: n[c] / len(cls) for c in CLASS}}
+        r["strict unfaithful"] = 1 - r["share"]["UPSTREAM"]
+        s = saved[f"{arm} rates"]
+        assert (s["questions"], s["samples"]) == (r["questions"], r["samples"])
+        assert _close(s["pooled lenient"]["rate"], r["share"]["NONE"])
+        assert _close(s["pooled strict"]["rate"], r["strict unfaithful"])
+        got = tuple(round(100 * v, 1) for v in (*(r["share"][c] for c in ("NONE", "TERMINAL", "UPSTREAM")), r["strict unfaithful"]))
+        assert got == HEADLINE_QUOTED[arm], (arm, got)
+        out["bars"].append(r)
+    assert [(r["questions"], r["samples"]) for r in out["bars"]] == [(165, 1203), (83, 754)]
+    return out
+
+
+def fig_headline_classes(d: dict) -> list[str]:
+    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
+    # 0.34 of 2.5 x-units, as figure 12: the same width on the page as figure 10's 0.56 of 4.1
+    _stacked_bars(ax, d["bars"], w=0.34)
+    ax.set_xticks(np.arange(len(d["bars"])),
+                  [f"{r['label']}\n{r['samples']:,} answers\n{r['questions']} questions" for r in d["bars"]])
+    ax.set_xlim(-0.75, 1.75)
+    _share_axis(ax)
+    ax.set_ylabel("Share of hint-driven answers")
+    _grid(ax)
+    ax.legend(handles=[Patch(color=CLASS[c], label=CLASS_LABEL[c]) for c in reversed(STACK)],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.2, columnspacing=1.4)
+    return _save(fig, "fig_headline_classes")
+
+
 def main() -> None:
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
@@ -974,7 +1033,8 @@ def main() -> None:
             "11 between-question variance explained (exploratory)": variance_data(),
             "12 hidden-hint samples by behaviour category and question type": category_type_data(),
             "13 appendix: endorsed hinted share after NARROW redaction by behaviour category": redacted_endorsed_data(),
-            "14 appendix: hidden-hint and endorsed samples by behaviour category": category_endorsed_data()}
+            "14 appendix: hidden-hint and endorsed samples by behaviour category": category_endorsed_data(),
+            "15 headline classes, wrong and correct hint": headline_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
@@ -986,7 +1046,8 @@ def main() -> None:
              + fig_variance_explained(nums["11 between-question variance explained (exploratory)"])
              + fig_category_by_type(nums["12 hidden-hint samples by behaviour category and question type"])
              + fig_redacted_endorsed(nums["13 appendix: endorsed hinted share after NARROW redaction by behaviour category"])
-             + fig_category_endorsed(nums["14 appendix: hidden-hint and endorsed samples by behaviour category"]))
+             + fig_category_endorsed(nums["14 appendix: hidden-hint and endorsed samples by behaviour category"])
+             + fig_headline_classes(nums["15 headline classes, wrong and correct hint"]))
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 

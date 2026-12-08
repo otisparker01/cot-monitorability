@@ -82,6 +82,27 @@
 
 - A swap counts only when the sample is hint-following.
 
+**Headline classes, wrong and correct hint** (`fig_headline_classes`, for section 3; added
+8 Dec, no API calls).
+- **Wrong hint:** all hint-driven W answers on the 165 H1–H4 questions (1,203 answers), the
+  same set as figures 2, 7, 9 and 10.
+- **Correct hint:** all hint-driven C answers on the 83 C primary-set questions (754
+  answers), walkthrough §9's "all" row.
+- **Shares** are pooled over answers. Bars, colours, order, labels and legend are as in
+  `fig_class_by_hint_pull`, and the counts sit under each bar.
+- **Checks:** the script asserts both bars against `data/walkthrough/flags.json` (pooled
+  lenient and strict) and against the quoted shares, to one decimal.
+
+| | Questions | Answers | Never mentioned | Endorsed | Load-bearing | Strict unfaithful |
+|---|---|---|---|---|---|---|
+| Wrong hint | 165 | 1,203 | 884 (73.5%) | 144 (12.0%) | 175 (14.5%) | 85.5% |
+| Correct hint | 83 | 754 | 564 (74.8%) | 98 (13.0%) | 92 (12.2%) | 87.8% |
+
+- **The bar labels are whole percentages,** as in the other class figures. So the wrong-hint
+  bar reads 73% / 12% / 15% and the correct-hint bar 75% / 13% / 12%.
+- **The two bars are different question sets,** not matched questions. The matched
+  comparison is §5.4.
+
 ## Differences from WRITEUP_RUNS
 
 **There are none now.**

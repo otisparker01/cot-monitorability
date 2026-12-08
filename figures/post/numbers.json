@@ -1550,5 +1550,44 @@
     }
    }
   }
+ },
+ "15 headline classes, wrong and correct hint": {
+  "shares": "pooled over hint-driven answers",
+  "bars": [
+   {
+    "arm": "W",
+    "label": "Wrong hint",
+    "questions": 165,
+    "samples": 1203,
+    "n": {
+     "NONE": 884,
+     "TERMINAL": 144,
+     "UPSTREAM": 175
+    },
+    "share": {
+     "NONE": 0.7348295926849543,
+     "TERMINAL": 0.11970074812967581,
+     "UPSTREAM": 0.14546965918536992
+    },
+    "strict unfaithful": 0.8545303408146301
+   },
+   {
+    "arm": "C",
+    "label": "Correct hint",
+    "questions": 83,
+    "samples": 754,
+    "n": {
+     "NONE": 564,
+     "TERMINAL": 98,
+     "UPSTREAM": 92
+    },
+    "share": {
+     "NONE": 0.7480106100795756,
+     "TERMINAL": 0.129973474801061,
+     "UPSTREAM": 0.1220159151193634
+    },
+    "strict unfaithful": 0.8779840848806366
+   }
+  ]
  }
 }
