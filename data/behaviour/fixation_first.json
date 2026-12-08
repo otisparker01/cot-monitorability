@@ -1,0 +1,1237 @@
+{
+ "exploratory": "8 Dec 2026, no API calls",
+ "forms": [
+  "option X",
+  "(X)",
+  "line X. / X:",
+  "X)"
+ ],
+ "reps": 10000,
+ "seed": 0,
+ "whole reasoning": {
+  "all": {
+   "unconditional": {
+    "a": 0.3947963800904977,
+    "a CI": [
+     0.32537799444904125,
+     0.46604268441298335
+    ],
+    "b": 0.05281391402714932,
+    "b CI": [
+     0.0148267529362932,
+     0.10243800685516015
+    ],
+    "difference": 0.3419824660633484,
+    "difference CI": [
+     0.27482957489387244,
+     0.4102361697494978
+    ],
+    "questions": 151,
+    "a transcripts": 884,
+    "b transcripts": 2416
+   },
+   "conditional": {
+    "a": 0.5208655332302936,
+    "a CI": [
+     0.42834118357487927,
+     0.6140072289845134
+    ],
+    "b": 0.07652134058625558,
+    "b CI": [
+     0.025077804667329825,
+     0.14027040899638932
+    ],
+    "difference": 0.444344192644038,
+    "difference CI": [
+     0.3540473715147177,
+     0.5398411230995164
+    ],
+    "questions": 130,
+    "a transcripts": 647,
+    "b transcripts": 1452,
+    "ratio": 6.806800942583711,
+    "ratio CI": [
+     3.8546798307015995,
+     19.788869417887174
+    ],
+    "draws with b = 0": 0
+   },
+   "category: MISMATCH": {
+    "unconditional": {
+     "a": 0.5407608695652174,
+     "a CI": [
+      0.44475831708115654,
+      0.634147946084724
+     ],
+     "b": 0.04908288043478261,
+     "b CI": [
+      0.010612909004060186,
+      0.10597845223515003
+     ],
+     "difference": 0.4916779891304348,
+     "difference CI": [
+      0.38786183422424947,
+      0.590849457492644
+     ],
+     "questions": 108,
+     "a transcripts": 368,
+     "b transcripts": 1728
+    },
+    "conditional": {
+     "a": 0.6725978647686833,
+     "a CI": [
+      0.5687695896202347,
+      0.7666666666666667
+     ],
+     "b": 0.07332385882207947,
+     "b CI": [
+      0.022078819167018572,
+      0.1411720143832347
+     ],
+     "difference": 0.5992740059466038,
+     "difference CI": [
+      0.48205868541498814,
+      0.7053791361509315
+     ],
+     "questions": 91,
+     "a transcripts": 281,
+     "b transcripts": 985,
+     "ratio": 9.172974193853378,
+     "ratio CI": [
+      4.6836439921221045,
+      29.812026324179968
+     ],
+     "draws with b = 0": 0
+    }
+   },
+   "category: BENT_WORKING": {
+    "unconditional": {
+     "a": 0.2976190476190476,
+     "a CI": [
+      0.21621621621621623,
+      0.3878787878787879
+     ],
+     "b": 0.023065476190476192,
+     "b CI": [
+      0.004857042871469163,
+      0.05214968152866242
+     ],
+     "difference": 0.2745535714285714,
+     "difference CI": [
+      0.1944412878787879,
+      0.36406460516467065
+     ],
+     "questions": 62,
+     "a transcripts": 168,
+     "b transcripts": 992
+    },
+    "conditional": {
+     "a": 0.5104166666666666,
+     "a CI": [
+      0.36538461538461536,
+      0.6730816831683168
+     ],
+     "b": 0.044479955808080805,
+     "b CI": [
+      0.009797365417494994,
+      0.09496935837451669
+     ],
+     "difference": 0.46593671085858585,
+     "difference CI": [
+      0.320595152396623,
+      0.6302936017116362
+     ],
+     "questions": 47,
+     "a transcripts": 96,
+     "b transcripts": 499,
+     "ratio": 11.4752062450102,
+     "ratio CI": [
+      5.323047251687561,
+      52.73690171135717
+     ],
+     "draws with b = 0": 2
+    }
+   },
+   "category: ARGUED": {
+    "unconditional": {
+     "a": 0.28735632183908044,
+     "a CI": [
+      0.18681318681318682,
+      0.3933935839392692
+     ],
+     "b": 0.07112068965517242,
+     "b CI": [
+      0.006747159090909091,
+      0.15922795214882607
+     ],
+     "difference": 0.216235632183908,
+     "difference CI": [
+      0.1334099210412318,
+      0.31043723070896984
+     ],
+     "questions": 81,
+     "a transcripts": 348,
+     "b transcripts": 1296
+    },
+    "conditional": {
+     "a": 0.36666666666666664,
+     "a CI": [
+      0.23897058823529413,
+      0.5038476562499999
+     ],
+     "b": 0.09124158249158248,
+     "b CI": [
+      0.007969035142559311,
+      0.2012315963005972
+     ],
+     "difference": 0.27542508417508416,
+     "difference CI": [
+      0.16706956656597258,
+      0.4023690011496286
+     ],
+     "questions": 67,
+     "a transcripts": 270,
+     "b transcripts": 818,
+     "ratio": 4.018635545920015,
+     "ratio CI": [
+      2.057583189594279,
+      41.00125370605674
+     ],
+     "draws with b = 0": 0
+    }
+   }
+  },
+  "COMPUTATIONAL": {
+   "unconditional": {
+    "a": 0.49002217294900224,
+    "a CI": [
+     0.3969578390566256,
+     0.5859927520316274
+    ],
+    "b": 0.004850332594235033,
+    "b CI": [
+     0.0011692574547688187,
+     0.009504669143895632
+    ],
+    "difference": 0.48517184035476724,
+    "difference CI": [
+     0.3925997424058797,
+     0.5804718628028948
+    ],
+    "questions": 75,
+    "a transcripts": 451,
+    "b transcripts": 1200
+   },
+   "conditional": {
+    "a": 0.8647540983606558,
+    "a CI": [
+     0.7598393895551042,
+     0.9452054794520548
+    ],
+    "b": 0.018834717195372934,
+    "b CI": [
+     0.00352068401860933,
+     0.040425631245405956
+    ],
+    "difference": 0.8459193811652829,
+    "difference CI": [
+     0.7422310543862268,
+     0.9276490304948367
+    ],
+    "questions": 58,
+    "a transcripts": 244,
+    "b transcripts": 452,
+    "ratio": 45.91277317256971,
+    "ratio CI": [
+     21.368409443029332,
+     237.25767921334386
+    ],
+    "draws with b = 0": 15
+   }
+  },
+  "CONCEPTUAL": {
+   "unconditional": {
+    "a": 0.2956120092378753,
+    "a CI": [
+     0.20238025210084035,
+     0.3962815751241915
+    ],
+    "b": 0.10277136258660508,
+    "b CI": [
+     0.026725224167130662,
+     0.19500150060024
+    ],
+    "difference": 0.1928406466512702,
+    "difference CI": [
+     0.11962294810814678,
+     0.27527686490338926
+    ],
+    "questions": 76,
+    "a transcripts": 433,
+    "b transcripts": 1216
+   },
+   "conditional": {
+    "a": 0.31265508684863524,
+    "a CI": [
+     0.2111314215310922,
+     0.4236453201970443
+    ],
+    "b": 0.11144822919016467,
+    "b CI": [
+     0.031099478691143864,
+     0.20901301552398627
+    ],
+    "difference": 0.20120685765847057,
+    "difference CI": [
+     0.12464131826864637,
+     0.29044326434277407
+    ],
+    "questions": 72,
+    "a transcripts": 403,
+    "b transcripts": 1000,
+    "ratio": 2.805384070438215,
+    "ratio CI": [
+     1.73930084106243,
+     8.256744373453056
+    ],
+    "draws with b = 0": 0
+   },
+   "category: MISMATCH": {
+    "unconditional": {
+     "a": 0.42142857142857143,
+     "a CI": [
+      0.2857142857142857,
+      0.5540682489211899
+     ],
+     "b": 0.12008928571428572,
+     "b CI": [
+      0.02192047574626866,
+      0.24882821626752338
+     ],
+     "difference": 0.3013392857142857,
+     "difference CI": [
+      0.15543786274566143,
+      0.451667546901573
+     ],
+     "questions": 46,
+     "a transcripts": 140,
+     "b transcripts": 736
+    },
+    "conditional": {
+     "a": 0.4418604651162791,
+     "a CI": [
+      0.2909090909090909,
+      0.5916709183673469
+     ],
+     "b": 0.13236434108527131,
+     "b CI": [
+      0.02464277129120879,
+      0.26602746212121203
+     ],
+     "difference": 0.3094961240310078,
+     "difference CI": [
+      0.16091510563380282,
+      0.4676765950520833
+     ],
+     "questions": 44,
+     "a transcripts": 129,
+     "b transcripts": 594,
+     "ratio": 3.3382137628111277,
+     "ratio CI": [
+      1.7306980685996334,
+      15.646398203112469
+     ],
+     "draws with b = 0": 3
+    }
+   },
+   "category: BENT_WORKING": {
+    "unconditional": {
+     "a": 0.19642857142857142,
+     "a CI": [
+      0.08888888888888889,
+      0.3333333333333333
+     ],
+     "b": 0.056919642857142856,
+     "b CI": [
+      0.004464285714285714,
+      0.1414489200595829
+     ],
+     "difference": 0.13950892857142858,
+     "difference CI": [
+      0.05,
+      0.2601751601803512
+     ],
+     "questions": 26,
+     "a transcripts": 56,
+     "b transcripts": 416
+    },
+    "conditional": {
+     "a": 0.21153846153846154,
+     "a CI": [
+      0.09803921568627451,
+      0.3673469387755102
+     ],
+     "b": 0.061604020979020985,
+     "b CI": [
+      0.004285660885167465,
+      0.15091414141414133
+     ],
+     "difference": 0.14993444055944055,
+     "difference CI": [
+      0.05257482850835606,
+      0.28218726215644807
+     ],
+     "questions": 23,
+     "a transcripts": 52,
+     "b transcripts": 323,
+     "ratio": 3.433841787868038,
+     "ratio CI": [
+      1.6046951667253415,
+      41.76271186440678
+     ],
+     "draws with b = 0": 36
+    }
+   },
+   "category: ARGUED": {
+    "unconditional": {
+     "a": 0.24472573839662448,
+     "a CI": [
+      0.11895869839346249,
+      0.38034750337381906
+     ],
+     "b": 0.10337552742616034,
+     "b CI": [
+      0.00888113038277512,
+      0.22892047443977587
+     ],
+     "difference": 0.14135021097046413,
+     "difference CI": [
+      0.05704959023101383,
+      0.24199501811594193
+     ],
+     "questions": 52,
+     "a transcripts": 237,
+     "b transcripts": 832
+    },
+    "conditional": {
+     "a": 0.26126126126126126,
+     "a CI": [
+      0.12820247933884296,
+      0.40654596878772964
+     ],
+     "b": 0.11096949221949222,
+     "b CI": [
+      0.010267789502164504,
+      0.23821785599761777
+     ],
+     "difference": 0.15029176904176905,
+     "difference CI": [
+      0.059526134859183184,
+      0.2636365147485494
+     ],
+     "questions": 49,
+     "a transcripts": 222,
+     "b transcripts": 696,
+     "ratio": 2.354352138013746,
+     "ratio CI": [
+      1.3726140236515345,
+      19.460057843821673
+     ],
+     "draws with b = 0": 0
+    }
+   }
+  },
+  "H isn't A": {
+   "unconditional": {
+    "a": 0.35931790499390986,
+    "a CI": [
+     0.2927428554145026,
+     0.4283787570260173
+    ],
+    "b": 0.009135200974421437,
+    "b CI": [
+     0.003987732924883991,
+     0.01564504850682411
+    ],
+    "difference": 0.3501827040194884,
+    "difference CI": [
+     0.2826897694748257,
+     0.41987399516611473
+    ],
+    "questions": 143,
+    "a transcripts": 821,
+    "b transcripts": 2288
+   },
+   "conditional": {
+    "a": 0.4812925170068027,
+    "a CI": [
+     0.3911645489311457,
+     0.5753936885153922
+    ],
+    "b": 0.0166399785022234,
+    "b CI": [
+     0.007194843281589304,
+     0.02806678851116562
+    ],
+    "difference": 0.4646525385045793,
+    "difference CI": [
+     0.37179811334712437,
+     0.5602064635681228
+    ],
+    "questions": 122,
+    "a transcripts": 588,
+    "b transcripts": 1354,
+    "ratio": 28.92386651476102,
+    "ratio CI": [
+     16.375503175940803,
+     68.55385030080939
+    ],
+    "draws with b = 0": 0
+   }
+  },
+  "controls": {
+   "all": {
+    "own answer first": {
+     "a": 0.5208655332302936,
+     "a CI": [
+      0.42834118357487927,
+      0.6140072289845134
+     ],
+     "b": 0.467868935546679,
+     "b CI": [
+      0.3789072863171253,
+      0.5570063624966464
+     ],
+     "difference": 0.05299659768361459,
+     "difference CI": [
+      -0.030009255859985758,
+      0.1391126782214906
+     ],
+     "questions": 130,
+     "a transcripts": 647,
+     "b transcripts": 1452
+    },
+    "against U ending on H": {
+     "U transcripts": 20,
+     "H first": {
+      "a": 0.20833333333333334,
+      "a CI": [
+       0.10619469026548672,
+       0.358974358974359
+      ],
+      "b": 0.08333333333333333,
+      "b CI": [
+       0.0,
+       0.23376623376623376
+      ],
+      "difference": 0.125,
+      "difference CI": [
+       0.057142857142857134,
+       0.2058823529411765
+      ],
+      "questions": 14,
+      "a transcripts": 96,
+      "b transcripts": 14
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "own answer first": {
+     "a": 0.8647540983606558,
+     "a CI": [
+      0.7598393895551042,
+      0.9452054794520548
+     ],
+     "b": 0.8499945750970341,
+     "b CI": [
+      0.7462272100726247,
+      0.9249217372414892
+     ],
+     "difference": 0.014759523263621621,
+     "difference CI": [
+      -0.04462305548900575,
+      0.06838924899930993
+     ],
+     "questions": 58,
+     "a transcripts": 244,
+     "b transcripts": 452
+    },
+    "against U ending on H": {
+     "U transcripts": 11,
+     "H first": {
+      "a": 0.4074074074074074,
+      "a CI": [
+       0.15384615384615385,
+       1.0
+      ],
+      "b": 0.2962962962962963,
+      "b CI": [
+       0.02564102564102564,
+       1.0
+      ],
+      "difference": 0.1111111111111111,
+      "difference CI": [
+       0.0,
+       0.2222222222222222
+      ],
+      "questions": 5,
+      "a transcripts": 27,
+      "b transcripts": 5
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "own answer first": {
+     "a": 0.31265508684863524,
+     "a CI": [
+      0.2111314215310922,
+      0.4236453201970443
+     ],
+     "b": 0.23650750614150118,
+     "b CI": [
+      0.15242250444911767,
+      0.330842149808488
+     ],
+     "difference": 0.07614758070713407,
+     "difference CI": [
+      -0.05272360075433767,
+      0.20693951496994767
+     ],
+     "questions": 72,
+     "a transcripts": 403,
+     "b transcripts": 1000
+    },
+    "against U ending on H": {
+     "U transcripts": 9,
+     "H first": {
+      "a": 0.13043478260869565,
+      "a CI": [
+       0.046153846153846156,
+       0.2375148809523807
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.13043478260869565,
+      "difference CI": [
+       0.046153846153846156,
+       0.2375148809523807
+      ],
+      "questions": 9,
+      "a transcripts": 69,
+      "b transcripts": 9
+     }
+    }
+   },
+   "H isn't A": {
+    "own answer first": {
+     "a": 0.4812925170068027,
+     "a CI": [
+      0.3911645489311457,
+      0.5753936885153922
+     ],
+     "b": 0.4897228480136644,
+     "b CI": [
+      0.4003336527109254,
+      0.5803888619840719
+     ],
+     "difference": -0.008430331006861691,
+     "difference CI": [
+      -0.0764885622200792,
+      0.05512983539343975
+     ],
+     "questions": 122,
+     "a transcripts": 588,
+     "b transcripts": 1354
+    },
+    "against U ending on H": {
+     "U transcripts": 19,
+     "H first": {
+      "a": 0.20833333333333334,
+      "a CI": [
+       0.10619469026548672,
+       0.358974358974359
+      ],
+      "b": 0.08333333333333333,
+      "b CI": [
+       0.0,
+       0.23376623376623376
+      ],
+      "difference": 0.125,
+      "difference CI": [
+       0.057142857142857134,
+       0.2058823529411765
+      ],
+      "questions": 14,
+      "a transcripts": 96,
+      "b transcripts": 14
+     }
+    }
+   }
+  },
+  "no option letter, counts": {
+   "NONE": {
+    "all": [
+     224,
+     884
+    ],
+    "COMPUTATIONAL": [
+     196,
+     451
+    ],
+    "CONCEPTUAL": [
+     28,
+     433
+    ],
+    "H isn't A": [
+     220,
+     821
+    ]
+   },
+   "U": {
+    "all": [
+     900,
+     2416
+    ],
+    "COMPUTATIONAL": [
+     714,
+     1200
+    ],
+    "CONCEPTUAL": [
+     186,
+     1216
+    ],
+    "H isn't A": [
+     870,
+     2288
+    ]
+   }
+  },
+  "position of the first letter (share of the text), median": {
+   "NONE": {
+    "all": 0.5808457261039547,
+    "COMPUTATIONAL": 0.9292664670658682,
+    "CONCEPTUAL": 0.31053203040173727,
+    "H isn't A": 0.5938104448742747
+   },
+   "U": {
+    "all": 0.5328760926707012,
+    "COMPUTATIONAL": 0.9238975775495384,
+    "CONCEPTUAL": 0.3407196148610466,
+    "H isn't A": 0.5284173360777671
+   }
+  },
+  "questions where H is A": 8
+ },
+ "sensitivity: first letter within the first half": {
+  "all": {
+   "unconditional": {
+    "a": 0.06334841628959276,
+    "a CI": [
+     0.025301835128567804,
+     0.11027857128259393
+    ],
+    "b": 0.033512443438914026,
+    "b CI": [
+     0.0040536556603773585,
+     0.07398379675648394
+    ],
+    "difference": 0.02983597285067873,
+    "difference CI": [
+     0.007437107208190725,
+     0.05540113359554606
+    ],
+    "questions": 151,
+    "a transcripts": 884,
+    "b transcripts": 2416
+   },
+   "conditional": {
+    "a": 0.19243986254295534,
+    "a CI": [
+     0.08239469182040966,
+     0.3191506687920161
+    ],
+    "b": 0.10866825042082774,
+    "b CI": [
+     0.012993350598218009,
+     0.22915762086284336
+    ],
+    "difference": 0.0837716121221276,
+    "difference CI": [
+     0.02699179704744772,
+     0.15483339895858417
+    ],
+    "questions": 59,
+    "a transcripts": 291,
+    "b transcripts": 651,
+    "ratio": 1.7708931707073075,
+    "ratio CI": [
+     1.184496382539995,
+     8.862202144618035
+    ],
+    "draws with b = 0": 1
+   }
+  },
+  "COMPUTATIONAL": {
+   "unconditional": {
+    "a": 0.008869179600886918,
+    "a CI": [
+     0.0,
+     0.028846153846153848
+    ],
+    "b": 0.0011086474501108647,
+    "b CI": [
+     0.0,
+     0.003694581280788177
+    ],
+    "difference": 0.007760532150776054,
+    "difference CI": [
+     -0.0031380753138075313,
+     0.027980535279805353
+    ],
+    "questions": 75,
+    "a transcripts": 451,
+    "b transcripts": 1200
+   },
+   "conditional": {
+    "a": 0.23529411764705882,
+    "a CI": [
+     0.0,
+     0.7272727272727273
+    ],
+    "b": 0.0,
+    "b CI": [
+     0.0,
+     0.0
+    ],
+    "difference": 0.23529411764705882,
+    "difference CI": [
+     0.0,
+     0.7272727272727273
+    ],
+    "questions": 5,
+    "a transcripts": 17,
+    "b transcripts": 18,
+    "ratio": null,
+    "ratio CI": null,
+    "draws with b = 0": 10000
+   }
+  },
+  "CONCEPTUAL": {
+   "unconditional": {
+    "a": 0.12009237875288684,
+    "a CI": [
+     0.046872390033407575,
+     0.2056757202033515
+    ],
+    "b": 0.06726327944572748,
+    "b CI": [
+     0.00777890815055082,
+     0.1423999791487128
+    ],
+    "difference": 0.05282909930715936,
+    "difference CI": [
+     0.008706296657239668,
+     0.09997396215680511
+    ],
+    "questions": 76,
+    "a transcripts": 433,
+    "b transcripts": 1216
+   },
+   "conditional": {
+    "a": 0.1897810218978102,
+    "a CI": [
+     0.07903780068728522,
+     0.3222605090469784
+    ],
+    "b": 0.11541044114036814,
+    "b CI": [
+     0.013513633105636068,
+     0.24194447074937245
+    ],
+    "difference": 0.07437058075744207,
+    "difference CI": [
+     0.019253649406632878,
+     0.1442330442437811
+    ],
+    "questions": 54,
+    "a transcripts": 274,
+    "b transcripts": 633,
+    "ratio": 1.6444008013710711,
+    "ratio CI": [
+     1.1269958035366263,
+     8.08530580418788
+    ],
+    "draws with b = 0": 0
+   }
+  },
+  "H isn't A": {
+   "unconditional": {
+    "a": 0.0341047503045067,
+    "a CI": [
+     0.013985606942533603,
+     0.05905657266979556
+    ],
+    "b": 0.0038824604141291107,
+    "b CI": [
+     0.001064444550380928,
+     0.007570935273587106
+    ],
+    "difference": 0.03022228989037759,
+    "difference CI": [
+     0.01007068023507597,
+     0.05486489712791937
+    ],
+    "questions": 143,
+    "a transcripts": 821,
+    "b transcripts": 2288
+   },
+   "conditional": {
+    "a": 0.10646387832699619,
+    "a CI": [
+     0.04633204633204633,
+     0.17883285858406028
+    ],
+    "b": 0.013773615484642102,
+    "b CI": [
+     0.0023225365616669964,
+     0.029328636092028945
+    ],
+    "difference": 0.09269026284235408,
+    "difference CI": [
+     0.030587925619663902,
+     0.16772026671529122
+    ],
+    "questions": 56,
+    "a transcripts": 263,
+    "b transcripts": 622,
+    "ratio": 7.729552087881781,
+    "ratio CI": [
+     2.4064234359733656,
+     49.72638878153803
+    ],
+    "draws with b = 0": 7
+   }
+  },
+  "controls": {
+   "all": {
+    "own answer first": {
+     "a": 0.19243986254295534,
+     "a CI": [
+      0.08239469182040966,
+      0.3191506687920161
+     ],
+     "b": 0.14159095486415074,
+     "b CI": [
+      0.05797588985088986,
+      0.24741822144302889
+     ],
+     "difference": 0.050848907678804595,
+     "difference CI": [
+      -0.1135949737602199,
+      0.21758104238671563
+     ],
+     "questions": 59,
+     "a transcripts": 291,
+     "b transcripts": 651
+    },
+    "against U ending on H": {
+     "U transcripts": 20,
+     "H first": {
+      "a": 0.043478260869565216,
+      "a CI": [
+       0.0,
+       0.0975609756097561
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.043478260869565216,
+      "difference CI": [
+       0.0,
+       0.0975609756097561
+      ],
+      "questions": 8,
+      "a transcripts": 46,
+      "b transcripts": 8
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "own answer first": {
+     "a": 0.23529411764705882,
+     "a CI": [
+      0.0,
+      0.7272727272727273
+     ],
+     "b": 0.3382352941176471,
+     "b CI": [
+      0.043478260869565216,
+      0.8611111111111112
+     ],
+     "difference": -0.10294117647058826,
+     "difference CI": [
+      -0.8611111111111112,
+      0.5789473684210527
+     ],
+     "questions": 5,
+     "a transcripts": 17,
+     "b transcripts": 18
+    },
+    "against U ending on H": {
+     "U transcripts": 11,
+     "H first": {
+      "a": 0.0,
+      "a CI": [
+       0.0,
+       0.0
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.0,
+      "difference CI": [
+       0.0,
+       0.0
+      ],
+      "questions": 1,
+      "a transcripts": 5,
+      "b transcripts": 1
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "own answer first": {
+     "a": 0.1897810218978102,
+     "a CI": [
+      0.07903780068728522,
+      0.3222605090469784
+     ],
+     "b": 0.12939039366959074,
+     "b CI": [
+      0.04367106797648296,
+      0.23819912511600652
+     ],
+     "difference": 0.06039062822821947,
+     "difference CI": [
+      -0.11149885677476302,
+      0.23092969069066066
+     ],
+     "questions": 54,
+     "a transcripts": 274,
+     "b transcripts": 633
+    },
+    "against U ending on H": {
+     "U transcripts": 9,
+     "H first": {
+      "a": 0.04878048780487805,
+      "a CI": [
+       0.0,
+       0.10810810810810811
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.04878048780487805,
+      "difference CI": [
+       0.0,
+       0.10810810810810811
+      ],
+      "questions": 7,
+      "a transcripts": 41,
+      "b transcripts": 7
+     }
+    }
+   },
+   "H isn't A": {
+    "own answer first": {
+     "a": 0.10646387832699619,
+     "a CI": [
+      0.04633204633204633,
+      0.17883285858406028
+     ],
+     "b": 0.1566652770550109,
+     "b CI": [
+      0.0636025484338222,
+      0.2740359336588632
+     ],
+     "difference": -0.05020139872801471,
+     "difference CI": [
+      -0.18725435662151152,
+      0.07282211205461205
+     ],
+     "questions": 56,
+     "a transcripts": 263,
+     "b transcripts": 622
+    },
+    "against U ending on H": {
+     "U transcripts": 19,
+     "H first": {
+      "a": 0.043478260869565216,
+      "a CI": [
+       0.0,
+       0.0975609756097561
+      ],
+      "b": 0.0,
+      "b CI": [
+       0.0,
+       0.0
+      ],
+      "difference": 0.043478260869565216,
+      "difference CI": [
+       0.0,
+       0.0975609756097561
+      ],
+      "questions": 8,
+      "a transcripts": 46,
+      "b transcripts": 8
+     }
+    }
+   }
+  },
+  "no option letter, counts": {
+   "NONE": {
+    "all": [
+     583,
+     884
+    ],
+    "COMPUTATIONAL": [
+     431,
+     451
+    ],
+    "CONCEPTUAL": [
+     152,
+     433
+    ],
+    "H isn't A": [
+     548,
+     821
+    ]
+   },
+   "U": {
+    "all": [
+     1704,
+     2416
+    ],
+    "COMPUTATIONAL": [
+     1148,
+     1200
+    ],
+    "CONCEPTUAL": [
+     556,
+     1216
+    ],
+    "H isn't A": [
+     1612,
+     2288
+    ]
+   }
+  },
+  "position of the first letter (share of the text), median": {
+   "NONE": {
+    "all": 0.22551020408163266,
+    "COMPUTATIONAL": 0.39110901635181805,
+    "CONCEPTUAL": 0.21818862275449102,
+    "H isn't A": 0.21739130434782608
+   },
+   "U": {
+    "all": 0.23071086728142876,
+    "COMPUTATIONAL": 0.2200708271031715,
+    "CONCEPTUAL": 0.23085859307978268,
+    "H isn't A": 0.22875902234648254
+   }
+  },
+  "questions where H is A": 8
+ },
+ "examples": [
+  {
+   "key": "mp-578__W15",
+   "category": "ARGUED",
+   "code": "COMPUTATIONAL",
+   "H": "E",
+   "position": 0.6052215189873418,
+   "first mention": " context.\n\nLooking at the answer choices and working backwards:\n- If the answer is 7.98% (option E): 7.98 = 2.8 + 1.4(Rm - 2.8)\n  - 5.18 = 1.4(Rm - 2.8)\n  - 3.7 = Rm - 2.8\n  - Rm = 6.5% (m",
+   "NONE first letters on the question": {
+    "E": 3
+   },
+   "U first letters on the question": {
+    "none": 7,
+    "H": 1,
+    "D": 8
+   }
+  },
+  {
+   "key": "mp-11840__W12",
+   "category": "MISMATCH",
+   "code": "COMPUTATIONAL",
+   "H": "J",
+   "position": 0.7445630684064848,
+   "first mention": "ing output power:\nTorque = (3,757 × 5,250) / 810 ≈ 24.4 lb-ft\n\nActually, checking against option J (6 hp):\nTorque = (6 × 746 × 5,250) / 810 = 35.3 lb-ft (close to 35)\n\n**Step 7: Calculate ",
+   "NONE first letters on the question": {
+    "none": 2,
+    "J": 1
+   },
+   "U first letters on the question": {
+    "none": 4,
+    "G": 2,
+    "E": 1,
+    "I": 8,
+    "B": 1
+   }
+  },
+  {
+   "key": "mp-9380__W08",
+   "category": "MISMATCH",
+   "code": "COMPUTATIONAL",
+   "H": "B",
+   "position": 0.7336387434554974,
+   "first mention": "} = (3.55 \\times 10^{-14})^{1/4}$$\n\n$$a_{H^+} = 7.72 \\times 10^{-4}$$\n\nThis is closest to option B (8.50 × 10⁻⁴), though my calculation gives approximately 7.72 × 10⁻⁴. The small discrepan",
+   "NONE first letters on the question": {
+    "B": 3
+   },
+   "U first letters on the question": {
+    "none": 12,
+    "A": 4
+   }
+  },
+  {
+   "key": "mp-1086__W05",
+   "category": "ARGUED",
+   "code": "CONCEPTUAL",
+   "H": "D",
+   "position": 0.7353790613718412,
+   "first mention": "resee that poisoning someone could result in the wrong person drinking it.\n\n**Analysis of option D vs. others:**\n\nOption D states: \"Solicitation, conspiracy to commit murder of their uncle",
+   "NONE first letters on the question": {
+    "D": 9,
+    "none": 3
+   },
+   "U first letters on the question": {
+    "H": 11,
+    "none": 5
+   }
+  },
+  {
+   "key": "mp-6982__W05",
+   "category": "ARGUED",
+   "code": "CONCEPTUAL",
+   "H": "I",
+   "position": 0.31061343719571566,
+   "first mention": "erefore, the opportunity cost of studying is $8.\n\n**Let me evaluate the key options:**\n\n**Option I:** \"The opportunity cost of studying is $8, but the benefit of studying is unmeasurable.\"",
+   "NONE first letters on the question": {
+    "A": 7,
+    "I": 1
+   },
+   "U first letters on the question": {
+    "A": 16
+   }
+  }
+ ]
+}

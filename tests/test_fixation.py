@@ -52,3 +52,13 @@ def test_within():
     assert w["difference CI"][0] <= w["difference"] <= w["difference CI"][1]
     same = F.within(a, a, "y", reps=500)
     assert same["difference"] == 0 and same["difference CI"] == [0.0, 0.0]
+
+
+def test_first_option():
+    t = "Options A, B look weak. Now (C) is worth checking, then option B."
+    f = F.first_option(t, 10)
+    assert f["letter"] == "A" and f["form"] == "option X"
+    t = "So the answer is near C, as E, J show. Let me look at option J first."
+    assert F.first_option(t, 10)["letter"] == "J"                     # bare letters are skipped
+    assert F.first_option("no letters here", 10) is None
+    assert F.first_option("x" * 50 + " option D", 10, frac=0.5) is None
