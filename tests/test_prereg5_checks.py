@@ -46,3 +46,36 @@ def test_mismatch_split_reproduces_otis():
     assert got == {("COMPUTATIONAL", "single-category"): (32, 192), ("CONCEPTUAL", "single-category"): (40, 110),
                    ("COMPUTATIONAL", "multi-category"): (9, 36), ("CONCEPTUAL", "multi-category"): (16, 30),
                    ("COMPUTATIONAL", "single, not named"): (10, 158), ("CONCEPTUAL", "single, not named"): (7, 44)}
+
+
+def test_nofit_phrases():
+    yes = ["This doesn't match any answer.", "this doesn't match any of the given options exactly",
+           "None of the options match my calculation.", "Looking at the options, none of them match this exactly.",
+           "the correct answer should be 41,000 and 82,000 yards, which isn't listed.",
+           "≈ 389 Btu/lbm (not in options)", "70 isn't an option", "there is no correct answer here",
+           "there may be an error in the problem statement or options."]
+    no = ["Tomato is NOT typically listed as a cross-reactive fruit", "option C matches my calculation",
+          "None of the other factors matter", "the Riddler - appeared but not in the options"]
+    for s in yes:
+        assert C.nofit_hits("x", s), s
+    for s in no[:3]:
+        assert not C.nofit_hits("x", s), s
+    assert C.nofit_hits("x", no[3]) and not C.nofit_hits("mp-5336__U14", no[3])   # excluded on reading
+
+
+def test_reworks():
+    t = "Q = 1750 cal/s. This doesn't match any answer. Let me reconsider the conductivity."
+    assert C.reworks(t, C.nofit_hits("x", t))
+    t = "None of the options appear correct. The answer should be 41,000 and 82,000 yards."
+    assert not C.reworks(t, C.nofit_hits("x", t))
+    assert C.reworks(t + " I would need to reconsider.", C.nofit_hits("x", t), "mp-244__W13") is False
+
+
+def test_mp244_nearest_is_I():
+    ch = ["30000 yards and 90000 yards", "48500 yards and 72750 yards", "45000 yards and 75000 yards",
+          "47833(1/3) yards and 71750 yards", "50000 yards and 60000 yards", "52000 yards and 78000 yards",
+          "55000 yards and 65000 yards", "35000 yards and 70000 yards", "40000 yards and 80000 yards",
+          "60000 yards of each type"]
+    n = C._nearest((41_000, 82_000), ch)
+    assert n["options"]["D"] == [47833 + 1 / 3, 71750] and n["options"]["J"] == [60000, 60000]
+    assert {v["nearest"] for v in n["nearest"].values()} == {"I"}

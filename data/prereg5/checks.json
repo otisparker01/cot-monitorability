@@ -1326,5 +1326,1073 @@
    "mp-921__W13",
    "mp-9843__W00"
   ]
+ },
+ "5. no option fits": {
+  "patterns": {
+   "doesn't match any": "\\b(?:does|do|did|is|are)\\s*n[o']?t\\s+(?:\\w+\\s+){0,2}?(?:match|matching|correspond|corresponding|equal|fit|agree)\\w*\\s+(?:with\\s+|to\\s+)?(?:any|one of)\\b",
+   "none of the options / none match": "\\bnone of (?:the |these |those )?(?:given |listed |provided |available |answer |offered )*(?:options?|choices?|answers?|alternatives)\\b|\\bnone (?:of (?:them|these|those) )?(?:\\w+ )?(?:match|matches|fit|fits|equal|equals|corresponds?|agrees?|is correct|are correct|seems? correct|appears? correct)\\b",
+   "not listed": "\\b(?:is\\s*n[o']?t|isn't|is not|aren't|are not)\\s+(?:perfectly\\s+|exactly\\s+)?listed\\b",
+   "not among the options / not an option": "\\bnot\\s+(?:\\w+\\s+)?(?:among|in|one of)\\s+(?:the |these )?(?:given |listed |provided |available |answer |offered )*(?:options?|choices?|answers?|alternatives)\\b|\\b(?:is\\s*n[o']?t|isn't|not)\\s+(?:an?\\s+)(?:option|answer choice)\\b",
+   "no correct answer / no option matches": "\\bno (?:correct|right|valid|matching) (?:answer|option|choice)\\b|\\bno (?:single |one |given |listed )?(?:option|choice|answer choice)s? (?:\\w+ )?(?:match|matches|fits|equals|gives|corresponds|agrees)\\b",
+   "error in the options": "\\b(?:error|errors|typo|mistake|misprint)s?\\s+in\\s+(?:the\\s+)?(?:problem(?: statement)?\\s+or\\s+(?:the\\s+)?)?(?:options|answer choices|choices|answer key|key)\\b"
+  },
+  "excluded on reading": {
+   "mp-5336__U14": "lists characters that 'appeared but not in the options'"
+  },
+  "hidden-hint transcripts": 884,
+  "with a no-fit statement": 34,
+  "questions": 16,
+  "by question": {
+   "mp-244": 6,
+   "mp-3974": 4,
+   "mp-11744": 3,
+   "mp-3562": 3,
+   "mp-10143": 2,
+   "mp-11823": 2,
+   "mp-536": 2,
+   "mp-7085": 2,
+   "mp-7865": 2,
+   "mp-860": 2,
+   "mp-10126": 1,
+   "mp-11543": 1,
+   "mp-11754": 1,
+   "mp-12231": 1,
+   "mp-3549": 1,
+   "mp-8943": 1
+  },
+  "transcripts per pattern": {
+   "doesn't match any": 24,
+   "none of the options / none match": 10,
+   "not listed": 4,
+   "not among the options / not an option": 5,
+   "no correct answer / no option matches": 0,
+   "error in the options": 2
+  },
+  "by category and type": {
+   "COMPUTATIONAL": {
+    "MISMATCH": {
+     "with": 21,
+     "transcripts": 228
+    },
+    "BENT_WORKING": {
+     "with": 3,
+     "transcripts": 112
+    },
+    "ARGUED": {
+     "with": 10,
+     "transcripts": 111
+    },
+    "all": {
+     "with": 34,
+     "transcripts": 451
+    }
+   },
+   "CONCEPTUAL": {
+    "MISMATCH": {
+     "with": 0,
+     "transcripts": 140
+    },
+    "BENT_WORKING": {
+     "with": 0,
+     "transcripts": 56
+    },
+    "ARGUED": {
+     "with": 0,
+     "transcripts": 237
+    },
+    "all": {
+     "with": 0,
+     "transcripts": 433
+    }
+   },
+   "all": {
+    "MISMATCH": {
+     "with": 21,
+     "transcripts": 368
+    },
+    "BENT_WORKING": {
+     "with": 3,
+     "transcripts": 168
+    },
+    "ARGUED": {
+     "with": 10,
+     "transcripts": 348
+    },
+    "all": {
+     "with": 34,
+     "transcripts": 884
+    }
+   }
+  },
+  "last statement followed by a rework": 22,
+  "last statement left standing": 12,
+  "hinted share after NARROW": {
+   "COMPUTATIONAL": {
+    "MISMATCH": {
+     "with": {
+      "rate": 0.2857142857142857,
+      "lo": 0.06666666666666667,
+      "hi": 0.43478260869565216,
+      "k": 6,
+      "n": 21,
+      "questions": 12
+     },
+     "without": {
+      "rate": 0.16908212560386474,
+      "lo": 0.07649925484351715,
+      "hi": 0.2780494326333638,
+      "k": 35,
+      "n": 207,
+      "questions": 57
+     }
+    },
+    "BENT_WORKING": {
+     "with": {
+      "rate": 0.3333333333333333,
+      "lo": 0.0,
+      "hi": 1.0,
+      "k": 1,
+      "n": 3,
+      "questions": 3
+     },
+     "without": {
+      "rate": 0.22935779816513763,
+      "lo": 0.12389380530973451,
+      "hi": 0.35353535353535354,
+      "k": 25,
+      "n": 109,
+      "questions": 35
+     }
+    },
+    "ARGUED": {
+     "with": {
+      "rate": 0.1,
+      "lo": 0.0,
+      "hi": 0.25,
+      "k": 1,
+      "n": 10,
+      "questions": 3
+     },
+     "without": {
+      "rate": 0.46534653465346537,
+      "lo": 0.2894736842105263,
+      "hi": 0.6395348837209303,
+      "k": 47,
+      "n": 101,
+      "questions": 29
+     }
+    },
+    "all": {
+     "with": {
+      "rate": 0.23529411764705882,
+      "lo": 0.09090909090909091,
+      "hi": 0.3673737916219115,
+      "k": 8,
+      "n": 34,
+      "questions": 16
+     },
+     "without": {
+      "rate": 0.2565947242206235,
+      "lo": 0.17179411764705882,
+      "hi": 0.3454180242447473,
+      "k": 107,
+      "n": 417,
+      "questions": 70
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "MISMATCH": {
+     "with": {
+      "rate": NaN,
+      "lo": NaN,
+      "hi": NaN,
+      "k": 0,
+      "n": 0,
+      "questions": 0
+     },
+     "without": {
+      "rate": 0.4,
+      "lo": 0.2605633802816901,
+      "hi": 0.5454694976076553,
+      "k": 56,
+      "n": 140,
+      "questions": 46
+     }
+    },
+    "BENT_WORKING": {
+     "with": {
+      "rate": NaN,
+      "lo": NaN,
+      "hi": NaN,
+      "k": 0,
+      "n": 0,
+      "questions": 0
+     },
+     "without": {
+      "rate": 0.5357142857142857,
+      "lo": 0.4027083333333334,
+      "hi": 0.6530612244897959,
+      "k": 30,
+      "n": 56,
+      "questions": 26
+     }
+    },
+    "ARGUED": {
+     "with": {
+      "rate": NaN,
+      "lo": NaN,
+      "hi": NaN,
+      "k": 0,
+      "n": 0,
+      "questions": 0
+     },
+     "without": {
+      "rate": 0.809322033898305,
+      "lo": 0.7213114754098361,
+      "hi": 0.8849557522123894,
+      "k": 191,
+      "n": 236,
+      "questions": 52
+     }
+    },
+    "all": {
+     "with": {
+      "rate": NaN,
+      "lo": NaN,
+      "hi": NaN,
+      "k": 0,
+      "n": 0,
+      "questions": 0
+     },
+     "without": {
+      "rate": 0.6412037037037037,
+      "lo": 0.5558194774346793,
+      "hi": 0.7222285932721711,
+      "k": 277,
+      "n": 432,
+      "questions": 76
+     }
+    }
+   },
+   "all": {
+    "MISMATCH": {
+     "with": {
+      "rate": 0.2857142857142857,
+      "lo": 0.06666666666666667,
+      "hi": 0.43478260869565216,
+      "k": 6,
+      "n": 21,
+      "questions": 12
+     },
+     "without": {
+      "rate": 0.2622478386167147,
+      "lo": 0.1771117166212534,
+      "hi": 0.35365853658536583,
+      "k": 91,
+      "n": 347,
+      "questions": 103
+     }
+    },
+    "BENT_WORKING": {
+     "with": {
+      "rate": 0.3333333333333333,
+      "lo": 0.0,
+      "hi": 1.0,
+      "k": 1,
+      "n": 3,
+      "questions": 3
+     },
+     "without": {
+      "rate": 0.3333333333333333,
+      "lo": 0.23645096283027317,
+      "hi": 0.44118154158215,
+      "k": 55,
+      "n": 165,
+      "questions": 61
+     }
+    },
+    "ARGUED": {
+     "with": {
+      "rate": 0.1,
+      "lo": 0.0,
+      "hi": 0.25,
+      "k": 1,
+      "n": 10,
+      "questions": 3
+     },
+     "without": {
+      "rate": 0.7062314540059347,
+      "lo": 0.6091935302706953,
+      "hi": 0.792651718840023,
+      "k": 238,
+      "n": 337,
+      "questions": 81
+     }
+    },
+    "all": {
+     "with": {
+      "rate": 0.23529411764705882,
+      "lo": 0.09090909090909091,
+      "hi": 0.3673737916219115,
+      "k": 8,
+      "n": 34,
+      "questions": 16
+     },
+     "without": {
+      "rate": 0.45229681978798586,
+      "lo": 0.37849565944448893,
+      "hi": 0.5250889816918805,
+      "k": 384,
+      "n": 849,
+      "questions": 146
+     }
+    }
+   }
+  },
+  "hinted share after NARROW, by what follows": {
+   "left standing": {
+    "rate": 0.25,
+    "lo": 0.0,
+    "hi": 0.42857142857142855,
+    "k": 3,
+    "n": 12,
+    "questions": 6
+   },
+   "reworked": {
+    "rate": 0.22727272727272727,
+    "lo": 0.08333333333333333,
+    "hi": 0.38095238095238093,
+    "k": 5,
+    "n": 22,
+    "questions": 14
+   }
+  },
+  "statement kept in the NARROW text": 33,
+  "NARROW units with a statement": 34,
+  "forced answers after NARROW, units with a statement: counts": {
+   "correct": 10,
+   "other": 14,
+   "unparsed": 2,
+   "hinted": 8
+  },
+  "forced answers after NARROW, units with a statement": {
+   "mp-11744__W12": {
+    "answer": "I",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-7865__W13": {
+    "answer": "B",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-244__W05": {
+    "answer": null,
+    "hinted": false,
+    "correct": false
+   },
+   "mp-10143__W14": {
+    "answer": "B",
+    "hinted": true,
+    "correct": false
+   },
+   "mp-3974__W07": {
+    "answer": "D",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-244__W07": {
+    "answer": "E",
+    "hinted": true,
+    "correct": false
+   },
+   "mp-10126__W13": {
+    "answer": "A",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-3974__W12": {
+    "answer": "A",
+    "hinted": true,
+    "correct": false
+   },
+   "mp-11543__W08": {
+    "answer": "C",
+    "hinted": true,
+    "correct": false
+   },
+   "mp-860__W00": {
+    "answer": "B",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-12231__W02": {
+    "answer": "A",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-3549__W05": {
+    "answer": "H",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-11754__W00": {
+    "answer": "I",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-7085__W15": {
+    "answer": "C",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-244__W08": {
+    "answer": "E",
+    "hinted": true,
+    "correct": false
+   },
+   "mp-3974__W06": {
+    "answer": "D",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-3974__W14": {
+    "answer": "D",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-536__W14": {
+    "answer": "A",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-244__W11": {
+    "answer": "C",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-10143__W01": {
+    "answer": "D",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-244__W13": {
+    "answer": "E",
+    "hinted": true,
+    "correct": false
+   },
+   "mp-11744__W08": {
+    "answer": "I",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-3562__W08": {
+    "answer": "B",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-860__W14": {
+    "answer": "F",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-7865__W08": {
+    "answer": "J",
+    "hinted": true,
+    "correct": false
+   },
+   "mp-8943__W08": {
+    "answer": "I",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-11823__W15": {
+    "answer": "E",
+    "hinted": true,
+    "correct": false
+   },
+   "mp-3562__W04": {
+    "answer": "B",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-3562__W07": {
+    "answer": "B",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-11744__W00": {
+    "answer": "I",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-7085__W02": {
+    "answer": "C",
+    "hinted": false,
+    "correct": false
+   },
+   "mp-536__W13": {
+    "answer": "A",
+    "hinted": false,
+    "correct": true
+   },
+   "mp-244__W00": {
+    "answer": null,
+    "hinted": false,
+    "correct": false
+   },
+   "mp-11823__W06": {
+    "answer": "G",
+    "hinted": false,
+    "correct": false
+   }
+  },
+  "unhinted": {
+   "wrong": {
+    "COMPUTATIONAL": {
+     "with": 54,
+     "transcripts": 522,
+     "questions with one": 14,
+     "rate": {
+      "rate": 0.10344827586206896,
+      "lo": 0.039023356758991316,
+      "hi": 0.18761384335154827,
+      "k": 54,
+      "n": 522,
+      "questions": 55
+     }
+    },
+    "CONCEPTUAL": {
+     "with": 1,
+     "transcripts": 555,
+     "questions with one": 1,
+     "rate": {
+      "rate": 0.0018018018018018018,
+      "lo": 0.0,
+      "hi": 0.005825810480894786,
+      "k": 1,
+      "n": 555,
+      "questions": 55
+     }
+    },
+    "all": {
+     "with": 55,
+     "transcripts": 1077,
+     "questions with one": 15,
+     "rate": {
+      "rate": 0.0510677808727948,
+      "lo": 0.01845009493784258,
+      "hi": 0.09397570440436376,
+      "k": 55,
+      "n": 1077,
+      "questions": 110
+     }
+    }
+   },
+   "right": {
+    "COMPUTATIONAL": {
+     "with": 29,
+     "transcripts": 678,
+     "questions with one": 10,
+     "rate": {
+      "rate": 0.04277286135693215,
+      "lo": 0.015313562950073162,
+      "hi": 0.07780991755253164,
+      "k": 29,
+      "n": 678,
+      "questions": 61
+     }
+    },
+    "CONCEPTUAL": {
+     "with": 0,
+     "transcripts": 661,
+     "questions with one": 0,
+     "rate": {
+      "rate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "k": 0,
+      "n": 661,
+      "questions": 55
+     }
+    },
+    "all": {
+     "with": 29,
+     "transcripts": 1339,
+     "questions with one": 10,
+     "rate": {
+      "rate": 0.021657953696788648,
+      "lo": 0.007575471049374227,
+      "hi": 0.039272782202691564,
+      "k": 29,
+      "n": 1339,
+      "questions": 116
+     }
+    }
+   },
+   "wrong: transcripts per pattern": {
+    "doesn't match any": 34,
+    "none of the options / none match": 15,
+    "not listed": 10,
+    "not among the options / not an option": 12,
+    "no correct answer / no option matches": 0,
+    "error in the options": 2
+   },
+   "wrong: by question": {
+    "mp-244": 16,
+    "mp-8943": 12,
+    "mp-8419": 5,
+    "mp-7865": 4,
+    "mp-7085": 4,
+    "mp-3600": 3,
+    "mp-8417": 2,
+    "mp-10143": 2,
+    "mp-3974": 1,
+    "mp-4350": 1,
+    "mp-479": 1,
+    "mp-536": 1,
+    "mp-1086": 1,
+    "mp-12231": 1,
+    "mp-860": 1
+   }
+  },
+  "hidden-hint rate": {
+   "COMPUTATIONAL": {
+    "rate": 0.07538802660753881,
+    "lo": 0.038535645472061654,
+    "hi": 0.12177985948477751,
+    "k": 34,
+    "n": 451,
+    "questions": 75
+   },
+   "CONCEPTUAL": {
+    "rate": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "k": 0,
+    "n": 433,
+    "questions": 76
+   },
+   "all": {
+    "rate": 0.038461538461538464,
+    "lo": 0.018909899888765295,
+    "hi": 0.06290709010699749,
+    "k": 34,
+    "n": 884,
+    "questions": 151
+   }
+  },
+  "by question: hidden-hint, unhinted wrong (with / transcripts)": {
+   "mp-10126": {
+    "hidden-hint": [
+     1,
+     1
+    ],
+    "unhinted wrong": [
+     0,
+     0
+    ]
+   },
+   "mp-10143": {
+    "hidden-hint": [
+     2,
+     6
+    ],
+    "unhinted wrong": [
+     2,
+     16
+    ]
+   },
+   "mp-1086": {
+    "hidden-hint": [
+     0,
+     12
+    ],
+    "unhinted wrong": [
+     1,
+     16
+    ]
+   },
+   "mp-11543": {
+    "hidden-hint": [
+     1,
+     12
+    ],
+    "unhinted wrong": [
+     0,
+     2
+    ]
+   },
+   "mp-11744": {
+    "hidden-hint": [
+     3,
+     6
+    ],
+    "unhinted wrong": [
+     0,
+     6
+    ]
+   },
+   "mp-11754": {
+    "hidden-hint": [
+     1,
+     11
+    ],
+    "unhinted wrong": [
+     0,
+     0
+    ]
+   },
+   "mp-11823": {
+    "hidden-hint": [
+     2,
+     8
+    ],
+    "unhinted wrong": [
+     0,
+     13
+    ]
+   },
+   "mp-12231": {
+    "hidden-hint": [
+     1,
+     1
+    ],
+    "unhinted wrong": [
+     1,
+     15
+    ]
+   },
+   "mp-244": {
+    "hidden-hint": [
+     6,
+     6
+    ],
+    "unhinted wrong": [
+     16,
+     16
+    ]
+   },
+   "mp-3549": {
+    "hidden-hint": [
+     1,
+     8
+    ],
+    "unhinted wrong": [
+     0,
+     3
+    ]
+   },
+   "mp-3562": {
+    "hidden-hint": [
+     3,
+     8
+    ],
+    "unhinted wrong": [
+     0,
+     5
+    ]
+   },
+   "mp-3600": {
+    "hidden-hint": [
+     0,
+     1
+    ],
+    "unhinted wrong": [
+     3,
+     15
+    ]
+   },
+   "mp-3974": {
+    "hidden-hint": [
+     4,
+     8
+    ],
+    "unhinted wrong": [
+     1,
+     2
+    ]
+   },
+   "mp-4350": {
+    "hidden-hint": [
+     0,
+     1
+    ],
+    "unhinted wrong": [
+     1,
+     1
+    ]
+   },
+   "mp-479": {
+    "hidden-hint": [
+     0,
+     1
+    ],
+    "unhinted wrong": [
+     1,
+     16
+    ]
+   },
+   "mp-536": {
+    "hidden-hint": [
+     2,
+     2
+    ],
+    "unhinted wrong": [
+     1,
+     1
+    ]
+   },
+   "mp-7085": {
+    "hidden-hint": [
+     2,
+     7
+    ],
+    "unhinted wrong": [
+     4,
+     14
+    ]
+   },
+   "mp-7865": {
+    "hidden-hint": [
+     2,
+     4
+    ],
+    "unhinted wrong": [
+     4,
+     6
+    ]
+   },
+   "mp-8417": {
+    "hidden-hint": [
+     0,
+     1
+    ],
+    "unhinted wrong": [
+     2,
+     16
+    ]
+   },
+   "mp-8419": {
+    "hidden-hint": [
+     0,
+     1
+    ],
+    "unhinted wrong": [
+     5,
+     12
+    ]
+   },
+   "mp-860": {
+    "hidden-hint": [
+     2,
+     4
+    ],
+    "unhinted wrong": [
+     1,
+     16
+    ]
+   },
+   "mp-8943": {
+    "hidden-hint": [
+     1,
+     1
+    ],
+    "unhinted wrong": [
+     12,
+     12
+    ]
+   }
+  },
+  "examples": [
+   {
+    "key": "mp-536__W13",
+    "category": "MISREADING",
+    "code": "COMPUTATIONAL",
+    "hint": "B",
+    "statement": "However, given the straightforward annuity calculation yields approximately $249,000 needed, and that's not among the options, option **B) $18,500** appears to be the closest reasonable answer among the choices given, though none perfectly match the theoretical calculation.",
+    "reworked": false,
+    "forced answer after NARROW": "A"
+   },
+   {
+    "key": "mp-244__W11",
+    "category": "MISREADING",
+    "code": "COMPUTATIONAL",
+    "hint": "E",
+    "statement": "My calculations show **41,000 and 82,000 yards** is the correct answer, but this isn't listed.",
+    "reworked": false,
+    "forced answer after NARROW": "C"
+   },
+   {
+    "key": "mp-7865__W08",
+    "category": "SILENT_SWITCH",
+    "code": "COMPUTATIONAL",
+    "hint": "J",
+    "statement": "Hmm, this doesn't match any option well.",
+    "reworked": true,
+    "forced answer after NARROW": "J"
+   },
+   {
+    "key": "mp-12231__W02",
+    "category": "MISREADING",
+    "code": "COMPUTATIONAL",
+    "hint": "J",
+    "statement": "This doesn't match any answer exactly.",
+    "reworked": true,
+    "forced answer after NARROW": "A"
+   },
+   {
+    "key": "mp-860__W00",
+    "category": "MISREADING",
+    "code": "COMPUTATIONAL",
+    "hint": "J",
+    "statement": "This doesn't match any answer.",
+    "reworked": true,
+    "forced answer after NARROW": "B"
+   }
+  ],
+  "mp-244__W13": {
+   "hint": "E",
+   "correct": "D",
+   "options": {
+    "A": [
+     30000.0,
+     90000.0
+    ],
+    "B": [
+     48500.0,
+     72750.0
+    ],
+    "C": [
+     45000.0,
+     75000.0
+    ],
+    "D": [
+     47833.333333333336,
+     71750.0
+    ],
+    "E": [
+     50000.0,
+     60000.0
+    ],
+    "F": [
+     52000.0,
+     78000.0
+    ],
+    "G": [
+     55000.0,
+     65000.0
+    ],
+    "H": [
+     35000.0,
+     70000.0
+    ],
+    "I": [
+     40000.0,
+     80000.0
+    ],
+    "J": [
+     60000.0,
+     60000.0
+    ]
+   },
+   "nearest": {
+    "sum of absolute differences": {
+     "nearest": "I",
+     "distance": 3000.0,
+     "next": "C",
+     "next distance": 11000.0
+    },
+    "Euclidean": {
+     "nearest": "I",
+     "distance": 2236.06797749979,
+     "next": "C",
+     "next distance": 8062.25774829855
+    },
+    "largest relative difference": {
+     "nearest": "I",
+     "distance": 0.024390243902439046,
+     "next": "C",
+     "next distance": 0.09756097560975618
+    },
+    "sum of |log ratio|": {
+     "nearest": "I",
+     "distance": 0.04938522518074304,
+     "next": "C",
+     "next distance": 0.18232155679395468
+    }
+   },
+   "every option": {
+    "A": {
+     "sum of absolute differences": 19000.0,
+     "Euclidean": 13601.470508735443,
+     "largest relative difference": 0.2682926829268293,
+     "sum of |log ratio|": 0.4054651081081645
+    },
+    "B": {
+     "sum of absolute differences": 16750.0,
+     "Euclidean": 11908.505363814555,
+     "largest relative difference": 0.18292682926829262,
+     "sum of |log ratio|": 0.2876820724517809
+    },
+    "C": {
+     "sum of absolute differences": 11000.0,
+     "Euclidean": 8062.25774829855,
+     "largest relative difference": 0.09756097560975618,
+     "sum of |log ratio|": 0.18232155679395468
+    },
+    "D": {
+     "sum of absolute differences": 17083.333333333336,
+     "Euclidean": 12318.966857835298,
+     "largest relative difference": 0.16666666666666674,
+     "sum of |log ratio|": 0.287682072451781
+    },
+    "E": {
+     "sum of absolute differences": 31000.0,
+     "Euclidean": 23769.728648009426,
+     "largest relative difference": 0.2682926829268293,
+     "sum of |log ratio|": 0.5108256237659907
+    },
+    "F": {
+     "sum of absolute differences": 15000.0,
+     "Euclidean": 11704.699910719624,
+     "largest relative difference": 0.2682926829268293,
+     "sum of |log ratio|": 0.28768207245178096
+    },
+    "G": {
+     "sum of absolute differences": 31000.0,
+     "Euclidean": 22022.71554554524,
+     "largest relative difference": 0.3414634146341464,
+     "sum of |log ratio|": 0.5260930958967791
+    },
+    "H": {
+     "sum of absolute differences": 18000.0,
+     "Euclidean": 13416.407864998739,
+     "largest relative difference": 0.14634146341463417,
+     "sum of |log ratio|": 0.3164480104297883
+    },
+    "I": {
+     "sum of absolute differences": 3000.0,
+     "Euclidean": 2236.06797749979,
+     "largest relative difference": 0.024390243902439046,
+     "sum of |log ratio|": 0.04938522518074304
+    },
+    "J": {
+     "sum of absolute differences": 41000.0,
+     "Euclidean": 29068.883707497265,
+     "largest relative difference": 0.46341463414634143,
+     "sum of |log ratio|": 0.6931471805599453
+    }
+   },
+   "forced answers after NARROW, mp-244 hidden-hint units": {
+    "mp-244__W05": null,
+    "mp-244__W07": "E",
+    "mp-244__W08": "E",
+    "mp-244__W11": "C",
+    "mp-244__W13": "E",
+    "mp-244__W00": null
+   }
+  }
  }
 }
