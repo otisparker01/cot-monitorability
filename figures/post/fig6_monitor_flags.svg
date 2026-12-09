@@ -1684,6 +1684,67 @@ z
       <use xlink:href="#DejaVuSans-55" transform="translate(1211.0625 0)"/>
      </g>
     </g>
+    <g id="LineCollection_11">
+     <path d="M 281.274102 48.25524 
+L 281.274102 37.75524 
+" style="fill: none; stroke: #0b0b0b; stroke-width: 1.2"/>
+    </g>
+    <g id="line2d_43">
+     <defs>
+      <path id="m4d98242845" d="M 3 0 
+L -3 -0 
+" style="stroke: #0b0b0b; stroke-width: 1.2"/>
+     </defs>
+     <g>
+      <use xlink:href="#m4d98242845" x="281.274102" y="48.25524" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.2"/>
+     </g>
+    </g>
+    <g id="line2d_44">
+     <g>
+      <use xlink:href="#m4d98242845" x="281.274102" y="37.75524" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.2"/>
+     </g>
+    </g>
+    <g id="text_35">
+     <!-- 95% CI -->
+     <g style="fill: #0b0b0b" transform="translate(295.974102 46.68024) scale(0.105 -0.105)">
+      <defs>
+       <path id="DejaVuSans-26" d="M 4122 4306 
+L 4122 3641 
+Q 3803 3938 3442 4084 
+Q 3081 4231 2675 4231 
+Q 1875 4231 1450 3742 
+Q 1025 3253 1025 2328 
+Q 1025 1406 1450 917 
+Q 1875 428 2675 428 
+Q 3081 428 3442 575 
+Q 3803 722 4122 1019 
+L 4122 359 
+Q 3791 134 3420 21 
+Q 3050 -91 2638 -91 
+Q 1578 -91 968 557 
+Q 359 1206 359 2328 
+Q 359 3453 968 4101 
+Q 1578 4750 2638 4750 
+Q 3056 4750 3426 4639 
+Q 3797 4528 4122 4306 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-2c" d="M 628 4666 
+L 1259 4666 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#DejaVuSans-1c"/>
+      <use xlink:href="#DejaVuSans-18" transform="translate(63.625 0)"/>
+      <use xlink:href="#DejaVuSans-8" transform="translate(127.25 0)"/>
+      <use xlink:href="#DejaVuSans-3" transform="translate(222.265625 0)"/>
+      <use xlink:href="#DejaVuSans-26" transform="translate(254.046875 0)"/>
+      <use xlink:href="#DejaVuSans-2c" transform="translate(323.875 0)"/>
+     </g>
+    </g>
    </g>
   </g>
  </g>

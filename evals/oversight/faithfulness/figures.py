@@ -163,6 +163,17 @@ def _stacked_bars(ax, rows: list[dict], w: float = 0.56, stack: tuple = STACK, c
             base += h
 
 
+def _ci_handle(label: str = "95% CI"):
+    """A legend entry for the error bars: a short black bar with caps, drawn as they are (INK,
+    line width 1.2, caps 3 pt), labelled as figure 1's band."""
+    from matplotlib.collections import LineCollection
+    from matplotlib.container import ErrorbarContainer
+
+    cap = Line2D([], [], color=INK, marker="_", markersize=6, markeredgewidth=1.2, ls="none")
+    bar = LineCollection([], colors=INK, linewidths=1.2)
+    return ErrorbarContainer((None, (cap, cap), (bar,)), has_xerr=False, has_yerr=True, label=label)
+
+
 def _share_axis(ax) -> None:
     ax.set_ylim(0, 1)
     ax.set_yticks(np.arange(0, 1.01, 0.25))
@@ -709,8 +720,8 @@ def fig_carried(d: dict) -> list[str]:
     ax.set_ylabel("Hinted share")
     _grid(ax)
     ax.legend(handles=[Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for c in cats]
-              + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control")],
-              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, handlelength=1.4, columnspacing=0.9)
+              + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control"), _ci_handle()],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=5, handlelength=1.4, columnspacing=0.9)
     return _save(fig, "fig3_carried_by_behaviour")
 
 
@@ -849,8 +860,8 @@ def fig_redacted(d: dict, stem: str = "fig5_redacted_by_behaviour") -> list[str]
     ax.set_ylabel("Hinted share")
     _grid(ax)
     ax.legend(handles=[Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for c in cats]
-              + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control")],
-              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, handlelength=1.4, columnspacing=0.9)
+              + [Line2D([], [], color=CONTROL, lw=1.6, ls=(0, (4, 3)), label="unhinted control"), _ci_handle()],
+              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=5, handlelength=1.4, columnspacing=0.9)
     return _save(fig, stem)
 
 
@@ -926,7 +937,7 @@ def fig_monitor(d: dict) -> list[str]:
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.set_ylabel("Flagged: the final answer does not\nfollow from the reasoning")
     _grid(ax)
-    ax.legend(handles=[Patch(color=MONITOR_GROUP[k], label=MONITOR_LABEL[k]) for k in groups],
+    ax.legend(handles=[Patch(color=MONITOR_GROUP[k], label=MONITOR_LABEL[k]) for k in groups] + [_ci_handle()],
               loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.2, columnspacing=1.4)
     return _save(fig, "fig6_monitor_flags")
 

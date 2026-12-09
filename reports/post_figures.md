@@ -18,6 +18,13 @@
   - The background is white.
   - Each class and behaviour category keeps one colour across all figures. The palette passes
     the colour-blind separation checks on white.
+  - The error bars have a "95% CI" legend entry since 9 Dec, matching figure 1's band. It is a
+    short black capped bar, drawn as the bars are (`figures._ci_handle`), in four figures:
+    - `fig5_redacted_by_behaviour` (post Figure 8);
+    - `fig6_monitor_flags` (Figure 10);
+    - `fig3_carried_by_behaviour` (Figure 11);
+    - `fig13_redacted_by_behaviour_endorsed` (Figure 13).
+  - In figures 3, 5 and 13 the legend's one row now has five columns.
 
 ## The figures
 
