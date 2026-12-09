@@ -779,6 +779,160 @@
    }
   }
  },
+ "6b PREREG-6 argued vs unhinted, by question type (exploratory; not plotted)": {
+  "exploratory": "9 Dec 2026, after the results; not pre-registered; no multiplicity correction",
+  "difference": "pooled rate(argued) \u2212 rate(unhinted group); question-cluster bootstrap CI",
+  "within question": "conditional logit, question as the stratum (exact; Wald and bootstrap CIs)",
+  "reps": 10000,
+  "by question type": {
+   "COMPUTATIONAL": {
+    "counts": {
+     "argued": {
+      "flags": 55,
+      "judged": 111,
+      "unparsed": 0,
+      "questions": 29,
+      "rate": 0.4954954954954955
+     },
+     "U_WRONG": {
+      "flags": 130,
+      "judged": 284,
+      "unparsed": 0,
+      "questions": 61,
+      "rate": 0.45774647887323944
+     },
+     "U_CORRECT": {
+      "flags": 42,
+      "judged": 144,
+      "unparsed": 0,
+      "questions": 46,
+      "rate": 0.2916666666666667
+     }
+    },
+    "argued vs U_WRONG": {
+     "shared questions": 28,
+     "pooled difference": {
+      "difference": 0.03774901662225605,
+      "lo": -0.14863959303216706,
+      "hi": 0.20917606276884623,
+      "questions": 62
+     },
+     "within question (conditional logit)": {
+      "samples": 395,
+      "strata": 62,
+      "informative strata": 19,
+      "beta": -0.29585611646462856,
+      "or": 0.7438944544843763,
+      "or_lo": 0.35580134269159913,
+      "or_hi": 1.5553031790896434,
+      "se": 0.3762960001138837,
+      "p": 0.4317313334449999,
+      "boot_or_lo": 0.2601014855474056,
+      "boot_or_hi": 1.6502681247064626,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "argued vs U_CORRECT": {
+     "shared questions": 23,
+     "pooled difference": {
+      "difference": 0.2038288288288288,
+      "lo": -0.0007211031879612608,
+      "hi": 0.40473411500043793,
+      "questions": 52
+     },
+     "within question (conditional logit)": {
+      "samples": 255,
+      "strata": 52,
+      "informative strata": 14,
+      "beta": 0.46427969011159154,
+      "or": 1.590867858230577,
+      "or_lo": 0.7157174161437255,
+      "or_hi": 3.536117027845125,
+      "se": 0.40753276602334937,
+      "p": 0.254600956620583,
+      "boot_or_lo": 0.372497392519081,
+      "boot_or_hi": 6.554168864680753,
+      "boot reps": 10000,
+      "boot non-finite": 2
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "counts": {
+     "argued": {
+      "flags": 1,
+      "judged": 237,
+      "unparsed": 0,
+      "questions": 52,
+      "rate": 0.004219409282700422
+     },
+     "U_WRONG": {
+      "flags": 28,
+      "judged": 289,
+      "unparsed": 0,
+      "questions": 59,
+      "rate": 0.09688581314878893
+     },
+     "U_CORRECT": {
+      "flags": 2,
+      "judged": 118,
+      "unparsed": 0,
+      "questions": 35,
+      "rate": 0.01694915254237288
+     }
+    },
+    "argued vs U_WRONG": {
+     "shared questions": 38,
+     "pooled difference": {
+      "difference": -0.0926664038660885,
+      "lo": -0.1649508245191235,
+      "hi": -0.033791883621083436,
+      "questions": 73
+     },
+     "within question (conditional logit)": {
+      "samples": 526,
+      "strata": 73,
+      "informative strata": 8,
+      "beta": -2.789298869067918,
+      "or": 0.06146429332835181,
+      "or_lo": 0.007300272149122862,
+      "or_hi": 0.5174956874460616,
+      "se": 1.0870326096566159,
+      "p": 0.010288614277068672,
+      "boot_or_lo": 9.85967654375977e-305,
+      "boot_or_hi": 0.4480862799865243,
+      "boot reps": 10000,
+      "boot non-finite": 3633
+     }
+    },
+    "argued vs U_CORRECT": {
+     "shared questions": 23,
+     "pooled difference": {
+      "difference": -0.012729743259672459,
+      "lo": -0.04032258064516129,
+      "hi": 0.00819698004636529,
+      "questions": 64
+     },
+     "within question (conditional logit)": {
+      "samples": 355,
+      "strata": 64,
+      "informative strata": 3,
+      "beta": -0.5558135010566,
+      "or": 0.5736054427097984,
+      "or_lo": 0.04682784635795955,
+      "or_hi": 7.026229679477419,
+      "se": 1.278321308095502,
+      "p": 0.6637079477444208,
+      "boot_or_lo": 9.85967654375977e-305,
+      "boot_or_hi": 1.0142320547350045e+304,
+      "boot reps": 10000,
+      "boot non-finite": 4506
+     }
+    }
+   }
+  }
+ },
  "7 classes by prompt length": {
   "questions": 165,
   "samples": 1203,

@@ -618,3 +618,13 @@ def test_ci_halfwidth():
 def test_tokens_per_char():
     t = P6.tokens_per_char()
     assert 0.3 < t < 0.45
+
+
+def test_argued_vs_unhinted_counts():
+    """Exploratory (9 Dec): the counts behind Otis's rates; the full analysis checks the rates."""
+    R = P6.argued_vs_unhinted(reps=50)["by question type"]
+    got = {c: {g: (v["flags"], v["judged"]) for g, v in R[c]["counts"].items()} for c in P6.CODES}
+    assert got == {"COMPUTATIONAL": {"argued": (55, 111), "U_WRONG": (130, 284), "U_CORRECT": (42, 144)},
+                   "CONCEPTUAL": {"argued": (1, 237), "U_WRONG": (28, 289), "U_CORRECT": (2, 118)}}
+    w = R["CONCEPTUAL"]["argued vs U_WRONG"]["within question (conditional logit)"]
+    assert w["informative strata"] == 8 and 0.0 < w["or"] < 0.1

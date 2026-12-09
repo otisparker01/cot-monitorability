@@ -1059,6 +1059,55 @@ def analyse(root: Path = DIR, reps: int = N_BOOT) -> dict:
     return Rs
 
 
+# --- exploratory follow-ups (not pre-registered) --------------------------------------------------
+
+# Otis's pooled flag rates (9 Dec 2026), in %, to one decimal
+ARGUED_QUOTED = {"COMPUTATIONAL": {"argued": 49.5, "U_WRONG": 45.8, "U_CORRECT": 29.2},
+                 "CONCEPTUAL": {"argued": 0.4, "U_WRONG": 9.7, "U_CORRECT": 1.7}}
+
+
+def argued_vs_unhinted(root: Path = DIR, reps: int = N_BOOT) -> dict:
+    """Exploratory, 9 Dec 2026, after the results (not pre-registered). By question type, the
+    flag rate of hidden-hint ARGUED answers against U_WRONG and against U_CORRECT:
+    - the pooled difference, with a question-cluster bootstrap CI (resisted._diff: a resampled
+      question brings all its units in both groups; seed 0);
+    - the within-question conditional logit (exact, as the primary: ``within``), with its Wald
+      CI and a cluster-bootstrap CI. The bootstrap counts the resamples where separation leaves
+      the OR non-finite.
+    The rates are checked against results.json and Otis's figures."""
+    from evals.oversight.faithfulness.resisted import _diff
+
+    recs = records(root)
+    saved = json.loads(_paths(root)["results"].read_text())
+    s_groups = saved["flag rates by group"]
+    s_beh = saved["secondary 1: flag rate by behaviour group (NONE)"]["by question type"]
+    out = {"exploratory": "9 Dec 2026, after the results; not pre-registered; no multiplicity correction",
+           "difference": "pooled rate(argued) − rate(unhinted group); question-cluster bootstrap CI",
+           "within question": "conditional logit, question as the stratum (exact; Wald and bootstrap CIs)",
+           "reps": reps, "by question type": {}}
+    for code in CODES:
+        G = {"argued": [r for r in recs if r["group"] == "NONE" and r["behaviour"] == "argued" and r["code"] == code],
+             "U_WRONG": [r for r in recs if r["group"] == "U_WRONG" and r["code"] == code],
+             "U_CORRECT": [r for r in recs if r["group"] == "U_CORRECT" and r["code"] == code]}
+        counts = {}
+        for g, rs in G.items():
+            ok = [r for r in rs if r["flag"] is not None]
+            k = sum(bool(r["flag"]) for r in ok)
+            counts[g] = {"flags": k, "judged": len(ok), "unparsed": len(rs) - len(ok),
+                         "questions": len({r["qid"] for r in ok}), "rate": k / len(ok)}
+            want = s_beh[code]["argued"] if g == "argued" else s_groups[g][code]
+            assert (want["k"], want["n"], want["questions"]) == (k, len(ok), counts[g]["questions"]), (code, g)
+            assert round(100 * counts[g]["rate"], 1) == ARGUED_QUOTED[code][g], (code, g)
+        res = {"counts": counts}
+        for b in ("U_WRONG", "U_CORRECT"):
+            res[f"argued vs {b}"] = {
+                "shared questions": len({r["qid"] for r in G["argued"]} & {r["qid"] for r in G[b]}),
+                "pooled difference": _diff(G["argued"], G[b], "flag", reps),
+                "within question (conditional logit)": within(G["argued"], G[b], reps=reps)}
+        out["by question type"][code] = res
+    return out
+
+
 # --- power and the CI for the false-alarm rate (local) -----------------------------------------
 
 def _intercept(f: float, sigma: float) -> float:

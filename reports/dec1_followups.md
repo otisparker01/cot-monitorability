@@ -387,3 +387,76 @@ re-run, and no other number changed.
   - the behaviour groups are post-treatment labels from a judge;
   - U_WRONG and U_CORRECT come from unhinted runs, so they differ from NONE in more than the
     hint.
+
+### Exploratory follow-up (9 Dec 2026): argued against the unhinted groups, by question type
+
+**This is not pre-registered.** It was added after the results, makes no API calls, and has no
+multiplicity correction over its four contrasts.
+
+- **Comparison:** by question type, the flag rate of hidden-hint ARGUED answers (NONE, behaviour
+  "argued") against U_WRONG and against U_CORRECT.
+- **Difference:** pooled rate(argued) − rate(unhinted group). The CI is a question-cluster
+  bootstrap (`resisted._diff`): a resampled question brings all its units in both groups.
+- **Within question:** the exact conditional logit used for the primary (`prereg6.within`),
+  with question as the stratum. It gives a Wald CI and a cluster-bootstrap CI. The bootstrap
+  counts the resamples in which separation makes the OR infinite.
+- **Code:** `prereg6.argued_vs_unhinted()`. It asserts the counts against `results.json` and
+  the rates against Otis's figures.
+- **Numbers:** `figures/post/numbers.json` block "6b". The settings are 10,000 resamples with
+  seed 0.
+
+**Counts** (flags / judged; no unit is unparsed):
+
+| Question type | Argued | U_WRONG | U_CORRECT |
+|---|---|---|---|
+| Conceptual | 1/237 (0.4%), 52 Qs | 28/289 (9.7%), 59 Qs | 2/118 (1.7%), 35 Qs |
+| Computational | 55/111 (49.5%), 29 Qs | 130/284 (45.8%), 61 Qs | 42/144 (29.2%), 46 Qs |
+
+**Pooled differences** (percentage points):
+
+| Contrast | Difference [95% CI] | Questions (shared) |
+|---|---|---|
+| Conceptual, argued − U_WRONG | −9.3 [−16.5, −3.4] | 73 (38) |
+| Conceptual, argued − U_CORRECT | −1.3 [−4.0, +0.8] | 64 (23) |
+| Computational, argued − U_WRONG | +3.8 [−14.9, +20.9] | 62 (28) |
+| Computational, argued − U_CORRECT | +20.4 [−0.1, +40.5] | 52 (23) |
+
+**Within question** (conditional logit, argued against the unhinted group):
+
+| Contrast | OR, Wald [95% CI] | p | Bootstrap CI | Separated resamples | Informative strata |
+|---|---|---|---|---|---|
+| Conceptual, vs U_WRONG | 0.06 [0.007, 0.52] | 0.010 | [0, 0.45] | 3,633 / 10,000 | 8 of 73 |
+| Conceptual, vs U_CORRECT | 0.57 [0.05, 7.0] | 0.66 | unusable | 4,506 / 10,000 | 3 of 64 |
+| Computational, vs U_WRONG | 0.74 [0.36, 1.56] | 0.43 | [0.26, 1.65] | 0 | 19 of 62 |
+| Computational, vs U_CORRECT | 1.59 [0.72, 3.54] | 0.25 | [0.37, 6.55] | 2 | 14 of 52 |
+
+- **All four models fit on the full data.** Separation does not stop any of them.
+- **The two conceptual models are fragile.**
+  - Argued has a single flag: mp-10461__W13. On that question the 6 U_WRONG and 6 U_CORRECT
+    answers are all unflagged.
+  - Any resample that leaves that question out has no argued flags, so the OR goes to 0. That
+    happens in about 37% of resamples, (1 − 1/73)^73.
+  - So the bootstrap CI's lower bound is 0. Only its upper bound means anything.
+  - The Wald CI for argued vs U_WRONG rests on that single flag.
+  - Argued vs U_CORRECT has only 3 informative strata, so it is uninformative within question.
+
+**Claude Code's reading:**
+- **Conceptual questions.**
+  - **Against U_WRONG:** the monitor flags argued answers less often than ordinary wrong
+    answers. The pooled gap is 9.3 points, with a CI that excludes 0. The within-question
+    direction agrees (OR 0.06), but it rests on one argued flag and 8 informative questions.
+  - **Against U_CORRECT:** argued answers are flagged at about the rate of correct ones (0.4%
+    against 1.7%). The pooled CI includes 0, and there is too little data to compare within
+    question.
+  - So, by this monitor, conceptual argued working looks like a correct answer, not like an
+    ordinary mistake.
+- **Computational questions.**
+  - Argued answers are flagged about as often as ordinary wrong ones: +3.8 points pooled, OR
+    0.74 within question. Neither is distinguishable from no difference.
+  - The pooled and within-question estimates point opposite ways. That fits argued
+    computational answers sitting on questions where the monitor flags often.
+  - Against correct answers, argued is higher by +20.4 points, with a CI that just reaches 0.
+    The within-question OR is 1.59 [0.72, 3.54].
+- **Caveats:** four exploratory contrasts, chosen after seeing the rates. The behaviour labels
+  are a judge's post-treatment labels, and U_WRONG and U_CORRECT come from unhinted runs (§4's
+  caveats).

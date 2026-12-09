@@ -891,6 +891,14 @@ def monitor_data() -> dict:
     return res
 
 
+def argued_monitor_data() -> dict:
+    """Exploratory (9 Dec): hidden-hint ARGUED against U_WRONG and U_CORRECT, by question type
+    (prereg6.argued_vs_unhinted). Not plotted."""
+    from evals.oversight.faithfulness import prereg6 as P6
+
+    return P6.argued_vs_unhinted(reps=P6.N_BOOT)
+
+
 def fig_monitor(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     groups = tuple(MONITOR_GROUP)
@@ -1110,7 +1118,8 @@ def main() -> None:
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
             "5b PREREG-5 hinted share after STRICT redaction (for the record; not plotted)": strict_data(),
-            "6 PREREG-6 monitor flag rates": monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
+            "6 PREREG-6 monitor flag rates": monitor_data(),
+            "6b PREREG-6 argued vs unhinted, by question type (exploratory; not plotted)": argued_monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "9b classes by reply length, quarters (exploratory)": reply_quarter_data(),
             "10 classes by hint pull (exploratory)": pull_quarter_data(),
