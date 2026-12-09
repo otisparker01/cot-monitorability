@@ -24,7 +24,13 @@
     - `fig6_monitor_flags` (Figure 10);
     - `fig3_carried_by_behaviour` (Figure 11);
     - `fig13_redacted_by_behaviour_endorsed` (Figure 13).
-  - In figures 3, 5 and 13 the legend's one row now has five columns.
+  - In figures 3, 5 and 13 the legend has two rows, each centred above the plot
+    (`figures._two_row_legend`):
+    - the three categories on top;
+    - the unhinted control and "95% CI" below.
+
+    The rows are spaced as one legend's rows. The plot keeps the width it had before the CI
+    entry, which a single row of five had narrowed.
 
 ## The figures
 
