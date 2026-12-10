@@ -37,6 +37,7 @@ It does not show the judge's call, the monitor's verdict, the key, or the group.
     .venv/bin/python -m evals.oversight.faithfulness.uwrong_behaviour --estimate   # count_tokens
     .venv/bin/python -m pytest > log && .venv/bin/python -m evals.oversight.faithfulness.uwrong_behaviour --run --cap 8.75
     .venv/bin/python -m evals.oversight.faithfulness.uwrong_behaviour --analyse    # no calls
+    .venv/bin/python -m evals.oversight.faithfulness.uwrong_behaviour --score labelled.jsonl   # Otis's sheet
 
 **The run** (approved by Otis on 10 Dec 2026, with a cap of $8.75): the 573 go in one shuffled order
 (``ORDER_SEED``). Each chunk is as large as the cap left allows if every item cost the worst case:
@@ -417,6 +418,7 @@ def main() -> None:
     ap.add_argument("--cap", type=float)
     ap.add_argument("--poll", type=int, default=30)
     ap.add_argument("--analyse", action="store_true")
+    ap.add_argument("--score", metavar="LABELLED", help="score Otis's sheet labels (behaviour.score, sheet 4)")
     a = ap.parse_args()
     if a.diff:
         print(prompt_diff())
@@ -431,6 +433,8 @@ def main() -> None:
         print(json.dumps(run(a.cap, a.poll)))
     if a.analyse:
         analyse()
+    if a.score:
+        B.score(a.score, sheet_no=4)
 
 
 if __name__ == "__main__":
