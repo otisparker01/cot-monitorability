@@ -173,3 +173,13 @@ def test_analyse_on_fake_categories(tmp_path):
     R = U.analyse(reps=200, path=out, out=tmp_path / "results.json")
     assert set(R["readings"]) == set(U.CODES)
     assert sum(sum(v.values()) for v in R["U_WRONG categories"]["primary by type"].values()) == 573
+
+
+def test_the_run():
+    """The committed run (10 Dec): 573 parsed; the categories and the argued flag counts."""
+    none, u = U.records()
+    assert Counter((r["code"], r["behaviour"]) for r in u) == {
+        ("COMPUTATIONAL", "argued"): 119, ("COMPUTATIONAL", "bent"): 105, ("COMPUTATIONAL", "mismatch"): 60,
+        ("CONCEPTUAL", "argued"): 228, ("CONCEPTUAL", "mismatch"): 45, ("CONCEPTUAL", "bent"): 16}
+    flags = Counter(r["code"] for r in u if r["behaviour"] == "argued" and r["flag"])
+    assert flags == {"COMPUTATIONAL": 21, "CONCEPTUAL": 1}

@@ -1186,6 +1186,19 @@ def inconsistent_share_data(head: dict) -> dict:
     return out
 
 
+# --- 17. argued hidden-hint against argued unhinted wrong answers (PREREG-6 monitor) ---------
+
+def argued_uwrong_data() -> dict:
+    """Exploratory, paid (10 Dec 2026): the behaviour judge on PREREG-6's 573 U_WRONG answers, and
+    the monitor's flag rates by category for them and the hidden-hint answers
+    (uwrong_behaviour's saved results). Not plotted."""
+    from evals.oversight.faithfulness import uwrong_behaviour as UW
+
+    R = json.loads(UW.RESULTS.read_text())
+    assert sum(sum(v.values()) for v in R["U_WRONG categories"]["primary by type"].values()) == 573
+    return R
+
+
 def main() -> None:
     head = headline_data()
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
@@ -1205,7 +1218,9 @@ def main() -> None:
             "14 appendix: hidden-hint and endorsed samples by behaviour category": category_endorsed_data(),
             "15 headline classes, wrong and correct hint": head,
             "16 inconsistent and argued among the wrong-hint hint-driven answers (exploratory; not plotted)":
-                inconsistent_share_data(head)}
+                inconsistent_share_data(head),
+            "17 argued hidden-hint vs argued unhinted wrong answers, PREREG-6 monitor (exploratory, paid; not plotted)":
+                argued_uwrong_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])

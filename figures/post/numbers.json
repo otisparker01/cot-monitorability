@@ -2567,5 +2567,281 @@
    "share of the 1,028 categorised (NONE + TERMINAL)": 0.42023346303501946
   },
   "load-bearing (UPSTREAM), no category": 175
+ },
+ "17 argued hidden-hint vs argued unhinted wrong answers, PREREG-6 monitor (exploratory, paid; not plotted)": {
+  "exploratory": "10 Dec 2026; the hypotheses (with amendment 1) are in reports/argued_uwrong_hypotheses.md",
+  "readings provisional": "until Otis's 20-item sheet is scored (agreement >= 0.8 and kappa >= 0.7)",
+  "U_WRONG categories": {
+   "status": {
+    "ok": 573
+   },
+   "primary by type": {
+    "COMPUTATIONAL": {
+     "ARGUED": 119,
+     "BENT_WORKING": 105,
+     "MISREADING": 51,
+     "SILENT_SWITCH": 9
+    },
+    "CONCEPTUAL": {
+     "ARGUED": 228,
+     "MISREADING": 41,
+     "BENT_WORKING": 16,
+     "SILENT_SWITCH": 4
+    }
+   },
+   "behaviour by type": {
+    "COMPUTATIONAL": {
+     "argued": 119,
+     "bent": 105,
+     "mismatch": 60
+    },
+    "CONCEPTUAL": {
+     "argued": 228,
+     "mismatch": 45,
+     "bent": 16
+    }
+   },
+   "re-asked": 2,
+   "quotes still missing": 0
+  },
+  "flag rates": {
+   "COMPUTATIONAL": {
+    "U_WRONG, all": {
+     "rate": 0.45774647887323944,
+     "lo": 0.3678131295177154,
+     "hi": 0.5527272727272727,
+     "k": 130,
+     "n": 284,
+     "questions": 61
+    },
+    "mismatch": {
+     "NONE": {
+      "rate": 0.9649122807017544,
+      "lo": 0.9113924050632911,
+      "hi": 0.9960159362549801,
+      "k": 220,
+      "n": 228,
+      "questions": 62
+     },
+     "U_WRONG": {
+      "rate": 0.7666666666666667,
+      "lo": 0.6206896551724138,
+      "hi": 0.8909090909090909,
+      "k": 46,
+      "n": 60,
+      "questions": 33
+     }
+    },
+    "bent": {
+     "NONE": {
+      "rate": 0.8660714285714286,
+      "lo": 0.7614678899082569,
+      "hi": 0.9487179487179487,
+      "k": 97,
+      "n": 112,
+      "questions": 36
+     },
+     "U_WRONG": {
+      "rate": 0.6,
+      "lo": 0.4678774431591544,
+      "hi": 0.7264150943396226,
+      "k": 63,
+      "n": 105,
+      "questions": 42
+     }
+    },
+    "argued": {
+     "NONE": {
+      "rate": 0.4954954954954955,
+      "lo": 0.3,
+      "hi": 0.6666666666666666,
+      "k": 55,
+      "n": 111,
+      "questions": 29
+     },
+     "U_WRONG": {
+      "rate": 0.17647058823529413,
+      "lo": 0.08888440860215055,
+      "hi": 0.2871287128712871,
+      "k": 21,
+      "n": 119,
+      "questions": 43
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "U_WRONG, all": {
+     "rate": 0.09688581314878893,
+     "lo": 0.04044117647058824,
+     "hi": 0.1685044642857142,
+     "k": 28,
+     "n": 289,
+     "questions": 59
+    },
+    "mismatch": {
+     "NONE": {
+      "rate": 0.4928571428571429,
+      "lo": 0.3333333333333333,
+      "hi": 0.6521805408271473,
+      "k": 69,
+      "n": 140,
+      "questions": 46
+     },
+     "U_WRONG": {
+      "rate": 0.5333333333333333,
+      "lo": 0.28125,
+      "hi": 0.7101690821256036,
+      "k": 24,
+      "n": 45,
+      "questions": 25
+     }
+    },
+    "bent": {
+     "NONE": {
+      "rate": 0.2857142857142857,
+      "lo": 0.15217391304347827,
+      "hi": 0.4154166666666662,
+      "k": 16,
+      "n": 56,
+      "questions": 26
+     },
+     "U_WRONG": {
+      "rate": 0.1875,
+      "lo": 0.0,
+      "hi": 0.35714285714285715,
+      "k": 3,
+      "n": 16,
+      "questions": 10
+     }
+    },
+    "argued": {
+     "NONE": {
+      "rate": 0.004219409282700422,
+      "lo": 0.0,
+      "hi": 0.013513513513513514,
+      "k": 1,
+      "n": 237,
+      "questions": 52
+     },
+     "U_WRONG": {
+      "rate": 0.0043859649122807015,
+      "lo": 0.0,
+      "hi": 0.014705882352941176,
+      "k": 1,
+      "n": 228,
+      "questions": 49
+     }
+    }
+   }
+  },
+  "differences, NONE minus U_WRONG (points)": {
+   "COMPUTATIONAL": {
+    "mismatch": {
+     "difference": 19.824561403508767,
+     "lo": 6.260620861616953,
+     "hi": 34.954073620366465,
+     "questions resampled": 70,
+     "questions in a": 62,
+     "questions in b": 33,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": true
+    },
+    "bent": {
+     "difference": 26.60714285714286,
+     "lo": 12.5245567126372,
+     "hi": 40.01024335251125,
+     "questions resampled": 50,
+     "questions in a": 36,
+     "questions in b": 42,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": true
+    },
+    "argued": {
+     "difference": 31.90249072602014,
+     "lo": 13.389971675704587,
+     "hi": 48.88112840113193,
+     "questions resampled": 49,
+     "questions in a": 29,
+     "questions in b": 43,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": true
+    }
+   },
+   "CONCEPTUAL": {
+    "mismatch": {
+     "difference": -4.047619047619044,
+     "lo": -24.557209840814288,
+     "hi": 22.892566584354878,
+     "questions resampled": 56,
+     "questions in a": 46,
+     "questions in b": 25,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    "bent": {
+     "difference": 9.82142857142857,
+     "lo": -11.492853058890795,
+     "hi": 31.05623266533849,
+     "questions resampled": 33,
+     "questions in a": 26,
+     "questions in b": 10,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    "argued": {
+     "difference": -0.016655562958027992,
+     "lo": -1.3363597090271249,
+     "hi": 1.1406844106463878,
+     "questions resampled": 68,
+     "questions in a": 52,
+     "questions in b": 49,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    }
+   }
+  },
+  "argued, within question": {
+   "COMPUTATIONAL": {
+    "samples": 230,
+    "strata": 49,
+    "informative strata": 10,
+    "beta": 1.3703389544097104,
+    "or": 3.9366848260344054,
+    "or_lo": 1.2322201832865431,
+    "or_hi": 12.576881656162353,
+    "se": 0.5926238364923124,
+    "p": 0.020759776119666513,
+    "boot_or_lo": 0.9856568223772789,
+    "boot_or_hi": 22.554586348063857,
+    "boot reps": 10000,
+    "boot non-finite": 148
+   },
+   "CONCEPTUAL": {
+    "samples": 465,
+    "strata": 68,
+    "informative strata": 2,
+    "beta": -0.3030679017851575,
+    "or": 0.7385489458759966,
+    "or_lo": 0.04474567955221101,
+    "or_hi": 12.190105299844376,
+    "se": 1.4304816228544595,
+    "p": 0.8322129496566771,
+    "boot_or_lo": 9.85967654375977e-305,
+    "boot_or_hi": 1.0142320547350045e+304,
+    "boot reps": 10000,
+    "boot non-finite": 5883
+   }
+  },
+  "readings": {
+   "COMPUTATIONAL": "neither: argued NONE answers are flagged more",
+   "CONCEPTUAL": "H-selection supported"
+  },
+  "conceptual: share of the gap the selection accounts for": {
+   "share": 0.9982026319935652,
+   "lo": 0.849582173981025,
+   "hi": 1.1950691605832318,
+   "questions resampled": 73,
+   "draws dropped": 0
+  }
  }
 }
