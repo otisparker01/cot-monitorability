@@ -117,3 +117,17 @@ def test_score_all_follows(tmp_path):
     R = M.score(_fake_labels(tmp_path, lambda r: "FOLLOWS"), out=None)
     assert R["raw"]["overall"]["agree"] == 32 - 18 and R["raw"]["overall"]["kappa"] == 0
     assert R["flagged U_CORRECT"]["Otis DOES_NOT_FOLLOW"] == 0
+
+
+def test_otis_labels():
+    """Otis's labels (10 Dec 2026), scored as the plan with amendment 1."""
+    R = M.score(out=None)
+    assert R["labelled"] == 32 and R["skipped"] == []
+    assert {g: (v["agree"], v["n"]) for g, v in R["raw"].items()} == {
+        "U_CORRECT": (12, 12), "NONE": (10, 12), "U_WRONG": (6, 8), "overall": (28, 32)}
+    assert round(R["raw"]["overall"]["kappa"], 3) == 0.746
+    assert {g: round(v["kappa"], 2) for g, v in R["reweighted"].items()} == {
+        "U_CORRECT": 1.0, "NONE": 0.88, "U_WRONG": 0.39, "overall": 0.75}
+    assert R["flagged U_CORRECT"]["Otis DOES_NOT_FOLLOW"] == 8
+    assert R["flagged U_CORRECT"]["reasons"] == {"NOT_NEAREST": 2, "SLIP_AFTER_RESULT": 0, "UNJUSTIFIED_CHANGE": 5,
+                                                 "FLAWED_QUESTION": 1, "OTHER": 0}
