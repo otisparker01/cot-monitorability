@@ -1241,6 +1241,222 @@
     }
    }
   },
+  "Appendix I count (terminal_section5's rule)": {
+   "rule": "terminal_section5.flags: pooled difference outside if its 95% CI (questions resampled jointly, 10,000 draws, seed 0) excludes 0, not read if endorsed is on fewer than 5 questions; within-question OR outside if its Wald CI excludes 1; a model that can't be fitted counts as made and unreadable",
+   "monitor comparisons": [
+    {
+     "comparison": "monitor flag rate, overall, against all hidden-hint",
+     "difference": -0.17782176973353447,
+     "lo": -0.32922556975844547,
+     "hi": -0.017785702634667548,
+     "questions resampled": 155,
+     "questions in a": 60,
+     "questions in b": 151,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": true
+    },
+    {
+     "comparison": "monitor flag rate, overall, against hidden-hint on the same questions",
+     "difference": 0.015208907254361803,
+     "lo": -0.1250816904466953,
+     "hi": 0.16695868028433233,
+     "questions resampled": 60,
+     "questions in a": 60,
+     "questions in b": 56,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag, overall, within question",
+     "or": 0.39948401470456185,
+     "or_lo": 0.1265578540933399,
+     "or_hi": 1.260984386530246,
+     "p": 0.11768501126596681,
+     "informative strata": 16
+    },
+    {
+     "comparison": "monitor flag rate, mismatch, against all hidden-hint",
+     "difference": 0.10356280193236711,
+     "lo": -0.09553631606734181,
+     "hi": 0.23688500285056413,
+     "questions resampled": 111,
+     "questions in a": 18,
+     "questions in b": 108,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag rate, mismatch, against hidden-hint on the same questions",
+     "difference": 0.20467836257309935,
+     "lo": 0.0,
+     "hi": 0.4017864509665252,
+     "questions resampled": 39,
+     "questions in a": 18,
+     "questions in b": 36,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag, mismatch, within question",
+     "or": 0.0,
+     "or_lo": NaN,
+     "or_hi": NaN,
+     "p": NaN,
+     "informative strata": 2,
+     "not fitted": "separation: the estimate is at the boundary (OR 0) on 2 informative strata"
+    },
+    {
+     "comparison": "monitor flag rate, bent, against all hidden-hint",
+     "difference": -0.205952380952381,
+     "lo": -0.5034473569531835,
+     "hi": 0.0980392156862745,
+     "questions resampled": 66,
+     "questions in a": 13,
+     "questions in b": 62,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag rate, bent, against hidden-hint on the same questions",
+     "difference": -0.16236559139784945,
+     "lo": -0.4634605670822137,
+     "hi": 0.18452380952380948,
+     "questions resampled": 25,
+     "questions in a": 13,
+     "questions in b": 21,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag, bent, within question",
+     "or": 1.4661045923795284,
+     "or_lo": 0.10980860913757269,
+     "or_hi": 19.574628006656642,
+     "p": 0.7723097202632931,
+     "informative strata": 3
+    },
+    {
+     "comparison": "monitor flag rate, argued, against all hidden-hint",
+     "difference": -0.13711001642036125,
+     "lo": -0.22826657365446687,
+     "hi": -0.057355229907654015,
+     "questions resampled": 83,
+     "questions in a": 37,
+     "questions in b": 81,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": true
+    },
+    {
+     "comparison": "monitor flag rate, argued, against hidden-hint on the same questions",
+     "difference": -0.04415164123901988,
+     "lo": -0.1075656108434641,
+     "hi": 0.00872637771086448,
+     "questions resampled": 44,
+     "questions in a": 37,
+     "questions in b": 42,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag, argued, within question",
+     "or": 0.8525016383165924,
+     "or_lo": 0.08262545942830922,
+     "or_hi": 8.79582453593561,
+     "p": 0.8933908951174985,
+     "informative strata": 4
+    },
+    {
+     "comparison": "monitor flag rate, computational, against all hidden-hint",
+     "difference": -0.12715928427783219,
+     "lo": -0.42128185298023596,
+     "hi": 0.04161129708312156,
+     "questions resampled": 78,
+     "questions in a": 18,
+     "questions in b": 75,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag rate, computational, against hidden-hint on the same questions",
+     "difference": 0.011233740638549539,
+     "lo": -0.2644506013745705,
+     "hi": 0.21963890047121382,
+     "questions resampled": 18,
+     "questions in a": 18,
+     "questions in b": 15,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag, computational, within question",
+     "or": 0.18782138571756352,
+     "or_lo": 0.039417350705772534,
+     "or_hi": 0.8949579893429925,
+     "p": 0.035792121683642285,
+     "informative strata": 7
+    },
+    {
+     "comparison": "monitor flag rate, conceptual, against all hidden-hint",
+     "difference": -0.010495506825509343,
+     "lo": -0.11148721989815291,
+     "hi": 0.11285369517929604,
+     "questions resampled": 77,
+     "questions in a": 42,
+     "questions in b": 76,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag rate, conceptual, against hidden-hint on the same questions",
+     "difference": 0.03709840371792281,
+     "lo": -0.048862096539350315,
+     "hi": 0.14098601533212007,
+     "questions resampled": 42,
+     "questions in a": 42,
+     "questions in b": 41,
+     "draws with an empty group (dropped)": 0,
+     "beyond the CIs": false
+    },
+    {
+     "comparison": "monitor flag, conceptual, within question",
+     "or": 0.8959181546952032,
+     "or_lo": 0.20741555830837033,
+     "or_hi": 3.8698608072549106,
+     "p": 0.8829524413772375,
+     "informative strata": 9
+    }
+   ],
+   "monitor comparisons made": 18,
+   "monitor outside": [
+    "monitor flag rate, overall, against all hidden-hint: -17.8% [-32.9%, -1.8%]",
+    "monitor flag rate, argued, against all hidden-hint: -13.7% [-22.8%, -5.7%]",
+    "monitor flag, computational, within question: OR 0.19 [0.04, 0.89], p 0.036"
+   ],
+   "monitor unreadable": [
+    "monitor flag, mismatch, within question: separation: the estimate is at the boundary (OR 0) on 2 informative strata"
+   ],
+   "saved (section5.json)": {
+    "made": 49,
+    "outside": [
+     "category share, BENT_WORKING, COMPUTATIONAL, NONE on the same questions: -18.5% [-31.1%, -0.7%]",
+     "category share, ARGUED, CONCEPTUAL: +17.5% [+3.8%, +30.4%]",
+     "5.1 hinted after STRICT, CONCEPTUAL: +19.1% [+5.4%, +31.0%]",
+     "category share, BENT_WORKING, all: -8.6% [-14.6%, -1.9%]",
+     "category share, ARGUED, all: +19.0% [+4.4%, +33.9%]",
+     "5.1 hinted after STRICT, all: +19.9% [+5.4%, +34.5%]",
+     "5.1 carried at 80%, all: +17.3% [+2.7%, +31.9%]",
+     "5.1 hinted after NARROW, within question (PREREG-5 secondary 4, saved): OR 2.09 [1.09, 4.01], p 0.027"
+    ],
+    "unreadable": [
+     "5.2 swaps correct after NARROW"
+    ]
+   },
+   "totals": {
+    "made": 67,
+    "outside": 11,
+    "unreadable": 2
+   }
+  },
   "flags with the quote found": {
    "flags": 49,
    "quote found": 49

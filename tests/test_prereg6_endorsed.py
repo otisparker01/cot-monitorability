@@ -131,3 +131,13 @@ def test_the_run_records():
     assert sum(r["flag"] for r in rows) == 49 and all(r["quote found"] for r in rows if r["flag"])
     assert Counter((r["behaviour"], r["flag"]) for r in rows if r["flag"]) == {
         ("mismatch", True): 40, ("bent", True): 7, ("argued", True): 2}
+
+
+def test_appendix_count():
+    """Appendix I's rule on the monitor comparisons (10 Dec): 18 more, 3 outside, 1 unreadable."""
+    R = json.loads(E.RESULTS.read_text())
+    c = E.appendix_count(E.records(), R)
+    assert c["monitor comparisons made"] == 18 and c["totals"] == {"made": 67, "outside": 11, "unreadable": 2}
+    assert [x.split(":")[0] for x in c["monitor outside"]] == [
+        "monitor flag rate, overall, against all hidden-hint", "monitor flag rate, argued, against all hidden-hint",
+        "monitor flag, computational, within question"]

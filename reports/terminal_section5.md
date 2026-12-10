@@ -282,6 +282,9 @@ both batches are pooled.
 
 ## 7. Where endorsed differs from hidden hint beyond the CIs
 
+> **Update, 10 Dec 2026:** with the PREREG-6 monitor comparisons added under the same rule, the count
+> is 67 comparisons with 11 outside. See `reports/terminal_behaviour.md` §5, "Appendix I's count".
+
 **49 comparisons were made.** Seven pooled differences have 95% CIs that exclude zero:
 
 | Comparison | Endorsed − hidden hint |

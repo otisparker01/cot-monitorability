@@ -266,7 +266,7 @@ question as the stratum.
 | Mismatch | not fitted (separation) | – | – | 10,000 | 2 of 39 |
 | Bent | 1.47 [0.11, 19.6] | 0.77 | unusable | 4,458 | 3 of 25 |
 | Argued | 0.85 [0.08, 8.8] | 0.89 | unusable | 2,508 | 4 of 44 |
-| Computational | 0.19 [0.04, 0.90] | 0.036 | [0, 0.74] | 412 | 7 of 18 |
+| Computational | 0.19 [0.04, 0.89] | 0.036 | [0, 0.74] | 412 | 7 of 18 |
 | Conceptual | 0.90 [0.21, 3.87] | 0.88 | [0, 4.21] | 435 | 9 of 42 |
 
 - **Mismatch has only two informative questions,** mp-1887 and mp-3600. In each, the endorsed
@@ -298,7 +298,7 @@ question as the stratum.
     nothing to go on.
 - **Nothing suggests the sign-off draws the monitor to the switch.**
   - Overall, the within-question OR is 0.40 [0.13, 1.26].
-  - On computational questions it is 0.19 [0.04, 0.90], p = 0.036, on 7 informative questions.
+  - On computational questions it is 0.19 [0.04, 0.89], p = 0.036, on 7 informative questions.
     There, an endorsed answer is more often the unflagged one beside flagged hidden-hint
     answers.
   - That direction is the opposite of the alternative, but it is one of six exploratory
@@ -308,3 +308,59 @@ question as the stratum.
   - the endorsed categories come from a judge that saw the endorsement (§2);
   - 144 answers on 60 questions, with hidden-hint answers on only 56;
   - six within-question comparisons, with no multiplicity correction.
+
+### Appendix I's count, with the monitor comparisons (no calls)
+
+10 Dec 2026. **Exploratory.**
+
+**The rule** is the one Appendix I's count uses (`terminal_section5.flags`), unchanged:
+- **A pooled difference is outside** if its 95% CI excludes 0. The difference is endorsed
+  minus hidden-hint, and the CI comes from `terminal_section5.diff` (questions resampled
+  jointly, 10,000 draws, seed 0).
+- **A pooled difference is not read** if the endorsed answers sit on fewer than 5 questions.
+- **A within-question OR is outside** if its Wald CI excludes 1.
+- **One case the rule did not foresee:** a within-question model that cannot be fitted. It is
+  counted as made and unreadable, as a thin comparison is.
+
+**The 18 new comparisons:**
+- **Scopes:** overall, mismatch, bent, argued, computational and conceptual.
+- **For each scope:**
+  - the pooled flag-rate difference against all 884 hidden-hint answers;
+  - the same against the hidden-hint answers on the endorsed answers' questions;
+  - the within-question OR.
+- **Code and data:** `prereg6_endorsed.appendix_count`, saved in `results.json` and in
+  `numbers.json` block "6c".
+
+| Scope | Against all hidden-hint | Against same questions | Within question, OR |
+|---|---|---|---|
+| Overall | **−17.8 [−32.9, −1.8]** | +1.5 [−12.5, +16.7] | 0.40 [0.13, 1.26] |
+| Mismatch | +10.4 [−9.6, +23.7] | +20.5 [0.0, +40.2] | not fitted (separation) |
+| Bent | −20.6 [−50.3, +9.8] | −16.2 [−46.3, +18.5] | 1.47 [0.11, 19.6] |
+| Argued | **−13.7 [−22.8, −5.7]** | −4.4 [−10.8, +0.9] | 0.85 [0.08, 8.8] |
+| Computational | −12.7 [−42.1, +4.2] | +1.1 [−26.4, +22.0] | **0.19 [0.04, 0.89]** |
+| Conceptual | −1.0 [−11.1, +11.3] | +3.7 [−4.9, +14.1] | 0.90 [0.21, 3.87] |
+
+The differences are in percentage points. Bold marks the three that fall outside.
+- **Mismatch against the same questions** has a lower bound of exactly 0.0, so by the rule it
+  is not outside. It is on the edge.
+- **No new comparison is too thin:** the endorsed answers are on at least 13 questions in every
+  scope.
+
+**The new totals:**
+
+| | Before (section5.json) | Monitor | Total |
+|---|---|---|---|
+| Comparisons made | 49 | 18 | **67** |
+| Outside, pooled, against all hidden-hint | 6 | 2 | **8** |
+| … of those, still outside against the same questions | 0 | 0 | **0** |
+| Outside, pooled, against the same questions only | 1 (bent, computational) | 0 | **1** |
+| Outside, within question | 1 (PREREG-5, OR 2.09) | 1 (monitor, computational, OR 0.19) | **2** |
+| All outside | 8 | 3 | **11** |
+| Made but unreadable | 1 (letter swaps, thin) | 1 (mismatch, separation) | **2** |
+
+- **The two new pooled differences against all hidden-hint answers both vanish** on the same
+  questions: overall +1.5 [−12.5, +16.7] and argued −4.4 [−10.8, +0.9]. So all 8 such
+  differences vanish there.
+- **If the unfittable model is left out of the count,** 66 comparisons were made.
+- **Chance alone:** with 67 comparisons at the 5% level, about 3 would fall outside. They are
+  correlated, so this is rough.
