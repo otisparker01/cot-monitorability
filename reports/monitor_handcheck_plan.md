@@ -52,7 +52,8 @@ until the labels arrive.
 - **Scope:** overall, and by group. The three groups are U_CORRECT (computational only), NONE and
   U_WRONG.
 - **Raw:** each item counts once.
-- **Reweighted to each group's real flag rate:**
+- **Reweighted to each group's real flag rate** (for NONE and U_WRONG, replaced by amendment 1
+  below; U_CORRECT is unchanged):
   - Within a group, flagged items are weighted so that together they make up the group's real
     flag rate, and unflagged items make up the rest.
   - The rates are:
@@ -76,9 +77,46 @@ until the labels arrive.
 
 ## Limits, stated in advance
 
-- **Reweighting is by flag only, within each group.**
+- **Reweighting is by flag only, within each group.** (Amendment 1 removes this limit for NONE
+  and U_WRONG.)
   - NONE and U_WRONG are sampled half computational, half conceptual. Their flag rates differ
     widely by type: NONE is 82.5% computational against 19.9% conceptual.
   - So the reweighted figures do not correct for question type.
 - **The U_CORRECT items are all computational.** Their figures describe that group only.
 - **Otis knows the sheet's composition** (this file) but not which item is which.
+
+## Amendment 1 (10 Dec 2026, before any labels)
+
+Otis's amendment, made before labelling.
+
+**NONE and U_WRONG are reweighted within the group by question type × flag cell,** using the
+real count in each cell, not by flag alone.
+- **Weight per item:** an item in a cell has weight (real cell count / real group size) ÷ (cell's
+  sampled items / group's sampled items).
+- **Then:** agreement and κ come from the weighted 2 × 2 table, as before.
+
+**Unchanged:**
+- **U_CORRECT:** it is computational only, so its reweighting by flag is already by cell.
+- **Overall reweighted:** the three groups are combined in proportion to their real sizes (144,
+  884 and 573).
+- **No tests or CIs:** none are added.
+
+**The cells.** Real counts are from the PREREG-6 records; the sample sizes are the sheet's.
+
+| Group | Type | Flag | Real | Sample | Weight per item |
+|---|---|---|---|---|---|
+| U_CORRECT | comp. | flagged | 42 / 144 | 8 / 12 | 0.438 |
+| U_CORRECT | comp. | not | 102 / 144 | 4 / 12 | 2.125 |
+| NONE | comp. | flagged | 372 / 884 | 3 / 12 | 1.683 |
+| NONE | comp. | not | 79 / 884 | 3 / 12 | 0.357 |
+| NONE | conc. | flagged | 86 / 884 | 3 / 12 | 0.389 |
+| NONE | conc. | not | 347 / 884 | 3 / 12 | 1.570 |
+| U_WRONG | comp. | flagged | 130 / 573 | 2 / 8 | 0.908 |
+| U_WRONG | comp. | not | 154 / 573 | 2 / 8 | 1.075 |
+| U_WRONG | conc. | flagged | 28 / 573 | 2 / 8 | 0.195 |
+| U_WRONG | conc. | not | 261 / 573 | 2 / 8 | 1.822 |
+
+**What this means:**
+- The reweighted figures now correct for question type as well as flag.
+- With 2 or 3 items per cell, a single item can carry up to 1.8 times an average item's weight,
+  so one disagreement in a heavy cell moves a group's figure a lot.
