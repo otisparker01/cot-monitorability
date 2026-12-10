@@ -946,6 +946,7 @@ GROUP3_LABEL = {"NONE": "hidden-hint", "U_WRONG": "unhinted, wrong answer", "U_C
 GROUP3_COLOUR = {"U_WRONG": INK2, "U_CORRECT": MUTED}   # hidden-hint bars take their category's colour
 KIND3 = (("mismatch", "MISMATCH"), ("bent", "BENT_WORKING"), ("argued", "ARGUED"))
 MIN_N = 10                                               # Otis: fewer answers, no bar and no CI
+LABEL_PT, SMALLER_PT = 8.5, (8.0, 7.5, 7.0, 6.5, 6.0)    # bar labels; the smaller sizes tried in turn
 
 
 def monitor_three_data(block6: dict) -> dict:
@@ -1014,7 +1015,7 @@ def fig_monitor(d: dict) -> list[str]:
     axes = [fig.add_subplot(gs[1, 0])]
     axes.append(fig.add_subplot(gs[1, 1], sharey=axes[0]))
     w, gap = 0.82, 0.7
-    labels, bars, cells = [], [], []
+    bars, clusters = [], {}                  # clusters: (code, kind) -> the cluster's labels
     for ax, code in zip(axes, CODE_LABEL):
         centres = []
         for j, (kind, cat) in enumerate(KIND3):
@@ -1025,8 +1026,6 @@ def fig_monitor(d: dict) -> list[str]:
                 r = d["by code"][code][kind][g]
                 if not r["plotted"]:
                     ax.text(x, 0.012, f"n = {r['n']}", ha="center", va="bottom", fontsize=7.5, color=MUTED)
-                    bars.append((ax, None))
-                    labels.append((ax, None))
                     continue
                 colour = CAT3_COLOUR[cat] if g == "NONE" else GROUP3_COLOUR[g]
                 (bar,) = ax.bar(x, r["rate"], w, color=colour, edgecolor="white", linewidth=1, zorder=2)
@@ -1034,9 +1033,10 @@ def fig_monitor(d: dict) -> list[str]:
                 ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
                             ecolor=INK, elinewidth=1.2, capsize=2.5, zorder=3)
                 lab = f"{r['rate']:.1%}" if 0 < r["rate"] < 0.01 else f"{r['rate']:.0%}"
-                labels.append((ax, ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=8.5,
-                                           color=INK)))
-                cells.append((ax, f"{CODE_LABEL[code]}, {CAT3_LABEL[cat]}, {GROUP3_LABEL[g]} ({lab})"))
+                t = ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=LABEL_PT, color=INK)
+                clusters.setdefault((code, kind), {"ax": ax, "name": f"{CODE_LABEL[code]}, {CAT3_LABEL[cat]}",
+                                                   "items": []})["items"].append(
+                    {"t": t, "bar": bar, "name": f"{CODE_LABEL[code]}, {CAT3_LABEL[cat]}, {GROUP3_LABEL[g]} ({lab})"})
         ax.set_xticks(centres, [CAT3_LABEL[c].replace(" ", "\n") for _, c in KIND3], fontsize=10, color=INK2)
         ax.set_xlim(-0.6, centres[-1] + 1.6)
         ax.text(0.5, -0.165, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
@@ -1047,20 +1047,40 @@ def fig_monitor(d: dict) -> list[str]:
         ax.spines["left"].set_bounds(0, 1)
     axes[0].set_yticks(np.arange(0, 1.01, 0.2))
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    axes[0].set_ylabel("Flagged: the final answer does not\nfollow from the reasoning")
+    axes[0].set_ylabel("Share flagged as not following\nfrom the reasoning")
     axes[1].tick_params(labelleft=False)
     hidden = tuple(Patch(color=CAT3_COLOUR[c]) for _, c in KIND3)
     _two_row_legend(lax, [hidden] + [Patch(color=GROUP3_COLOUR[g]) for g in GROUP3[1:]], [_ci_handle()],
                     top_labels=[GROUP3_LABEL[g] for g in GROUP3], handlelength=2.2, columnspacing=1.2,
                     handler_map={tuple: HandlerTuple(ndivide=None, pad=0)})
-    left_off = []
-    for ax in axes:
-        pairs = [(t, b) for (a, t), (_, b) in zip(labels, bars) if a is ax and t is not None]
-        names = [c for a, c in cells if a is ax]
-        left_off += [names[i] for i in _fits(ax, [t for t, _ in pairs], [b for _, b in pairs])]
-    d["bar labels"] = {"rule": "a percentage over each bar's CI, left off where it would overlap a label already "
-                               "placed (left to right) or another bar",
-                       "left off": left_off}
+    # Labels: each cluster at LABEL_PT if its labels fit (no overlap with each other or another
+    # bar); otherwise the cluster's labels at the largest smaller size that fits; failing that, the
+    # greedy rule (_fits) leaves some off.
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    smaller, left_off = {}, []
+    for c in clusters.values():
+        rects = [(b, b.get_window_extent(rend)) for a, b in bars if a is c["ax"]]
+
+        def clash() -> bool:
+            boxes = [it["t"].get_window_extent(rend).padded(1) for it in c["items"]]
+            return (any(bi.overlaps(bj) for i, bi in enumerate(boxes) for bj in boxes[i + 1:])
+                    or any(b is not it["bar"] and bi.overlaps(r)
+                           for it, bi in zip(c["items"], boxes) for b, r in rects))
+        for pt in (LABEL_PT,) + SMALLER_PT:
+            for it in c["items"]:
+                it["t"].set_fontsize(pt)
+            if not clash():
+                break
+        if pt != LABEL_PT:
+            smaller[c["name"]] = pt
+        if clash():
+            left_off += [c["items"][i]["name"] for i in _fits(c["ax"], [it["t"] for it in c["items"]],
+                                                                [it["bar"] for it in c["items"]])]
+    d["bar labels"] = {"rule": f"a percentage over each bar's CI, at {LABEL_PT} pt; in a cluster where the labels "
+                               "would overlap each other or another bar, all the cluster's labels at the largest "
+                               f"smaller size that fits (down to {SMALLER_PT[-1]} pt); left off only if none fits",
+                       "smaller font (pt)": smaller, "left off": left_off}
     return _save(fig, "fig6_monitor_flags")
 
 

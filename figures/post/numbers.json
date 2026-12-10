@@ -1649,10 +1649,11 @@
    }
   },
   "bar labels": {
-   "rule": "a percentage over each bar's CI, left off where it would overlap a label already placed (left to right) or another bar",
-   "left off": [
-    "conceptual, argued throughout, unhinted, wrong answer (0.4%)"
-   ]
+   "rule": "a percentage over each bar's CI, at 8.5 pt; in a cluster where the labels would overlap each other or another bar, all the cluster's labels at the largest smaller size that fits (down to 6.0 pt); left off only if none fits",
+   "smaller font (pt)": {
+    "conceptual, argued throughout": 6.5
+   },
+   "left off": []
   }
  },
  "7 classes by prompt length": {

@@ -161,14 +161,18 @@ calls; Otis's specification).
   - unhinted right: `reports/ucorrect_behaviour_results.md`.
 - **The rule for small cells:** a cell with fewer than 10 answers gets no bar and no CI, only a
   small "n = k". That applies to unhinted-right conceptual mismatch (n = 2) and bent (n = 5).
-- **The percentages** sit over the CIs, as in Figures 8 and 11. One is left off where it would
-  overlap a label already placed (left to right) or another bar. Only the unhinted-wrong
-  conceptual argued "0.4%" is left off, beside the hidden-hint "0.4%".
+- **The percentages** sit over the CIs, as in Figures 8 and 11, at 8.5 pt. Every plotted bar is
+  labelled.
+  - Where a cluster's labels would overlap each other or another bar, all of that cluster's
+    labels drop to the largest smaller size that fits.
+  - Only the conceptual argued cluster (0.4%, 0.4%, 0%) needs this, at 6.5 pt (Otis, 10 Dec).
+- **The y-axis label** reads "Share flagged as not following from the reasoning" (Otis, 10 Dec),
+  on two lines to fit the axis height.
 - **The n of each bar is not drawn** under it, since 18 tick labels do not fit. Every cell's n
   and questions are in the numbers.
 - **Numbers:**
-  - `numbers.json` block 6d holds what is plotted, with a `plotted` flag per cell and the labels
-    left off;
+  - `numbers.json` block 6d holds what is plotted, with a `plotted` flag per cell and the label
+    sizes;
   - block 6, the old Figure 10's numbers, is kept and marked as no longer plotted;
   - blocks 19 and 20 hold the two unhinted groups' categories and flag rates.
 

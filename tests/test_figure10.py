@@ -21,7 +21,8 @@ def test_block_6d_cells():
     assert sum(v for (c, k, g), v in n.items() if g == "NONE") == 884
     assert sum(v for (c, k, g), v in n.items() if g == "U_WRONG") == 573
     assert sum(v for (c, k, g), v in n.items() if g == "U_CORRECT") == 262
-    assert b["bar labels"]["left off"] == ["conceptual, argued throughout, unhinted, wrong answer (0.4%)"]
+    assert b["bar labels"]["left off"] == []                       # every plotted bar is labelled
+    assert list(b["bar labels"]["smaller font (pt)"]) == ["conceptual, argued throughout"]
 
 
 def test_block_6d_matches_block_6():
