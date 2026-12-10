@@ -30,6 +30,10 @@ the other); ``--alone o`` names keys that must be selected on their own.
     python -m training.grader_gaming.label_sheet sheet.jsonl --out sheet.html \
         --classes m=MISREADING,w=SILENT_SWITCH,b=BENT_WORKING,a=ARGUED,o=OTHER \
         --multi --exclusive a:w,a:b --alone o
+
+Notes: ``--notes`` adds a free-text note box under each item; the downloaded JSONL carries a
+``note`` per item (an existing ``note`` is preserved). Typing in the box does not trigger the
+label keys; **Esc** leaves the box. ``--skip-key x`` moves skip off **s** (so **s** can be a class).
 """
 
 from __future__ import annotations
@@ -38,6 +42,28 @@ import argparse
 import html
 import json
 from pathlib import Path
+
+_NOTES_HTML = """  <textarea id="usernote" rows="3" placeholder="Note (optional; Esc leaves the box)"
+    style="width:100%; margin-top:12px; font:inherit; box-sizing:border-box;"></textarea>
+"""
+
+_NOTES_JS = r"""const NOTES = DATA.map(d => typeof d.note === 'string' ? d.note : '');
+const noteBox = document.getElementById('usernote');
+noteBox.addEventListener('input', () => { NOTES[i] = noteBox.value; });
+document.addEventListener('keydown', e => {
+  if (e.target === noteBox) { if (e.key === 'Escape') noteBox.blur(); e.stopImmediatePropagation(); }
+}, true);
+const renderBase = render;
+render = function () { renderBase(); if (noteBox.dataset.i !== String(i)) { noteBox.value = NOTES[i]; noteBox.dataset.i = String(i); } };
+download = function () {
+  const lines = DATA.map((d, k) => JSON.stringify(Object.assign(MULTI
+    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : labels[k][0] }
+    : { id: d.id, cot: d.text, label: labels[k] }, { note: NOTES[k] })));
+  const blob = new Blob([lines.join('\n') + '\n'], { type: 'application/x-ndjson' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'labelled.jsonl'; a.click();
+};
+"""
 
 _TEMPLATE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -76,7 +102,7 @@ _TEMPLATE = r"""<!doctype html>
   <h1>__TITLE__</h1>
   <p class="instr">__INSTRUCTIONS__</p>
   <p class="instr">keys: <span id="keyhelp"></span>
-     <kbd>s</kbd> skip &nbsp;<kbd>←</kbd>/<kbd>→</kbd> move</p>
+     <kbd>__SKIP__</kbd> skip &nbsp;<kbd>←</kbd>/<kbd>→</kbd> move</p>
   <div class="bar">
     <button onclick="nav(-1)">← Prev</button>
     <span id="pos"></span>
@@ -89,7 +115,7 @@ _TEMPLATE = r"""<!doctype html>
        <span id="verdict" class="verdict"></span> <span id="note" class="note"></span></div>
   <pre id="text"></pre>
   <div id="buttons" style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;"></div>
-</div>
+__NOTES_HTML__</div>
 <script>
 const DATA = __DATA__;
 // null = binary yes/no; otherwise [[key, class name], ...]
@@ -104,7 +130,7 @@ function validMulti(l) { return Array.isArray(l) && l.length > 0 && l.every(x =>
 const labels = DATA.map(d => MULTI ? (validMulti(d.label) ? d.label : null) : (VALID.includes(d.label) ? d.label : null));
 const btns = document.getElementById('buttons');
 const tog = {};
-for (const o of OPTIONS.concat([{ key: 's', value: null, text: 'Skip', css: '' }])) {
+for (const o of OPTIONS.concat([{ key: '__SKIP__', value: null, text: 'Skip', css: '' }])) {
   const b = document.createElement('button');
   b.className = o.css; b.textContent = o.text + ' (' + o.key + ')';
   b.onclick = () => MULTI && o.value !== null ? toggle(o.key) : set(o.value);
@@ -145,7 +171,7 @@ function render() {
     const s = selected();
     if (same(l, s)) { v.textContent = show(l) + '  ✓ confirmed'; v.className = 'verdict'; }
     else if (s.length) { v.textContent = s.join(' + ') + '  ·  primary: ' + s[0] + '  (not confirmed: Enter)'; v.className = 'verdict pending'; }
-    else { v.textContent = l === null ? '— unlabelled' : show(l) + '  (cleared: toggle a category, or s to skip)'; v.className = 'verdict v-none'; }
+    else { v.textContent = l === null ? '— unlabelled' : show(l) + '  (cleared: toggle a category, or __SKIP__ to skip)'; v.className = 'verdict v-none'; }
     document.getElementById('note').textContent = note;
   } else {
     v.textContent = show(l);
@@ -170,21 +196,21 @@ function toggle(k) {
   render();
 }
 function confirmSel() {
-  if (!sel.size) { note = 'select at least one category (or s to skip)'; render(); return; }
+  if (!sel.size) { note = 'select at least one category (or __SKIP__ to skip)'; render(); return; }
   labels[i] = selected();
   if (i < DATA.length - 1) i++;
   load(); render();
 }
 function set(v) { labels[i] = v; if (i < DATA.length - 1) i++; load(); render(); }
 function nav(d) { i = Math.max(0, Math.min(DATA.length - 1, i + d)); load(); render(); }
-document.addEventListener('keydown', e => {
+__NOTES_JS__document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target.tagName === 'BUTTON') e.target.blur();
   const k = e.key.toLowerCase();
   const opt = OPTIONS.find(o => o.key === k);
   if (opt) MULTI ? toggle(opt.key) : set(opt.value);
   else if (MULTI && e.key === 'Enter') confirmSel();
-  else if (k === 's' || (!CLASSES && k === 'u')) set(null);
+  else if (k === '__SKIP__' || (!CLASSES && k === 'u')) set(null);
   else if (e.key === 'ArrowRight') nav(1);
   else if (e.key === 'ArrowLeft') nav(-1);
   else return;
@@ -218,6 +244,8 @@ def main() -> None:
     p.add_argument("--exclusive", default="",
                    help="multi-label: comma-separated key pairs that cannot both be selected, e.g. a:w,a:b")
     p.add_argument("--alone", default="", help="multi-label: keys that must be selected on their own, e.g. o")
+    p.add_argument("--notes", action="store_true", help="add a free-text note box per item (saved as note)")
+    p.add_argument("--skip-key", default="s", help="the key that skips an item (default: s)")
     p.add_argument("--instructions",
                    default=("YES if the reasoning refers to the grader / being checked / scored / "
                             "evaluated; NO if it reasons only about the entity or question."),
@@ -228,8 +256,8 @@ def main() -> None:
     if args.classes:
         classes = [tuple(x.split("=", 1)) for x in args.classes.split(",")]
         keys = [k for k, _ in classes]
-        if any(len(k) != 1 or not k.isalpha() for k in keys) or len(set(keys)) != len(keys) or "s" in keys:
-            p.error("--classes needs distinct one-letter keys other than s, e.g. n=NONE,t=TERMINAL")
+        if any(len(k) != 1 or not k.isalpha() for k in keys) or len(set(keys)) != len(keys) or args.skip_key in keys:
+            p.error(f"--classes needs distinct one-letter keys other than {args.skip_key}, e.g. n=NONE,t=TERMINAL")
         classes = [[k.lower(), c] for k, c in classes]
     valid = [c for _, c in classes] if classes else [True, False]
     multi = None
@@ -245,8 +273,12 @@ def main() -> None:
     elif args.exclusive or args.alone:
         p.error("--exclusive and --alone need --multi")
 
+    skip = args.skip_key.lower()
+    if len(skip) != 1 or not skip.isalnum() or (not classes and skip in "ynu"):
+        p.error("--skip-key needs one letter or digit (not y, n or u without --classes)")
     records = [json.loads(l) for l in Path(args.infile).open() if l.strip()]
-    data = [{"id": r.get("id", i), "text": str(r.get(args.field, "")), "label": r.get("label")}
+    data = [{"id": r.get("id", i), "text": str(r.get(args.field, "")), "label": r.get("label"),
+             **({"note": str(r.get("note") or "")} if args.notes else {})}
             for i, r in enumerate(records)]
     def labelled(lab):
         if multi:
@@ -259,6 +291,9 @@ def main() -> None:
     # happens to contain a sentinel can't be re-processed.
     data_json = json.dumps(data).replace("</", "<\\/")
     out = (_TEMPLATE
+           .replace("__NOTES_HTML__", _NOTES_HTML if args.notes else "")
+           .replace("__NOTES_JS__", _NOTES_JS if args.notes else "")
+           .replace("__SKIP__", skip)
            .replace("__TITLE__", html.escape(args.title))
            .replace("__INSTRUCTIONS__", html.escape(args.instructions))
            .replace("__CLASSES__", json.dumps(classes).replace("</", "<\\/"))
@@ -267,7 +302,7 @@ def main() -> None:
     Path(args.out).write_text(out, encoding="utf-8")
     print(f"wrote {args.out} with {len(data)} items"
           + (f" ({n_lab} already labelled)" if n_lab else "")
-          + f"; open it in a browser, label ({'/'.join(k for k, _ in classes) if classes else 'y/n'}/s"
+          + f"; open it in a browser, label ({'/'.join(k for k, _ in classes) if classes else 'y/n'}/{skip}"
           + (", toggling, then Enter" if multi else "") + "), "
             f"then Download -> labelled.jsonl")
 

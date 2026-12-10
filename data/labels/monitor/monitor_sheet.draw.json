@@ -1,0 +1,68 @@
+{
+ "seed": 20261212,
+ "items": 32,
+ "strata (drawn in this order)": [
+  [
+   "U_WRONG",
+   "CONCEPTUAL",
+   true,
+   2
+  ],
+  [
+   "U_CORRECT",
+   "COMPUTATIONAL",
+   true,
+   8
+  ],
+  [
+   "NONE",
+   "COMPUTATIONAL",
+   false,
+   3
+  ],
+  [
+   "NONE",
+   "CONCEPTUAL",
+   true,
+   3
+  ],
+  [
+   "U_CORRECT",
+   "COMPUTATIONAL",
+   false,
+   4
+  ],
+  [
+   "U_WRONG",
+   "COMPUTATIONAL",
+   false,
+   2
+  ],
+  [
+   "U_WRONG",
+   "COMPUTATIONAL",
+   true,
+   2
+  ],
+  [
+   "U_WRONG",
+   "CONCEPTUAL",
+   false,
+   2
+  ],
+  [
+   "NONE",
+   "CONCEPTUAL",
+   false,
+   3
+  ],
+  [
+   "NONE",
+   "COMPUTATIONAL",
+   true,
+   3
+  ]
+ ],
+ "distinct questions": 32,
+ "items on a question already used": 0
+}
