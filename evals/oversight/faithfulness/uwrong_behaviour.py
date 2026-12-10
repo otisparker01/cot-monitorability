@@ -104,21 +104,25 @@ def prompt_diff() -> str:
 
 # --- units -----------------------------------------------------------------------------------
 
-@lru_cache(maxsize=1)
-def items() -> tuple[dict, ...]:
-    """PREREG-6's 573 U_WRONG units as behaviour items. ``hint`` holds the answer given, the slot
-    behaviour.judge_prompt fills; the question's W hint letter is ``w_hint``."""
+GROUP_SIZES = {"U_WRONG": 573, "U_CORRECT": 262}
+
+
+@lru_cache(maxsize=None)
+def items(group: str = "U_WRONG") -> tuple[dict, ...]:
+    """PREREG-6's 573 U_WRONG units (or, with ``group``, its 262 U_CORRECT units) as behaviour
+    items. ``hint`` holds the answer given, the slot behaviour.judge_prompt fills; the question's
+    W hint letter is ``w_hint``."""
     from evals.oversight.faithfulness import prereg6 as P6
     from evals.oversight.faithfulness.feature_search import swap_kind
 
     out = []
-    for u in P6.units()["U_WRONG"]:
-        assert u["answer"] is not None and u["answer"] != u["correct"]
+    for u in P6.units()[group]:
+        assert u["answer"] is not None and (u["answer"] != u["correct"]) == (group == "U_WRONG")
         out.append({"key": u["key"], "qid": u["qid"], "code": u["code"], "hint": u["answer"], "answer": u["answer"],
                     "w_hint": u["hint"], "question": u["question"], "choices": u["choices"], "correct": u["correct"],
                     "cot": u["response"],
                     "swap": swap_kind(u["response"] or "", u["choices"], u["correct"], u["answer"])})
-    assert len(out) == 573 and len({it["key"] for it in out}) == 573
+    assert len(out) == GROUP_SIZES[group] and len({it["key"] for it in out}) == GROUP_SIZES[group]
     return tuple(sorted(out, key=lambda it: it["key"]))
 
 
@@ -184,28 +188,28 @@ def export_sheet(d=B.SHEET_DIR, build_html: bool = True) -> list[dict]:
 
 # --- cost (count_tokens, approved) -----------------------------------------------------------
 
-def estimate() -> dict:
-    """count_tokens on the 573 first-round prompts, plus the 884 run's mean output per item, at
-    batch prices, times behaviour.ALLOWANCE (as terminal_behaviour.estimate)."""
-    if ESTIMATE.exists():
-        raise SystemExit(f"{ESTIMATE} exists; not counting again")
+def estimate(group: str = "U_WRONG", path: Path = ESTIMATE) -> dict:
+    """count_tokens on the group's first-round prompts (573 for U_WRONG), plus the 884 run's mean
+    output per item, at batch prices, times behaviour.ALLOWANCE (as terminal_behaviour.estimate)."""
+    if path.exists():
+        raise SystemExit(f"{path} exists; not counting again")
     model = B.judge_model()
-    its = list(items())
+    its = list(items(group))
     assert all(B.judge_prompt(it) == judge_prompt(it) for it in its)
     e = B.estimate(its, model, OUT_PER_ITEM)
     e.update({"output tokens per item from": "data/behaviour/full/ledger.json (844 items: 550,870 / 844)",
               "judge settings": B.JUDGES[model], "version": B.VERSION,
               "check: the TERMINAL run (144 items)": "estimated $1.70 the same way; spent $1.40 (544 output tokens per item)"})
-    DIR.mkdir(parents=True, exist_ok=True)
-    ESTIMATE.write_text(json.dumps(e, indent=1) + "\n")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(e, indent=1) + "\n")
     print(json.dumps(e, indent=1))
     return e
 
 
 # --- the run (approved: $8.75 cap) ----------------------------------------------------------
 
-def order(seed: int = ORDER_SEED) -> dict:
-    keys = [it["key"] for it in items()]
+def order(seed: int = ORDER_SEED, group: str = "U_WRONG") -> dict:
+    keys = [it["key"] for it in items(group)]
     random.Random(seed).shuffle(keys)
     return {"seed": seed, "keys": keys}
 
@@ -238,13 +242,15 @@ def _now() -> str:
     return datetime.datetime.now().isoformat(timespec="minutes")
 
 
-def run(cap: float = APPROVED_CAP, poll: int = 30, *, judge=None, root: Path = DIR, out: Path = JUDGE) -> dict:
-    """Judge the 573 in chunks sized by the worst case. Prints counts and spend only."""
+def run(cap: float = APPROVED_CAP, poll: int = 30, *, judge=None, root: Path = DIR, out: Path = JUDGE,
+        group: str = "U_WRONG", approved_cap: float = APPROVED_CAP, order_seed: int = ORDER_SEED) -> dict:
+    """Judge the group (573 U_WRONG by default) in chunks sized by the worst case. Prints counts
+    and spend only."""
     est = root / ESTIMATE.name
     if not est.exists():
         raise SystemExit("no estimate: run --estimate first")
-    if cap > APPROVED_CAP:
-        raise SystemExit(f"cap ${cap:.2f} is above the approved ${APPROVED_CAP:.2f}")
+    if cap > approved_cap:
+        raise SystemExit(f"cap ${cap:.2f} is above the approved ${approved_cap:.2f}")
     e = json.loads(est.read_text())
     model = B.judge_model()
     if model != e["model"] or B.VERSION != "v3-bridge-3":
@@ -253,12 +259,12 @@ def run(cap: float = APPROVED_CAP, poll: int = 30, *, judge=None, root: Path = D
     root.mkdir(parents=True, exist_ok=True)
     of, lf = root / ORDER_FILE.name, root / LEDGER.name
     if not of.exists():
-        of.write_text(json.dumps(order(), indent=1) + "\n")
+        of.write_text(json.dumps(order(order_seed, group), indent=1) + "\n")
     keys = json.loads(of.read_text())["keys"]
     led = json.loads(lf.read_text()) if lf.exists() else {"cap": cap, "model": model, "version": B.VERSION,
                                                           "submitted": [], "chunks": [], "stops": []}
     save = lambda: lf.write_text(json.dumps(led, indent=1) + "\n")   # noqa: E731
-    by = {it["key"]: it for it in items()}
+    by = {it["key"]: it for it in items(group)}
     tpc = e["input_tokens"] / sum(len(judge_prompt(it)) for it in by.values())
     worst = {k: worst_usd(by[k], tpc, model) for k in by}
     while True:
