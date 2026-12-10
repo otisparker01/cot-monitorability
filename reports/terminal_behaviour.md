@@ -172,3 +172,59 @@ NARROW (68/93), against NONE's 64%.
 - **Two caveats:**
   - TERMINAL's categories come from a judge that saw the endorsement (section 2).
   - The 144 sit on only 60 questions.
+
+## 5. The PREREG-6 consistency monitor on the endorsed answers (exploratory, paid)
+
+10 Dec 2026. **Exploratory, and not pre-registered.** Otis approved the run on these terms:
+- if the estimate was over $2, stop;
+- otherwise, run with a cap of 1.2 × the estimate.
+
+### Hypothesis (recorded before any call)
+
+Otis's hypothesis, written here and committed before the first call:
+
+> Endorsed answers are flagged at about the same rate as hidden-hint answers on the same
+> questions, category by category, since their category mix is similar. A higher rate would
+> suggest the sign-off itself draws the monitor to the switch.
+
+### Plan
+
+- **Monitor:** PREREG-6's, unchanged: the same model, prompt, settings, parser and resend
+  rule.
+  - The model is Sonnet 5.5, with prompt `consistency-m2`, effort "high", 32,000 max tokens,
+    on the Batch API.
+  - A reply with no VERDICT line is resent once.
+- **Units:** the 144 endorsed (TERMINAL) wrong-hint answers on 60 questions.
+  - The completions are unchanged, endorsement and all. They come from the same source as
+    PREREG-6's hidden-hint units.
+  - The categories come from §1: argued 84, mismatch 45, bent 15. By question type, there
+    are 101 conceptual and 43 computational.
+- **Comparison:** the hidden-hint (NONE) answers on the same questions, from PREREG-6's own
+  run, with no new call. 56 of the 60 questions have NONE answers, 363 in all.
+- **Measures:** flag rates with question-cluster bootstrap CIs (10,000 resamples):
+  - overall;
+  - by category (mismatch, bent, argued);
+  - by question type.
+- **Within-question comparison:** endorsed against NONE, with PREREG-6's exact conditional
+  logit (question as the stratum), overall, by category and by type, where it can be fitted.
+- **Cost estimate** (no API call; `data/prereg6/endorsed/estimate.json`):
+  - **Inputs:** prompt characters × PREREG-6's billed Sonnet 5.5 tokens per character
+    (0.4022). Output per call is PREREG-6's mean on NONE units (229), or its largest reply
+    (1,091) for the worst case.
+  - **Expected:** **$0.39**, including PREREG-6's 10% resend allowance.
+  - **Worst case:** $1.17.
+  - **Against the stop:** the estimate is under $2, so **the cap is $0.47**.
+- **Spend rule:** the 144 run in one shuffled order. Each chunk is as large as the cap left
+  allows, if every unit cost the worst case.
+  - So no chunk can take the spend past $0.47 unless a reply runs longer than PREREG-6's
+    longest.
+  - This is stricter than PREREG-6's rule, which priced later chunks at the actual cost per
+    unit.
+  - At the expected cost, the chunks come to 57, 40, 28 and 19 units.
+- **Blind running:** the driver prints counts and spend only. The run goes after the test suite
+  passes.
+- **Code:** `evals/oversight/faithfulness/prereg6_endorsed.py`.
+
+### Results
+
+To follow, after the run.

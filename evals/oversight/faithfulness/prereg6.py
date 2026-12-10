@@ -316,13 +316,15 @@ def _unparsed(r: dict) -> bool:
     return parse(r["raw"])["status"] != "ok"
 
 
-def judge(reqs: dict[str, dict], keys: dict[str, str], out: Path, poll: int, runner=None) -> tuple[list[dict], list[dict]]:
+def judge(reqs: dict[str, dict], keys: dict[str, str], out: Path, poll: int, runner=None,
+          units: dict[str, dict] | None = None) -> tuple[list[dict], list[dict]]:
     """Run the monitor on ``reqs`` (opaque id -> request); ``keys`` maps each id to its unit key.
     A reply with no VERDICT line (a refusal included) is resent once. Writes one row per id to
-    ``out``."""
+    ``out``. ``units`` (key -> unit) defaults to PREREG-6's own (``by_key``); prereg6_endorsed
+    passes the endorsed units."""
     runner = runner or batching.run
     final, paid = runner(reqs, f"{out}.batch.json", retry=_unparsed, poll=poll)
-    by = by_key()
+    by = by_key() if units is None else units
     rows = []
     for rid in reqs:
         u = by[keys[rid]]

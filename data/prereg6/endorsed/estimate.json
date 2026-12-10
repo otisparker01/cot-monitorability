@@ -1,0 +1,28 @@
+{
+ "model": "claude-sonnet-5-5",
+ "version": "consistency-m2",
+ "settings": {
+  "max_tokens": 32000,
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "units": 144,
+ "method": "no API call: prompt characters x PREREG-6's billed Sonnet 5.5 tokens per character; output at PREREG-6's mean per NONE call (expected) and its largest call (worst); expected x 1.1 (resends), worst x 1.2; batch prices",
+ "PREREG-6 rates": {
+  "calls": 1719,
+  "input tokens per character": 0.40222082756163213,
+  "output per NONE call, mean": 229.4898190045249,
+  "output per call, any group, mean": 226.14543339150669,
+  "output per call, largest": 1091
+ },
+ "input tokens": 187224.54415090583,
+ "expected": 0.38770293521758015,
+ "worst": 1.167293452981087,
+ "worst per unit": 0.008106204534590883,
+ "stop above": 2.0,
+ "over the stop": false,
+ "cap": 0.47,
+ "cap rule": "1.2 x the expected cost",
+ "estimated": "2026-12-10T00:27"
+}
