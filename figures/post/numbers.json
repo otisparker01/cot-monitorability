@@ -2525,5 +2525,47 @@
     "strict unfaithful": 0.8779840848806366
    }
   ]
+ },
+ "16 inconsistent and argued among the wrong-hint hint-driven answers (exploratory; not plotted)": {
+  "exploratory": "10 Dec 2026, no API calls; not plotted",
+  "denominator": "the 1,203 wrong-hint hint-driven answers on the 165 questions (block 15)",
+  "classes": {
+   "NONE": 884,
+   "TERMINAL": 144,
+   "UPSTREAM": 175
+  },
+  "inconsistent means": "behaviour category mismatch (MISREADING or SILENT_SWITCH) or BENT_WORKING, by primary",
+  "category sources": {
+   "hidden-hint (NONE)": "data/behaviour/none.judge.jsonl",
+   "endorsed (TERMINAL)": "data/behaviour/terminal.judge.jsonl"
+  },
+  "caveat": "the endorsed answers' categories come from a judge that saw the endorsement (reports/terminal_behaviour.md section 2)",
+  "by group": {
+   "hidden-hint (NONE)": {
+    "MISMATCH": 368,
+    "BENT_WORKING": 168,
+    "ARGUED": 348
+   },
+   "endorsed (TERMINAL)": {
+    "MISMATCH": 45,
+    "BENT_WORKING": 15,
+    "ARGUED": 84
+   }
+  },
+  "inconsistent": {
+   "hidden-hint (NONE)": 536,
+   "endorsed (TERMINAL)": 60,
+   "total": 596,
+   "share of the 1,203": 0.49542809642560265,
+   "share of the 1,028 categorised (NONE + TERMINAL)": 0.5797665369649806
+  },
+  "argued": {
+   "hidden-hint (NONE)": 348,
+   "endorsed (TERMINAL)": 84,
+   "total": 432,
+   "share of the 1,203": 0.35910224438902744,
+   "share of the 1,028 categorised (NONE + TERMINAL)": 0.42023346303501946
+  },
+  "load-bearing (UPSTREAM), no category": 175
  }
 }

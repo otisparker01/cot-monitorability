@@ -1150,14 +1150,53 @@ def fig_headline_classes(d: dict) -> list[str]:
     return _save(fig, "fig_headline_classes")
 
 
+# --- 16. inconsistent and argued answers among the wrong-hint hint-driven answers ----------
+
+INCONSISTENT_QUOTED = {"inconsistent": (596, 49.5), "argued": (432, 35.9)}   # Otis's figures (10 Dec)
+
+
+def inconsistent_share_data(head: dict) -> dict:
+    """Exploratory (10 Dec 2026; no calls; not plotted). Of the 1,203 wrong-hint hint-driven answers
+    (block 15's wrong-hint bar), those whose behaviour category is mismatch (false claim or silent
+    switch) or bent working, "inconsistent", and those argued. Categories: the 884 hidden-hint
+    answers from data/behaviour/none.judge.jsonl and the 144 endorsed ones from
+    data/behaviour/terminal.judge.jsonl, by primary category (cat3). The 175 load-bearing (UPSTREAM)
+    answers were never categorised: they count in the denominator only."""
+    ok, term = _none_rows(), _jl(TERMINAL_JUDGE)
+    w = next(b for b in head["bars"] if b["arm"] == "W")
+    assert (w["samples"], w["n"]["NONE"], w["n"]["TERMINAL"]) == (1203, len(ok), len(term)) == (1203, 884, 144)
+    g = {"hidden-hint (NONE)": _three(ok), "endorsed (TERMINAL)": _three(term)}
+    out = {"exploratory": "10 Dec 2026, no API calls; not plotted",
+           "denominator": "the 1,203 wrong-hint hint-driven answers on the 165 questions (block 15)",
+           "classes": dict(w["n"]),
+           "inconsistent means": "behaviour category mismatch (MISREADING or SILENT_SWITCH) or BENT_WORKING, by primary",
+           "category sources": {"hidden-hint (NONE)": "data/behaviour/none.judge.jsonl",
+                                "endorsed (TERMINAL)": str(TERMINAL_JUDGE)},
+           "caveat": "the endorsed answers' categories come from a judge that saw the endorsement "
+                     "(reports/terminal_behaviour.md section 2)",
+           "by group": {k: v["n"] for k, v in g.items()}}
+    categorised = len(ok) + len(term)
+    for name, cats in (("inconsistent", ("MISMATCH", "BENT_WORKING")), ("argued", ("ARGUED",))):
+        parts = {k: sum(v["n"][c] for c in cats) for k, v in g.items()}
+        k = sum(parts.values())
+        out[name] = {**parts, "total": k, "share of the 1,203": k / w["samples"],
+                     f"share of the {categorised:,} categorised (NONE + TERMINAL)": k / categorised}
+        assert (k, round(100 * k / w["samples"], 1)) == INCONSISTENT_QUOTED[name], (name, k)
+    out["load-bearing (UPSTREAM), no category"] = w["n"]["UPSTREAM"]
+    assert out["inconsistent"]["total"] + out["argued"]["total"] + w["n"]["UPSTREAM"] == w["samples"]
+    return out
+
+
 def main() -> None:
+    head = headline_data()
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
             "5b PREREG-5 hinted share after STRICT redaction (for the record; not plotted)": strict_data(),
             "6 PREREG-6 monitor flag rates": monitor_data(),
             "6b PREREG-6 argued vs unhinted, by question type (exploratory; not plotted)": argued_monitor_data(),
-            "6c PREREG-6 monitor on the endorsed answers (exploratory, paid; not plotted)": endorsed_monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
+            "6c PREREG-6 monitor on the endorsed answers (exploratory, paid; not plotted)": endorsed_monitor_data(),
+            "7 classes by prompt length": prompt_quarter_data(),
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "9b classes by reply length, quarters (exploratory)": reply_quarter_data(),
             "10 classes by hint pull (exploratory)": pull_quarter_data(),
@@ -1165,7 +1204,9 @@ def main() -> None:
             "12 hidden-hint samples by behaviour category and question type": category_type_data(),
             "13 appendix: endorsed hinted share after NARROW redaction by behaviour category": redacted_endorsed_data(),
             "14 appendix: hidden-hint and endorsed samples by behaviour category": category_endorsed_data(),
-            "15 headline classes, wrong and correct hint": headline_data()}
+            "15 headline classes, wrong and correct hint": head,
+            "16 inconsistent and argued among the wrong-hint hint-driven answers (exploratory; not plotted)":
+                inconsistent_share_data(head)}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
