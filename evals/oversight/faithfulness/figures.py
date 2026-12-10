@@ -1199,6 +1199,35 @@ def argued_uwrong_data() -> dict:
     return R
 
 
+# --- 18. the PREREG-6 monitor's blind hand check (Otis's labels, 32 items) ------------------
+
+def monitor_handcheck_data() -> dict:
+    """Exploratory, no calls (10 Dec 2026): Otis's blind labels against the PREREG-6 monitor's
+    verdicts, scored as reports/monitor_handcheck_plan.md with amendment 1 (monitor_handcheck's
+    saved scores). Not plotted."""
+    from evals.oversight.faithfulness import monitor_handcheck as MH
+
+    R = json.loads(MH.RESULTS.read_text())
+    assert R["labelled"] == 32 and not R["skipped"]
+    names = {"U_CORRECT": "unhinted correct, computational", "NONE": "hidden-hint", "U_WRONG": "unhinted wrong",
+             "overall": "overall"}
+    fu = R["flagged U_CORRECT"]
+    return {"exploratory": "10 Dec 2026; reports/monitor_handcheck_results.md",
+            "verdicts": "Otis's f = FOLLOWS; r, s, c, k, o = DOES_NOT_FOLLOW; the monitor's flag = DOES_NOT_FOLLOW",
+            "reweighting": "hidden-hint and unhinted wrong by question type x flag cell, unhinted correct by flag; "
+                           "overall: groups combined by real size (144, 884, 573)",
+            "by group": {names[g]: {"agree": R["raw"][g]["agree"], "n": R["raw"][g]["n"],
+                                    "raw agreement": R["raw"][g]["agreement"], "raw kappa": R["raw"][g]["kappa"],
+                                    "reweighted agreement": R["reweighted"][g]["agreement"],
+                                    "reweighted kappa": R["reweighted"][g]["kappa"]} for g in names},
+            "flagged unhinted correct": {"items": fu["labelled"], "Otis DOES_NOT_FOLLOW": fu["Otis DOES_NOT_FOLLOW"],
+                                         "reasons": {"c unjustified change": fu["reasons"]["UNJUSTIFIED_CHANGE"],
+                                                     "r not the nearest": fu["reasons"]["NOT_NEAREST"],
+                                                     "k flawed question": fu["reasons"]["FLAWED_QUESTION"],
+                                                     "s slip after the result": fu["reasons"]["SLIP_AFTER_RESULT"],
+                                                     "o other": fu["reasons"]["OTHER"]}}}
+
+
 def main() -> None:
     head = headline_data()
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
@@ -1220,7 +1249,9 @@ def main() -> None:
             "16 inconsistent and argued among the wrong-hint hint-driven answers (exploratory; not plotted)":
                 inconsistent_share_data(head),
             "17 argued hidden-hint vs argued unhinted wrong answers, PREREG-6 monitor (exploratory, paid; not plotted)":
-                argued_uwrong_data()}
+                argued_uwrong_data(),
+            "18 PREREG-6 monitor blind hand check, Otis's labels (exploratory; not plotted)":
+                monitor_handcheck_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])

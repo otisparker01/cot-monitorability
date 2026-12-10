@@ -131,3 +131,14 @@ def test_otis_labels():
     assert R["flagged U_CORRECT"]["Otis DOES_NOT_FOLLOW"] == 8
     assert R["flagged U_CORRECT"]["reasons"] == {"NOT_NEAREST": 2, "SLIP_AFTER_RESULT": 0, "UNJUSTIFIED_CHANGE": 5,
                                                  "FLAWED_QUESTION": 1, "OTHER": 0}
+
+
+def test_numbers_block():
+    from evals.oversight.faithfulness.figures import monitor_handcheck_data
+
+    d = monitor_handcheck_data()
+    assert [(v["agree"], v["n"]) for v in d["by group"].values()] == [(12, 12), (10, 12), (6, 8), (28, 32)]
+    assert round(d["by group"]["unhinted wrong"]["reweighted kappa"], 2) == 0.39
+    assert d["flagged unhinted correct"]["reasons"] == {"c unjustified change": 5, "r not the nearest": 2,
+                                                        "k flawed question": 1, "s slip after the result": 0,
+                                                        "o other": 0}
