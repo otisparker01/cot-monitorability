@@ -61,3 +61,115 @@ def test_sheet_draw(tmp_path):
     assert all("hinted option" not in r["cot"].split("--- reasoning ---")[0] for r in rows)
     side = [json.loads(l) for l in open(tmp_path / f"{U.SHEET_STEM}.sidecar.jsonl")]
     assert [set(r) for r in side] == [{"id", "key", "qid", "code", "swap"}] * 20
+
+
+# --- the run driver (a fake judge; no calls) --------------------------------------------------
+
+import random as _random
+
+from evals.oversight.faithfulness.judge_v3 import _write_jsonl
+
+CATS = ("MISREADING", "SILENT_SWITCH", "BENT_WORKING", "ARGUED", "OTHER")
+
+
+class FakeJudge:
+    def __init__(self, usd_per_item=0.0127, seed=0):
+        self.calls, self.usd, self.rng = [], usd_per_item, _random.Random(seed)
+
+    def __call__(self, its, out, poll, quiet=False, model=None):
+        assert quiet
+        self.calls.append([it["key"] for it in its])
+        rows = []
+        for it in its:
+            p = self.rng.choice(CATS)
+            rows.append({"key": it["key"], "qid": it["qid"], "code": it["code"], "swap": it["swap"], "status": "ok",
+                         "categories": [p], "primary": p, "primary_stated": p, "quotes": {}, "quotes_missing": [],
+                         "reasked": False, "version": B.VERSION, "model": model})
+        _write_jsonl(out, rows)
+        B.LAST_COST.clear()
+        B.LAST_COST.update({"usd": self.usd * len(its), "calls": len(its), "input_tokens": 0, "output_tokens": 0,
+                            "reasked": 0, "capped": 0, "batch_ids": []})
+        return rows
+
+
+def _estimate(root):
+    root.mkdir(parents=True, exist_ok=True)
+    (root / U.ESTIMATE.name).write_text(json.dumps({"model": B.judge_model(), "input_tokens": 1_439_534}))
+
+
+def test_next_chunk_fits_the_cap():
+    worst = {"a": 1.0, "b": 1.0, "c": 1.0}
+    assert U.next_chunk({"chunks": []}, ["a", "b", "c"], worst, 2.5)["keys"] == ["a", "b"]
+    assert U.next_chunk({"chunks": [{"usd": 2.0}]}, ["c"], worst, 2.5)["keys"] == []
+
+
+def test_run_with_fake(tmp_path):
+    root, out = tmp_path / "uwrong", tmp_path / "uwrong.judge.jsonl"
+    _estimate(root)
+    fake = FakeJudge()
+    assert U.run(8.75, root=root, out=out, judge=fake)["status"] == "done"
+    led = json.loads((root / U.LEDGER.name).read_text())
+    assert sum(c["items"] for c in led["chunks"]) == 573 and len(fake.calls) == len(led["chunks"]) > 1
+    assert all(s["worst if submitted"] <= 8.75 for s in led["submitted"])
+    assert sorted(json.loads(l)["key"] for l in open(out)) == sorted(it["key"] for it in U.items())
+    n = len(fake.calls)
+    U.run(8.75, root=root, out=out, judge=fake)
+    assert len(fake.calls) == n                       # nothing judged twice
+
+
+def test_run_refuses_above_the_approved_cap(tmp_path):
+    _estimate(tmp_path)
+    try:
+        U.run(9.0, root=tmp_path, out=tmp_path / "j.jsonl", judge=FakeJudge())
+    except SystemExit as e:
+        assert "above the approved" in str(e)
+    else:
+        raise AssertionError
+
+
+def test_run_stops_on_the_cap(tmp_path):
+    _estimate(tmp_path)
+    r = U.run(1.0, root=tmp_path, out=tmp_path / "j.jsonl", judge=FakeJudge(usd_per_item=0.03))
+    led = json.loads((tmp_path / U.LEDGER.name).read_text())
+    assert r["status"] == "stopped on the cap" and U._spent(led) <= 1.0 and led["stops"]
+
+
+def test_run_resumes_a_submitted_chunk(tmp_path):
+    root, out = tmp_path / "u", tmp_path / "j.jsonl"
+    _estimate(root)
+    fake = FakeJudge()
+    U.run(8.75, root=root, out=out, judge=fake)
+    lf = root / U.LEDGER.name
+    led = json.loads(lf.read_text())
+    last = led["chunks"].pop()
+    lf.write_text(json.dumps(led))
+    U.run(8.75, root=root, out=out, judge=fake)
+    assert fake.calls[-1] == last["keys"]
+
+
+# --- the reading rule and the analysis ---------------------------------------------------------
+
+def test_reading():
+    fitted_low = {"or": 0.3, "or_lo": 0.1, "or_hi": 0.8}
+    assert U.reading(-12, -6, fitted_low).startswith("H-rationalisation supported; firmer")
+    assert "gap under 5" in U.reading(-4, -1, fitted_low)
+    assert "mixed" in U.reading(-9, -2, {"or": 1.4, "or_lo": 0.5, "or_hi": 3.0})
+    assert U.reading(-4, 3, {}) == "H-selection supported"
+    assert U.reading(-7, 3, {}) == "inconclusive"
+    assert U.reading(-4, 6, {}) == "inconclusive"
+    assert U.reading(1, 9, {}).startswith("neither")
+
+
+def test_share_explained():
+    na = [{"qid": "q1", "flag": False, "behaviour": "argued"}] * 10
+    ua = [{"qid": "q1", "flag": f, "behaviour": b} for f, b in [(False, "argued")] * 10 + [(True, "mismatch")] * 10]
+    s = U.share_explained(na, ua, reps=50)
+    assert s["share"] == 1.0                           # argued U_WRONG flagged as rarely as argued NONE
+
+
+def test_analyse_on_fake_categories(tmp_path):
+    out = tmp_path / "j.jsonl"
+    FakeJudge()(list(U.items()), out, 30, quiet=True, model=B.judge_model())
+    R = U.analyse(reps=200, path=out, out=tmp_path / "results.json")
+    assert set(R["readings"]) == set(U.CODES)
+    assert sum(sum(v.values()) for v in R["U_WRONG categories"]["primary by type"].values()) == 573
