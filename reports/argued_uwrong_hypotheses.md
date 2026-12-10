@@ -88,3 +88,36 @@ Otis labels a 20-item blind sheet of U_WRONG answers.
 - **The question sets differ:** U_WRONG was drawn at up to 6 per question, so its questions
   differ from NONE's. The within-question model allows for that; the pooled difference does not.
 - **Prior knowledge:** the hypotheses and the margin were written knowing the rates above.
+
+## Amendment 1 (10 Dec 2026, before any data)
+
+Written and committed before the category judge's first call on the U_WRONG answers.
+
+**Otis's change, verbatim:** "H-selection is supported only if the whole CI of the difference
+lies within ±5 points. Keep the ±5 margin."
+
+**The rules now read,** for each question type. d is the argued NONE flag rate minus the argued
+U_WRONG flag rate, in points, with its 95% CI [lo, hi].
+
+| CI of d | Reading |
+|---|---|
+| Whole CI within ±5 (−5 ≤ lo and hi ≤ +5), and includes 0 | **H-selection supported** |
+| Wholly below 0 | **H-rationalisation supported** (a gap under 5 points if the whole CI is within ±5) |
+| Includes 0, reaches beyond ±5 | Inconclusive |
+| Wholly above 0 | Neither: argued NONE flagged more |
+
+- **The within-question OR** qualifies the H-rationalisation reading as before:
+  - below 1 where fitted;
+  - firmer if its CI excludes 1;
+  - mixed if the OR is above 1.
+- **Claude Code's reading of "only if":** it adds a necessary condition and removes nothing. So
+  H-selection still also needs the CI to include 0.
+  - A CI within ±5 that excludes 0 is read as a small real gap: H-rationalisation, with a gap
+    under 5 points.
+  - Otis can reverse this reading before the results are read.
+
+**Timing (Otis, 10 Dec):**
+- The analysis runs when the judge run finishes, without waiting for his sheet labels.
+- Agreement on the sheet is reported separately when the labels come.
+- Until then, every reading is provisional under the sheet rule above. Below 0.8 agreement or
+  κ 0.7, neither hypothesis is called supported.
