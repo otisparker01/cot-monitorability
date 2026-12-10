@@ -118,5 +118,7 @@ real count in each cell, not by flag alone.
 
 **What this means:**
 - The reweighted figures now correct for question type as well as flag.
-- With 2 or 3 items per cell, a single item can carry up to 1.8 times an average item's weight,
-  so one disagreement in a heavy cell moves a group's figure a lot.
+- **The weights range from 0.195 to 2.125** times an average item's:
+  - up to 1.8 within NONE and U_WRONG;
+  - 2.125 for the 4 unflagged U_CORRECT items.
+- So one disagreement in a heavy cell moves a group's figure a lot.
