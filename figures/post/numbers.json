@@ -1467,7 +1467,7 @@
   "exploratory": "10 Dec 2026; reports/ucorrect_behaviour_results.md and reports/argued_uwrong_results.md",
   "plotted": "Figure 10 (fig6_monitor_flags) since 10 Dec 2026",
   "categories": "hidden-hint: the behaviour judge (v3-bridge-3); unhinted: the adapted judge (slot = the answer given); mismatch = false claim + silent switch",
-  "rule": "a cell with fewer than 10 answers gets no bar and no CI, only an 'n = k' label",
+  "rule": "a cell with fewer than 10 answers gets no bar, no CI and no percentage; its space is left blank and its n stands in the n row beneath, like every other cell's (since 10 Dec; before, an 'n = k' stood in its place)",
   "by code": {
    "COMPUTATIONAL": {
     "mismatch": {

@@ -964,7 +964,9 @@ def monitor_three_data(block6: dict) -> dict:
            "plotted": "Figure 10 (fig6_monitor_flags) since 10 Dec 2026",
            "categories": "hidden-hint: the behaviour judge (v3-bridge-3); unhinted: the adapted judge (slot = the answer "
                          "given); mismatch = false claim + silent switch",
-           "rule": f"a cell with fewer than {MIN_N} answers gets no bar and no CI, only an 'n = k' label",
+           "rule": f"a cell with fewer than {MIN_N} answers gets no bar, no CI and no percentage; its space is "
+                   "left blank and its n stands in the n row beneath, like every other cell's (since 10 Dec; "
+                   "before, an 'n = k' stood in its place)",
            "by code": {}}
     for code in CODE_LABEL:
         out["by code"][code] = {}
@@ -1017,7 +1019,7 @@ def fig_monitor(d: dict) -> list[str]:
     behaviour category (as in the other category figures) and the fill pattern the group: solid
     for hidden-hint, cross-hatched for unhinted wrong, diagonal lines for unhinted right. Each bar
     has its 95% question-cluster CI, its percentage over the CI and its n in grey beneath. A cell
-    with fewer than MIN_N answers has no bar or CI, only a small "n = k"."""
+    with fewer than MIN_N answers has no bar or CI, its space left blank, and its n in the row."""
     with plt.rc_context({"hatch.linewidth": HATCH_LW}):   # bars and legend swatches alike
         return _fig_monitor(d)
 
@@ -1042,15 +1044,14 @@ def _fig_monitor(d: dict) -> list[str]:
             centres.append(xs.mean())
             for x, g in zip(xs, GROUP3):
                 r = d["by code"][code][kind][g]
-                if not r["plotted"]:
-                    ax.text(x, 0.012, f"n = {r['n']}", ha="center", va="bottom", fontsize=7.5, color=MUTED)
+                ax.text(x, n_y, f"{r['n']}", ha="center", va="top", fontsize=7.5, color=MUTED, transform=below)
+                if not r["plotted"]:          # its n is in the row beneath; the space above is left blank
                     continue
                 (bar,) = ax.bar(x, r["rate"], w, color=CAT3_COLOUR[cat], edgecolor="white", linewidth=1,
                                 hatch=GROUP3_HATCH[g], hatchcolor="white", zorder=2)
                 bars.append((ax, bar))
                 ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
                             ecolor=INK, elinewidth=1.2, capsize=2.5, zorder=3)
-                ax.text(x, n_y, f"{r['n']}", ha="center", va="top", fontsize=7.5, color=MUTED, transform=below)
                 lab = f"{r['rate']:.1%}" if 0 < r["rate"] < 0.01 else f"{r['rate']:.0%}"
                 t = ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=LABEL_PT, color=INK)
                 clusters.setdefault((code, kind), {"ax": ax, "name": f"{CODE_LABEL[code]}, {CAT3_LABEL[cat]}",

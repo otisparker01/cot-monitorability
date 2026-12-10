@@ -173,9 +173,10 @@ calls; Otis's specification, then Otis's redesign the same day).
 - **The unhinted categories** come from the adapted judge:
   - unhinted wrong: `reports/argued_uwrong_results.md`;
   - unhinted right: `reports/ucorrect_behaviour_results.md`.
-- **The rule for small cells:** a cell with fewer than 10 answers gets no bar and no CI, only a
-  small "n = k" in its place, and nothing in the n row. That applies to unhinted-right
-  conceptual mismatch (n = 2) and bent (n = 5).
+- **The rule for small cells:** a cell with fewer than 10 answers gets no bar, no CI and no
+  percentage, and its space is left blank. Its n stands in the n row like every other cell's
+  (Otis, 10 Dec; before, an "n = k" stood where the bar would be). That applies to
+  unhinted-right conceptual mismatch (n = 2) and bent (n = 5).
 - **The percentages** sit over the CIs, as in Figures 8 and 11, at 8.5 pt. Every plotted bar is
   labelled.
   - Where a cluster's labels would overlap each other or another bar, all of that cluster's
