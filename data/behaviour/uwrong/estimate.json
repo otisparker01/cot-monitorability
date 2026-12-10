@@ -1,0 +1,17 @@
+{
+ "items": 573,
+ "model": "claude-opus-5-5",
+ "input_tokens": 1439534,
+ "output tokens per call": 652.7,
+ "usd_one_call_each": 6.619039,
+ "usd_first_round": 7.2809429,
+ "output tokens per item from": "data/behaviour/full/ledger.json (844 items: 550,870 / 844)",
+ "judge settings": {
+  "max_tokens": 32000,
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "version": "v3-bridge-3",
+ "check: the TERMINAL run (144 items)": "estimated $1.70 the same way; spent $1.40 (544 output tokens per item)"
+}
