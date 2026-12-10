@@ -146,33 +146,44 @@
   the post's Figure 5. The thirds version, `fig_class_by_hinted_working`, stays in place.
 
 **Figure 10, `fig6_monitor_flags`, redrawn on 10 Dec 2026 with three groups** (exploratory, no
-calls; Otis's specification).
-- **Layout:** two panels, computational and conceptual. In each, the three behaviour categories
-  run along the x-axis: mismatch (false claim and silent switch merged), bent working and argued
-  throughout.
-- **Bars:** each category has one bar per group, with its 95% question-cluster CI:
-  - hidden-hint, in the category's colour;
-  - unhinted with a wrong answer, and unhinted with a right answer, in the neutral inks (as
-    before).
-- **The legend** is in two rows at the top, as in Figures 8 and 11. The hidden-hint entry shows
-  the three category colours, and "95% CI" is the second row.
+calls; Otis's specification, then Otis's redesign the same day).
+- **Layout:** two panels, computational and conceptual, named beneath them. In each are three
+  clusters: mismatch (false claim and silent switch merged), bent working and argued
+  throughout. Each cluster has one bar per group, with its 95% question-cluster CI.
+- **Colour shows the category,** in the colours of the other category figures: mismatch green,
+  bent working orange, argued throughout purple. This holds in both panels and for all three
+  groups.
+- **The fill pattern shows the group:**
+  - solid for hidden-hint;
+  - cross-hatching for unhinted with a wrong answer;
+  - diagonal lines for unhinted with a right answer.
+
+  The hatch lines are white at 1.4 pt, so they stay clear on all three colours.
+- **The legend** is in two rows at the top, as in Figures 8 and 11:
+  - row 1 has the three category colours;
+  - row 2 has three neutral (dark grey) swatches showing the groups' patterns, then "95% CI".
+
+  The CI symbol sits against its text rather than centred in its box. The legend is 9.5 pt,
+  one point below the other figures', because at 10.5 pt the second row ran past the figure's
+  edge. The script checks that both rows lie inside the figure.
+- **The x-axis has no category labels,** since the legend carries them.
+- **The y-axis label** is "Flagged".
+- **Each bar's n** is beneath it in small grey type, with an "n" at the left of the row. It fits
+  without crowding, so it stays.
 - **The unhinted categories** come from the adapted judge:
   - unhinted wrong: `reports/argued_uwrong_results.md`;
   - unhinted right: `reports/ucorrect_behaviour_results.md`.
 - **The rule for small cells:** a cell with fewer than 10 answers gets no bar and no CI, only a
-  small "n = k". That applies to unhinted-right conceptual mismatch (n = 2) and bent (n = 5).
+  small "n = k" in its place, and nothing in the n row. That applies to unhinted-right
+  conceptual mismatch (n = 2) and bent (n = 5).
 - **The percentages** sit over the CIs, as in Figures 8 and 11, at 8.5 pt. Every plotted bar is
   labelled.
   - Where a cluster's labels would overlap each other or another bar, all of that cluster's
     labels drop to the largest smaller size that fits.
-  - Only the conceptual argued cluster (0.4%, 0.4%, 0%) needs this, at 6.5 pt (Otis, 10 Dec).
-- **The y-axis label** reads "Share flagged as not following from the reasoning" (Otis, 10 Dec),
-  on two lines to fit the axis height.
-- **The n of each bar is not drawn** under it, since 18 tick labels do not fit. Every cell's n
-  and questions are in the numbers.
+  - Only the conceptual argued cluster (0.4%, 0.4%, 0%) needs this, now at 7.5 pt.
 - **Numbers:**
-  - `numbers.json` block 6d holds what is plotted, with a `plotted` flag per cell and the label
-    sizes;
+  - `numbers.json` block 6d holds what is plotted, with a `plotted` flag per cell, the encoding
+    and the label sizes;
   - block 6, the old Figure 10's numbers, is kept and marked as no longer plotted;
   - blocks 19 and 20 hold the two unhinted groups' categories and flag rates.
 

@@ -1648,10 +1648,17 @@
     }
    }
   },
+  "encoding": {
+   "colour": "the behaviour category (mismatch green, bent working orange, argued throughout purple), as in the other category figures",
+   "fill": "the group: solid hidden-hint, cross-hatched unhinted wrong, diagonal lines unhinted right (white hatch lines, 1.4 pt)",
+   "beneath each bar": "its n, in grey",
+   "x-axis": "no category labels (the legend carries them); the panel titles name the question type",
+   "since": "10 Dec 2026 (Otis's redesign; before it, colour showed the group)"
+  },
   "bar labels": {
    "rule": "a percentage over each bar's CI, at 8.5 pt; in a cluster where the labels would overlap each other or another bar, all the cluster's labels at the largest smaller size that fits (down to 6.0 pt); left off only if none fits",
    "smaller font (pt)": {
-    "conceptual, argued throughout": 6.5
+    "conceptual, argued throughout": 7.5
    },
    "left off": []
   }

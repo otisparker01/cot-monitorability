@@ -174,10 +174,10 @@ def _ci_handle(label: str = "95% CI"):
     return ErrorbarContainer((None, (cap, cap), (bar,)), has_xerr=False, has_yerr=True, label=label)
 
 
-def _two_row_legend(ax, top: list, bottom: list, top_labels: list | None = None, **kw) -> None:
+def _two_row_legend(ax, top: list, bottom: list, **kw) -> None:
     """A legend in two rows, each centred above the axes: ``top`` over ``bottom``, spaced as the
     rows of one legend. Two one-row legends, since a single one fills by column and would leave a
-    short second row off-centre. ``top_labels`` labels handles that carry none (a tuple of patches)."""
+    short second row off-centre."""
     from matplotlib.transforms import ScaledTranslation
 
     fig = ax.figure
@@ -186,8 +186,7 @@ def _two_row_legend(ax, top: list, bottom: list, top_labels: list | None = None,
     fs = low.prop.get_size_in_points()
     h = low.get_window_extent(fig.canvas.get_renderer()).height * 72 / fig.dpi          # points
     up = h - (2 * low.borderpad - low.labelspacing) * fs   # the rows' gap is one labelspacing
-    ax.legend(handles=top, **({"labels": top_labels} if top_labels else {}), loc="lower center",
-              bbox_to_anchor=(0.5, 1.0), ncol=len(top),
+    ax.legend(handles=top, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(top),
               bbox_transform=ax.transAxes + ScaledTranslation(0, up / 72, fig.dpi_scale_trans), **kw)
 
 
@@ -943,7 +942,8 @@ def endorsed_monitor_data() -> dict:
 
 GROUP3 = ("NONE", "U_WRONG", "U_CORRECT")
 GROUP3_LABEL = {"NONE": "hidden-hint", "U_WRONG": "unhinted, wrong answer", "U_CORRECT": "unhinted, right answer"}
-GROUP3_COLOUR = {"U_WRONG": INK2, "U_CORRECT": MUTED}   # hidden-hint bars take their category's colour
+GROUP3_HATCH = {"NONE": None, "U_WRONG": "xx", "U_CORRECT": "//"}   # solid, cross-hatched, diagonal lines
+HATCH_LW = 1.4            # white hatch lines: clear on the three kind colours and on the neutral swatches
 KIND3 = (("mismatch", "MISMATCH"), ("bent", "BENT_WORKING"), ("argued", "ARGUED"))
 MIN_N = 10                                               # Otis: fewer answers, no bar and no CI
 LABEL_PT, SMALLER_PT = 8.5, (8.0, 7.5, 7.0, 6.5, 6.0)    # bar labels; the smaller sizes tried in turn
@@ -1000,13 +1000,29 @@ def _fits(ax, texts, bars) -> list[int]:
     return sorted(dropped)
 
 
-def fig_monitor(d: dict) -> list[str]:
-    """Figure 10 (since 10 Dec 2026): two panels, computational and conceptual; in each, the three
-    behaviour categories along the x-axis, and in each category one bar per group (hidden-hint in
-    the category's colour, the unhinted answers in the neutral inks) with its 95% question-cluster
-    CI. A cell with fewer than MIN_N answers has no bar or CI, only a small "n = k"."""
-    from matplotlib.legend_handler import HandlerTuple
+def _ci_handler():
+    """The "95% CI" legend entry with its symbol at the right of the handle box, against its text,
+    rather than centred in a box sized for the swatches."""
+    from matplotlib.legend_handler import HandlerErrorbar
 
+    class Right(HandlerErrorbar):
+        def get_xdata(self, legend, xdescent, ydescent, width, height, fontsize):
+            xdata, _ = super().get_xdata(legend, xdescent, ydescent, width, height, fontsize)
+            return xdata, [-xdescent + width - 0.3 * fontsize]   # the caps' half-width from the edge
+    return Right()
+
+
+def fig_monitor(d: dict) -> list[str]:
+    """Figure 10 (since 10 Dec 2026): two panels, computational and conceptual. Colour shows the
+    behaviour category (as in the other category figures) and the fill pattern the group: solid
+    for hidden-hint, cross-hatched for unhinted wrong, diagonal lines for unhinted right. Each bar
+    has its 95% question-cluster CI, its percentage over the CI and its n in grey beneath. A cell
+    with fewer than MIN_N answers has no bar or CI, only a small "n = k"."""
+    with plt.rc_context({"hatch.linewidth": HATCH_LW}):   # bars and legend swatches alike
+        return _fig_monitor(d)
+
+
+def _fig_monitor(d: dict) -> list[str]:
     fig = plt.figure(figsize=(7, 4.8), layout="constrained")
     fig.get_layout_engine().set(hspace=0.0, h_pad=0.02)
     gs = fig.add_gridspec(2, 2, height_ratios=[0.001, 1])
@@ -1016,7 +1032,9 @@ def fig_monitor(d: dict) -> list[str]:
     axes.append(fig.add_subplot(gs[1, 1], sharey=axes[0]))
     w, gap = 0.82, 0.7
     bars, clusters = [], {}                  # clusters: (code, kind) -> the cluster's labels
+    n_y = -0.025                             # the n row, in axes coordinates
     for ax, code in zip(axes, CODE_LABEL):
+        below = matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes)
         centres = []
         for j, (kind, cat) in enumerate(KIND3):
             x0 = j * (len(GROUP3) + gap)
@@ -1027,32 +1045,44 @@ def fig_monitor(d: dict) -> list[str]:
                 if not r["plotted"]:
                     ax.text(x, 0.012, f"n = {r['n']}", ha="center", va="bottom", fontsize=7.5, color=MUTED)
                     continue
-                colour = CAT3_COLOUR[cat] if g == "NONE" else GROUP3_COLOUR[g]
-                (bar,) = ax.bar(x, r["rate"], w, color=colour, edgecolor="white", linewidth=1, zorder=2)
+                (bar,) = ax.bar(x, r["rate"], w, color=CAT3_COLOUR[cat], edgecolor="white", linewidth=1,
+                                hatch=GROUP3_HATCH[g], hatchcolor="white", zorder=2)
                 bars.append((ax, bar))
                 ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
                             ecolor=INK, elinewidth=1.2, capsize=2.5, zorder=3)
+                ax.text(x, n_y, f"{r['n']}", ha="center", va="top", fontsize=7.5, color=MUTED, transform=below)
                 lab = f"{r['rate']:.1%}" if 0 < r["rate"] < 0.01 else f"{r['rate']:.0%}"
                 t = ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=LABEL_PT, color=INK)
                 clusters.setdefault((code, kind), {"ax": ax, "name": f"{CODE_LABEL[code]}, {CAT3_LABEL[cat]}",
                                                    "items": []})["items"].append(
                     {"t": t, "bar": bar, "name": f"{CODE_LABEL[code]}, {CAT3_LABEL[cat]}, {GROUP3_LABEL[g]} ({lab})"})
-        ax.set_xticks(centres, [CAT3_LABEL[c].replace(" ", "\n") for _, c in KIND3], fontsize=10, color=INK2)
+        ax.set_xticks([])
         ax.set_xlim(-0.6, centres[-1] + 1.6)
-        ax.text(0.5, -0.165, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
+        ax.text(0.5, -0.09, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
                 transform=ax.transAxes)
         _grid(ax)
+    axes[0].text(-0.035, n_y, "n", ha="right", va="top", fontsize=7.5, color=MUTED, transform=axes[0].transAxes)
     axes[0].set_ylim(0, 1.1)                 # room for the label over the tallest bar
     for ax in axes:
         ax.spines["left"].set_bounds(0, 1)
     axes[0].set_yticks(np.arange(0, 1.01, 0.2))
     axes[0].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    axes[0].set_ylabel("Share flagged as not following\nfrom the reasoning")
+    axes[0].set_ylabel("Flagged")
     axes[1].tick_params(labelleft=False)
-    hidden = tuple(Patch(color=CAT3_COLOUR[c]) for _, c in KIND3)
-    _two_row_legend(lax, [hidden] + [Patch(color=GROUP3_COLOUR[g]) for g in GROUP3[1:]], [_ci_handle()],
-                    top_labels=[GROUP3_LABEL[g] for g in GROUP3], handlelength=2.2, columnspacing=1.2,
-                    handler_map={tuple: HandlerTuple(ndivide=None, pad=0)})
+    kinds = [Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for _, c in KIND3]
+    groups = [Patch(facecolor=INK2, edgecolor=INK2, hatch=GROUP3_HATCH[g], hatchcolor="white",
+                    label=GROUP3_LABEL[g]) for g in GROUP3]
+    ci = _ci_handle()
+    # One point smaller than the other figures' legends: the second row has four entries, and at
+    # 10.5 pt it runs past the figure's right edge.
+    _two_row_legend(lax, kinds, groups + [ci], fontsize=9.5, handlelength=2.0, handleheight=1.0,
+                    columnspacing=1.0, handler_map={ci: _ci_handler()})
+    fig.canvas.draw()
+    width = fig.bbox.width
+    for leg in lax.get_children():
+        if isinstance(leg, matplotlib.legend.Legend):
+            bb = leg.get_window_extent(fig.canvas.get_renderer())
+            assert 0 <= bb.x0 and bb.x1 <= width, ("legend outside the figure", bb.x0, bb.x1, width)
     # Labels: each cluster at LABEL_PT if its labels fit (no overlap with each other or another
     # bar); otherwise the cluster's labels at the largest smaller size that fits; failing that, the
     # greedy rule (_fits) leaves some off.
@@ -1077,6 +1107,13 @@ def fig_monitor(d: dict) -> list[str]:
         if clash():
             left_off += [c["items"][i]["name"] for i in _fits(c["ax"], [it["t"] for it in c["items"]],
                                                                 [it["bar"] for it in c["items"]])]
+    d["encoding"] = {"colour": "the behaviour category (mismatch green, bent working orange, argued throughout "
+                                "purple), as in the other category figures",
+                     "fill": "the group: solid hidden-hint, cross-hatched unhinted wrong, diagonal lines unhinted "
+                             f"right (white hatch lines, {HATCH_LW} pt)",
+                     "beneath each bar": "its n, in grey",
+                     "x-axis": "no category labels (the legend carries them); the panel titles name the question type",
+                     "since": "10 Dec 2026 (Otis's redesign; before it, colour showed the group)"}
     d["bar labels"] = {"rule": f"a percentage over each bar's CI, at {LABEL_PT} pt; in a cluster where the labels "
                                "would overlap each other or another bar, all the cluster's labels at the largest "
                                f"smaller size that fits (down to {SMALLER_PT[-1]} pt); left off only if none fits",
