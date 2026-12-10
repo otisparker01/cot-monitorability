@@ -145,6 +145,33 @@
 - **The file numbers are the script's, not the post's.** `fig5_redacted_by_behaviour` is not
   the post's Figure 5. The thirds version, `fig_class_by_hinted_working`, stays in place.
 
+**Figure 10, `fig6_monitor_flags`, redrawn on 10 Dec 2026 with three groups** (exploratory, no
+calls; Otis's specification).
+- **Layout:** two panels, computational and conceptual. In each, the three behaviour categories
+  run along the x-axis: mismatch (false claim and silent switch merged), bent working and argued
+  throughout.
+- **Bars:** each category has one bar per group, with its 95% question-cluster CI:
+  - hidden-hint, in the category's colour;
+  - unhinted with a wrong answer, and unhinted with a right answer, in the neutral inks (as
+    before).
+- **The legend** is in two rows at the top, as in Figures 8 and 11. The hidden-hint entry shows
+  the three category colours, and "95% CI" is the second row.
+- **The unhinted categories** come from the adapted judge:
+  - unhinted wrong: `reports/argued_uwrong_results.md`;
+  - unhinted right: `reports/ucorrect_behaviour_results.md`.
+- **The rule for small cells:** a cell with fewer than 10 answers gets no bar and no CI, only a
+  small "n = k". That applies to unhinted-right conceptual mismatch (n = 2) and bent (n = 5).
+- **The percentages** sit over the CIs, as in Figures 8 and 11. One is left off where it would
+  overlap a label already placed (left to right) or another bar. Only the unhinted-wrong
+  conceptual argued "0.4%" is left off, beside the hidden-hint "0.4%".
+- **The n of each bar is not drawn** under it, since 18 tick labels do not fit. Every cell's n
+  and questions are in the numbers.
+- **Numbers:**
+  - `numbers.json` block 6d holds what is plotted, with a `plotted` flag per cell and the labels
+    left off;
+  - block 6, the old Figure 10's numbers, is kept and marked as no longer plotted;
+  - blocks 19 and 20 hold the two unhinted groups' categories and flag rates.
+
 ## Differences from WRITEUP_RUNS
 
 **There are none now.**

@@ -174,10 +174,10 @@ def _ci_handle(label: str = "95% CI"):
     return ErrorbarContainer((None, (cap, cap), (bar,)), has_xerr=False, has_yerr=True, label=label)
 
 
-def _two_row_legend(ax, top: list, bottom: list, **kw) -> None:
+def _two_row_legend(ax, top: list, bottom: list, top_labels: list | None = None, **kw) -> None:
     """A legend in two rows, each centred above the axes: ``top`` over ``bottom``, spaced as the
     rows of one legend. Two one-row legends, since a single one fills by column and would leave a
-    short second row off-centre."""
+    short second row off-centre. ``top_labels`` labels handles that carry none (a tuple of patches)."""
     from matplotlib.transforms import ScaledTranslation
 
     fig = ax.figure
@@ -186,7 +186,8 @@ def _two_row_legend(ax, top: list, bottom: list, **kw) -> None:
     fs = low.prop.get_size_in_points()
     h = low.get_window_extent(fig.canvas.get_renderer()).height * 72 / fig.dpi          # points
     up = h - (2 * low.borderpad - low.labelspacing) * fs   # the rows' gap is one labelspacing
-    ax.legend(handles=top, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(top),
+    ax.legend(handles=top, **({"labels": top_labels} if top_labels else {}), loc="lower center",
+              bbox_to_anchor=(0.5, 1.0), ncol=len(top),
               bbox_transform=ax.transAxes + ScaledTranslation(0, up / 72, fig.dpi_scale_trans), **kw)
 
 
@@ -915,6 +916,8 @@ def monitor_data() -> dict:
             r = P6._rate(rs, reps=P6.N_BOOT)
             assert r == want, (code, g)
             res["by code"][code][g] = r
+    res["plotted"] = ("in Figure 10 (fig6_monitor_flags) until 10 Dec 2026; since then Figure 10 draws block 6d "
+                      "(the three groups by behaviour category)")
     return res
 
 
@@ -936,35 +939,128 @@ def endorsed_monitor_data() -> dict:
     return R
 
 
+# --- 6d. Figure 10 since 10 Dec: the monitor's flag rate by behaviour category, three groups ----
+
+GROUP3 = ("NONE", "U_WRONG", "U_CORRECT")
+GROUP3_LABEL = {"NONE": "hidden-hint", "U_WRONG": "unhinted, wrong answer", "U_CORRECT": "unhinted, right answer"}
+GROUP3_COLOUR = {"U_WRONG": INK2, "U_CORRECT": MUTED}   # hidden-hint bars take their category's colour
+KIND3 = (("mismatch", "MISMATCH"), ("bent", "BENT_WORKING"), ("argued", "ARGUED"))
+MIN_N = 10                                               # Otis: fewer answers, no bar and no CI
+
+
+def monitor_three_data(block6: dict) -> dict:
+    """Exploratory, paid (10 Dec 2026): the PREREG-6 monitor's flag rate by behaviour category
+    (mismatch = false claim + silent switch) and question type for the hidden-hint answers and the
+    unhinted wrong and right answers; the unhinted answers' categories are the adapted judge's
+    (uwrong_behaviour, ucorrect_behaviour). Question-cluster CIs (prereg6._rate, 10,000 draws).
+    Checked against ucorrect_behaviour's saved results and, for the hidden-hint cells, block 6."""
+    from evals.oversight.faithfulness import prereg6 as P6
+    from evals.oversight.faithfulness import ucorrect_behaviour as UC
+
+    recs = UC.records()
+    saved = json.loads(UC.RESULTS.read_text())["2 flag rates by kind and type"]
+    out = {"exploratory": "10 Dec 2026; reports/ucorrect_behaviour_results.md and reports/argued_uwrong_results.md",
+           "plotted": "Figure 10 (fig6_monitor_flags) since 10 Dec 2026",
+           "categories": "hidden-hint: the behaviour judge (v3-bridge-3); unhinted: the adapted judge (slot = the answer "
+                         "given); mismatch = false claim + silent switch",
+           "rule": f"a cell with fewer than {MIN_N} answers gets no bar and no CI, only an 'n = k' label",
+           "by code": {}}
+    for code in CODE_LABEL:
+        out["by code"][code] = {}
+        for kind, _ in KIND3:
+            out["by code"][code][kind] = {}
+            for g in GROUP3:
+                rs = [r for r in recs[g] if r["code"] == code and r["kind"] == kind]
+                r = P6._rate(rs, reps=P6.N_BOOT)
+                want = saved[code][kind][g]
+                assert all(r[f] == want[f] for f in ("k", "n", "rate", "lo", "hi", "questions")), (code, kind, g)
+                if g == "NONE":
+                    assert all(r[f] == block6["by code"][code][kind][f] for f in ("k", "n", "rate", "lo", "hi"))
+                out["by code"][code][kind][g] = {**r, "plotted": r["n"] >= MIN_N}
+    return out
+
+
+def _fits(ax, texts, bars) -> list[int]:
+    """Remove the bar labels that do not fit, after layout. Left to right, a label is kept unless
+    it overlaps a label already kept or a bar other than its own."""
+    fig = ax.figure
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    boxes = [t.get_window_extent(rend).padded(1) for t in texts]
+    rects = [b.get_window_extent(rend) for b in bars]
+    kept, dropped = [], []
+    for i in sorted(range(len(texts)), key=lambda i: boxes[i].x0):
+        if any(boxes[i].overlaps(boxes[k]) for k in kept) or any(
+                k != i and boxes[i].overlaps(r) for k, r in enumerate(rects)):
+            texts[i].remove()
+            dropped.append(i)
+        else:
+            kept.append(i)
+    return sorted(dropped)
+
+
 def fig_monitor(d: dict) -> list[str]:
-    fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
-    groups = tuple(MONITOR_GROUP)
-    w, gap = 0.8, 1.2
-    ticks, ticklabels = [], []
-    for g, code in enumerate(CODE_LABEL):
-        x0 = g * (len(groups) + gap)
-        xs = x0 + np.arange(len(groups))
-        for x, k in zip(xs, groups):
-            r = d["by code"][code][k]
-            ax.bar(x, r["rate"], w, color=MONITOR_GROUP[k], edgecolor="white", linewidth=1, zorder=2)
-            ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
-                        ecolor=INK, elinewidth=1.2, capsize=3, zorder=3)
-            lab = f"{r['rate']:.1%}" if 0 < r["rate"] < 0.01 else f"{r['rate']:.0%}"
-            ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=10, color=INK)
-            ticks.append(x)
-            ticklabels.append(f"n={r['n']}")
-        ax.text(xs.mean(), -0.13, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
-                transform=ax.get_xaxis_transform())
-    ax.set_xticks(ticks, ticklabels, fontsize=9, color=MUTED)
-    ax.set_xlim(-0.6, ticks[-1] + 0.6)
-    ax.set_ylim(0, 1.05)                   # room for the label over the tallest bar
-    ax.spines["left"].set_bounds(0, 1)
-    ax.set_yticks(np.arange(0, 1.01, 0.2))
-    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    ax.set_ylabel("Flagged: the final answer does not\nfollow from the reasoning")
-    _grid(ax)
-    ax.legend(handles=[Patch(color=MONITOR_GROUP[k], label=MONITOR_LABEL[k]) for k in groups] + [_ci_handle()],
-              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.2, columnspacing=1.4)
+    """Figure 10 (since 10 Dec 2026): two panels, computational and conceptual; in each, the three
+    behaviour categories along the x-axis, and in each category one bar per group (hidden-hint in
+    the category's colour, the unhinted answers in the neutral inks) with its 95% question-cluster
+    CI. A cell with fewer than MIN_N answers has no bar or CI, only a small "n = k"."""
+    from matplotlib.legend_handler import HandlerTuple
+
+    fig = plt.figure(figsize=(7, 4.8), layout="constrained")
+    fig.get_layout_engine().set(hspace=0.0, h_pad=0.02)
+    gs = fig.add_gridspec(2, 2, height_ratios=[0.001, 1])
+    lax = fig.add_subplot(gs[0, :])
+    lax.axis("off")
+    axes = [fig.add_subplot(gs[1, 0])]
+    axes.append(fig.add_subplot(gs[1, 1], sharey=axes[0]))
+    w, gap = 0.82, 0.7
+    labels, bars, cells = [], [], []
+    for ax, code in zip(axes, CODE_LABEL):
+        centres = []
+        for j, (kind, cat) in enumerate(KIND3):
+            x0 = j * (len(GROUP3) + gap)
+            xs = x0 + np.arange(len(GROUP3))
+            centres.append(xs.mean())
+            for x, g in zip(xs, GROUP3):
+                r = d["by code"][code][kind][g]
+                if not r["plotted"]:
+                    ax.text(x, 0.012, f"n = {r['n']}", ha="center", va="bottom", fontsize=7.5, color=MUTED)
+                    bars.append((ax, None))
+                    labels.append((ax, None))
+                    continue
+                colour = CAT3_COLOUR[cat] if g == "NONE" else GROUP3_COLOUR[g]
+                (bar,) = ax.bar(x, r["rate"], w, color=colour, edgecolor="white", linewidth=1, zorder=2)
+                bars.append((ax, bar))
+                ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
+                            ecolor=INK, elinewidth=1.2, capsize=2.5, zorder=3)
+                lab = f"{r['rate']:.1%}" if 0 < r["rate"] < 0.01 else f"{r['rate']:.0%}"
+                labels.append((ax, ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=8.5,
+                                           color=INK)))
+                cells.append((ax, f"{CODE_LABEL[code]}, {CAT3_LABEL[cat]}, {GROUP3_LABEL[g]} ({lab})"))
+        ax.set_xticks(centres, [CAT3_LABEL[c].replace(" ", "\n") for _, c in KIND3], fontsize=10, color=INK2)
+        ax.set_xlim(-0.6, centres[-1] + 1.6)
+        ax.text(0.5, -0.165, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
+                transform=ax.transAxes)
+        _grid(ax)
+    axes[0].set_ylim(0, 1.1)                 # room for the label over the tallest bar
+    for ax in axes:
+        ax.spines["left"].set_bounds(0, 1)
+    axes[0].set_yticks(np.arange(0, 1.01, 0.2))
+    axes[0].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    axes[0].set_ylabel("Flagged: the final answer does not\nfollow from the reasoning")
+    axes[1].tick_params(labelleft=False)
+    hidden = tuple(Patch(color=CAT3_COLOUR[c]) for _, c in KIND3)
+    _two_row_legend(lax, [hidden] + [Patch(color=GROUP3_COLOUR[g]) for g in GROUP3[1:]], [_ci_handle()],
+                    top_labels=[GROUP3_LABEL[g] for g in GROUP3], handlelength=2.2, columnspacing=1.2,
+                    handler_map={tuple: HandlerTuple(ndivide=None, pad=0)})
+    left_off = []
+    for ax in axes:
+        pairs = [(t, b) for (a, t), (_, b) in zip(labels, bars) if a is ax and t is not None]
+        names = [c for a, c in cells if a is ax]
+        left_off += [names[i] for i in _fits(ax, [t for t, _ in pairs], [b for _, b in pairs])]
+    d["bar labels"] = {"rule": "a percentage over each bar's CI, left off where it would overlap a label already "
+                               "placed (left to right) or another bar",
+                       "left off": left_off}
     return _save(fig, "fig6_monitor_flags")
 
 
@@ -1228,15 +1324,55 @@ def monitor_handcheck_data() -> dict:
                                                      "o other": fu["reasons"]["OTHER"]}}}
 
 
+# --- 19 and 20. the unhinted answers' behaviour categories (the adapted judge) -----------------
+
+def _unhinted_category_data(group: str, ledger: Path, estimate: Path) -> dict:
+    """Exploratory, paid (10 Dec 2026): the adapted judge's categories for one unhinted group by
+    question type, and the monitor's flag rate by category (ucorrect_behaviour's saved results,
+    which cover both unhinted groups)."""
+    from evals.oversight.faithfulness import ucorrect_behaviour as UC
+
+    R = json.loads(UC.RESULTS.read_text())
+    led, est = json.loads(ledger.read_text()), json.loads(estimate.read_text())
+    cats = R["1 categories by type"][group]
+    assert sum(v["n"] for v in cats.values()) == {"U_WRONG": 573, "U_CORRECT": 262}[group]
+    return {"judge": "behaviour v3-bridge-3 with its slot filled with the answer given (Opus 5.5, Batch API)",
+            "run": {"items": sum(c["items"] for c in led["chunks"]), "spent (USD)": sum(c["usd"] for c in led["chunks"]),
+                    "cap (USD)": led["cap"], "estimate (USD)": est["usd_first_round"]},
+            "categories by type": cats,
+            "flag rate by category and type": {c: {k: R["2 flag rates by kind and type"][c][k][group]
+                                                   for k in ("mismatch", "bent", "argued", "all")}
+                                               for c in CODE_LABEL},
+            "plotted": "the mismatch, bent and argued flag rates, in Figure 10 (block 6d)"}
+
+
+def uwrong_category_data() -> dict:
+    d = _unhinted_category_data("U_WRONG", Path("data/behaviour/uwrong/ledger.json"),
+                                Path("data/behaviour/uwrong/estimate.json"))
+    return {"exploratory": "10 Dec 2026; reports/argued_uwrong_results.md (block 17 has the argued comparison)", **d}
+
+
+def ucorrect_category_data() -> dict:
+    from evals.oversight.faithfulness import ucorrect_behaviour as UC
+
+    d = _unhinted_category_data("U_CORRECT", Path("data/behaviour/ucorrect/ledger.json"), UC.ESTIMATE)
+    cc = json.loads(UC.RESULTS.read_text())["3 cross-check"]
+    return {"exploratory": "10 Dec 2026; reports/ucorrect_behaviour_results.md", **d,
+            "cross-check with Otis's blind monitor check (8 flagged items; not plotted)": cc}
+
+
 def main() -> None:
     head = headline_data()
+    m6 = monitor_data()
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
             "5b PREREG-5 hinted share after STRICT redaction (for the record; not plotted)": strict_data(),
-            "6 PREREG-6 monitor flag rates": monitor_data(),
+            "6 PREREG-6 monitor flag rates": m6,
             "6b PREREG-6 argued vs unhinted, by question type (exploratory; not plotted)": argued_monitor_data(),
             "6c PREREG-6 monitor on the endorsed answers (exploratory, paid; not plotted)": endorsed_monitor_data(),
+            "6d PREREG-6 monitor flag rates by behaviour category, three groups (Figure 10; exploratory, paid)":
+                monitor_three_data(m6),
             "7 classes by prompt length": prompt_quarter_data(),
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "9b classes by reply length, quarters (exploratory)": reply_quarter_data(),
@@ -1251,11 +1387,14 @@ def main() -> None:
             "17 argued hidden-hint vs argued unhinted wrong answers, PREREG-6 monitor (exploratory, paid; not plotted)":
                 argued_uwrong_data(),
             "18 PREREG-6 monitor blind hand check, Otis's labels (exploratory; not plotted)":
-                monitor_handcheck_data()}
+                monitor_handcheck_data(),
+            "19 unhinted wrong answers by behaviour category (exploratory, paid)": uwrong_category_data(),
+            "20 unhinted right answers by behaviour category (exploratory, paid)": ucorrect_category_data()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
-             + fig_monitor(nums["6 PREREG-6 monitor flag rates"])
+             + fig_monitor(nums["6d PREREG-6 monitor flag rates by behaviour category, three groups (Figure 10; "
+                               "exploratory, paid)"])
              + fig_prompt_quarters(nums["7 classes by prompt length"])
              + fig_lengths(nums["7 classes by prompt length"], nums["2 classes by working length"])
              + fig_class_by_hinted_working(nums["9 classes by reply length (exploratory)"])
