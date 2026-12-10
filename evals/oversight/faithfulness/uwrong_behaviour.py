@@ -400,12 +400,69 @@ def analyse(reps: int = REPS, path: Path = JUDGE, out: Path = RESULTS) -> dict:
         R["argued, within question"][c] = wq
         d = R["differences, NONE minus U_WRONG (points)"][c]["argued"]
         R["readings"][c] = reading(d["lo"], d["hi"], wq) if "lo" in d else "not computed: a group is empty"
+    hc = (out.parent / HANDCHECK.name) if out != RESULTS else HANDCHECK
+    if hc.exists():
+        H = json.loads(hc.read_text())
+        chk = H["check (hypotheses file): primary agreement >= 0.8 and kappa >= 0.7"]
+        R["sheet check"] = {"labels": H["labels"], **chk}
+        R["final readings"] = {c: r if chk["passed"] else
+                               f"neither hypothesis called supported: the sheet check failed (primary agreement "
+                               f"{chk['agreement']:.2f}, kappa {chk['kappa']:.2f}; needs 0.8 and 0.7). "
+                               f"The rule on the difference alone gives: {r}" for c, r in R["readings"].items()}
     ca = [r for r in none if r["code"] == "CONCEPTUAL" and r["behaviour"] == "argued"]
     R["conceptual: share of the gap the selection accounts for"] = share_explained(
         ca, [r for r in u if r["code"] == "CONCEPTUAL"], reps=reps)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(R, indent=1, default=float) + "\n")
     print(f"wrote {out}")
+    return R
+
+
+# --- Otis's sheet (no calls) ------------------------------------------------------------------
+
+HANDCHECK = DIR / "handcheck.json"
+GATE_AGREE, GATE_KAPPA = B.GATE_AGREE, B.GATE_KAPPA    # 0.8 and 0.7 (hypotheses file)
+
+
+def score(labelled: str) -> dict:
+    """behaviour.score as sheet 4, plus agreement and κ on the three merged categories (mismatch =
+    false claim + silent switch), as terminal_behaviour.score. A label file without the item texts
+    is joined to the sheet's texts by id. The check in the hypotheses file is on the primary
+    category: agreement >= 0.8 and κ >= 0.7."""
+    import tempfile
+
+    d = B.SHEET_DIR
+    L = [json.loads(l) for l in open(labelled)]
+    sheet = {r["id"]: r for r in map(json.loads, open(d / f"{SHEET_STEM}.jsonl"))}
+    assert sorted(r["id"] for r in L) == sorted(sheet), "label ids differ from the sheet's"
+    joined = labelled
+    if all("cot" not in r for r in L):
+        tmp = tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False)
+        _write_jsonl(Path(tmp.name), [{**r, "cot": sheet[r["id"]]["cot"]} for r in L])
+        joined = tmp.name
+    five = B.score(joined, 4)
+    side = {r["id"]: r for r in map(json.loads, open(d / f"{SHEET_STEM}.sidecar.jsonl"))}
+    J = {r["key"]: r for r in map(json.loads, open(JUDGE))}
+    lab = {r["id"]: B._hand_set(r["label"]) for r in L}
+    ids = sorted(i for i in lab if lab[i])
+    m3 = lambda c: "MISMATCH" if c in ("MISREADING", "SILENT_SWITCH") else c   # noqa: E731
+    hp = [m3(B.primary_of(lab[i])) for i in ids]
+    jp = [m3(J[side[i]["key"]]["primary"]) for i in ids]
+    three = {"labelled": len(ids), "agreement": sum(a == b for a, b in zip(hp, jp)) / len(ids),
+             "kappa": B.cohen_kappa(hp, jp),
+             "confusion (hand|judge)": {f"{a}|{b}": k for (a, b), k in sorted(Counter(zip(hp, jp)).items())}}
+    prim = five["primary"]
+    R = {"labels": str(labelled), "exploratory": "10 Dec 2026",
+         "check (hypotheses file): primary agreement >= 0.8 and kappa >= 0.7": {
+             **prim, "passed": prim["agreement"] >= GATE_AGREE and prim["kappa"] >= GATE_KAPPA},
+         "five categories (behaviour.score, derived primary)": {k: five[k] for k in (
+             "labelled", "primary", "exact-set agreement", "per category (contains)",
+             "primary confusion (hand|judge)", "hand primary", "judge primary")},
+         "three categories (mismatch merged)": three,
+         "items": [{"id": i, "key": side[i]["key"], "code": side[i]["code"], "hand": list(lab[i]),
+                    "judge": J[side[i]["key"]]["categories"], "hand primary": B.primary_of(lab[i]),
+                    "judge primary": J[side[i]["key"]]["primary"]} for i in ids]}
+    HANDCHECK.write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n")
     return R
 
 
@@ -434,7 +491,9 @@ def main() -> None:
     if a.analyse:
         analyse()
     if a.score:
-        B.score(a.score, sheet_no=4)
+        R = score(a.score)
+        print(json.dumps({k: R[k] for k in ("check (hypotheses file): primary agreement >= 0.8 and kappa >= 0.7",
+                                             "three categories (mismatch merged)")}, indent=1))
 
 
 if __name__ == "__main__":

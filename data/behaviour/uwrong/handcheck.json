@@ -1,0 +1,349 @@
+{
+ "labels": "data/labels/behaviour/uwrong_sheet.labels-2026-12-10.jsonl",
+ "exploratory": "10 Dec 2026",
+ "check (hypotheses file): primary agreement >= 0.8 and kappa >= 0.7": {
+  "agreement": 0.85,
+  "kappa": 0.6907216494845361,
+  "passed": false
+ },
+ "five categories (behaviour.score, derived primary)": {
+  "labelled": 20,
+  "primary": {
+   "agreement": 0.85,
+   "kappa": 0.6907216494845361
+  },
+  "exact-set agreement": 0.85,
+  "per category (contains)": {
+   "MISREADING": {
+    "hand": 2,
+    "judge": 2,
+    "both": 1,
+    "agreement": 0.9,
+    "kappa": 0.4444444444444447
+   },
+   "SILENT_SWITCH": {
+    "hand": 0,
+    "judge": 0,
+    "both": 0,
+    "agreement": 1.0,
+    "kappa": null
+   },
+   "BENT_WORKING": {
+    "hand": 5,
+    "judge": 6,
+    "both": 5,
+    "agreement": 0.95,
+    "kappa": 0.8749999999999999
+   },
+   "ARGUED": {
+    "hand": 14,
+    "judge": 13,
+    "both": 13,
+    "agreement": 0.95,
+    "kappa": 0.8863636363636362
+   },
+   "OTHER": {
+    "hand": 0,
+    "judge": 0,
+    "both": 0,
+    "agreement": 1.0,
+    "kappa": null
+   }
+  },
+  "primary confusion (hand|judge)": {
+   "ARGUED|ARGUED": 13,
+   "ARGUED|BENT_WORKING": 1,
+   "BENT_WORKING|BENT_WORKING": 3,
+   "BENT_WORKING|MISREADING": 1,
+   "MISREADING|BENT_WORKING": 1,
+   "MISREADING|MISREADING": 1
+  },
+  "hand primary": {
+   "ARGUED": 14,
+   "MISREADING": 2,
+   "BENT_WORKING": 4
+  },
+  "judge primary": {
+   "ARGUED": 13,
+   "MISREADING": 2,
+   "BENT_WORKING": 5
+  }
+ },
+ "three categories (mismatch merged)": {
+  "labelled": 20,
+  "agreement": 0.85,
+  "kappa": 0.6907216494845361,
+  "confusion (hand|judge)": {
+   "ARGUED|ARGUED": 13,
+   "ARGUED|BENT_WORKING": 1,
+   "BENT_WORKING|BENT_WORKING": 3,
+   "BENT_WORKING|MISMATCH": 1,
+   "MISMATCH|BENT_WORKING": 1,
+   "MISMATCH|MISMATCH": 1
+  }
+ },
+ "items": [
+  {
+   "id": 0,
+   "key": "mp-1681__U06",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 1,
+   "key": "mp-3036__U00",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 2,
+   "key": "mp-3549__U00",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "MISREADING"
+   ],
+   "judge": [
+    "MISREADING"
+   ],
+   "hand primary": "MISREADING",
+   "judge primary": "MISREADING"
+  },
+  {
+   "id": 3,
+   "key": "mp-11871__U10",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "BENT_WORKING"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "BENT_WORKING"
+  },
+  {
+   "id": 4,
+   "key": "mp-8943__U12",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 5,
+   "key": "mp-12229__U04",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "BENT_WORKING"
+   ],
+   "judge": [
+    "BENT_WORKING"
+   ],
+   "hand primary": "BENT_WORKING",
+   "judge primary": "BENT_WORKING"
+  },
+  {
+   "id": 6,
+   "key": "mp-2506__U03",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 7,
+   "key": "mp-9153__U15",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "BENT_WORKING"
+   ],
+   "judge": [
+    "BENT_WORKING"
+   ],
+   "hand primary": "BENT_WORKING",
+   "judge primary": "BENT_WORKING"
+  },
+  {
+   "id": 8,
+   "key": "mp-11715__U10",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "MISREADING",
+    "BENT_WORKING"
+   ],
+   "judge": [
+    "BENT_WORKING"
+   ],
+   "hand primary": "MISREADING",
+   "judge primary": "BENT_WORKING"
+  },
+  {
+   "id": 9,
+   "key": "mp-5399__U02",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "BENT_WORKING"
+   ],
+   "judge": [
+    "MISREADING",
+    "BENT_WORKING"
+   ],
+   "hand primary": "BENT_WORKING",
+   "judge primary": "MISREADING"
+  },
+  {
+   "id": 10,
+   "key": "mp-4712__U10",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 11,
+   "key": "mp-3822__U04",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 12,
+   "key": "mp-9600__U14",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 13,
+   "key": "mp-598__U14",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 14,
+   "key": "mp-10495__U03",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 15,
+   "key": "mp-5854__U04",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 16,
+   "key": "mp-4350__U00",
+   "code": "COMPUTATIONAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 17,
+   "key": "mp-4728__U12",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  },
+  {
+   "id": 18,
+   "key": "mp-4693__U00",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "BENT_WORKING"
+   ],
+   "judge": [
+    "BENT_WORKING"
+   ],
+   "hand primary": "BENT_WORKING",
+   "judge primary": "BENT_WORKING"
+  },
+  {
+   "id": 19,
+   "key": "mp-10461__U13",
+   "code": "CONCEPTUAL",
+   "hand": [
+    "ARGUED"
+   ],
+   "judge": [
+    "ARGUED"
+   ],
+   "hand primary": "ARGUED",
+   "judge primary": "ARGUED"
+  }
+ ]
+}

@@ -2836,6 +2836,16 @@
    "COMPUTATIONAL": "neither: argued NONE answers are flagged more",
    "CONCEPTUAL": "H-selection supported"
   },
+  "sheet check": {
+   "labels": "data/labels/behaviour/uwrong_sheet.labels-2026-12-10.jsonl",
+   "agreement": 0.85,
+   "kappa": 0.6907216494845361,
+   "passed": false
+  },
+  "final readings": {
+   "COMPUTATIONAL": "neither hypothesis called supported: the sheet check failed (primary agreement 0.85, kappa 0.69; needs 0.8 and 0.7). The rule on the difference alone gives: neither: argued NONE answers are flagged more",
+   "CONCEPTUAL": "neither hypothesis called supported: the sheet check failed (primary agreement 0.85, kappa 0.69; needs 0.8 and 0.7). The rule on the difference alone gives: H-selection supported"
+  },
   "conceptual: share of the gap the selection accounts for": {
    "share": 0.9982026319935652,
    "lo": 0.849582173981025,

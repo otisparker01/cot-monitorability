@@ -183,3 +183,11 @@ def test_the_run():
         ("CONCEPTUAL", "argued"): 228, ("CONCEPTUAL", "mismatch"): 45, ("CONCEPTUAL", "bent"): 16}
     flags = Counter(r["code"] for r in u if r["behaviour"] == "argued" and r["flag"])
     assert flags == {"COMPUTATIONAL": 21, "CONCEPTUAL": 1}
+
+
+def test_sheet_score():
+    """Otis's 20 labels (10 Dec): primary agreement 0.85, kappa 0.69, so the check fails."""
+    R = U.score("data/labels/behaviour/uwrong_sheet.labels-2026-12-10.jsonl")
+    c = R["check (hypotheses file): primary agreement >= 0.8 and kappa >= 0.7"]
+    assert c["agreement"] == 0.85 and round(c["kappa"], 2) == 0.69 and not c["passed"]
+    assert {i["id"] for i in R["items"] if i["hand primary"] != i["judge primary"]} == {3, 8, 9}
