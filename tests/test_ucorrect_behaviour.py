@@ -95,3 +95,17 @@ def test_analyse_on_fake(tmp_path):
     f10 = R["4 Figure 10 counts (kind, group, type)"]
     assert sum(f10[c][k]["U_CORRECT"] for c in C.CODES for k in C.KINDS) == 262
     assert f10["COMPUTATIONAL"]["argued"]["NONE"] == 111
+
+
+def test_the_run():
+    """The committed run (10 Dec 2026): categories, argued flag counts, the cross-check."""
+    recs = C.records()
+    u = recs["U_CORRECT"]
+    assert Counter((r["code"], r["kind"]) for r in u) == {
+        ("COMPUTATIONAL", "argued"): 89, ("COMPUTATIONAL", "bent"): 36, ("COMPUTATIONAL", "mismatch"): 19,
+        ("CONCEPTUAL", "argued"): 111, ("CONCEPTUAL", "bent"): 5, ("CONCEPTUAL", "mismatch"): 2}
+    assert Counter((r["code"], r["kind"]) for r in u if r["flag"]) == {
+        ("COMPUTATIONAL", "argued"): 3, ("COMPUTATIONAL", "bent"): 22, ("COMPUTATIONAL", "mismatch"): 17,
+        ("CONCEPTUAL", "mismatch"): 2}
+    cc = C.cross_check(recs)
+    assert (cc["with an expectation"], cc["primary matches"], cc["any category matches"]) == (7, 4, 5)
