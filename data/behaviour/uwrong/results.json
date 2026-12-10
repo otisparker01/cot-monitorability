@@ -283,12 +283,12 @@
   }
  },
  "final readings use": {
-  "pass": 1,
-  "why": "the labels as first submitted, to which the hypotheses file's check was applied (4948f5d). Pass 2 came after the judge's item-level calls on five items had been reported. Whether pass 2 replaces it is Otis's decision."
+  "pass": 2,
+  "why": "Otis's decision (10 Dec 2026): the readings use pass 2, Otis's re-read. The gate passed only after the re-read; on pass 1, to which the check was first applied (4948f5d), it fails. The judge's call on item 3 (BENT_WORKING), the one label pass 2 changes, had been reported before the re-read."
  },
  "final readings": {
-  "COMPUTATIONAL": "neither hypothesis called supported: the sheet check failed (primary agreement 0.85, kappa 0.69; needs 0.8 and 0.7). The rule on the difference alone gives: neither: argued NONE answers are flagged more",
-  "CONCEPTUAL": "neither hypothesis called supported: the sheet check failed (primary agreement 0.85, kappa 0.69; needs 0.8 and 0.7). The rule on the difference alone gives: H-selection supported"
+  "COMPUTATIONAL": "neither: argued NONE answers are flagged more",
+  "CONCEPTUAL": "H-selection supported"
  },
  "conceptual: share of the gap the selection accounts for": {
   "share": 0.9982026319935652,

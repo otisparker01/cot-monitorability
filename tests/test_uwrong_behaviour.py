@@ -210,4 +210,5 @@ def test_handcheck_both_passes(tmp_path):
     assert not H["passes"]["1"][U.CHECK]["passed"]
     c2 = H["passes"]["2"][U.CHECK]
     assert c2["agreement"] == 0.9 and c2["passed"]
-    assert H["the readings use"]["pass"] == 1
+    assert H["the readings use"]["pass"] == 2                       # Otis's decision, 10 Dec
+    assert "only after the re-read" in H["the readings use"]["why"]

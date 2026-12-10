@@ -437,9 +437,10 @@ PASSES = {
                 "without seeing the judge's item-level calls. Those calls for items 0, 3, 8, 9 and 18 (item 3: "
                 "BENT_WORKING) had been reported, in the results report and the reply of 4948f5d, before this pass."},
 }
-READINGS_USE = {"pass": 1, "why": "the labels as first submitted, to which the hypotheses file's check was applied "
-                                  "(4948f5d). Pass 2 came after the judge's item-level calls on five items had been "
-                                  "reported. Whether pass 2 replaces it is Otis's decision."}
+READINGS_USE = {"pass": 2, "why": "Otis's decision (10 Dec 2026): the readings use pass 2, Otis's re-read. The gate "
+                                  "passed only after the re-read; on pass 1, to which the check was first applied "
+                                  "(4948f5d), it fails. The judge's call on item 3 (BENT_WORKING), the one label pass "
+                                  "2 changes, had been reported before the re-read."}
 
 
 def score(labelled: str, score_file: Path | None = None) -> dict:

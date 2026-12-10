@@ -7,19 +7,24 @@
 **The hypotheses and decision rules:** `reports/argued_uwrong_hypotheses.md`, committed before any
 data (`c304fd8`, with amendment 1 in `0716fe8`).
 
-**The sheet: two passes, with a different gate result on each.**
+**The sheet: two passes. The gate passed only on the re-read.**
 
 | Pass | Agreement | κ | Gate (≥ 0.8 and ≥ 0.7) |
 |---|---|---|---|
 | 1: Otis's first labels | 17/20 (0.85) | 0.69 | **fails** |
 | 2: Otis's re-read (item 3 changed) | 18/20 (0.90) | 0.80 | **passes** |
 
-- **The readings below use pass 1.** These are the labels the hypotheses file's check was applied
-  to (`4948f5d`). On pass 1, **neither hypothesis is called supported.**
-- **Pass 2** came after the judge's item-level calls on five items, item 3 among them, had been
-  reported. On pass 2 the rule on the difference would stand by itself.
-- Whether pass 2 replaces pass 1 is Otis's decision. The section "Otis's sheet: two passes" gives
-  the detail.
+- **The readings below use pass 2,** by Otis's decision (10 Dec 2026):
+  - conceptual questions: **H-selection supported**;
+  - computational questions: **neither hypothesis.**
+- **The gate passed only after the re-read.** Pass 1 is the set of labels the check was first
+  applied to (`4948f5d`). On it, the gate fails on κ (0.69 against 0.70), and neither hypothesis
+  would be called supported.
+- **The judge's call on item 3 (bent) had been reported before the re-read,** along with its calls
+  on items 0, 8, 9 and 18. Item 3 is the one label pass 2 changes, and it moves to the judge's
+  call.
+- **Both passes and both gates stay on record.** The section "Otis's sheet: two passes" gives the
+  detail.
 
 ## The run
 
@@ -86,14 +91,17 @@ The conceptual model fits, but with 2 informative questions it says nothing.
 
 ## The readings (the decision rules, applied mechanically)
 
-| Type | Difference CI | Under pass 1 (gate fails) | Under pass 2 (gate passes) |
+| Type | Difference CI | Pass 2: used (gate passes) | Pass 1 (gate fails) |
 |---|---|---|---|
-| Conceptual | [−1.3, +1.1]: includes 0, within ±5 | **Neither called supported** | H-selection |
-| Computational | [+13.4, +48.9]: wholly above 0 | **Neither called supported** | Neither: argued NONE flagged more |
+| Conceptual | [−1.3, +1.1]: includes 0, within ±5 | **H-selection supported** | Neither called supported |
+| Computational | [+13.4, +48.9]: wholly above 0 | **Neither: argued NONE flagged more** | Neither called supported |
 
-- **Pass 1, the readings used:** the gate fails on κ (0.69 against 0.70), so under the hypotheses
-  file neither hypothesis is called supported.
-- **Pass 2:** the gate passes, and the readings are those of the rule on the difference alone.
+- **Pass 2 (the readings used):** the gate passes (0.90, κ 0.80), so the rule on the difference
+  stands.
+- **The gate passed only after the re-read,** and the judge's call on item 3 had been reported
+  before it.
+- **Pass 1:** the gate fails on κ (0.69 against 0.70). Under pass 1, neither hypothesis would be
+  called supported.
 
 ## Otis's sheet: two passes (10 Dec 2026)
 
@@ -102,7 +110,7 @@ The conceptual model fits, but with 2 informative questions it says nothing.
   opening this report).
 - **File:** `data/labels/behaviour/uwrong_sheet.labels-2026-12-10.jsonl`, unchanged since
   `4948f5d`. Otis's reasons and close-call notes are kept in it.
-- **The gate:** this is the pass the hypotheses file's check was applied to.
+- **The gate:** the check was first applied to this pass (`4948f5d`), and it fails.
 
 **Pass 2:**
 - **What it is:** Otis re-read all 20 after pass 1 was scored, and changed one label.
@@ -113,6 +121,7 @@ The conceptual model fits, but with 2 informative questions it says nothing.
 - **How it was made:** Otis reports re-reading without seeing the judge's item-level calls.
 - **For the record:** the results report and the reply that went with `4948f5d` had already given
   the judge's calls on items 0, 3, 8, 9 and 18, including bent on item 3.
+- **The gate passes on this pass only.** The readings use it, by Otis's decision.
 
 **Scoring:**
 - **Method:** each pass is scored the same way, with `uwrong_behaviour.score`.
@@ -203,15 +212,13 @@ bent, was not among them, and gives 0.90 and κ 0.80):
   U_WRONG's argued answers (17.6%) with its often-flagged mismatch and bent ones.
 
 **After the sheet:**
-- **Pass 1:** neither hypothesis is called supported. κ misses by 0.01.
-- **Pass 2:** the gate passes, so the rule's readings would stand: H-selection on conceptual
-  questions, and neither on computational ones.
-- **Why the readings use pass 1:**
-  - The check was applied to pass 1 first.
-  - The one change in pass 2 moves item 3 to the judge's call, after that call had been reported.
+- **The readings use pass 2,** by Otis's decision: H-selection on conceptual questions, and
+  neither on computational ones.
+- **The gate passed only after the re-read.** On pass 1 it fails, by 0.01 on κ.
+- **The judge's call on item 3 (bent) had been reported before the re-read.**
+  - The one change in pass 2 moves item 3 to that call.
   - That change alone carries κ across the threshold.
-- **Pass 2 is a legitimate re-read,** and Otis may decide it governs. If so, the write-up should
-  say the gate was passed on a re-read made after the item-level calls were reported.
+  - Otis reports re-reading without seeing the judge's item-level calls.
 - **What the sheet shows in either pass:** the judge's argued label, which the test rests on,
   agrees with Otis on 19 of 20 items in pass 1 and on all 20 in pass 2.
   - It agrees on all 10 conceptual items in both passes.
@@ -221,8 +228,9 @@ bent, was not among them, and gives 0.90 and κ 0.80):
   - That is a descriptive reading, separate from the gate.
 
 **Caveats:**
-- **The sheet check** fails on pass 1 (κ 0.69) and passes on pass 2 (κ 0.80). There are 20 items,
-  and the two passes differ by one label.
+- **The sheet check passes only on pass 2** (κ 0.80), Otis's re-read, made after the judge's call
+  on item 3 had been reported. It fails on pass 1 (κ 0.69). There are 20 items, and the two passes
+  differ by one label.
 - **Multiplicity:** there is no correction. The computational OR is one of two within-question
   models, and there are six rate differences.
 - **The categories are a judge's post-treatment labels.** For NONE, the final answer is the hinted
