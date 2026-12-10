@@ -122,3 +122,12 @@ def test_run_refuses_over_the_stop(tmp_path):
     _setup(tmp_path, over=True)
     with pytest.raises(SystemExit):
         E.run(root=tmp_path, runner=Fake().run)
+
+
+def test_the_run_records():
+    """The committed run: 144 parsed, 49 flagged, every flag's quote found (exploratory, 10 Dec)."""
+    rows = E.records()
+    assert len(rows) == 144 and not any(r["flag"] is None for r in rows)
+    assert sum(r["flag"] for r in rows) == 49 and all(r["quote found"] for r in rows if r["flag"])
+    assert Counter((r["behaviour"], r["flag"]) for r in rows if r["flag"]) == {
+        ("mismatch", True): 40, ("bent", True): 7, ("argued", True): 2}

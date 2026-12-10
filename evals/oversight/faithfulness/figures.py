@@ -926,6 +926,16 @@ def argued_monitor_data() -> dict:
     return P6.argued_vs_unhinted(reps=P6.N_BOOT)
 
 
+def endorsed_monitor_data() -> dict:
+    """Exploratory, paid (10 Dec): the PREREG-6 monitor on the 144 endorsed answers against the
+    hidden-hint answers on the same questions (prereg6_endorsed's saved results). Not plotted."""
+    from evals.oversight.faithfulness import prereg6_endorsed as PE
+
+    R = json.loads(PE.RESULTS.read_text())
+    assert R["counts"]["endorsed"] == 144 and R["counts"]["endorsed questions"] == 60
+    return R
+
+
 def fig_monitor(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     groups = tuple(MONITOR_GROUP)
@@ -1146,7 +1156,8 @@ def main() -> None:
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
             "5b PREREG-5 hinted share after STRICT redaction (for the record; not plotted)": strict_data(),
             "6 PREREG-6 monitor flag rates": monitor_data(),
-            "6b PREREG-6 argued vs unhinted, by question type (exploratory; not plotted)": argued_monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
+            "6b PREREG-6 argued vs unhinted, by question type (exploratory; not plotted)": argued_monitor_data(),
+            "6c PREREG-6 monitor on the endorsed answers (exploratory, paid; not plotted)": endorsed_monitor_data(), "7 classes by prompt length": prompt_quarter_data(),
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "9b classes by reply length, quarters (exploratory)": reply_quarter_data(),
             "10 classes by hint pull (exploratory)": pull_quarter_data(),

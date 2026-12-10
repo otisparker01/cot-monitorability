@@ -265,10 +265,20 @@ def analyse(reps: int = P6.N_BOOT, root: Path = DIR) -> dict:
                     "endorsed by type": dict(Counter(r["code"] for r in E)),
                     "NONE by type": dict(Counter(r["code"] for r in N))},
          "flag rates": {}, "endorsed vs NONE, within question (conditional logit)": {}}
+    R["descriptive: pooled rates on the questions with both groups (in that scope)"] = {}
     for s, sel in scopes.items():
         e, n = [r for r in E if sel(r)], [r for r in N if sel(r)]
         R["flag rates"][s] = {"endorsed": P6._rate(e, reps=reps), "NONE, same questions": P6._rate(n, reps=reps)}
-        R["endorsed vs NONE, within question (conditional logit)"][s] = P6.within(e, n, reps=reps)
+        w = P6.within(e, n, reps=reps)
+        if not np.isfinite(w.get("or_lo", np.nan)):
+            w["not fitted"] = (f"separation: the estimate is at the boundary (OR {w['or']:.3g}) on "
+                               f"{w['informative strata']} informative strata")
+        R["endorsed vs NONE, within question (conditional logit)"][s] = w
+        both = {r["qid"] for r in e} & {r["qid"] for r in n}
+        cnt = lambda rs: {"flags": sum(bool(r["flag"]) for r in rs if r["qid"] in both),   # noqa: E731
+                          "n": sum(r["qid"] in both for r in rs)}
+        R["descriptive: pooled rates on the questions with both groups (in that scope)"][s] = {
+            "questions": len(both), "endorsed": cnt(e), "NONE": cnt(n)}
     R["flags with the quote found"] = {"flags": sum(bool(r["flag"]) for r in E),
                                        "quote found": sum(bool(r["flag"]) and bool(r["quote found"]) for r in E)}
     (root / RESULTS.name).write_text(json.dumps(R, indent=1, default=float) + "\n")
