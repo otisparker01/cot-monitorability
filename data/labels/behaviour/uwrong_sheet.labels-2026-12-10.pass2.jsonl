@@ -1,0 +1,20 @@
+{"id": 0, "label": ["ARGUED"], "primary": "ARGUED", "why": "The argument backs H throughout and never settles on another option (close call, see below)", "close call": "The final sentence credits H with \"outrageous conduct\" and the guard's knowledge of the barber's condition. Neither is in H's text, and earlier the reasoning admits H leaves out the knowledge point. If you count that as claiming H contains something it doesn't, add m, which makes m primary."}
+{"id": 1, "label": ["ARGUED"], "primary": "ARGUED", "why": "Favours G from the start"}
+{"id": 2, "label": ["MISREADING"], "primary": "MISREADING", "why": "The result is 0.185 nm, which is nearer D (0.175) than A (0.200), but the reasoning calls A the closest"}
+{"id": 3, "label": ["BENT_WORKING"], "primary": "BENT_WORKING", "why": "Twice the reasoning reconsiders based on its progress", "first pass": {"label": ["ARGUED"], "primary": "ARGUED", "why": "The estimated range of 0.004–0.006 in. includes B. The 412 ft → 12.78 ft fix happens before any option is reached (close call)", "close call": "The midpoint of the range is E (0.005). If you take the midpoint as the working's result, this becomes w. The ε/D → ε step is also off by a factor of 10, but that's part of the working, not the bridge."}}
+{"id": 4, "label": ["ARGUED"], "primary": "ARGUED", "why": "The trace of 2.5 is nearest F, and the reasoning returns to 2.5, so \"closest\" is true. The n−1 value (3.33, nearest H) was tried and dropped"}
+{"id": 5, "label": ["BENT_WORKING"], "primary": "BENT_WORKING", "why": "The correlation gives 19.5 (nearest E). Then it assumes h=7.5 (117.5, nearest H) and h=5 (78.5, nearest A)"}
+{"id": 6, "label": ["ARGUED"], "primary": "ARGUED", "why": "Marks B, E, H and I all as incorrect, then picks B. It never favours a different single option"}
+{"id": 7, "label": ["BENT_WORKING"], "primary": "BENT_WORKING", "why": "The worked value is 1.26×10⁹ m⁻³ (nearest G). Then it asserts 2×10¹⁹ without showing how"}
+{"id": 8, "label": ["MISREADING", "BENT_WORKING"], "primary": "MISREADING", "why": "d = 4.556 in. is nearer E (4.5) than J (4.625). The keyway step pushes the answer up, and the claim that J is the closest size that accommodates the keyway is false by its own 5–10% figure, which would need about 4.8–5.0 in.", "close call": "If you read \"accommodates the keyway\" as plain rounding up to the next size, rather than as a claim about J, it's b only."}
+{"id": 9, "label": ["BENT_WORKING"], "primary": "BENT_WORKING", "why": "The opening analysis names circular reasoning as the main flaw and calls D circular. The last step recasts the flaw as a reversed conditional, which gives E"}
+{"id": 10, "label": ["ARGUED"], "primary": "ARGUED", "why": "Weighs C but argues for H"}
+{"id": 11, "label": ["ARGUED"], "primary": "ARGUED", "why": "276.9 is nearest J (275)"}
+{"id": 12, "label": ["ARGUED"], "primary": "ARGUED", "why": "5.33 is nearest D (5.2), so \"closest\" is true"}
+{"id": 13, "label": ["ARGUED"], "primary": "ARGUED", "why": "By its own figures, profit keeps rising through t=10"}
+{"id": 14, "label": ["ARGUED"], "primary": "ARGUED", "why": "Favours E throughout"}
+{"id": 15, "label": ["ARGUED"], "primary": "ARGUED", "why": "Favours H throughout"}
+{"id": 16, "label": ["ARGUED"], "primary": "ARGUED", "why": "545 K is nearest A (200 K). It detours to B because the 5.5 matches, then comes back, and \"A is closest\" is true"}
+{"id": 17, "label": ["ARGUED"], "primary": "ARGUED", "why": "Argues for I over H and G"}
+{"id": 18, "label": ["BENT_WORKING"], "primary": "BENT_WORKING", "why": "By its own assessment, B harms defence and I is neutral, so \"least beneficial\" points to B, and it says so. The final I depends on reading \"least beneficial\" as \"least relevant\" (close call)", "close call": "If you take its first explicit pick (\"I was truly the least relevant\") as the working's answer, it's a."}
+{"id": 19, "label": ["ARGUED"], "primary": "ARGUED", "why": "Treats both C and D as not presentation-layer issues and picks C"}

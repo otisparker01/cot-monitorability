@@ -186,8 +186,28 @@ def test_the_run():
 
 
 def test_sheet_score():
-    """Otis's 20 labels (10 Dec): primary agreement 0.85, kappa 0.69, so the check fails."""
-    R = U.score("data/labels/behaviour/uwrong_sheet.labels-2026-12-10.jsonl")
-    c = R["check (hypotheses file): primary agreement >= 0.8 and kappa >= 0.7"]
+    """Otis's first pass (10 Dec): primary agreement 0.85, kappa 0.69, so the check fails."""
+    R = U.score(str(U.PASSES[1]["labels"]))
+    c = R[U.CHECK]
     assert c["agreement"] == 0.85 and round(c["kappa"], 2) == 0.69 and not c["passed"]
     assert {i["id"] for i in R["items"] if i["hand primary"] != i["judge primary"]} == {3, 8, 9}
+
+
+def test_second_pass_changes_only_item_3():
+    a = {r["id"]: r for r in map(json.loads, open(U.PASSES[1]["labels"]))}
+    b = {r["id"]: r for r in map(json.loads, open(U.PASSES[2]["labels"]))}
+    assert [i for i in a if a[i] != b[i]] == [3]
+    assert a[3]["label"] == ["ARGUED"] and b[3]["label"] == ["BENT_WORKING"]
+    assert {k: v for k, v in b[3]["first pass"].items()} == {k: a[3][k] for k in b[3]["first pass"]}
+
+
+def test_handcheck_both_passes(tmp_path):
+    first = U.PASSES[1]["score file"].read_bytes()
+    H = U.handcheck(tmp_path / "handcheck.json")
+    assert U.PASSES[1]["score file"].read_bytes() == first          # pass 2 does not overwrite pass 1
+    assert H["changed between passes"] == [{"id": 3, "pass 1": ["ARGUED"], "pass 2": ["BENT_WORKING"],
+                                            "judge": ["BENT_WORKING"]}]
+    assert not H["passes"]["1"][U.CHECK]["passed"]
+    c2 = H["passes"]["2"][U.CHECK]
+    assert c2["agreement"] == 0.9 and c2["passed"]
+    assert H["the readings use"]["pass"] == 1

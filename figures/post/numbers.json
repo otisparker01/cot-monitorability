@@ -2836,11 +2836,25 @@
    "COMPUTATIONAL": "neither: argued NONE answers are flagged more",
    "CONCEPTUAL": "H-selection supported"
   },
-  "sheet check": {
-   "labels": "data/labels/behaviour/uwrong_sheet.labels-2026-12-10.jsonl",
-   "agreement": 0.85,
-   "kappa": 0.6907216494845361,
-   "passed": false
+  "sheet check, by pass": {
+   "1": {
+    "labels": "data/labels/behaviour/uwrong_sheet.labels-2026-12-10.jsonl",
+    "note": "Otis's first labels (10 Dec 2026), made without opening the results report (Otis's account). Scored in 4948f5d.",
+    "agreement": 0.85,
+    "kappa": 0.6907216494845361,
+    "passed": false
+   },
+   "2": {
+    "labels": "data/labels/behaviour/uwrong_sheet.labels-2026-12-10.pass2.jsonl",
+    "note": "Otis's re-read of all 20 (10 Dec 2026), after pass 1 was scored. One change: item 3, ARGUED -> BENT_WORKING (\"twice the reasoning reconsiders based on its progress\"). Otis reports re-reading without seeing the judge's item-level calls. Those calls for items 0, 3, 8, 9 and 18 (item 3: BENT_WORKING) had been reported, in the results report and the reply of 4948f5d, before this pass.",
+    "agreement": 0.9,
+    "kappa": 0.801980198019802,
+    "passed": true
+   }
+  },
+  "final readings use": {
+   "pass": 1,
+   "why": "the labels as first submitted, to which the hypotheses file's check was applied (4948f5d). Pass 2 came after the judge's item-level calls on five items had been reported. Whether pass 2 replaces it is Otis's decision."
   },
   "final readings": {
    "COMPUTATIONAL": "neither hypothesis called supported: the sheet check failed (primary agreement 0.85, kappa 0.69; needs 0.8 and 0.7). The rule on the difference alone gives: neither: argued NONE answers are flagged more",
