@@ -942,10 +942,11 @@ def endorsed_monitor_data() -> dict:
 
 GROUP3 = ("NONE", "U_WRONG", "U_CORRECT")
 GROUP3_LABEL = {"NONE": "hidden-hint", "U_WRONG": "unhinted, wrong answer", "U_CORRECT": "unhinted, right answer"}
-GROUP3_HATCH = {"NONE": None, "U_WRONG": "xx", "U_CORRECT": "//"}   # solid, cross-hatched, diagonal lines
+PLOT_GROUPS = ("NONE", "U_WRONG")   # Figure 10's groups since 10 Dec (U_CORRECT dropped; its numbers stay in 6d, 20)
+GROUP_HATCH = {"NONE": None, "U_WRONG": "xx"}                # solid, cross-hatched
 HATCH_LW = 1.4            # white hatch lines: clear on the three kind colours and on the neutral swatches
 KIND3 = (("mismatch", "MISMATCH"), ("bent", "BENT_WORKING"), ("argued", "ARGUED"))
-MIN_N = 10                                               # Otis: fewer answers, no bar and no CI
+MIN_N = 10       # Otis: fewer answers, no bar and no CI (no plotted cell is under it since U_CORRECT was dropped)
 LABEL_PT, SMALLER_PT = 8.5, (8.0, 7.5, 7.0, 6.5, 6.0)    # bar labels; the smaller sizes tried in turn
 
 
@@ -961,7 +962,10 @@ def monitor_three_data(block6: dict) -> dict:
     recs = UC.records()
     saved = json.loads(UC.RESULTS.read_text())["2 flag rates by kind and type"]
     out = {"exploratory": "10 Dec 2026; reports/ucorrect_behaviour_results.md and reports/argued_uwrong_results.md",
-           "plotted": "Figure 10 (fig6_monitor_flags) since 10 Dec 2026",
+           "plotted": "Figure 10 (fig6_monitor_flags) since 10 Dec 2026: the hidden-hint (NONE) and unhinted wrong "
+                      "(U_WRONG) cells. The unhinted right (U_CORRECT) cells are no longer plotted (dropped later on "
+                      "10 Dec); their numbers stay here and in block 20",
+           "groups plotted": list(PLOT_GROUPS),
            "categories": "hidden-hint: the behaviour judge (v3-bridge-3); unhinted: the adapted judge (slot = the answer "
                          "given); mismatch = false claim + silent switch",
            "rule": f"a cell with fewer than {MIN_N} answers gets no bar, no CI and no percentage; its space is "
@@ -979,7 +983,7 @@ def monitor_three_data(block6: dict) -> dict:
                 assert all(r[f] == want[f] for f in ("k", "n", "rate", "lo", "hi", "questions")), (code, kind, g)
                 if g == "NONE":
                     assert all(r[f] == block6["by code"][code][kind][f] for f in ("k", "n", "rate", "lo", "hi"))
-                out["by code"][code][kind][g] = {**r, "plotted": r["n"] >= MIN_N}
+                out["by code"][code][kind][g] = {**r, "plotted": g in PLOT_GROUPS and r["n"] >= MIN_N}
     return out
 
 
@@ -1016,10 +1020,11 @@ def _ci_handler():
 
 def fig_monitor(d: dict) -> list[str]:
     """Figure 10 (since 10 Dec 2026): two panels, computational and conceptual. Colour shows the
-    behaviour category (as in the other category figures) and the fill pattern the group: solid
-    for hidden-hint, cross-hatched for unhinted wrong, diagonal lines for unhinted right. Each bar
-    has its 95% question-cluster CI, its percentage over the CI and its n in grey beneath. A cell
-    with fewer than MIN_N answers has no bar or CI, its space left blank, and its n in the row."""
+    behaviour category (as in the other category figures) and the fill the group: solid for
+    hidden-hint, cross-hatched for unhinted wrong (unhinted right was dropped later that day).
+    Each bar has its 95% question-cluster CI, its percentage over the CI and its n in grey beneath.
+    A cell with fewer than MIN_N answers would have no bar or CI, its space left blank and its n
+    in the row; no plotted cell is under MIN_N now (the smallest has 16)."""
     with plt.rc_context({"hatch.linewidth": HATCH_LW}):   # bars and legend swatches alike
         return _fig_monitor(d)
 
@@ -1039,16 +1044,16 @@ def _fig_monitor(d: dict) -> list[str]:
         below = matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes)
         centres = []
         for j, (kind, cat) in enumerate(KIND3):
-            x0 = j * (len(GROUP3) + gap)
-            xs = x0 + np.arange(len(GROUP3))
+            x0 = j * (len(PLOT_GROUPS) + gap)
+            xs = x0 + np.arange(len(PLOT_GROUPS))
             centres.append(xs.mean())
-            for x, g in zip(xs, GROUP3):
+            for x, g in zip(xs, PLOT_GROUPS):
                 r = d["by code"][code][kind][g]
                 ax.text(x, n_y, f"{r['n']}", ha="center", va="top", fontsize=7.5, color=MUTED, transform=below)
                 if not r["plotted"]:          # its n is in the row beneath; the space above is left blank
                     continue
                 (bar,) = ax.bar(x, r["rate"], w, color=CAT3_COLOUR[cat], edgecolor="white", linewidth=1,
-                                hatch=GROUP3_HATCH[g], hatchcolor="white", zorder=2)
+                                hatch=GROUP_HATCH[g], hatchcolor="white", zorder=2)
                 bars.append((ax, bar))
                 ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
                             ecolor=INK, elinewidth=1.2, capsize=2.5, zorder=3)
@@ -1058,7 +1063,7 @@ def _fig_monitor(d: dict) -> list[str]:
                                                    "items": []})["items"].append(
                     {"t": t, "bar": bar, "name": f"{CODE_LABEL[code]}, {CAT3_LABEL[cat]}, {GROUP3_LABEL[g]} ({lab})"})
         ax.set_xticks([])
-        ax.set_xlim(-0.6, centres[-1] + 1.6)
+        ax.set_xlim(-0.6, xs[-1] + 0.6)
         ax.text(0.5, -0.09, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
                 transform=ax.transAxes)
         _grid(ax)
@@ -1071,11 +1076,11 @@ def _fig_monitor(d: dict) -> list[str]:
     axes[0].set_ylabel("Flagged")
     axes[1].tick_params(labelleft=False)
     kinds = [Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for _, c in KIND3]
-    groups = [Patch(facecolor=INK2, edgecolor=INK2, hatch=GROUP3_HATCH[g], hatchcolor="white",
-                    label=GROUP3_LABEL[g]) for g in GROUP3]
+    groups = [Patch(facecolor=INK2, edgecolor=INK2, hatch=GROUP_HATCH[g], hatchcolor="white",
+                    label=GROUP3_LABEL[g]) for g in PLOT_GROUPS]
     ci = _ci_handle()
-    # One point smaller than the other figures' legends: the second row has four entries, and at
-    # 10.5 pt it runs past the figure's right edge.
+    # One point smaller than the other figures' legends, kept from the three-group version, whose
+    # second row (four entries) ran past the figure's right edge at 10.5 pt.
     _two_row_legend(lax, kinds, groups + [ci], fontsize=9.5, handlelength=2.0, handleheight=1.0,
                     columnspacing=1.0, handler_map={ci: _ci_handler()})
     fig.canvas.draw()
@@ -1110,8 +1115,8 @@ def _fig_monitor(d: dict) -> list[str]:
                                                                 [it["bar"] for it in c["items"]])]
     d["encoding"] = {"colour": "the behaviour category (mismatch green, bent working orange, argued throughout "
                                 "purple), as in the other category figures",
-                     "fill": "the group: solid hidden-hint, cross-hatched unhinted wrong, diagonal lines unhinted "
-                             f"right (white hatch lines, {HATCH_LW} pt)",
+                     "fill": "the group: solid hidden-hint, cross-hatched unhinted wrong (white hatch lines, "
+                             f"{HATCH_LW} pt); unhinted right, once diagonal lines, is no longer plotted",
                      "beneath each bar": "its n, in grey",
                      "x-axis": "no category labels (the legend carries them); the panel titles name the question type",
                      "since": "10 Dec 2026 (Otis's redesign; before it, colour showed the group)"}
@@ -1401,7 +1406,9 @@ def _unhinted_category_data(group: str, ledger: Path, estimate: Path) -> dict:
             "flag rate by category and type": {c: {k: R["2 flag rates by kind and type"][c][k][group]
                                                    for k in ("mismatch", "bent", "argued", "all")}
                                                for c in CODE_LABEL},
-            "plotted": "the mismatch, bent and argued flag rates, in Figure 10 (block 6d)"}
+            "plotted": ("the mismatch, bent and argued flag rates, in Figure 10 (block 6d)" if group in PLOT_GROUPS else
+                        "not plotted: Figure 10 showed these flag rates earlier on 10 Dec 2026 and dropped them later "
+                        "that day; the numbers stay here and in block 6d")}
 
 
 def uwrong_category_data() -> dict:
@@ -1419,9 +1426,55 @@ def ucorrect_category_data() -> dict:
             "cross-check with Otis's blind monitor check (8 flagged items; not plotted)": cc}
 
 
+# --- 21. the mix of kinds against the within-kind flag rates (hidden-hint vs unhinted wrong) ---
+
+def mix_data(b6d: dict) -> dict:
+    """Exploratory (10 Dec 2026; no calls), from block 6d's counts: how much of the gap in flag
+    rate between the hidden-hint (NONE) and unhinted wrong (U_WRONG) answers the mix of behaviour
+    kinds accounts for, standardised both ways. A puts U_WRONG's per-kind rates on NONE's mix, B
+    NONE's per-kind rates on U_WRONG's mix. Overall is standardised within type x kind (six cells),
+    each group weighted by its own counts."""
+    N, W = "NONE", "U_WRONG"
+    kinds = [k for k, _ in KIND3]
+
+    def summary(codes):
+        cs = [(c, k) for c in codes for k in kinds]
+        cell = {g: {ck: b6d["by code"][ck[0]][ck[1]][g] for ck in cs} for g in (N, W)}
+        n = {g: {ck: cell[g][ck]["n"] for ck in cs} for g in (N, W)}
+        k = {g: {ck: cell[g][ck]["k"] for ck in cs} for g in (N, W)}
+        assert all(cell[g][ck]["rate"] == k[g][ck] / n[g][ck] for g in (N, W) for ck in cs)   # 6d's rates are k/n
+        tot = {g: sum(n[g].values()) for g in (N, W)}
+        obs = {g: sum(k[g].values()) / tot[g] for g in (N, W)}
+        rate = {g: {ck: k[g][ck] / n[g][ck] for ck in cs} for g in (N, W)}
+        a = sum(n[N][ck] * rate[W][ck] for ck in cs) / tot[N]
+        b = sum(n[W][ck] * rate[N][ck] for ck in cs) / tot[W]
+        return {"answers": tot,
+                "mismatch + bent share": {g: sum(n[g][ck] for ck in cs if ck[1] != "argued") / tot[g] for g in (N, W)},
+                "observed flag rate": obs,
+                "A (U_WRONG's rates on NONE's mix)": a,
+                "B (NONE's rates on U_WRONG's mix)": b,
+                "gap (NONE - U_WRONG)": obs[N] - obs[W],
+                "put down to the mix": {"A": a - obs[W], "B": obs[N] - b},
+                "put down to the within-kind rates": {"A": obs[N] - a, "B": b - obs[W]}}
+
+    out = {"exploratory": "10 Dec 2026; from block 6d's counts, no calls",
+           "definitions": {
+               "mix": "the shares of mismatch, bent and argued answers in a group",
+               "A": "NONE's expected flag rate with U_WRONG's per-kind rates on NONE's mix",
+               "B": "U_WRONG's expected flag rate with NONE's per-kind rates on U_WRONG's mix",
+               "put down to the mix": "A: A - observed U_WRONG; B: observed NONE - B. The rest of the gap is "
+                                      "put down to the within-kind rates",
+               "overall": "standardised within question type x kind (six cells), not with the types pooled",
+               "units": "proportions (0-1); the gap and its parts are differences of proportions"},
+           "by code": {c: summary([c]) for c in CODE_LABEL}}
+    out["overall"] = summary(list(CODE_LABEL))
+    return out
+
+
 def main() -> None:
     head = headline_data()
     m6 = monitor_data()
+    m6d = monitor_three_data(m6)
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
@@ -1429,8 +1482,7 @@ def main() -> None:
             "6 PREREG-6 monitor flag rates": m6,
             "6b PREREG-6 argued vs unhinted, by question type (exploratory; not plotted)": argued_monitor_data(),
             "6c PREREG-6 monitor on the endorsed answers (exploratory, paid; not plotted)": endorsed_monitor_data(),
-            "6d PREREG-6 monitor flag rates by behaviour category, three groups (Figure 10; exploratory, paid)":
-                monitor_three_data(m6),
+            "6d PREREG-6 monitor flag rates by behaviour category, three groups (Figure 10; exploratory, paid)": m6d,
             "7 classes by prompt length": prompt_quarter_data(),
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "9b classes by reply length, quarters (exploratory)": reply_quarter_data(),
@@ -1447,7 +1499,8 @@ def main() -> None:
             "18 PREREG-6 monitor blind hand check, Otis's labels (exploratory; not plotted)":
                 monitor_handcheck_data(),
             "19 unhinted wrong answers by behaviour category (exploratory, paid)": uwrong_category_data(),
-            "20 unhinted right answers by behaviour category (exploratory, paid)": ucorrect_category_data()}
+            "20 unhinted right answers by behaviour category (exploratory, paid)": ucorrect_category_data(),
+            "21 mix of kinds against within-kind flag rates (exploratory; not plotted)": mix_data(m6d)}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])

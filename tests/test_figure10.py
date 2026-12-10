@@ -1,4 +1,4 @@
-"""Figure 10 (fig6_monitor_flags) since 10 Dec 2026 and numbers.json blocks 6d, 19 and 20 (no calls)."""
+"""Figure 10 (fig6_monitor_flags) since 10 Dec 2026 and numbers.json blocks 6d, 19, 20 and 21 (no calls)."""
 
 import json
 
@@ -14,15 +14,15 @@ def test_block_6d_cells():
     b = _nums()[B6D]
     cells = [(c, k, g, x) for c, v in b["by code"].items() for k, gs in v.items() for g, x in gs.items()]
     assert len(cells) == 18
-    assert [(c, k, g) for c, k, g, x in cells if not x["plotted"]] == [("CONCEPTUAL", "mismatch", "U_CORRECT"),
-                                                                       ("CONCEPTUAL", "bent", "U_CORRECT")]
-    assert all(x["plotted"] == (x["n"] >= 10) for *_, x in cells)
+    assert b["groups plotted"] == ["NONE", "U_WRONG"]                # U_CORRECT dropped; its numbers stay
+    assert all(x["plotted"] == (g != "U_CORRECT") for c, k, g, x in cells)
+    assert min(x["n"] for c, k, g, x in cells if x["plotted"]) == 16  # the under-10 rule triggers on no plotted cell
     n = {(c, k, g): x["n"] for c, k, g, x in cells}
     assert sum(v for (c, k, g), v in n.items() if g == "NONE") == 884
     assert sum(v for (c, k, g), v in n.items() if g == "U_WRONG") == 573
     assert sum(v for (c, k, g), v in n.items() if g == "U_CORRECT") == 262
     assert b["bar labels"]["left off"] == []                       # every plotted bar is labelled
-    assert list(b["bar labels"]["smaller font (pt)"]) == ["conceptual, argued throughout"]
+    assert b["bar labels"]["smaller font (pt)"] == {}                # with two bars, every cluster fits at 8.5 pt
     assert {"colour", "fill", "beneath each bar", "x-axis"} <= set(b["encoding"])
 
 
@@ -45,3 +45,25 @@ def test_blocks_19_and_20():
     assert r["flag rate by category and type"]["COMPUTATIONAL"]["all"]["k"] == 42
     cc = r["cross-check with Otis's blind monitor check (8 flagged items; not plotted)"]
     assert (cc["with an expectation"], cc["primary matches"]) == (7, 4)
+
+
+def test_block_21_matches_otis_figures():
+    """Otis's figures (10 Dec 2026), to one decimal place, against block 6d's counts."""
+    b = _nums()["21 mix of kinds against within-kind flag rates (exploratory; not plotted)"]
+    want = {"COMPUTATIONAL": (75.4, 58.1, 82.5, 45.8, 58.0, 12.2, 36.7, 73.2, 9.3),
+            "CONCEPTUAL": (45.3, 21.1, 19.9, 9.7, 19.9, 10.2, 10.2, 9.6, 10.3)}
+    for code, w in want.items():
+        r = b["by code"][code]
+        got = (r["mismatch + bent share"]["NONE"], r["mismatch + bent share"]["U_WRONG"],
+               r["observed flag rate"]["NONE"], r["observed flag rate"]["U_WRONG"],
+               r["A (U_WRONG's rates on NONE's mix)"], r["put down to the mix"]["A"], r["gap (NONE - U_WRONG)"],
+               r["B (NONE's rates on U_WRONG's mix)"], r["put down to the mix"]["B"])
+        assert tuple(round(100 * x, 1) for x in got) == w, code
+    o = b["overall"]
+    assert [round(100 * x, 1) for x in (o["A (U_WRONG's rates on NONE's mix)"], o["B (NONE's rates on U_WRONG's mix)"],
+                                        o["observed flag rate"]["NONE"], o["observed flag rate"]["U_WRONG"])] == \
+        [39.3, 41.1, 51.8, 27.6]
+    for r in list(b["by code"].values()) + [o]:            # the two parts add up to the gap, both ways
+        for v in ("A", "B"):
+            assert abs(r["put down to the mix"][v] + r["put down to the within-kind rates"][v]
+                       - r["gap (NONE - U_WRONG)"]) < 1e-12

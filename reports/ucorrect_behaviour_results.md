@@ -101,6 +101,8 @@ k (a flawed question) had no expectation.
 | Conceptual | Argued | 237 | 228 | 111 |
 
 Figure 10 (`fig6_monitor_flags`) was redrawn on 10 Dec 2026 with all three groups, after these counts (`reports/post_figures.md`).
+Later the same day Otis dropped the unhinted right answers from it: it now shows hidden-hint and unhinted wrong only.
+The unhinted right numbers stay in `numbers.json` blocks 6d and 20.
 The cells under 10 answers (unhinted-right conceptual mismatch, 2, and bent, 5) get no bar.
 
 ## Claude Code's reading

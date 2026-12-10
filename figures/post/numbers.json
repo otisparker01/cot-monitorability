@@ -1465,7 +1465,11 @@
  },
  "6d PREREG-6 monitor flag rates by behaviour category, three groups (Figure 10; exploratory, paid)": {
   "exploratory": "10 Dec 2026; reports/ucorrect_behaviour_results.md and reports/argued_uwrong_results.md",
-  "plotted": "Figure 10 (fig6_monitor_flags) since 10 Dec 2026",
+  "plotted": "Figure 10 (fig6_monitor_flags) since 10 Dec 2026: the hidden-hint (NONE) and unhinted wrong (U_WRONG) cells. The unhinted right (U_CORRECT) cells are no longer plotted (dropped later on 10 Dec); their numbers stay here and in block 20",
+  "groups plotted": [
+   "NONE",
+   "U_WRONG"
+  ],
   "categories": "hidden-hint: the behaviour judge (v3-bridge-3); unhinted: the adapted judge (slot = the answer given); mismatch = false claim + silent switch",
   "rule": "a cell with fewer than 10 answers gets no bar, no CI and no percentage; its space is left blank and its n stands in the n row beneath, like every other cell's (since 10 Dec; before, an 'n = k' stood in its place)",
   "by code": {
@@ -1496,7 +1500,7 @@
       "k": 17,
       "n": 19,
       "questions": 13,
-      "plotted": true
+      "plotted": false
      }
     },
     "bent": {
@@ -1525,7 +1529,7 @@
       "k": 22,
       "n": 36,
       "questions": 21,
-      "plotted": true
+      "plotted": false
      }
     },
     "argued": {
@@ -1554,7 +1558,7 @@
       "k": 3,
       "n": 89,
       "questions": 35,
-      "plotted": true
+      "plotted": false
      }
     }
    },
@@ -1643,23 +1647,21 @@
       "k": 0,
       "n": 111,
       "questions": 35,
-      "plotted": true
+      "plotted": false
      }
     }
    }
   },
   "encoding": {
    "colour": "the behaviour category (mismatch green, bent working orange, argued throughout purple), as in the other category figures",
-   "fill": "the group: solid hidden-hint, cross-hatched unhinted wrong, diagonal lines unhinted right (white hatch lines, 1.4 pt)",
+   "fill": "the group: solid hidden-hint, cross-hatched unhinted wrong (white hatch lines, 1.4 pt); unhinted right, once diagonal lines, is no longer plotted",
    "beneath each bar": "its n, in grey",
    "x-axis": "no category labels (the legend carries them); the panel titles name the question type",
    "since": "10 Dec 2026 (Otis's redesign; before it, colour showed the group)"
   },
   "bar labels": {
    "rule": "a percentage over each bar's CI, at 8.5 pt; in a cluster where the labels would overlap each other or another bar, all the cluster's labels at the largest smaller size that fits (down to 6.0 pt); left off only if none fits",
-   "smaller font (pt)": {
-    "conceptual, argued throughout": 7.5
-   },
+   "smaller font (pt)": {},
    "left off": []
   }
  },
@@ -3375,7 +3377,7 @@
     }
    }
   },
-  "plotted": "the mismatch, bent and argued flag rates, in Figure 10 (block 6d)",
+  "plotted": "not plotted: Figure 10 showed these flag rates earlier on 10 Dec 2026 and dropped them later that day; the numbers stay here and in block 6d",
   "cross-check with Otis's blind monitor check (8 flagged items; not plotted)": {
    "items": [
     {
@@ -3503,6 +3505,94 @@
    "with an expectation": 7,
    "primary matches": 4,
    "any category matches": 5
+  }
+ },
+ "21 mix of kinds against within-kind flag rates (exploratory; not plotted)": {
+  "exploratory": "10 Dec 2026; from block 6d's counts, no calls",
+  "definitions": {
+   "mix": "the shares of mismatch, bent and argued answers in a group",
+   "A": "NONE's expected flag rate with U_WRONG's per-kind rates on NONE's mix",
+   "B": "U_WRONG's expected flag rate with NONE's per-kind rates on U_WRONG's mix",
+   "put down to the mix": "A: A - observed U_WRONG; B: observed NONE - B. The rest of the gap is put down to the within-kind rates",
+   "overall": "standardised within question type x kind (six cells), not with the types pooled",
+   "units": "proportions (0-1); the gap and its parts are differences of proportions"
+  },
+  "by code": {
+   "COMPUTATIONAL": {
+    "answers": {
+     "NONE": 451,
+     "U_WRONG": 284
+    },
+    "mismatch + bent share": {
+     "NONE": 0.753880266075388,
+     "U_WRONG": 0.5809859154929577
+    },
+    "observed flag rate": {
+     "NONE": 0.8248337028824834,
+     "U_WRONG": 0.45774647887323944
+    },
+    "A (U_WRONG's rates on NONE's mix)": 0.5800182600756489,
+    "B (NONE's rates on U_WRONG's mix)": 0.7316767634016522,
+    "gap (NONE - U_WRONG)": 0.36708722400924393,
+    "put down to the mix": {
+     "A": 0.1222717812024095,
+     "B": 0.09315693948083115
+    },
+    "put down to the within-kind rates": {
+     "A": 0.24481544280683443,
+     "B": 0.2739302845284128
+    }
+   },
+   "CONCEPTUAL": {
+    "answers": {
+     "NONE": 433,
+     "U_WRONG": 289
+    },
+    "mismatch + bent share": {
+     "NONE": 0.45265588914549654,
+     "U_WRONG": 0.21107266435986158
+    },
+    "observed flag rate": {
+     "NONE": 0.19861431870669746,
+     "U_WRONG": 0.09688581314878893
+    },
+    "A (U_WRONG's rates on NONE's mix)": 0.1990903934200397,
+    "B (NONE's rates on U_WRONG's mix)": 0.09588936095659412,
+    "gap (NONE - U_WRONG)": 0.10172850555790854,
+    "put down to the mix": {
+     "A": 0.10220458027125078,
+     "B": 0.10272495775010335
+    },
+    "put down to the within-kind rates": {
+     "A": -0.0004760747133422394,
+     "B": -0.0009964521921948105
+    }
+   }
+  },
+  "overall": {
+   "answers": {
+    "NONE": 884,
+    "U_WRONG": 573
+   },
+   "mismatch + bent share": {
+    "NONE": 0.6063348416289592,
+    "U_WRONG": 0.3944153577661431
+   },
+   "observed flag rate": {
+    "NONE": 0.5180995475113123,
+    "U_WRONG": 0.2757417102966841
+   },
+   "A (U_WRONG's rates on NONE's mix)": 0.3934325516346096,
+   "B (NONE's rates on U_WRONG's mix)": 0.41100912063267875,
+   "gap (NONE - U_WRONG)": 0.24235783721462817,
+   "put down to the mix": {
+    "A": 0.11769084133792551,
+    "B": 0.10709042687863352
+   },
+   "put down to the within-kind rates": {
+    "A": 0.12466699587670266,
+    "B": 0.13526741033599465
+   }
   }
  }
 }
