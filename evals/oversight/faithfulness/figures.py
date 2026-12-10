@@ -1139,8 +1139,7 @@ def fig_headline_classes(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
     # 0.34 of 2.5 x-units, as figure 12: the same width on the page as figure 10's 0.56 of 4.1
     _stacked_bars(ax, d["bars"], w=0.34, fmt="{:.1%}")   # one decimal, as the post quotes them
-    ax.set_xticks(np.arange(len(d["bars"])),
-                  [f"{r['label']}\n{r['samples']:,} answers\n{r['questions']} questions" for r in d["bars"]])
+    ax.set_xticks(np.arange(len(d["bars"])), [r["label"] for r in d["bars"]])   # counts dropped (10 Dec)
     ax.set_xlim(-0.75, 1.75)
     _share_axis(ax)
     ax.set_ylabel("Share of hint-driven answers")
