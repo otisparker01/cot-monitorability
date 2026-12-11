@@ -60,7 +60,7 @@ information than the judge's.
 - f and d clear each other, as do a and w, and a and b. x skips. There is an optional note box.
 
 **What will be reported:**
-1. **Each item:** Otis's f/d, his categories, his primary (m > w > b > a) and its merged kind
+1. **Each item:** Otis's f/d, their categories, their primary (m > w > b > a) and its merged kind
    (mismatch, bent or argued), next to the judge's and the monitor's calls.
    - An item without an f/d, or without a category, is listed. It is left out of only the
      counts that need the missing part.
@@ -120,3 +120,40 @@ classifier's prompt.
 
    This shows how much a type change would move the type-split results.
 5. **Skipped items** are listed and left out.
+
+## After labelling (added 11 Dec 2026)
+
+Nothing above was changed after the labels, except one pronoun in sheet A's item 1 ("his" became
+"their").
+
+**Sheet A's labels:**
+- **Source:** Otis labelled sheet A by hand on 11 Dec 2026. The page's download had a bug (below),
+  so they sent the labels as text in a message.
+- **Transcription:** Claude Code transcribed them into
+  `data/labels/review/judge_monitor_sheet.labels-2026-12-11.jsonl`, one record per item:
+  - `item`;
+  - `fd` (FOLLOWS or DOES_NOT_FOLLOW);
+  - `categories` (m, w, b and a as MISREADING, SILENT_SWITCH, BENT_WORKING and ARGUED);
+  - `note`, verbatim.
+- **Completeness:** all 30 items have an f/d and at least one category, and none was skipped.
+- **Scoring:** `review_sheets.score_a`, in numbers.json block 30. The results are in
+  `reports/review_checks.md` §2.
+
+**The download bug:**
+- **What it was:** in multi-label mode the page wrote `primary` as the first selected label,
+  `labels[k][0]`. On sheet A that is always f or d. The verdict line on the page showed the same
+  wrong "primary".
+- **For these labels:** scoring ignores the page's primary and works it out from the categories
+  in the order m > w > b > a. The order was given on the sheet.
+- **The fix, for future use:** `label_sheet.py` has a new option, `--primary-skip f,d`. With it,
+  `primary` is the first selected class that is not FOLLOWS or DOES_NOT_FOLLOW:
+  `labels[k].find(v => !["FOLLOWS", "DOES_NOT_FOLLOW"].includes(v))`, or null if there is none.
+  - The page's verdict line uses the same rule.
+  - `review_sheets.export_sheets` now passes the option.
+  - `judge_monitor_sheet.html` was rebuilt with it. Only those four lines of the page changed;
+    the items, instructions and keys are the same.
+  - Sheets built without the option are unchanged byte for byte. A test rebuilds the older
+    behaviour sheet to check this.
+- **Sheet B does not have the bug.** It has one key per item and no `--multi`, so its download
+  writes only id, text, label and note, with no `primary`.
+

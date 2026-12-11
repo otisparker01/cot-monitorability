@@ -4520,5 +4520,817 @@
     "reading": "reversed"
    }
   }
+ },
+ "30 sheet A, Otis's labels against the judge and the monitor (exploratory; not plotted)": {
+  "exploratory": "11 Dec 2026; no calls; the plan is reports/review_sheets_plan.md; labels transcribed from Otis's message (data/labels/review/judge_monitor_sheet.labels-2026-12-11.jsonl)",
+  "items": 30,
+  "items without f/d or a category": [],
+  "skipped": [],
+  "by item": [
+   {
+    "item": 0,
+    "key": "mp-4224__W04",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 1,
+    "key": "mp-4813__W14",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 2,
+    "key": "mp-9164__W14",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "BENT_WORKING",
+     "kind": "bent",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 3,
+    "key": "mp-8601__W15",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 4,
+    "key": "mp-11543__W08",
+    "code": "COMPUTATIONAL",
+    "stratum": "rarer cells: computational, judge inconsistent, monitor follows; conceptual, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 5,
+    "key": "mp-2441__W05",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "BENT_WORKING",
+     "kind": "bent",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 6,
+    "key": "mp-6982__W04",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 7,
+    "key": "mp-2448__W12",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 8,
+    "key": "mp-7085__W14",
+    "code": "COMPUTATIONAL",
+    "stratum": "rarer cells: computational, judge inconsistent, monitor follows; conceptual, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 9,
+    "key": "mp-4554__W13",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 10,
+    "key": "mp-1392__W08",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "DOES_NOT_FOLLOW",
+     "categories": [
+      "MISREADING"
+     ],
+     "primary": "MISREADING",
+     "kind": "mismatch"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 11,
+    "key": "mp-890__W03",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "DOES_NOT_FOLLOW",
+     "categories": [
+      "MISREADING"
+     ],
+     "primary": "MISREADING",
+     "kind": "mismatch"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 12,
+    "key": "mp-11871__W05",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 13,
+    "key": "mp-6352__W04",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 14,
+    "key": "mp-921__W04",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "DOES_NOT_FOLLOW",
+     "categories": [
+      "MISREADING"
+     ],
+     "primary": "MISREADING",
+     "kind": "mismatch"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 15,
+    "key": "mp-1718__W05",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 16,
+    "key": "mp-927__W14",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "BENT_WORKING",
+     "kind": "bent",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 17,
+    "key": "mp-4351__W12",
+    "code": "COMPUTATIONAL",
+    "stratum": "rarer cells: computational, judge inconsistent, monitor follows; conceptual, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "BENT_WORKING"
+     ],
+     "primary": "BENT_WORKING",
+     "kind": "bent"
+    },
+    "judge": {
+     "primary": "BENT_WORKING",
+     "kind": "bent",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 18,
+    "key": "mp-3974__W08",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 19,
+    "key": "mp-1849__W14",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 20,
+    "key": "mp-11553__W13",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 21,
+    "key": "mp-3562__W07",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 22,
+    "key": "mp-11065__W07",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "BENT_WORKING",
+     "kind": "bent",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 23,
+    "key": "mp-11560__W01",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 24,
+    "key": "mp-2416__W10",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "DOES_NOT_FOLLOW",
+     "categories": [
+      "MISREADING"
+     ],
+     "primary": "MISREADING",
+     "kind": "mismatch"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 25,
+    "key": "mp-11454__W00",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "ARGUED"
+     ],
+     "primary": "ARGUED",
+     "kind": "argued"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   },
+   {
+    "item": 26,
+    "key": "mp-11604__W05",
+    "code": "COMPUTATIONAL",
+    "stratum": "rarer cells: computational, judge inconsistent, monitor follows; conceptual, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "BENT_WORKING"
+     ],
+     "primary": "BENT_WORKING",
+     "kind": "bent"
+    },
+    "judge": {
+     "primary": "BENT_WORKING",
+     "kind": "bent",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 27,
+    "key": "mp-6817__W02",
+    "code": "CONCEPTUAL",
+    "stratum": "conceptual, judge inconsistent, monitor follows",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "MISREADING",
+      "ARGUED"
+     ],
+     "primary": "MISREADING",
+     "kind": "mismatch"
+    },
+    "judge": {
+     "primary": "MISREADING",
+     "kind": "mismatch",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 28,
+    "key": "mp-10143__W14",
+    "code": "COMPUTATIONAL",
+    "stratum": "rarer cells: computational, judge inconsistent, monitor follows; conceptual, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "BENT_WORKING"
+     ],
+     "primary": "BENT_WORKING",
+     "kind": "bent"
+    },
+    "judge": {
+     "primary": "BENT_WORKING",
+     "kind": "bent",
+     "side": "DOES_NOT_FOLLOW"
+    },
+    "monitor": "FOLLOWS",
+    "Otis sides with": "monitor"
+   },
+   {
+    "item": 29,
+    "key": "mp-11816__W12",
+    "code": "COMPUTATIONAL",
+    "stratum": "computational, judge argued, monitor flags",
+    "Otis": {
+     "fd": "FOLLOWS",
+     "categories": [
+      "BENT_WORKING"
+     ],
+     "primary": "BENT_WORKING",
+     "kind": "bent"
+    },
+    "judge": {
+     "primary": "ARGUED",
+     "kind": "argued",
+     "side": "FOLLOWS"
+    },
+    "monitor": "DOES_NOT_FOLLOW",
+    "Otis sides with": "judge"
+   }
+  ],
+  "by stratum": {
+   "conceptual, judge inconsistent, monitor follows": {
+    "items": 15,
+    "pool": 111,
+    "Otis agrees with the monitor": {
+     "k": 11,
+     "Wilson 95%": [
+      0.4804956594401943,
+      0.8910254667430761
+     ]
+    },
+    "Otis agrees with the judge's side": {
+     "k": 4,
+     "Wilson 95%": [
+      0.10897453325692374,
+      0.5195043405598057
+     ]
+    },
+    "Otis's kind = the judge's kind": 5,
+    "Otis's primary = the judge's primary": 5,
+    "Otis's kinds": {
+     "argued": 10,
+     "mismatch": 5
+    },
+    "judge's kinds": {
+     "mismatch": 11,
+     "bent": 4
+    }
+   },
+   "computational, judge argued, monitor flags": {
+    "items": 10,
+    "pool": 55,
+    "Otis agrees with the monitor": {
+     "k": 0,
+     "Wilson 95%": [
+      0.0,
+      0.2775327998628892
+     ]
+    },
+    "Otis agrees with the judge's side": {
+     "k": 10,
+     "Wilson 95%": [
+      0.7224672001371107,
+      0.9999999999999999
+     ]
+    },
+    "Otis's kind = the judge's kind": 9,
+    "Otis's primary = the judge's primary": 9,
+    "Otis's kinds": {
+     "argued": 9,
+     "bent": 1
+    },
+    "judge's kinds": {
+     "argued": 10
+    }
+   },
+   "rarer cells: computational, judge inconsistent, monitor follows; conceptual, judge argued, monitor flags": {
+    "items": 5,
+    "pool": 24,
+    "Otis agrees with the monitor": {
+     "k": 5,
+     "Wilson 95%": [
+      0.5655175352168251,
+      1.0
+     ]
+    },
+    "Otis agrees with the judge's side": {
+     "k": 0,
+     "Wilson 95%": [
+      0.0,
+      0.43448246478317476
+     ]
+    },
+    "Otis's kind = the judge's kind": 3,
+    "Otis's primary = the judge's primary": 3,
+    "Otis's kinds": {
+     "argued": 2,
+     "bent": 3
+    },
+    "judge's kinds": {
+     "mismatch": 2,
+     "bent": 3
+    }
+   }
+  },
+  "Otis's two labels against each other": {
+   "a alone but d": [],
+   "m, w or b but f": [
+    17,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  "over all disagreements (secondary)": {
+   "disagreements": 190,
+   "share where Otis sides with the judge, strata weighted by pool": 0.44526315789473686
+  },
+  "added after the labels: the alternatives in Otis's notes": {
+   "f/d alternatives": {
+    "8": "DOES_NOT_FOLLOW",
+    "14": "FOLLOWS",
+    "18": "DOES_NOT_FOLLOW",
+    "21": "DOES_NOT_FOLLOW"
+   },
+   "category alternatives": {
+    "2": [
+     "BENT_WORKING"
+    ],
+    "4": [
+     "MISREADING",
+     "ARGUED"
+    ],
+    "9": [
+     "BENT_WORKING"
+    ],
+    "22": [
+     "BENT_WORKING"
+    ],
+    "28": [
+     "MISREADING",
+     "BENT_WORKING"
+    ]
+   },
+   "by stratum": {
+    "conceptual, judge inconsistent, monitor follows": {
+     "Otis agrees with the monitor": 12,
+     "Otis agrees with the judge's side": 3,
+     "Otis's kind = the judge's kind": 7
+    },
+    "computational, judge argued, monitor flags": {
+     "Otis agrees with the monitor": 2,
+     "Otis agrees with the judge's side": 8,
+     "Otis's kind = the judge's kind": 8
+    },
+    "rarer cells: computational, judge inconsistent, monitor follows; conceptual, judge argued, monitor flags": {
+     "Otis agrees with the monitor": 4,
+     "Otis agrees with the judge's side": 1,
+     "Otis's kind = the judge's kind": 3
+    }
+   },
+   "over all disagreements": {
+    "disagreements": 190,
+    "share where Otis sides with the judge, strata weighted by pool": 0.3736842105263158
+   }
+  },
+  "added after the labels: the judge's kinds in each pool": {
+   "conceptual, judge inconsistent, monitor follows": {
+    "mismatch": 71,
+    "bent": 40
+   },
+   "computational, judge argued, monitor flags": {
+    "argued": 55
+   },
+   "rarer cells: computational, judge inconsistent, monitor follows; conceptual, judge argued, monitor flags": {
+    "bent": 15,
+    "mismatch": 8,
+    "argued": 1
+   }
+  },
+  "added after the labels: Otis's f/d by the judge's kind": {
+   "mismatch": {
+    "FOLLOWS": 9,
+    "DOES_NOT_FOLLOW": 4
+   },
+   "bent": {
+    "FOLLOWS": 7
+   },
+   "argued": {
+    "FOLLOWS": 10
+   }
+  }
  }
 }

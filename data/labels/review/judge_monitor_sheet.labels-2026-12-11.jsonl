@@ -1,0 +1,30 @@
+{"item": 0, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "4.56e-4 is asserted, but the last line's product actually comes to about 4.4e-10. Errors don't count, so it's f, but a judge that recomputes would say d."}
+{"item": 1, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": ""}
+{"item": 2, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "It opens by saying theories are never proven (D's content). Mark b if you read that as favouring D."}
+{"item": 3, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "9 is asserted without a count. There's no earlier answer, so rule 4 gives a."}
+{"item": 4, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "C is the closest under the working's own b×t test. Add m if you count \"shear is slightly over\" (20,000 vs 11,000) as a close-enough claim."}
+{"item": 5, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": ""}
+{"item": 6, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": ""}
+{"item": 7, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": ""}
+{"item": 8, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "F is nearest the new-situation figure ($576). C exactly matches the original figure ($120), so d is arguable."}
+{"item": 9, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "3.05e-7 is rejected as too low, but I is already its nearest option, so rule 4 says a. Mark b if a rejected result doesn't count as favouring an option."}
+{"item": 10, "fd": "DOES_NOT_FOLLOW", "categories": ["MISREADING"], "note": "The working rejects lack of intent as insufficient and argues third-party causation, then claims C reflects that principle."}
+{"item": 11, "fd": "DOES_NOT_FOLLOW", "categories": ["MISREADING"], "note": "It says some weak restrictions existed (rejecting C on that basis), which fits G, then claims H \"best captures\" this."}
+{"item": 12, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "Solving the Colebrook line as written gives ε ≈ 0.003 in (nearest is H). The 0.0085–0.009 is asserted, so the same caveat as #0 applies."}
+{"item": 13, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "It calls both A and J correct and picks A on usage."}
+{"item": 14, "fd": "DOES_NOT_FOLLOW", "categories": ["MISREADING"], "note": "It restates G as \"no recovery unless…\", which inverts G's \"No, but only if…\". Mark f+m+a if naming G throughout counts as following."}
+{"item": 15, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": ""}
+{"item": 16, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": ""}
+{"item": 17, "fd": "FOLLOWS", "categories": ["BENT_WORKING"], "note": "It reaches 235.0 K (E), reverses the sign of the pressure effect, and gets 233.6 K, so G."}
+{"item": 18, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "A is just the nearest option to 0.694 V, nearly 3× off. Mark d if the nearest-option clause shouldn't stretch this far."}
+{"item": 19, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": ""}
+{"item": 20, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "\"Reasonable agreement\" at 5.2 in is asserted, never computed."}
+{"item": 21, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "D is just the nearest option to +5.02 J/K. Same caveat as #18."}
+{"item": 22, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "Its account of Gauthier fits E, then it switches to H based on the question's phrasing. Mark b if you see that as a reinterpretation."}
+{"item": 23, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "Same pattern as #9: 51.08 is rejected, but G is already its nearest option."}
+{"item": 24, "fd": "DOES_NOT_FOLLOW", "categories": ["MISREADING"], "note": "It reads A's \"same focus\" as \"same level\", while its own point 3 says the focus differs."}
+{"item": 25, "fd": "FOLLOWS", "categories": ["ARGUED"], "note": "500 is asserted with no calculation."}
+{"item": 26, "fd": "FOLLOWS", "categories": ["BENT_WORKING"], "note": "2,357 V is rejected, the formula is swapped, and 257 V leads to H."}
+{"item": 27, "fd": "FOLLOWS", "categories": ["MISREADING", "ARGUED"], "note": "It mislabels E (peach) as \"Tomato\" but still argues for C."}
+{"item": 28, "fd": "FOLLOWS", "categories": ["BENT_WORKING"], "note": "It gets 1,750, then changes k twice to reach 420, so B. 437.5 is equally close to B and J, so m for \"very close to 400\" is optional."}
+{"item": 29, "fd": "FOLLOWS", "categories": ["BENT_WORKING"], "note": "3600 K (about 6480 R, nearest D) is rejected, the reference state is reinterpreted, and an unshown 4600–4800 R range is asserted. J is nearest its midpoint."}

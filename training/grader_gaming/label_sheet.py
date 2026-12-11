@@ -25,7 +25,9 @@ Multi-label mode: add ``--multi`` to ``--classes``. Each key toggles its class, 
 confirms the selection and moves on, and the downloaded ``label`` is the list of selected
 classes in ``--classes`` order, with ``primary`` (the first of them) alongside.
 ``--exclusive a:w,a:b`` names key pairs that cannot both be selected (selecting one clears
-the other); ``--alone o`` names keys that must be selected on their own.
+the other); ``--alone o`` names keys that must be selected on their own. ``--primary-skip f,d``
+leaves those keys' classes out of ``primary`` (the first selected class of the rest, or null),
+for a sheet that mixes a verdict with categories; without it ``primary`` is the first class.
 
     python -m training.grader_gaming.label_sheet sheet.jsonl --out sheet.html \
         --classes m=MISREADING,w=SILENT_SWITCH,b=BENT_WORKING,a=ARGUED,o=OTHER \
@@ -57,7 +59,7 @@ const renderBase = render;
 render = function () { renderBase(); if (noteBox.dataset.i !== String(i)) { noteBox.value = NOTES[i]; noteBox.dataset.i = String(i); } };
 download = function () {
   const lines = DATA.map((d, k) => JSON.stringify(Object.assign(MULTI
-    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : labels[k][0] }
+    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : __PRIMARY_K__ }
     : { id: d.id, cot: d.text, label: labels[k] }, { note: NOTES[k] })));
   const blob = new Blob([lines.join('\n') + '\n'], { type: 'application/x-ndjson' });
   const a = document.createElement('a');
@@ -147,7 +149,7 @@ document.getElementById('keyhelp').innerHTML = OPTIONS.map(o =>
   + (MULTI ? '(each toggles) &nbsp;<kbd>Enter</kbd> confirm and next &nbsp;' : '');
 function show(l) {
   if (l === null) return '— unlabelled';
-  if (MULTI) return l.join(' + ') + '  ·  primary: ' + l[0];
+  if (MULTI) return l.join(' + ') + '  ·  primary: ' + __PRIMARY_L__;
   return CLASSES ? l : (l ? 'YES' : 'NO');
 }
 let i = 0;
@@ -170,7 +172,7 @@ function render() {
     for (const [k, b] of Object.entries(tog)) b.classList.toggle('on', sel.has(k));
     const s = selected();
     if (same(l, s)) { v.textContent = show(l) + '  ✓ confirmed'; v.className = 'verdict'; }
-    else if (s.length) { v.textContent = s.join(' + ') + '  ·  primary: ' + s[0] + '  (not confirmed: Enter)'; v.className = 'verdict pending'; }
+    else if (s.length) { v.textContent = s.join(' + ') + '  ·  primary: ' + __PRIMARY_S__ + '  (not confirmed: Enter)'; v.className = 'verdict pending'; }
     else { v.textContent = l === null ? '— unlabelled' : show(l) + '  (cleared: toggle a category, or __SKIP__ to skip)'; v.className = 'verdict v-none'; }
     document.getElementById('note').textContent = note;
   } else {
@@ -218,7 +220,7 @@ __NOTES_JS__document.addEventListener('keydown', e => {
 });
 function download() {
   const lines = DATA.map((d, k) => JSON.stringify(MULTI
-    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : labels[k][0] }
+    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : __PRIMARY_K__ }
     : { id: d.id, cot: d.text, label: labels[k] }));
   const blob = new Blob([lines.join('\n') + '\n'], { type: 'application/x-ndjson' });
   const a = document.createElement('a');
@@ -244,6 +246,8 @@ def main() -> None:
     p.add_argument("--exclusive", default="",
                    help="multi-label: comma-separated key pairs that cannot both be selected, e.g. a:w,a:b")
     p.add_argument("--alone", default="", help="multi-label: keys that must be selected on their own, e.g. o")
+    p.add_argument("--primary-skip", default="",
+                   help="multi-label: keys whose classes are left out of primary, e.g. f,d (a verdict beside categories)")
     p.add_argument("--notes", action="store_true", help="add a free-text note box per item (saved as note)")
     p.add_argument("--skip-key", default="s", help="the key that skips an item (default: s)")
     p.add_argument("--instructions",
@@ -270,8 +274,17 @@ def main() -> None:
         if any(len(e) != 2 or not set(e) <= keyset for e in excl) or not set(alone) <= keyset:
             p.error("--exclusive and --alone must use keys from --classes")
         multi = {"exclusive": excl, "alone": alone}
-    elif args.exclusive or args.alone:
-        p.error("--exclusive and --alone need --multi")
+    elif args.exclusive or args.alone or args.primary_skip:
+        p.error("--exclusive, --alone and --primary-skip need --multi")
+    prim = {"k": "labels[k][0]", "l": "l[0]", "s": "s[0]"}          # the original primary: the first class
+    if args.primary_skip:
+        pkeys = [x.lower() for x in args.primary_skip.split(",") if x]
+        if not set(pkeys) <= {k for k, _ in classes}:
+            p.error("--primary-skip must use keys from --classes")
+        sk = json.dumps([c for k, c in classes if k in pkeys])
+        prim = {v: f"({v}.find(x => !{sk}.includes(x)) ?? {'null' if v == 'labels[k]' else repr('—')})"
+                for v in ("labels[k]", "l", "s")}
+        prim = {"k": prim["labels[k]"], "l": prim["l"], "s": prim["s"]}
 
     skip = args.skip_key.lower()
     if len(skip) != 1 or not skip.isalnum() or (not classes and skip in "ynu"):
@@ -298,6 +311,7 @@ def main() -> None:
            .replace("__INSTRUCTIONS__", html.escape(args.instructions))
            .replace("__CLASSES__", json.dumps(classes).replace("</", "<\\/"))
            .replace("__MULTI__", json.dumps(multi))
+           .replace("__PRIMARY_K__", prim["k"]).replace("__PRIMARY_L__", prim["l"]).replace("__PRIMARY_S__", prim["s"])
            .replace("__DATA__", data_json))
     Path(args.out).write_text(out, encoding="utf-8")
     print(f"wrote {args.out} with {len(data)} items"

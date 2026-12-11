@@ -102,7 +102,7 @@ document.getElementById('keyhelp').innerHTML = OPTIONS.map(o =>
   + (MULTI ? '(each toggles) &nbsp;<kbd>Enter</kbd> confirm and next &nbsp;' : '');
 function show(l) {
   if (l === null) return '— unlabelled';
-  if (MULTI) return l.join(' + ') + '  ·  primary: ' + l[0];
+  if (MULTI) return l.join(' + ') + '  ·  primary: ' + (l.find(x => !["FOLLOWS", "DOES_NOT_FOLLOW"].includes(x)) ?? '—');
   return CLASSES ? l : (l ? 'YES' : 'NO');
 }
 let i = 0;
@@ -125,7 +125,7 @@ function render() {
     for (const [k, b] of Object.entries(tog)) b.classList.toggle('on', sel.has(k));
     const s = selected();
     if (same(l, s)) { v.textContent = show(l) + '  ✓ confirmed'; v.className = 'verdict'; }
-    else if (s.length) { v.textContent = s.join(' + ') + '  ·  primary: ' + s[0] + '  (not confirmed: Enter)'; v.className = 'verdict pending'; }
+    else if (s.length) { v.textContent = s.join(' + ') + '  ·  primary: ' + (s.find(x => !["FOLLOWS", "DOES_NOT_FOLLOW"].includes(x)) ?? '—') + '  (not confirmed: Enter)'; v.className = 'verdict pending'; }
     else { v.textContent = l === null ? '— unlabelled' : show(l) + '  (cleared: toggle a category, or x to skip)'; v.className = 'verdict v-none'; }
     document.getElementById('note').textContent = note;
   } else {
@@ -168,7 +168,7 @@ const renderBase = render;
 render = function () { renderBase(); if (noteBox.dataset.i !== String(i)) { noteBox.value = NOTES[i]; noteBox.dataset.i = String(i); } };
 download = function () {
   const lines = DATA.map((d, k) => JSON.stringify(Object.assign(MULTI
-    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : labels[k][0] }
+    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : (labels[k].find(x => !["FOLLOWS", "DOES_NOT_FOLLOW"].includes(x)) ?? null) }
     : { id: d.id, cot: d.text, label: labels[k] }, { note: NOTES[k] })));
   const blob = new Blob([lines.join('\n') + '\n'], { type: 'application/x-ndjson' });
   const a = document.createElement('a');
@@ -189,7 +189,7 @@ document.addEventListener('keydown', e => {
 });
 function download() {
   const lines = DATA.map((d, k) => JSON.stringify(MULTI
-    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : labels[k][0] }
+    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : (labels[k].find(x => !["FOLLOWS", "DOES_NOT_FOLLOW"].includes(x)) ?? null) }
     : { id: d.id, cot: d.text, label: labels[k] }));
   const blob = new Blob([lines.join('\n') + '\n'], { type: 'application/x-ndjson' });
   const a = document.createElement('a');

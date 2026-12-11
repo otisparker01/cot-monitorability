@@ -37,6 +37,7 @@ import json
 import random
 import subprocess
 import sys
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
@@ -197,6 +198,114 @@ def draw_b(seed: int = SEED_B) -> tuple[list[dict], dict]:
     return items, summary
 
 
+# --- scoring sheet A (reports/review_sheets_plan.md; numbers.json block 30) -----------------------
+
+LABELS_A = SHEET_DIR / f"{STEM_A}.labels-2026-12-11.jsonl"   # transcribed from Otis's message of 11 Dec
+ORDER = ("MISREADING", "SILENT_SWITCH", "BENT_WORKING", "ARGUED")   # the primary is the first, m > w > b > a
+KIND = {"MISREADING": "mismatch", "SILENT_SWITCH": "mismatch", "BENT_WORKING": "bent", "ARGUED": "argued"}
+DNF = "DOES_NOT_FOLLOW"
+
+# Added after the labels: the alternative labels Otis's notes offer, as Claude Code transcribed them.
+# The f/d ones and the category ones are applied separately (#8, #18 and #21 change only f/d).
+ALT_FD = {8: DNF, 14: "FOLLOWS", 18: DNF, 21: DNF}
+ALT_CATEGORIES = {2: ["BENT_WORKING"], 4: ["MISREADING", "ARGUED"], 9: ["BENT_WORKING"], 22: ["BENT_WORKING"],
+                  28: ["MISREADING", "BENT_WORKING"]}
+
+
+def wilson(k: int, n: int, z: float = 1.959963984540054) -> list[float]:
+    if n == 0:
+        return [float("nan"), float("nan")]
+    p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return [c - h, c + h]
+
+
+def stratum_of(c: tuple) -> str | None:
+    """The sheet A stratum of a cell, or None for an answer where the judge and monitor agree."""
+    names = [name for name, cells, _ in STRATA_A if c in cells]
+    assert len(names) <= 1
+    return names[0] if names else None
+
+
+def load_labels_a(path: Path = LABELS_A) -> dict[int, dict]:
+    L = {r["item"]: r for r in map(json.loads, open(path)) if r}
+    assert sorted(L) == list(range(N_A))
+    assert all(r["fd"] in ("FOLLOWS", DNF) and r["categories"] and set(r["categories"]) <= set(ORDER)
+               for r in L.values())
+    return L
+
+
+def _compare(fd: dict[int, str], cats: dict[int, list]) -> tuple[list[dict], dict, dict]:
+    """Per item and per stratum, Otis's labels against the judge and the monitor. The judge's side
+    is DOES_NOT_FOLLOW when its kind is mismatch or bent, FOLLOWS when argued (the plan's mapping)."""
+    rec = {r["key"]: r for r in _none_records()}
+    side = {r["id"]: r["key"] for r in map(json.loads, open(SHEET_DIR / f"{STEM_A}.sidecar.jsonl"))}
+    items = []
+    for i in range(N_A):
+        u = rec[side[i]]
+        c = cell(u)
+        primary = min(cats[i], key=ORDER.index)
+        items.append({"item": i, "key": u["key"], "code": u["code"], "stratum": stratum_of(c),
+                      "Otis": {"fd": fd[i], "categories": cats[i], "primary": primary, "kind": KIND[primary]},
+                      "judge": {"primary": u["primary"], "kind": u["behaviour"], "side": DNF if c[1] else "FOLLOWS"},
+                      "monitor": DNF if u["flag"] else "FOLLOWS",
+                      "Otis sides with": "judge" if (fd[i] == DNF) == c[1] else "monitor"})
+    pools = {name: sum(stratum_of(cell(u)) == name for u in rec.values()) for name, _, _ in STRATA_A}
+    strata = {}
+    for name, _, _ in STRATA_A:
+        its = [it for it in items if it["stratum"] == name]
+        kj = sum(it["Otis sides with"] == "judge" for it in its)
+        strata[name] = {
+            "items": len(its), "pool": pools[name],
+            "Otis agrees with the monitor": {"k": len(its) - kj, "Wilson 95%": wilson(len(its) - kj, len(its))},
+            "Otis agrees with the judge's side": {"k": kj, "Wilson 95%": wilson(kj, len(its))},
+            "Otis's kind = the judge's kind": sum(it["Otis"]["kind"] == it["judge"]["kind"] for it in its),
+            "Otis's primary = the judge's primary": sum(it["Otis"]["primary"] == it["judge"]["primary"] for it in its),
+            "Otis's kinds": dict(Counter(it["Otis"]["kind"] for it in its)),
+            "judge's kinds": dict(Counter(it["judge"]["kind"] for it in its))}
+    tot = sum(pools.values())
+    assert tot == 190
+    weighted = sum(pools[n] / tot * strata[n]["Otis agrees with the judge's side"]["k"] / strata[n]["items"]
+                   for n in strata)
+    return items, strata, {"disagreements": tot, "share where Otis sides with the judge, strata weighted by pool": weighted}
+
+
+def score_a(path: Path = LABELS_A) -> dict:
+    """Otis's sheet A labels scored as reports/review_sheets_plan.md sets out (numbers.json block
+    30). The primary category is worked out here from the categories (m > w > b > a): the page's
+    own ``primary`` was the first label, always f or d (fixed afterwards with ``--primary-skip``)."""
+    L = load_labels_a(path)
+    fd = {i: r["fd"] for i, r in L.items()}
+    cats = {i: r["categories"] for i, r in L.items()}
+    items, strata, overall = _compare(fd, cats)
+    R = {"exploratory": "11 Dec 2026; no calls; the plan is reports/review_sheets_plan.md; labels transcribed "
+                        "from Otis's message (" + str(path) + ")",
+         "items": len(items), "items without f/d or a category": [], "skipped": [],
+         "by item": items, "by stratum": strata,
+         "Otis's two labels against each other": {
+             "a alone but d": [i for i in L if cats[i] == ["ARGUED"] and fd[i] == DNF],
+             "m, w or b but f": [i for i in L if set(cats[i]) - {"ARGUED"} and fd[i] == "FOLLOWS"]},
+         "over all disagreements (secondary)": overall}
+    # added after the labels
+    _, s_fd, o_fd = _compare({**fd, **ALT_FD}, cats)
+    _, s_cat, _ = _compare(fd, {**cats, **ALT_CATEGORIES})
+    R["added after the labels: the alternatives in Otis's notes"] = {
+        "f/d alternatives": {str(k): v for k, v in ALT_FD.items()},
+        "category alternatives": {str(k): v for k, v in ALT_CATEGORIES.items()},
+        "by stratum": {n: {"Otis agrees with the monitor": s_fd[n]["Otis agrees with the monitor"]["k"],
+                           "Otis agrees with the judge's side": s_fd[n]["Otis agrees with the judge's side"]["k"],
+                           "Otis's kind = the judge's kind": s_cat[n]["Otis's kind = the judge's kind"]}
+                       for n in s_fd},
+        "over all disagreements": o_fd}
+    rec = _none_records()
+    R["added after the labels: the judge's kinds in each pool"] = {
+        n: dict(Counter(r["behaviour"] for r in rec if stratum_of(cell(r)) == n)) for n, _, _ in STRATA_A}
+    R["added after the labels: Otis's f/d by the judge's kind"] = {
+        k: dict(Counter(it["Otis"]["fd"] for it in items if it["judge"]["kind"] == k)) for k in ("mismatch", "bent", "argued")}
+    return R
+
+
 # --- export -----------------------------------------------------------------------------------
 
 def _html(d: Path, stem: str, title: str, keys: dict, instructions: str, multi: bool, exclusive: str = "") -> None:
@@ -205,7 +314,7 @@ def _html(d: Path, stem: str, title: str, keys: dict, instructions: str, multi: 
            "--classes", ",".join(f"{k}={v}" for k, v in keys.items()), "--skip-key", SKIP_KEY, "--notes",
            "--instructions", instructions]
     if multi:
-        cmd += ["--multi", "--exclusive", exclusive]
+        cmd += ["--multi", "--exclusive", exclusive, "--primary-skip", "f,d"]   # primary: the first category
     subprocess.run(cmd, check=True)
 
 
@@ -235,9 +344,12 @@ def export_sheets(d: Path = SHEET_DIR, build_html: bool = True) -> dict:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--sheets", action="store_true", help="write both sheets (no calls)")
+    p.add_argument("--score-a", action="store_true", help="score Otis's sheet A labels (no calls)")
     a = p.parse_args()
     if a.sheets:
         export_sheets()
+    elif a.score_a:
+        print(json.dumps({k: v for k, v in score_a().items() if k != "by item"}, indent=1))
     else:
         p.print_help()
 
