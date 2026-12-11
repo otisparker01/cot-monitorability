@@ -1470,6 +1470,23 @@ def mix_data(b6d: dict) -> dict:
     return out
 
 
+# --- 22-29. the review checks (review_checks.py; reports/review_checks.md) ------------------------
+
+def review_blocks() -> dict:
+    """Exploratory, no calls (11 Dec 2026): Otis's review, items 1 and 4-10. Not plotted."""
+    from evals.oversight.faithfulness import review_checks as RC
+
+    return {"22 category judge against the monitor, hidden-hint and endorsed (exploratory; not plotted)":
+                RC.judge_monitor(),
+            "23 letter swaps dropped (exploratory; not plotted)": RC.letter_swaps(),
+            "24 transplant ceiling, PREREG-5 control (exploratory; not plotted)": RC.transplant_ceiling(),
+            "25 chance count of hinted-letter answers (exploratory; not plotted)": RC.chance_count(),
+            "26 unconditional rates over all wrong-hint samples (exploratory; not plotted)": RC.unconditional(),
+            "27 independence check on faithful@k's 84 questions (exploratory; not plotted)": RC.independence(),
+            "28 correct hints without the flagged questions (exploratory; not plotted)": RC.correct_hints_clean(),
+            "29 reconciliations for the review (exploratory; not plotted)": RC.reconciliations()}
+
+
 def main() -> None:
     head = headline_data()
     m6 = monitor_data()
@@ -1499,7 +1516,8 @@ def main() -> None:
                 monitor_handcheck_data(),
             "19 unhinted wrong answers by behaviour category (exploratory, paid)": uwrong_category_data(),
             "20 unhinted right answers by behaviour category (exploratory, paid)": ucorrect_category_data(),
-            "21 mix of kinds against within-kind flag rates (exploratory; not plotted)": mix_data(m6d)}
+            "21 mix of kinds against within-kind flag rates (exploratory; not plotted)": mix_data(m6d),
+            **review_blocks()}
     paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
