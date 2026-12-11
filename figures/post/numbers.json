@@ -4389,7 +4389,7 @@
    }
   },
   "888 tokens": {
-   "what it is": "the upper-quartile cut of the 165 questions' median unhinted reply length (U_tok), the Q3/Q4 boundary in block 9b; not a median across questions",
+   "what it is": "the upper-quartile cut of the 165 questions' median unhinted reply length (U_tok), the Q3/Q4 boundary in block 9b; and also (corrected 11 Dec, block 33) the computational questions' median U_tok, 887.5 rounded, as section 4.2 uses it",
    "quartile cuts of U_tok over the 165, recomputed": [
     422.5,
     560.5,
@@ -5619,5 +5619,56 @@
     }
    }
   }
+ },
+ "33 working length by question type, section 4.2 (exploratory; not plotted)": {
+  "exploratory": "11 Dec 2026; no calls; Otis's check of section 4.2",
+  "measure": "U_tok: each question's median output_tokens over its unhinted samples (as block 9b)",
+  "by code": {
+   "COMPUTATIONAL": {
+    "questions": 82,
+    "median": 887.5,
+    "quartiles": [
+     694.75,
+     887.5,
+     1017.5
+    ],
+    "mean": 834.7865853658536
+   },
+   "CONCEPTUAL": {
+    "questions": 83,
+    "median": 436.5,
+    "quartiles": [
+     397.25,
+     436.5,
+     536.0
+    ],
+    "mean": 468.95180722891564
+   }
+  },
+  "ratio of the medians (computational / conceptual)": 2.0332187857961053,
+  "the post's figures": {
+   "computational": 888,
+   "conceptual": 437,
+   "match": "the two medians rounded half up (887.5 -> 888, 436.5 -> 437); Python's round-half-even would print 888 and 436"
+  },
+  "block 9b's unhinted cuts": [
+   422.5,
+   560.5,
+   888.0
+  ],
+  "why the computational median equals block 9b's upper cut": {
+   "computational 41st and 42nd values": [
+    887.0,
+    888.0
+   ],
+   "their ranks among the 165": [
+    123,
+    124
+   ],
+   "the upper-quartile cut's position among the 165": 124,
+   "conceptual questions above the computational median": 1,
+   "reading": "82 of the 83 conceptual questions are shorter than the computational median, so the 123 shortest questions are 82 conceptual and 41 computational, and the 124th (the upper-quartile cut, 888) is the 42nd computational. 437 is none of block 9b's cuts."
+  },
+  "verdict": "888 and 437 are the two medians, rounded; neither is wrong. The pair cannot have come from block 9b's cuts, since 437 is not one of them. 888 also equals block 9b's upper cut, and that is no accident: the two types barely overlap in length, so the upper cut lands in the middle of the computational questions."
  }
 }

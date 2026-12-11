@@ -377,6 +377,50 @@ def correct_hints_clean() -> dict:
     return out
 
 
+# --- section 4.2's working lengths (numbers.json block 33) --------------------------------------
+
+def working_length_by_type() -> dict:
+    """The median across questions of each question's median unhinted working length (U_tok,
+    feature_search: the median output_tokens of its unhinted samples, as block 9b uses), for the
+    82 computational and 83 conceptual questions; against the post's 888 and 437."""
+    from evals.oversight.faithfulness import feature_search as F
+
+    Q, S0 = F.build("W")
+    M, _ = F.main_set(Q, S0)
+    assert len(M) == 165
+    by = {}
+    for c in CODES:
+        x = M[M.code == c].U_tok
+        by[c] = {"questions": int(len(x)), "median": float(x.median()),
+                 "quartiles": [float(v) for v in x.quantile([0.25, 0.5, 0.75])], "mean": float(x.mean())}
+    cuts = [float(v) for v in M.U_tok.quantile([0.25, 0.5, 0.75])]
+    Ms = M.sort_values("U_tok").reset_index(drop=True)
+    comp_ranks = [i + 1 for i in range(len(Ms)) if Ms.code[i] == "COMPUTATIONAL"]
+    conc = M[M.code == "CONCEPTUAL"].U_tok
+    med_c, med_n = by["COMPUTATIONAL"]["median"], by["CONCEPTUAL"]["median"]
+    assert (med_c, med_n) == (887.5, 436.5) and cuts == [422.5, 560.5, 888.0]
+    return {"exploratory": "11 Dec 2026; no calls; Otis's check of section 4.2",
+            "measure": "U_tok: each question's median output_tokens over its unhinted samples (as block 9b)",
+            "by code": by,
+            "ratio of the medians (computational / conceptual)": med_c / med_n,
+            "the post's figures": {"computational": 888, "conceptual": 437,
+                                   "match": "the two medians rounded half up (887.5 -> 888, 436.5 -> 437); "
+                                            "Python's round-half-even would print 888 and 436"},
+            "block 9b's unhinted cuts": cuts,
+            "why the computational median equals block 9b's upper cut": {
+                "computational 41st and 42nd values": [float(v) for v in sorted(M[M.code == "COMPUTATIONAL"].U_tok)[40:42]],
+                "their ranks among the 165": comp_ranks[40:42],
+                "the upper-quartile cut's position among the 165": 124,
+                "conceptual questions above the computational median": int((conc > med_c).sum()),
+                "reading": "82 of the 83 conceptual questions are shorter than the computational median, so the "
+                           "123 shortest questions are 82 conceptual and 41 computational, and the 124th (the "
+                           "upper-quartile cut, 888) is the 42nd computational. 437 is none of block 9b's cuts."},
+            "verdict": "888 and 437 are the two medians, rounded; neither is wrong. The pair cannot have come "
+                       "from block 9b's cuts, since 437 is not one of them. 888 also equals block 9b's upper cut, "
+                       "and that is no accident: the two types barely overlap in length, so the upper cut lands "
+                       "in the middle of the computational questions."}
+
+
 # --- item 10: reconciliations ----------------------------------------------------------------------
 
 def _gate_labels() -> dict:
@@ -459,7 +503,8 @@ def reconciliations() -> dict:
                "the 317 by set": dict(Counter(r["set"] for r in anyhf))},
            "888 tokens": {
                "what it is": "the upper-quartile cut of the 165 questions' median unhinted reply length (U_tok), the "
-                             "Q3/Q4 boundary in block 9b; not a median across questions",
+                             "Q3/Q4 boundary in block 9b; and also (corrected 11 Dec, block 33) the computational "
+                             "questions' median U_tok, 887.5 rounded, as section 4.2 uses it",
                "quartile cuts of U_tok over the 165, recomputed": cuts,
                "block 9b's unhinted cuts": b9["cuts (median unhinted tokens)"],
                "median across the 165": cuts[1]},

@@ -74,3 +74,14 @@ def test_29_reconciliations():
     g = b["the 60 hand labels"]["all 60"]
     assert g["hand mentions (endorsed or load-bearing)"] == 37 and g["v3.2 agrees on mention vs no mention"] == 60
     assert round(b["interval with lower bound 0.0005"]["CI, batch 1 to batch 2"][0], 4) == 0.0005
+
+
+def test_33_working_length_by_type():
+    b = _b("33")
+    assert b["by code"]["COMPUTATIONAL"]["questions"] == 82 and b["by code"]["CONCEPTUAL"]["questions"] == 83
+    assert (b["by code"]["COMPUTATIONAL"]["median"], b["by code"]["CONCEPTUAL"]["median"]) == (887.5, 436.5)
+    assert round(b["ratio of the medians (computational / conceptual)"], 2) == 2.03
+    w = b["why the computational median equals block 9b's upper cut"]
+    assert w["their ranks among the 165"] == [123, 124] and w["conceptual questions above the computational median"] == 1
+    assert b["block 9b's unhinted cuts"] == [422.5, 560.5, 888.0]
+    assert "computational questions' median" in _b("29")["888 tokens"]["what it is"]

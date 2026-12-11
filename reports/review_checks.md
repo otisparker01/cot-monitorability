@@ -1,9 +1,10 @@
 # Review checks (exploratory)
 
-11 Dec 2026. **No API calls.** These are the follow-ups from Otis's review, items 1–10. Every
-number is computed from stored data by `evals/oversight/faithfulness/review_checks.py`, and
+11 Dec 2026. **No API calls.** These are the follow-ups from Otis's review, items 1–10, and a
+later check of section 4.2 (§11). Every number is computed from stored data by
+`evals/oversight/faithfulness/review_checks.py`, and
 sheets A and B's labels are scored by `review_sheets.py`. Each item's numbers are in a new
-`figures/post/numbers.json` block, 22–32; the block is named under each item. Tests are in
+`figures/post/numbers.json` block, 22–33; the block is named under each item. Tests are in
 `tests/test_review_checks.py` and `tests/test_review_sheets.py`. "Claude Code's reading" marks
 my interpretation.
 
@@ -487,11 +488,15 @@ are different sets:
 - **317 = 260 NEW + 46 EXPLORATION + 11 EXISTING-OTHER.** The 260 are the 278 less the 18 with
   no hint-following under either hint.
 
-**The 888-token "median":**
-- **888 is not a median across questions.** It is the upper-quartile cut of the 165 questions'
-  median unhinted reply lengths: the Q3/Q4 boundary in block 9b.
-- **Recomputed:** the cuts are 422.5, 560.5 and 888. So the median across questions is 560.5.
+**The 888-token "median"** (corrected 11 Dec; see §11):
+- **888 is the upper-quartile cut** of the 165 questions' median unhinted reply lengths: the
+  Q3/Q4 boundary in block 9b.
+- **Recomputed:** the cuts are 422.5, 560.5 and 888. So the median across all 165 questions is
+  560.5.
 - **Block 9b's hinted cuts** are different: 441, 603 and 858.5.
+- **Correction:** this paragraph first said "888 is not a median across questions". That was
+  wrong for section 4.2's use. There, 888 is the median across the 82 computational questions
+  (887.5, rounded), and it also equals the upper-quartile cut. See §11.
 
 **The interval with lower bound 0.0005:**
 - **What it is:** the share of between-question variance in any mention explained by prompt
@@ -535,3 +540,38 @@ are different sets:
 - **Addendum 1** only moved PREREG-7's passage to an earlier turn, and left the outcomes
   unchanged.
 - **The repo has no other padding test.**
+
+## 11. Working length by question type (section 4.2)
+
+Block 33. **No API calls.** Otis's check of section 4.2's "median 888 tokens against 437".
+
+**The measure is the one block 9b uses:**
+- **For each question,** U_tok is the median `output_tokens` over its unhinted samples
+  (`feature_search`).
+- **For each type,** the median of U_tok is taken across its questions.
+
+| Type | Questions | Median | Quartiles | Mean |
+|---|---|---|---|---|
+| Computational | 82 | **887.5** | 694.75, 1,017.5 | 834.8 |
+| Conceptual | 83 | **436.5** | 397.25, 536.0 | 469.0 |
+
+**888 and 437 are these two medians, rounded half up. Neither number is wrong.**
+- **The ratio** is 887.5 / 436.5 = **2.03**, so "about twice" holds.
+- **Rounding:** Python's round-half-even would print 888 and 436, so a regenerated sentence
+  could show 436.
+
+**Why 888 also equals block 9b's upper cut:**
+- **It is not a coincidence.** The two types barely overlap in length:
+  - only 1 of the 83 conceptual questions is longer than the computational median;
+  - only 9 of the 82 computational questions are shorter than the conceptual median.
+- **So the 123 shortest questions** are 82 conceptual and 41 computational.
+- **The upper-quartile cut** is the 124th of the 165 questions. That is the 42nd computational
+  question, with U_tok 888.
+- **The computational median** averages the 41st and 42nd computational questions: 887 and 888,
+  which rank 123rd and 124th overall.
+- **437 is none of block 9b's cuts** (422.5, 560.5, 888). So the pair cannot have been taken
+  from the cuts.
+
+**Claude Code's reading:** section 4.2 is right as written. The earlier review check (§10)
+wrongly implied that 888 was not a median. Block 29's description has been corrected to match.
+
