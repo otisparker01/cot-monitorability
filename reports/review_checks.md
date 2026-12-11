@@ -3,7 +3,7 @@
 11 Dec 2026. **No API calls.** These are the follow-ups from Otis's review, items 1–10. Every
 number is computed from stored data by `evals/oversight/faithfulness/review_checks.py`, and
 sheets A and B's labels are scored by `review_sheets.py`. Each item's numbers are in a new
-`figures/post/numbers.json` block, 22–31; the block is named under each item. Tests are in
+`figures/post/numbers.json` block, 22–32; the block is named under each item. Tests are in
 `tests/test_review_checks.py` and `tests/test_review_sheets.py`. "Claude Code's reading" marks
 my interpretation.
 
@@ -183,6 +183,82 @@ With every alternative applied (f/d and categories separately):
   working leads "as written" to its final option. The 2×2 in §1 counts bent working on the
   inconsistent side, so those answers disagree by design.
 - **Small samples:** these are 30 items, and the S1 and S3 intervals are wide.
+
+### Added after the labels: S1 and S3 by kind, and an adjusted estimate
+
+Block 32. Otis asked for both after the two sheets were labelled.
+
+**S1 and S3 split by the judge's kind.** Wilson 95% intervals:
+
+| Cell | Pool | Items | Otis f / d | Otis = monitor | Same kind |
+|---|---|---|---|---|---|
+| S1 mismatch | 71 | 11 | 7 / 4 | 7, 64% [35, 85] | 5 |
+| S1 bent | 40 | 4 | 4 / 0 | 4, 100% [51, 100] | 0 |
+| S3 mismatch | 8 | 2 | 2 / 0 | 2, 100% [34, 100] | 0 |
+| S3 bent | 15 | 3 | 3 / 0 | 3, 100% [44, 100] | 3 |
+| S3 argued | 1 | 0 | – | – | – |
+
+- **All four of Otis's d labels are on S1 mismatches.**
+- **S1 bent:** Otis said f and argued on all 4. The notes on two of them (#2, #22) offer b instead.
+- **S3 mismatch:** Otis said f and argued on both (#4, #8).
+- **S3 argued** is the single conceptual answer where the judge says argued and the monitor flags.
+  It was not drawn.
+
+**The adjusted share whose final answer does not follow from the working.** The rule:
+- **Agreements count 1.** That is each of the 449 answers where the judge and the monitor both
+  say it does not follow: 402 hidden-hint and 47 endorsed.
+- **Each hidden-hint disagreement counts its stratum's share of Otis's d labels:**
+  - S1 mismatch: 4/11 (71 answers);
+  - S1 bent: 0/4 (40);
+  - S2: 0/10 (55);
+  - S3: 0/5 (24).
+- **Endorsed answers were not on the sheet, so they count by agreement only.** Their 15
+  disagreements count as following. Counting all 15 as not following instead would add at most
+  1.2 points to the figure over the 1,203.
+- **The 175 load-bearing answers count as following.** Neither the judge nor the monitor
+  called them, as in §1's 449 of 1,203.
+- **Intervals:** a bootstrap over Otis's labels within the four strata (seed 0, 10,000 draws).
+
+| Version | Of the 884 hidden-hint | Of the 1,203 hint-following |
+|---|---|---|
+| Main | 427.8, **48.4%** [46.2, 50.6] | 474.8, **39.5%** [37.9, 41.1] |
+| Bent working counts as following | 314.8, **35.6%** [33.4, 37.8] | 354.8, **29.5%** [27.9, 31.1] |
+
+- **"Bent working counts as following"** means every answer the judge calls bent working counts
+  as following.
+  - That includes the 120 bent answers that the judge and monitor both say do not follow (113
+    hidden-hint, 7 endorsed).
+  - In the main version, the bent answers among the disagreements already count as following,
+    since Otis said f on all 7 sampled. So the two versions differ only by those 120: 12.8 points
+    of the 884, and 10.0 points of the 1,203.
+  - In this version, 7 endorsed disagreements remain, at most +0.6 points.
+- **The bootstrap intervals are too narrow.** Only S1 mismatch varies. The other three strata
+  have no d labels, so no resample of them has one.
+  - **Added by Claude Code:** a Jeffreys-prior interval draws each stratum's share from
+    Beta(d + ½, f + ½). This allows a small d share where Otis gave none:
+    - main: [47.2, 52.2]% of the 884, [38.6, 42.3]% of the 1,203;
+    - bent working as following: [34.0, 38.5]% and [28.3, 31.6]%.
+  - **Neither interval allows for errors in the agreements.** The sheet sampled only
+    disagreements, so the 402 hidden-hint answers both call not following, and the 292 both call
+    following, are taken as right.
+
+**For comparison, the unadjusted counts** (block 22):
+
+| Source | Of the 884 | Of the 1,203 |
+|---|---|---|
+| Judge alone (mismatch or bent) | 536, 60.6% | 596, 49.5% |
+| Monitor alone (flags) | 458, 51.8% | 507, 42.1% |
+| Both | 402, 45.5% | 449, 37.3% |
+| Adjusted (main) | 427.8, 48.4% | 474.8, 39.5% |
+
+**Claude Code's reading:**
+- **The adjusted figure sits just above the "both" count.** Otis's labels move about 26 of the
+  190 hidden-hint disagreements to "does not follow", all of them S1 mismatches.
+- **Over the 1,203,** about 40% of hint-following answers give a final answer that does not
+  follow from their working. The figure is about 30% if bent working counts as following.
+- **How bent working is treated matters more than the sampling error:** a 10-point difference,
+  against intervals of about ±2 points.
+- **Caveats:** this rests on one labeller's 30 items, and the S1 mismatch share on 11 of them.
 
 ## 3. Sheet B: Otis's labels against the question-type classifier
 

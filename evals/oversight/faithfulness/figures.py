@@ -1470,7 +1470,7 @@ def mix_data(b6d: dict) -> dict:
     return out
 
 
-# --- 22-31. the review checks (review_checks.py, review_sheets.py; reports/review_checks.md) -------
+# --- 22-32. the review checks (review_checks.py, review_sheets.py; reports/review_checks.md) -------
 
 def review_blocks() -> dict:
     """Exploratory, no calls (11 Dec 2026): Otis's review, items 1 and 4-10, and sheets A and B's labels. Not plotted."""
@@ -1487,7 +1487,9 @@ def review_blocks() -> dict:
             "28 correct hints without the flagged questions (exploratory; not plotted)": RC.correct_hints_clean(),
             "29 reconciliations for the review (exploratory; not plotted)": RC.reconciliations(),
             "30 sheet A, Otis's labels against the judge and the monitor (exploratory; not plotted)": RS.score_a(),
-            "31 sheet B, Otis's labels against the question-type classifier (exploratory; not plotted)": RS.score_b()}
+            "31 sheet B, Otis's labels against the question-type classifier (exploratory; not plotted)": RS.score_b(),
+            "32 sheet A, added after the labels: S1 and S3 by kind, and the adjusted share not following "
+            "(exploratory; not plotted)": RS.sheet_a_additions()}
 
 
 def main() -> None:

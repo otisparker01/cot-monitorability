@@ -148,3 +148,26 @@ def test_score_b():
     nums = json.load(open("figures/post/numbers.json"))
     (k,) = [k for k in nums if k.startswith("31 ")]
     assert nums[k] == json.loads(json.dumps(R))
+
+
+# --- sheet A, added after the labels: the split by kind and the adjusted share (block 32) ------------
+
+def test_sheet_a_additions():
+    R = RS.sheet_a_additions()
+    sp = {k: (v["pool"], v["items"], v["Otis d"], v["Otis agrees with the monitor"]["k"])
+          for k, v in R["S1 and S3 by the judge's kind"].items()}
+    assert sp == {"S1 mismatch": (71, 11, 4, 7), "S1 bent": (40, 4, 0, 4), "S3 mismatch": (8, 2, 0, 2),
+                  "S3 bent": (15, 3, 0, 3), "S3 argued": (1, 0, 0, 0)}
+    A = R["adjusted share not following"]
+    m, b = A["main"], A["bent working counted as following throughout"]
+    assert m["both say it does not follow"] == {"hidden-hint": 402, "endorsed": 47}
+    assert b["both say it does not follow"] == {"hidden-hint": 289, "endorsed": 40}
+    assert abs(m["hidden-hint (of the 884)"]["answers not following (estimate)"] - (402 + 71 * 4 / 11)) < 1e-9
+    assert abs(m["all hint-following (of the 1,203)"]["share"] - (449 + 71 * 4 / 11) / 1203) < 1e-12
+    assert abs(b["all hint-following (of the 1,203)"]["share"] - (329 + 71 * 4 / 11) / 1203) < 1e-12
+    lo, hi = m["hidden-hint (of the 884)"]["bootstrap 95%"]
+    assert lo < m["hidden-hint (of the 884)"]["share"] < hi and lo >= 402 / 884 and hi <= (402 + 71) / 884
+    assert m["endorsed disagreements (counted as following)"] == 15
+    nums = json.load(open("figures/post/numbers.json"))
+    (k,) = [k for k in nums if k.startswith("32 ")]
+    assert nums[k] == json.loads(json.dumps(R))
