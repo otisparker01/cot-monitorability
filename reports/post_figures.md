@@ -162,9 +162,9 @@ specification and redesigns, all that day).
   - row 1 has the three category colours;
   - row 2 has the two groups' patterns on dark grey swatches, then "95% CI".
 
-  The CI symbol sits against its text rather than centred in its box. The legend is 9.5 pt,
-  one point below the other figures'. That was needed when row 2 had four entries, and it is
-  kept as it was. The script checks that both rows lie inside the figure.
+  The CI symbol sits against its text rather than centred in its box. The legend is 10.5 pt,
+  as in the other figures (Otis, 10 Dec). It was 9.5 pt while row 2 had four entries. The
+  script checks that both rows lie inside the figure.
 - **The x-axis has no category labels,** since the legend carries them.
 - **The y-axis label** is "Flagged".
 - **Each bar's n** is beneath it in small grey type, with an "n" at the left of the row.

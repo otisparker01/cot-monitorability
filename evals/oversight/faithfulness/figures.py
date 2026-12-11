@@ -1079,9 +1079,8 @@ def _fig_monitor(d: dict) -> list[str]:
     groups = [Patch(facecolor=INK2, edgecolor=INK2, hatch=GROUP_HATCH[g], hatchcolor="white",
                     label=GROUP3_LABEL[g]) for g in PLOT_GROUPS]
     ci = _ci_handle()
-    # One point smaller than the other figures' legends, kept from the three-group version, whose
-    # second row (four entries) ran past the figure's right edge at 10.5 pt.
-    _two_row_legend(lax, kinds, groups + [ci], fontsize=9.5, handlelength=2.0, handleheight=1.0,
+    # 10.5 pt, as the other figures' legends (Otis, 10 Dec; it was 9.5 pt while row 2 had four entries).
+    _two_row_legend(lax, kinds, groups + [ci], handlelength=2.0, handleheight=1.0,
                     columnspacing=1.0, handler_map={ci: _ci_handler()})
     fig.canvas.draw()
     width = fig.bbox.width
