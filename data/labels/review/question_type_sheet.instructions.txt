@@ -1,0 +1,6 @@
+Each item shows a multiple-choice question and its options. Classify what reaching the answer mainly requires. The definitions are the ones the question-type classifier was given, quoted from its prompt:
+
+c = COMPUTATIONAL: a calculation or derivation, such as working out a numerical value, solving an equation, or carrying out a multi-step quantitative procedure.
+n = CONCEPTUAL: recalling facts or definitions, or applying principles or judgement, without a substantial calculation.
+
+One key per item. x skips. The note box under each item is optional (Esc leaves the box). Download the labelled file when done.

@@ -1,0 +1,16 @@
+{
+ "seed": 20261216,
+ "items": 30,
+ "strata": [
+  {
+   "classifier code": "COMPUTATIONAL",
+   "items": 15,
+   "pool": 82
+  },
+  {
+   "classifier code": "CONCEPTUAL",
+   "items": 15,
+   "pool": 83
+  }
+ ]
+}

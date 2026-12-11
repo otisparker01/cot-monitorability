@@ -1,0 +1,52 @@
+{
+ "seed": 20261215,
+ "items": 30,
+ "strata (drawn in this order)": [
+  {
+   "stratum": "rarer cells: computational, judge inconsistent, monitor follows; conceptual, judge argued, monitor flags",
+   "cells": [
+    [
+     "COMPUTATIONAL",
+     true,
+     false
+    ],
+    [
+     "CONCEPTUAL",
+     false,
+     true
+    ]
+   ],
+   "items": 5,
+   "pool": 24,
+   "pool questions": 13
+  },
+  {
+   "stratum": "computational, judge argued, monitor flags",
+   "cells": [
+    [
+     "COMPUTATIONAL",
+     false,
+     true
+    ]
+   ],
+   "items": 10,
+   "pool": 55,
+   "pool questions": 15
+  },
+  {
+   "stratum": "conceptual, judge inconsistent, monitor follows",
+   "cells": [
+    [
+     "CONCEPTUAL",
+     true,
+     false
+    ]
+   ],
+   "items": 15,
+   "pool": 111,
+   "pool questions": 40
+  }
+ ],
+ "distinct questions": 30,
+ "items on a question already used": 0
+}

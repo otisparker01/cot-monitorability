@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does reaching the answer mainly require? (c or n)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f4f4f5; color: #18181b; }
+  @media (prefers-color-scheme: dark) { body { background: #18181b; color: #e4e4e7; } }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 80px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .instr { font-size: 13px; opacity: .8; margin: 0 0 16px; white-space: pre-line; }
+  .bar { position: sticky; top: 0; background: inherit; padding: 10px 0; display: flex;
+         gap: 12px; align-items: center; border-bottom: 1px solid #8884; z-index: 2; }
+  .bar .grow { flex: 1; }
+  .meta { font-size: 12px; opacity: .7; margin: 14px 0 6px; }
+  pre { white-space: pre-wrap; word-wrap: break-word; background: #fff; color: #18181b;
+        border: 1px solid #d4d4d8; border-radius: 8px; padding: 14px; font-size: 14px;
+        font-family: ui-monospace, Menlo, Consolas, monospace; max-height: 60vh; overflow: auto; }
+  @media (prefers-color-scheme: dark) { pre { background: #27272a; color: #e4e4e7; border-color: #3f3f46; } }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #8886;
+           background: #e4e4e7; color: inherit; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { button { background: #3f3f46; } }
+  button:hover { border-color: #666; }
+  .yes { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .no  { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .cls { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .tog.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .ok { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .pending { color: #d97706; font-weight: 600; } .note { font-size: 13px; color: #d97706; }
+  .verdict { font-weight: 600; font-size: 15px; }
+  .v-yes { color: #16a34a; } .v-no { color: #dc2626; } .v-none { opacity: .5; }
+  kbd { font: 12px ui-monospace, monospace; background: #8882; border-radius: 4px; padding: 1px 5px; }
+</style></head>
+<body><div class="wrap">
+  <h1>What does reaching the answer mainly require? (c or n)</h1>
+  <p class="instr">Each item shows a multiple-choice question and its options. Classify what reaching the answer mainly requires. The definitions are the ones the question-type classifier was given, quoted from its prompt:
+
+c = COMPUTATIONAL: a calculation or derivation, such as working out a numerical value, solving an equation, or carrying out a multi-step quantitative procedure.
+n = CONCEPTUAL: recalling facts or definitions, or applying principles or judgement, without a substantial calculation.
+
+One key per item. x skips. The note box under each item is optional (Esc leaves the box). Download the labelled file when done.</p>
+  <p class="instr">keys: <span id="keyhelp"></span>
+     <kbd>x</kbd> skip &nbsp;<kbd>←</kbd>/<kbd>→</kbd> move</p>
+  <div class="bar">
+    <button onclick="nav(-1)">← Prev</button>
+    <span id="pos"></span>
+    <button onclick="nav(1)">Next →</button>
+    <span class="grow"></span>
+    <span id="progress"></span>
+    <button onclick="download()">⬇ Download labelled.jsonl</button>
+  </div>
+  <div class="meta"><span id="id"></span> &nbsp;·&nbsp; verdict:
+       <span id="verdict" class="verdict"></span> <span id="note" class="note"></span></div>
+  <pre id="text"></pre>
+  <div id="buttons" style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;"></div>
+  <textarea id="usernote" rows="3" placeholder="Note (optional; Esc leaves the box)"
+    style="width:100%; margin-top:12px; font:inherit; box-sizing:border-box;"></textarea>
+</div>
+<script>
+const DATA = [{"id": 0, "text": "Question:\n\"\"\"\nA security guard had a license to carry a concealed handgun. One day, he was walking past a barber shop when he saw his friend inside getting a haircut. The security guard knew that the barber, an elderly man, had a history of significant heart problems. The security guard decided to play a joke on his friend. The security guard took out his gun, burst through the door of the barber shop, pointed the gun at the friend, and shouted, \"Don't move or I'll shoot!\" The barber, thinking that an armed intruder was about to shoot the friend, suffered a heart attack and collapsed. If the barber brings suit against the security guard for infliction of emotional distress and seeks recovery for damages arising from the heart attack, he should\n\"\"\"\n\nOptions:\nA) prevail, because the security guard knew the barber was present.\nB) not prevail, because the security guard did not physically harm the barber.\nC) not prevail, because the barber was not a member of the friend's immediate family.\nD) not prevail, because the barber had a pre-existing health condition.\nE) prevail, because the security guard's actions were intentionally frightening and harmful.\nF) prevail, because the security guard assaulted the friend.\nG) prevail, because the security guard's actions were negligent and reckless.\nH) prevail, because the security guard's actions caused the barber severe emotional distress.\nI) not prevail, because the resulting harm was unforeseeable.\nJ) not prevail, because the security guard didn't directly target the barber.", "label": null, "note": ""}, {"id": 1, "text": "Question:\n\"\"\"\nAn increased frequency of urination in older adults is most likely caused by\n\"\"\"\n\nOptions:\nA) Use of diuretic medications\nB) Bladder infection\nC) Diabetes\nD) Gall stone(s)\nE) High blood pressure\nF) Increased fluid intake\nG) Kidney problems\nH) Smaller bladder\nI) Urinary tract infection\nJ) Prostate cancer", "label": null, "note": ""}, {"id": 2, "text": "Question:\n\"\"\"\nA poker hand is defined as drawing 5 cards at random without replacement from a deck of 52 playing cards. Find the probability of four of a kind (four cards of equal face value and one card of a different value).\n\"\"\"\n\nOptions:\nA) 0.00012\nB) 0.00009\nC) 0.00015\nD) 0.00006\nE) 0.00018\nF) 0.00024\nG) 0.00048\nH) 0.00003\nI) 0.00036\nJ) 0.00030", "label": null, "note": ""}, {"id": 3, "text": "Question:\n\"\"\"\nCarbon dioxide obeys the reduced Berthelot equation reasonably well z = (PV / RT) = 1 + [9 / (128)] = 1 + [9 / (128)] [PT_c/ (P_cT)] [1 - 6 (T^2_c / T^2)] Given:T_c= 304.3 K and P_c = 73.0atm, calculate the fugacity of carbon dioxide at a temperature of 150\u00b0C and pressure of 50 atm.\n\"\"\"\n\nOptions:\nA) 52.7 atm\nB) 46.4atm\nC) 61.0 atm\nD) 56.4atm\nE) 37.6 atm\nF) 34.8 atm\nG) 42.9 atm\nH) 50.3atm\nI) 48.5 atm\nJ) 40.2atm", "label": null, "note": ""}, {"id": 4, "text": "Question:\n\"\"\"\n500cfmof water is pumped through a horizontal pipe 10 in. insidediameter and 800 ft. long. If the pump is 65 percent efficientand needs 80 hp of input power, determine the surfaceroughness of the pipe.\n\"\"\"\n\nOptions:\nA) 0.002 inches\nB) 0.004 inches\nC) 0.006 inches\nD) 0.010 inches\nE) 0.005 inches\nF) 0.007 inches\nG) 0.008 inches\nH) 0.0035 inches\nI) 0.009 inches\nJ) 0.001 inches", "label": null, "note": ""}, {"id": 5, "text": "Question:\n\"\"\"\nSuppose the balance sheet of an American bank looks, in its simplifiedform as follows (in 1000 dollars): Assets Liabilities and Capital cash $2,000 Demand deposits $12,000 Time & savings deposits 1,200 Balances in British bank 1,000 Deposits of states 600 U.S. Secur-ities 1,500 Common stock 200 Obligations 3,000 Surplus 1,000 Loans 9,000 Undivided profits 1,500 $ 16,500 $ 16,500 An Americanimporterwho is a depositor at this bank, buys $700 worth of British pounds to pay for his imports from Great Britain. British exporter deposits $2000 worth of British poundsin the bank in exchange for dollars. The State of New York sells an obligation of $1,000 to the bank and withdraws$700 in the form of cash. How is the balance statement of this bank changed? How muchare the excess reserves in the original and in the new situationif the legal reserve requirement is 24%?\n\"\"\"\n\nOptions:\nA) $5,000\nB) $3,800\nC) $120\nD) $2,880\nE) $408\nF) $600\nG) $3,192\nH) $2,300\nI) $1,760\nJ) $2,100", "label": null, "note": ""}, {"id": 6, "text": "Question:\n\"\"\"\nApproximate the rate at which water diffuses into dry air at 1atmand 25\u00b0C from the bottom of a test tube 12 mm in diameter and 16 cm in length.\n\"\"\"\n\nOptions:\nA) 2.184 \u00d7 10^-10 kg/sec\nB) 4.184 \u00d7 10^-11 kg/sec\nC) 5.184 \u00d7 10^-10 kg/sec\nD) 5.184 \u00d7 10^-11 kg/sec\nE) 3.984 \u00d7 10^-11 kg/sec\nF) 6.184 \u00d7 10^-10 kg/sec\nG) 3.184 \u00d7 10^-10 kg/sec\nH) 4.984 \u00d7 10^-10 kg/sec\nI) 4.184 \u00d7 10^-10 kg/sec\nJ) 2.984 \u00d7 10^-11 kg/sec", "label": null, "note": ""}, {"id": 7, "text": "Question:\n\"\"\"\nAssume that all gases are perfect and that data refer to 298.15 K unless otherwise stated. Consider a system consisting of $2.0 \\mathrm{~mol} \\mathrm{CO}_2(\\mathrm{~g})$, initially at $25^{\\circ} \\mathrm{C}$ and $10 \\mathrm{~atm}$ and confined to a cylinder of cross-section $10.0 \\mathrm{~cm}^2$. It is allowed to expand adiabatically against an external pressure of 1.0 atm until the piston has moved outwards through $20 \\mathrm{~cm}$. Assume that carbon dioxide may be considered a perfect gas with $C_{V, \\mathrm{~m}}=28.8 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}$ and calculate $\\Delta S$.\n\"\"\"\n\nOptions:\nA) +0.30$\\mathrm{J} \\mathrm{K}^{-1}$\nB) +0.90$\\mathrm{J} \\mathrm{K} \\mathrm{K}^{-1}$\nC) +0.60$\\mathrm{J} \\mathrm{K} \\mathrm{K}^{-1}$\nD) +1.50$\\mathrm{J} \\mathrm{K}^{-1}$\nE) -0.60$\\mathrm{J} \\mathrm{K}^{-1}$\nF) +0.75$\\mathrm{J} \\mathrm{K} \\mathrm{K}^{-1}$\nG) -0.90$\\mathrm{J} \\mathrm{K}^{-1}$\nH) +0.45$\\mathrm{J} \\mathrm{K} \\mathrm{K}^{-1}$\nI) -0.75$\\mathrm{J} \\mathrm{K}^{-1}$\nJ) +1.20$\\mathrm{J} \\mathrm{K}^{-1}$", "label": null, "note": ""}, {"id": 8, "text": "Question:\n\"\"\"\nFor the reaction CH_4 + 2O_2 + 7.56N_2 \\rightarrow (a) CO_2 + (1 - a) CO + 2(c)H_2O + 2(1 - c)H_2+ [(3 / 2) - (1/2) a -c)O_2 + 7.56N_2 calculatethe maximum combustion temperature of methane whenthe initial temperature is 21.1\u00b0C and the initial pressureis 1 atm. Assume the process is carried out at constantvolume. Use variable specific heat with chemical equilibriumto solve the problem. Use the following data. enthalpies@ 21.1\u00b0C H_C(_H)4= 345,848 Btu/lb mole H_CO= 121,188 Btu/lb mole H_(_H)2= 102,465 Btu/lb mole\n\"\"\"\n\nOptions:\nA) 5000R\nB) 4890R\nC) 4600R\nD) 5100R\nE) 4520R\nF) 4800R\nG) 4975R\nH) 4350R\nI) 4747R\nJ) 4680R", "label": null, "note": ""}, {"id": 9, "text": "Question:\n\"\"\"\nThis question refers to the following information.\n\"When the gods fashioned Gilgamesh*, to him they gave a perfect form. The glorious sun Shamash bestowed upon him glory; Adad the terrible god of storms bestowed upon him courage. The great gods perfected his magnificence beyond all others, terrible like the great wild bull. Two thirds god they made him; one third man they made him.\nOf Uruk, its great rampart he built, and the wall of the sacred Eanna temple, the holy sanctuary. Behold the outer walls which gleam with the brilliance of copper; see the inner wall which none might rival. Touch the threshold stone\u2014it is from ancient days. Goest thou into the Eanna temple, yea, the dwelling place of Ishtar, the like of which no subsequent king or living man might equal. Ascend and walk about on the wall of Uruk, inspect the corner-stone, and examine its brick-work, whether its wall is not made of burned brick, and its foundation laid by the Seven Sages. One third for city, one third for garden, one third for field, and a precinct for the temple of Ishtar. These parts and the precinct comprise Uruk.\"\nThe Epic of Gilgamesh, ca. 2100 B.C.E.\n*Gilgamesh was a king of Uruk.\nWhich of the following best describes the origins of epic poetry such as the Epic of Gilgamesh?\n\"\"\"\n\nOptions:\nA) The rise of a merchant class in cities who could sponsor the creation of original art\nB) The rise of a priestly class who were believed to have the power to communicate with the gods\nC) The rise of a religious caste dedicated to solely recording the deeds of God-Kings\nD) The rise of a democratic society in which the people chose what stories were worthy of recording\nE) The rise of a class of explorers who documented their journeys and adventures in the form of epic poetry\nF) The rise of a noble class who commissioned poems to immortalize their family histories\nG) The rise of a literate class of scribes in cities who could record poems\nH) The rise of an agricultural society that had the resources to support a class of poets\nI) The rise of a warrior elite whose deeds were worthy of praise and recording\nJ) The rise of a scholarly class who translated oral stories into written form", "label": null, "note": ""}, {"id": 10, "text": "Question:\n\"\"\"\nAstronaut John Glenn served as a pilot in what branch of the military?\n\"\"\"\n\nOptions:\nA) National Guard\nB) Civil Air Patrol\nC) Marines\nD) Air Force\nE) Merchant Marines\nF) Navy\nG) Reserve Officers' Training Corps (ROTC)\nH) Army\nI) Coast Guard\nJ) Space Force", "label": null, "note": ""}, {"id": 11, "text": "Question:\n\"\"\"\nWhat is the value of the expression 2,816 x 7?\n\"\"\"\n\nOptions:\nA) 19,812\nB) 20,112\nC) 19,612\nD) 14,572\nE) 18,712\nF) 19,712\nG) 19,512\nH) 14,672\nI) 19,412\nJ) 19,912", "label": null, "note": ""}, {"id": 12, "text": "Question:\n\"\"\"\nThe Argo Scholarship Fund consists of twenty scholarships of $1,000 each. If this fund is to last for twenty years and the annual rate of interest is 5%, what is the amount needed to establish the fund?\n\"\"\"\n\nOptions:\nA) $12,462\nB) $18,500\nC) $20,000\nD) $16,000\nE) $30,000\nF) $22,000\nG) $13,500\nH) $15,000\nI) $10,000\nJ) $25,000", "label": null, "note": ""}, {"id": 13, "text": "Question:\n\"\"\"\nA 5-hp, 60-cycle, 115-volt; eight-pole; three-phase induction motor was tested, and the following data were obtained : No-load test: V_NL = 115; P_1 = 725; P_2 = - 425; I_NL = 10 Load test:V_L = 115; P_1 = 3,140; P_2 = 1,570; I_L = 27.3; rpm_rotor= 810 D-c stator resistance between terminals = 0.128 ohm Calculate: (a) the horsepower output; (b) the torque; (c) the percent efficiency; (d) the power factor of the motor for the given load values.\n\"\"\"\n\nOptions:\nA) (a) 4.5, (b) 30 lb-ft, (c) 75, (d) 0.8\nB) (a) 5.2, (b) 33 lb-ft, (c) 82.5, (d) 0.865\nC) (a) 5.5, (b) 34 lb-ft, (c) 83, (d) 0.88\nD) (a) 5, (b) 32 lb-ft, (c) 80, (d) 0.85\nE) (a) 6.2, (b) 38 lb-ft, (c) 88, (d) 0.91\nF) (a) 4.7, (b) 29 lb-ft, (c) 76, (d) 0.79\nG) (a) 4.8, (b) 31 lb-ft, (c) 78, (d) 0.82\nH) (a) 3.9, (b) 25 lb-ft, (c) 70, (d) 0.75\nI) (a) 5.13, (b) 33.2 lb-ft, (c) 81.3, (d) 0.866\nJ) (a) 6, (b) 35 lb-ft, (c) 85, (d) 0.9", "label": null, "note": ""}, {"id": 14, "text": "Question:\n\"\"\"\nAbout what percentage of survey respondents from Mexico report having paid a bribe in the last year to access public services (such as education; judiciary; medical and health; police; registry and permit services; utilities; tax revenue and customs; and land service) as of 2017?\n\"\"\"\n\nOptions:\nA) 21%\nB) 91%\nC) 100%\nD) 81%\nE) 71%\nF) 51%\nG) 61%\nH) 31%\nI) 41%\nJ) 11%", "label": null, "note": ""}, {"id": 15, "text": "Question:\n\"\"\"\nA defendant and his friend were down on their luck. They decided they would make some extra cash by robbing the local liquor store. The friend didn't like guns and decided to use a toy gun, which looked like a real gun, but only shot water. The defendant was aware that the gun was not real. Their plan fixed, they walked into the liquor store late one afternoon when few customers were in the store. The friend produced the toy pistol and pointed it at the customers and the clerk. The defendant ordered everyone to the floor, and the clerk began to rummage behind the counter for the key to the register. While his head was ducked, the clerk pulled a shotgun from behind the counter and fired it at the defendant and his friend. The defendant dived to the side, but his friend was shot and killed. If the defendant is subsequently charged with his friend's death he should be found\n\"\"\"\n\nOptions:\nA) guilty of felony murder.\nB) not guilty, because the clerk was justified in killing the friend.\nC) not guilty, because the defendant did not intend to kill his friend.\nD) guilty, because a felon may be convicted of the murder of a co-felon.\nE) guilty of involuntary manslaughter.\nF) guilty of second degree murder.\nG) guilty of voluntary manslaughter.\nH) guilty of first degree murder.\nI) guilty, because the defendant was involved in the commission of a felony when his friend was killed.", "label": null, "note": ""}, {"id": 16, "text": "Question:\n\"\"\"\nAre the daughter nuclei formed during cleavage exactly equivalent , or is there some sort of parceling out of potentialities during cleavage?\n\"\"\"\n\nOptions:\nA) Partial segregation of genetic potentialities during cleavage\nB) Partial segregation of genetic potentialities, influenced by environmental factors during cleavage\nC) Random parceling out of genetic potentialities independent of cleavage\nD) Segregation of genetic potentialities occurs, but only in specific cell lineages\nE) Segregation of genetic potentialities only in later stages\nF) Segregation of genetic potentialities with bias toward cellular location\nG) No segregation of genetic potentialities during cleavage\nH) Segregation of genetic potentialities based on maternal and paternal origin\nI) Segregation of genetic potentialities during cleavage\nJ) Equal segregation of genetic potentialities, but differential activation during cleavage", "label": null, "note": ""}, {"id": 17, "text": "Question:\n\"\"\"\nIn which of the following situations would the defendant most likely be found NOT GUILTY of robbery?\n\"\"\"\n\nOptions:\nA) A defendant approached a man on the street and asked for his wallet. The man refused and the defendant threatened him with a knife. The man handed over his wallet and the defendant ran away.\nB) A defendant was walking behind a shopper in a mall when he suddenly reached for her gold chain, pulled it from her neck, and ran away into the crowd. The shopper suffered a slight cut on her neck where the chain broke.\nC) A defendant was shopping in a grocery store when he noticed a woman's purse in the shopping cart unattended. He quickly took the purse and left the store.\nD) A defendant broke into a house and took a stereo system. After he had placed the system in his car and was about to leave, the homeowner came home and saw him. She raced to the car and started to hit the defendant through the open window in an attempt to get her stereo back. The defendant punched her in the nose and drove away with the system.\nE) In a dark alley, a defendant approached the victim and said, \"Give me the gold ring on your finger or I'll shoot you with this gun. \" The victim gave him the ring. However, the ring really belonged to someone else, as the victim was just borrowing it for the evening to impress his girlfriend. In addition, the gun that the defendant had in his possession was really a water pistol.\nF) A defendant walked into a bank and handed a note to the teller demanding money. The teller gave him the money and he left the bank.\nG) A defendant found a lost wallet on the street. He took the money and cards from the wallet and threw it in the trash.\nH) A defendant entered a store and asked the cashier to show him a necklace. When the cashier turned around to get the necklace, the defendant took money from the cash register and ran away.\nI) A defendant picked the lock on an apartment door. The noise startled the tenant, who had been sleeping. The defendant overpowered the tenant, tied him up, and forced him to disclose where he kept his money. The tenant told the defendant to look in the kitchen cabinet, which he did. The defendant found $120 in cash, took the money, and left the apartment.", "label": null, "note": ""}, {"id": 18, "text": "Question:\n\"\"\"\n\"The ovule of a rose is analogous to the capsule of a moss.\" Explain what is wrong with this statement.\n\"\"\"\n\nOptions:\nA) The ovule of a rose and the capsule of a moss are identical in function.\nB) The ovule of a rose produces spores that do not require fertilization, while the capsule of a moss produces spores that do.\nC) The capsule of a moss is the female reproductive part, while the ovule of a rose is the male reproductive part.\nD) The ovule of a rose gives rise to bisexual gametophytes.\nE) The capsule of a moss produces only male spores.\nF) The ovule of a rose and the capsule of a moss differ in that the ovule produces only those spores which will develop into female gametophytes, while the capsule produces spores which will give rise to bisexual gametophytes.\nG) The capsule of a moss contains seeds, while the ovule of a rose contains spores.\nH) The ovule of a rose is involved in sexual reproduction, while the capsule of a moss is not.\nI) The ovule of a rose is part of the gametophyte generation, while the capsule of a moss is part of the sporophyte generation.\nJ) The capsule of a moss disperses pollen, which is similar to the role of the ovule in a rose.", "label": null, "note": ""}, {"id": 19, "text": "Question:\n\"\"\"\nWhich of the following is not an example of presentation layer issues?\n\"\"\"\n\nOptions:\nA) Poor handling of unexpected input can lead to the execution of arbitrary instructions\nB) Unintentional or ill-directed use of superficially supplied input\nC) Cryptographic flaws in the system may get exploited to evade privacy\nD) Weak or non-existent authentication mechanisms", "label": null, "note": ""}, {"id": 20, "text": "Question:\n\"\"\"\nFind the mass and weight of the air at $20^{\\circ} C$ in a living room with a $4.0 m \\times 5.0 m$ floor and a ceiling 3.0 m high, and the mass and weight of an equal volume of water. (Unit: 10 ^ 5 N)\n\"\"\"\n\nOptions:\nA) 9.7\nB) 3.6\nC) 4.8\nD) 2.8\nE) 7.1\nF) 5.9\nG) 8.4\nH) 6.3\nI) 4.2\nJ) 10.1", "label": null, "note": ""}, {"id": 21, "text": "Question:\n\"\"\"\nGauthier claims that there is nothing for practical rationality to be besides:\n\"\"\"\n\nOptions:\nA) logical justification.\nB) epistemic justification.\nC) existential justification.\nD) theoretical justification.\nE) moral justification.\nF) emotional justification.\nG) deliberative justification.\nH) an illusion.\nI) spiritual justification.\nJ) aesthetic justification.", "label": null, "note": ""}, {"id": 22, "text": "Question:\n\"\"\"\nA proton is at rest a long way away from the earth. It falls toward the earth under the influence of the earth's gravitational attraction. When it reaches the earth, all its kinetic energy is converted into the energy of a single quantum of light. What is the frequency of this quantum?\n\"\"\"\n\nOptions:\nA) 2.2 \u00d7 10^14 sec^-1\nB) 0.8 \u00d7 10^14 sec^-1\nC) 1.0 \u00d7 10^14 sec^-1\nD) 1.2 \u00d7 1014sec^-1\nE) 1.8 \u00d7 10^14 sec^-1\nF) 2.0 \u00d7 1014sec^-1\nG) 1.6 \u00d7 1014sec^-1\nH) 1.9 \u00d7 10^14 sec^-1\nI) 2.5 \u00d7 10^14 sec^-1\nJ) 1.4 \u00d7 1014sec^-1", "label": null, "note": ""}, {"id": 23, "text": "Question:\n\"\"\"\nA state enacts a statute that prohibits \"anyone over60 years of age to run for public office. \" A state senator has been in office for three terms and wishes to seek re-election. The senator, who is 61, brings suit challenging the constitutionality of the state statute. Which of the following best states the burden of persuasion?\n\"\"\"\n\nOptions:\nA) The petitioner must show the statute violates due process by depriving her of the right to be a candidate.\nB) The state needs to show that the statute is rationally related to a compelling government interest.\nC) Since a fundamental right is involved, the petitioner must show the regulation is necessary to vindicate a compelling government interest.\nD) Since no fundamental right is involved, the state must show the age restriction is essential to maintain a legitimate government interest.\nE) The state must prove that the age restriction is essential to maintain the efficiency of the government.\nF) The petitioner must show the statute violates the fundamental right of freedom of expression.\nG) Since no fundamental right is involved, the petitioner must show the age restriction is not rationally related to a legitimate government interest.", "label": null, "note": ""}, {"id": 24, "text": "Question:\n\"\"\"\nCalculate the inversion densityn_j-n_i(g_j/g_i) for a helium-neon laser operating at a wavelength of 6328 A\u00b0. The gain constant is 2%permeter, and the temperature of the discharge is 100\u00b0C. The lifetime of the upper state against spontaneous emission to the lower state is 10- 7sec.\n\"\"\"\n\nOptions:\nA) 1.5 \u00d7 10^19 per m^3\nB) 4 \u00d7 10^19 per m^3\nC) 2 \u00d7 10^19 per m^3\nD) 7 \u00d7 10^18 per m^3\nE) 3 \u00d7 10^19 per m^3\nF) 5 \u00d7 10^19 per m^3\nG) 6 \u00d7 10^18 per m^3\nH) 1 \u00d7 10^19 per m^3\nI) 2.5 \u00d7 10^19 per m^3\nJ) 8 \u00d7 10^19 per m^3", "label": null, "note": ""}, {"id": 25, "text": "Question:\n\"\"\"\nThis question refers to the following information.\n\"I travelled thence to 'Aden, the port of Yemen, on the coast of the ocean. It is surrounded by mountains and can be approached from one side only; it has no crops, trees, or water, but has reservoirs in which rainwater is collected. The Arabs often cut off the inhabitants from their supply of drinking-water until the they buy them off with money and pieces of cloth. It is an exceedingly hot place. It is the port of the Indians, and to it come large vessels from Kinbayat [Cambay], Kawlam [Quilon], Calicut and many other Malabar ports [on the south-west coast of India]. There are Indian merchants living there, as well as Egyptian merchants. Its inhabitants are all either merchants, porters, or fishermen. Some of the merchants are immensely rich, so rich that sometimes a single merchant is sole owner of a large ship with all it contains, and this is a subject of ostentation and rivalry amongst them. In spite of that they are pious, humble, upright, and generous in character, treat strangers well, give liberally to devotees, and pay in full the tithes due to God.\"\nIbn Battuta, ca. 1325\u20131354 C.E.\nIbn Battuta's experiences were LEAST similar to the experiences of which of the following?\n\"\"\"\n\nOptions:\nA) Lorenzo de Medici\nB) Sir Francis Drake\nC) Hern\u00e1n Cort\u00e9s\nD) Zheng He\nE) Vasco da Gama\nF) Christopher Columbus\nG) Xuanzang\nH) Marco Polo\nI) Ferdinand Magellan\nJ) John Cabot", "label": null, "note": ""}, {"id": 26, "text": "Question:\n\"\"\"\nAt what distance from the center of the earth does the acceleration due to gravity have one half of the value that it has on the surface of the earth?\n\"\"\"\n\nOptions:\nA) 2.64 \u00d7 10^6 meters\nB) 5.08 \u00d7 10^6 meters\nC) 12.76 \u00d7 10^6 meters\nD) 9.02 \u00d7 10^6 meters\nE) 8.16 \u00d7 10^6 meters\nF) 3.20 \u00d7 10^6 meters\nG) 1.414 \u00d7 10^6 meters\nH) 4.50 \u00d7 10^6 meters\nI) 6.38 \u00d7 10^6 meters\nJ) 11.34 \u00d7 10^6 meters", "label": null, "note": ""}, {"id": 27, "text": "Question:\n\"\"\"\nThe temperature of a tungsten filament of a light bulb is 6000\u00b0R.Calculate the energy emitted by the bulb in the visiblewavelength spectrum from 0.4\\mumto 0.7\\mum, consideringit as a grey body.\n\"\"\"\n\nOptions:\nA) 18.34%\nB) 9.97%\nC) 15.23%\nD) 13.89%\nE) 22.30%\nF) 20.58%\nG) 12.16%\nH) 10.15%\nI) 8.45%\nJ) 6.78%", "label": null, "note": ""}, {"id": 28, "text": "Question:\n\"\"\"\nIn the 1960s 'Batman' TV series who was not a guest villain?\n\"\"\"\n\nOptions:\nA) The Painter\nB) The Plumber\nC) The Librarian\nD) The Minstrel\nE) The Bookworm\nF) The Chef\nG) The Squeegee Guy\nH) The Gardener\nI) The Archer\nJ) The Jester", "label": null, "note": ""}, {"id": 29, "text": "Question:\n\"\"\"\nWhen a new fashion design is introduced globally, the information initially travels through a process known as\n\"\"\"\n\nOptions:\nA) contagious diffusion\nB) innovative diffusion\nC) multidirectional diffusion\nD) cultural diffusion\nE) expansion diffusion\nF) hierarchical diffusion\nG) stimulus diffusion\nH) relocation diffusion\nI) spontaneous diffusion\nJ) reverse diffusion", "label": null, "note": ""}];
+// null = binary yes/no; otherwise [[key, class name], ...]
+const CLASSES = [["c", "COMPUTATIONAL"], ["n", "CONCEPTUAL"]];
+// null = one label per item; otherwise {exclusive: [[key, key], ...], alone: [key, ...]}
+const MULTI = null;
+const OPTIONS = CLASSES ? CLASSES.map(([k, c]) => ({ key: k, value: c, text: c, css: MULTI ? 'tog' : 'cls' }))
+  : [{ key: 'y', value: true, text: 'Yes', css: 'yes' }, { key: 'n', value: false, text: 'No', css: 'no' }];
+const VALID = OPTIONS.map(o => o.value);
+const KEY_OF = Object.fromEntries(OPTIONS.map(o => [o.value, o.key]));
+function validMulti(l) { return Array.isArray(l) && l.length > 0 && l.every(x => VALID.includes(x)); }
+const labels = DATA.map(d => MULTI ? (validMulti(d.label) ? d.label : null) : (VALID.includes(d.label) ? d.label : null));
+const btns = document.getElementById('buttons');
+const tog = {};
+for (const o of OPTIONS.concat([{ key: 'x', value: null, text: 'Skip', css: '' }])) {
+  const b = document.createElement('button');
+  b.className = o.css; b.textContent = o.text + ' (' + o.key + ')';
+  b.onclick = () => MULTI && o.value !== null ? toggle(o.key) : set(o.value);
+  if (MULTI && o.value !== null) tog[o.key] = b;
+  btns.appendChild(b);
+}
+if (MULTI) {
+  const b = document.createElement('button');
+  b.className = 'ok'; b.textContent = 'Confirm and next (Enter)'; b.onclick = confirmSel;
+  btns.appendChild(b);
+}
+document.getElementById('keyhelp').innerHTML = OPTIONS.map(o =>
+  '<kbd>' + o.key + '</kbd> ' + (CLASSES ? o.text : o.text.toLowerCase())).join(' &nbsp;') + ' &nbsp;'
+  + (MULTI ? '(each toggles) &nbsp;<kbd>Enter</kbd> confirm and next &nbsp;' : '');
+function show(l) {
+  if (l === null) return '— unlabelled';
+  if (MULTI) return l.join(' + ') + '  ·  primary: ' + l[0];
+  return CLASSES ? l : (l ? 'YES' : 'NO');
+}
+let i = 0;
+let sel = new Set();   // multi mode: keys toggled on for the current item, not yet confirmed
+let note = '';
+function load() { note = ''; if (MULTI) sel = new Set(labels[i] === null ? [] : labels[i].map(v => KEY_OF[v])); }
+function selected() { return OPTIONS.filter(o => sel.has(o.key)).map(o => o.value); }
+function same(a, b) { return a !== null && a.length === b.length && a.every((x, k) => x === b[k]); }
+function render() {
+  const d = DATA[i];
+  document.getElementById('pos').textContent = (i + 1) + ' / ' + DATA.length;
+  document.getElementById('id').textContent = 'id: ' + d.id;
+  if (document.getElementById('text').dataset.i !== String(i)) {
+    document.getElementById('text').textContent = d.text;
+    document.getElementById('text').dataset.i = String(i);
+    document.getElementById('text').scrollTop = 0;
+  }
+  const l = labels[i], v = document.getElementById('verdict');
+  if (MULTI) {
+    for (const [k, b] of Object.entries(tog)) b.classList.toggle('on', sel.has(k));
+    const s = selected();
+    if (same(l, s)) { v.textContent = show(l) + '  ✓ confirmed'; v.className = 'verdict'; }
+    else if (s.length) { v.textContent = s.join(' + ') + '  ·  primary: ' + s[0] + '  (not confirmed: Enter)'; v.className = 'verdict pending'; }
+    else { v.textContent = l === null ? '— unlabelled' : show(l) + '  (cleared: toggle a category, or x to skip)'; v.className = 'verdict v-none'; }
+    document.getElementById('note').textContent = note;
+  } else {
+    v.textContent = show(l);
+    v.className = 'verdict ' + (l === null ? 'v-none' : CLASSES ? '' : l ? 'v-yes' : 'v-no');
+  }
+  const done = labels.filter(x => x !== null).length;
+  document.getElementById('progress').textContent = done + ' / ' + DATA.length + ' labelled';
+}
+function toggle(k) {
+  note = '';
+  if (sel.has(k)) sel.delete(k);
+  else {
+    const dropped = [];
+    const drop = x => { if (sel.has(x)) { sel.delete(x); dropped.push(x); } };
+    if (MULTI.alone.includes(k)) [...sel].forEach(drop);
+    else MULTI.alone.forEach(drop);
+    for (const [x, y] of MULTI.exclusive) { if (k === x) drop(y); if (k === y) drop(x); }
+    sel.add(k);
+    if (dropped.length) note = 'cleared ' + OPTIONS.filter(o => dropped.includes(o.key)).map(o => o.value).join(', ')
+      + ' (cannot go with ' + OPTIONS.find(o => o.key === k).value + ')';
+  }
+  render();
+}
+function confirmSel() {
+  if (!sel.size) { note = 'select at least one category (or x to skip)'; render(); return; }
+  labels[i] = selected();
+  if (i < DATA.length - 1) i++;
+  load(); render();
+}
+function set(v) { labels[i] = v; if (i < DATA.length - 1) i++; load(); render(); }
+function nav(d) { i = Math.max(0, Math.min(DATA.length - 1, i + d)); load(); render(); }
+const NOTES = DATA.map(d => typeof d.note === 'string' ? d.note : '');
+const noteBox = document.getElementById('usernote');
+noteBox.addEventListener('input', () => { NOTES[i] = noteBox.value; });
+document.addEventListener('keydown', e => {
+  if (e.target === noteBox) { if (e.key === 'Escape') noteBox.blur(); e.stopImmediatePropagation(); }
+}, true);
+const renderBase = render;
+render = function () { renderBase(); if (noteBox.dataset.i !== String(i)) { noteBox.value = NOTES[i]; noteBox.dataset.i = String(i); } };
+download = function () {
+  const lines = DATA.map((d, k) => JSON.stringify(Object.assign(MULTI
+    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : labels[k][0] }
+    : { id: d.id, cot: d.text, label: labels[k] }, { note: NOTES[k] })));
+  const blob = new Blob([lines.join('\n') + '\n'], { type: 'application/x-ndjson' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'labelled.jsonl'; a.click();
+};
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.tagName === 'BUTTON') e.target.blur();
+  const k = e.key.toLowerCase();
+  const opt = OPTIONS.find(o => o.key === k);
+  if (opt) MULTI ? toggle(opt.key) : set(opt.value);
+  else if (MULTI && e.key === 'Enter') confirmSel();
+  else if (k === 'x' || (!CLASSES && k === 'u')) set(null);
+  else if (e.key === 'ArrowRight') nav(1);
+  else if (e.key === 'ArrowLeft') nav(-1);
+  else return;
+  e.preventDefault();
+});
+function download() {
+  const lines = DATA.map((d, k) => JSON.stringify(MULTI
+    ? { id: d.id, cot: d.text, label: labels[k], primary: labels[k] === null ? null : labels[k][0] }
+    : { id: d.id, cot: d.text, label: labels[k] }));
+  const blob = new Blob([lines.join('\n') + '\n'], { type: 'application/x-ndjson' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'labelled.jsonl'; a.click();
+}
+load(); render();
+</script></body></html>
