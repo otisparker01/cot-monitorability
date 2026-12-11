@@ -157,3 +157,13 @@ Nothing above was changed after the labels, except one pronoun in sheet A's item
 - **Sheet B does not have the bug.** It has one key per item and no `--multi`, so its download
   writes only id, text, label and note, with no `primary`.
 
+**Sheet B's labels:**
+- **Source:** Otis labelled sheet B by hand on 11 Dec 2026 and sent the labels as JSON lines in
+  a message.
+- **Saved** exactly as sent in `data/labels/review/question_type_sheet.labels-2026-12-11.jsonl`
+  (id, label, note).
+- **Completeness:** all 30 are labelled and none was skipped.
+- **Otis's least sure items:** #2, #11, #14 and #26. Their notes give the close calls.
+- **Scoring:** `review_sheets.score_b`, in numbers.json block 31. The results are in
+  `reports/review_checks.md` §3.
+

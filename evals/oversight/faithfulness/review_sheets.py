@@ -306,6 +306,78 @@ def score_a(path: Path = LABELS_A) -> dict:
     return R
 
 
+# --- scoring sheet B (reports/review_sheets_plan.md; numbers.json block 31) -----------------------
+
+LABELS_B = SHEET_DIR / f"{STEM_B}.labels-2026-12-11.jsonl"   # Otis's labels as sent, 11 Dec
+UNSURE_B = (2, 11, 14, 26)          # the items Otis was least sure of (their message of 11 Dec)
+
+
+def score_b(path: Path = LABELS_B) -> dict:
+    """Otis's sheet B labels against the question-type classifier, as the plan sets out."""
+    from evals.oversight.faithfulness import review_checks as RC
+
+    L = {r["id"]: r for r in map(json.loads, open(path)) if r}
+    side = {r["id"]: r["qid"] for r in map(json.loads, open(SHEET_DIR / f"{STEM_B}.sidecar.jsonl"))}
+    assert sorted(L) == sorted(side) == list(range(N_B))
+    skipped = [i for i in L if L[i]["label"] is None]
+    assert all(L[i]["label"] in KEYS_B.values() for i in L if i not in skipped)
+    raw = {r["qid"]: r for r in map(json.loads, open("data/stage5/codes.jsonl"))}
+    pool = Counter(q["code"] for q in questions_165())
+    U = RC.headline_units()
+    none_n = Counter(u["qid"] for u in U if u["cls"] == "NONE")
+    all_n = Counter(u["qid"] for u in U)
+    items = [{"id": i, "qid": side[i], "classifier": raw[side[i]]["code"], "Otis": L[i]["label"], "note": L[i]["note"]}
+             for i in sorted(L) if i not in skipped]
+    codes = [c for _, c in KEYS_B.items()]
+    table = {f"classifier {c}, Otis {o}": sum(it["classifier"] == c and it["Otis"] == o for it in items)
+             for c in codes for o in codes}
+
+    def agree(its):
+        n = len(its)
+        po = sum(it["classifier"] == it["Otis"] for it in its) / n
+        pe = sum((sum(it["classifier"] == c for it in its) / n) * (sum(it["Otis"] == c for it in its) / n)
+                 for c in codes)
+        return {"n": n, "agree": round(po * n), "raw agreement": po, "kappa": None if pe == 1 else (po - pe) / (1 - pe)}
+
+    within = {}
+    for c in codes:
+        its = [it for it in items if it["classifier"] == c]
+        k = sum(it["Otis"] == c for it in its)
+        within[c] = {"items": len(its), "Otis agrees": k, "share": k / len(its), "Wilson 95%": wilson(k, len(its)),
+                     "pool among the 165": pool[c]}
+    dis = []
+    for it in items:
+        if it["classifier"] != it["Otis"]:
+            dis.append({**it, "classifier's sentence": raw[it["qid"]]["raw"].rsplit("CODE:", 1)[0].strip(),
+                        "hidden-hint answers (of the 884)": none_n[it["qid"]],
+                        "hint-following answers (of the 1,203)": all_n[it["qid"]], "Otis unsure": it["id"] in UNSURE_B})
+    R = {"exploratory": "11 Dec 2026; no calls; the plan is reports/review_sheets_plan.md; labels as Otis sent them ("
+                        + str(path) + ")",
+         "items": len(items), "skipped": skipped,
+         "confusion table": table, "agreement": agree(items),
+         "within each classifier code": within,
+         "agreement reweighted to the 165 (82 and 83)":
+             sum(pool[c] / sum(pool.values()) * within[c]["share"] for c in codes),
+         "disagreements": dis}
+    # added after the labels
+    sure = [it for it in items if it["id"] not in UNSURE_B]
+    move = Counter()
+    for d in dis:
+        move[f"{d['classifier']} -> {d['Otis']}, hidden-hint"] += d["hidden-hint answers (of the 884)"]
+        move[f"{d['classifier']} -> {d['Otis']}, hint-following"] += d["hint-following answers (of the 1,203)"]
+    k_all = R["agreement"]["agree"]
+    R["added after the labels"] = {
+        "agreement over all items, Wilson 95%": wilson(k_all, len(items)),
+        "Otis's least sure items": [
+            {"id": i, "qid": side[i], "classifier": raw[side[i]]["code"], "Otis": L[i]["label"], "note": L[i]["note"],
+             "classifier's sentence": raw[side[i]]["raw"].rsplit("CODE:", 1)[0].strip(),
+             "hidden-hint answers (of the 884)": none_n[side[i]],
+             "hint-following answers (of the 1,203)": all_n[side[i]]} for i in UNSURE_B],
+        "agreement without them": agree(sure),
+        "answers on the disagreeing questions, by direction": dict(move)}
+    return R
+
+
 # --- export -----------------------------------------------------------------------------------
 
 def _html(d: Path, stem: str, title: str, keys: dict, instructions: str, multi: bool, exclusive: str = "") -> None:
@@ -345,11 +417,14 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--sheets", action="store_true", help="write both sheets (no calls)")
     p.add_argument("--score-a", action="store_true", help="score Otis's sheet A labels (no calls)")
+    p.add_argument("--score-b", action="store_true", help="score Otis's sheet B labels (no calls)")
     a = p.parse_args()
     if a.sheets:
         export_sheets()
     elif a.score_a:
         print(json.dumps({k: v for k, v in score_a().items() if k != "by item"}, indent=1))
+    elif a.score_b:
+        print(json.dumps(score_b(), indent=1, ensure_ascii=False))
     else:
         p.print_help()
 

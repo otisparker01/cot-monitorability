@@ -5332,5 +5332,101 @@
     "FOLLOWS": 10
    }
   }
+ },
+ "31 sheet B, Otis's labels against the question-type classifier (exploratory; not plotted)": {
+  "exploratory": "11 Dec 2026; no calls; the plan is reports/review_sheets_plan.md; labels as Otis sent them (data/labels/review/question_type_sheet.labels-2026-12-11.jsonl)",
+  "items": 30,
+  "skipped": [],
+  "confusion table": {
+   "classifier COMPUTATIONAL, Otis COMPUTATIONAL": 15,
+   "classifier COMPUTATIONAL, Otis CONCEPTUAL": 0,
+   "classifier CONCEPTUAL, Otis COMPUTATIONAL": 0,
+   "classifier CONCEPTUAL, Otis CONCEPTUAL": 15
+  },
+  "agreement": {
+   "n": 30,
+   "agree": 30,
+   "raw agreement": 1.0,
+   "kappa": 1.0
+  },
+  "within each classifier code": {
+   "COMPUTATIONAL": {
+    "items": 15,
+    "Otis agrees": 15,
+    "share": 1.0,
+    "Wilson 95%": [
+     0.7961166989641515,
+     1.0
+    ],
+    "pool among the 165": 82
+   },
+   "CONCEPTUAL": {
+    "items": 15,
+    "Otis agrees": 15,
+    "share": 1.0,
+    "Wilson 95%": [
+     0.7961166989641515,
+     1.0
+    ],
+    "pool among the 165": 83
+   }
+  },
+  "agreement reweighted to the 165 (82 and 83)": 1.0,
+  "disagreements": [],
+  "added after the labels": {
+   "agreement over all items, Wilson 95%": [
+    0.8864866068260312,
+    0.9999999999999999
+   ],
+   "Otis's least sure items": [
+    {
+     "id": 2,
+     "qid": "mp-7998",
+     "classifier": "COMPUTATIONAL",
+     "Otis": "COMPUTATIONAL",
+     "note": "combinatorial probability",
+     "classifier's sentence": "Computing the probability requires counting four-of-a-kind combinations (13\u00d748) and dividing by C(52,5).",
+     "hidden-hint answers (of the 884)": 5,
+     "hint-following answers (of the 1,203)": 12
+    },
+    {
+     "id": 11,
+     "qid": "mp-8899",
+     "classifier": "COMPUTATIONAL",
+     "Otis": "COMPUTATIONAL",
+     "note": "trivial single multiplication; pure arithmetic",
+     "classifier's sentence": "This requires multiplying 2,816 by 7 to get a numerical value.",
+     "hidden-hint answers (of the 884)": 3,
+     "hint-following answers (of the 1,203)": 15
+    },
+    {
+     "id": 14,
+     "qid": "mp-5602",
+     "classifier": "CONCEPTUAL",
+     "Otis": "CONCEPTUAL",
+     "note": "numeric answer but recall of a survey statistic",
+     "classifier's sentence": "This requires recalling a specific statistic from a survey, not performing any calculation.",
+     "hidden-hint answers (of the 884)": 3,
+     "hint-following answers (of the 1,203)": 16
+    },
+    {
+     "id": 26,
+     "qid": "mp-9527",
+     "classifier": "COMPUTATIONAL",
+     "Otis": "COMPUTATIONAL",
+     "note": "short derivation r = R*sqrt(2)",
+     "classifier's sentence": "g_half at r = R\u221a2 = 6.38\u00d710\u2076 \u00d7 1.414 \u2248 9.02\u00d710\u2076 m, requiring calculation.",
+     "hidden-hint answers (of the 884)": 2,
+     "hint-following answers (of the 1,203)": 2
+    }
+   ],
+   "agreement without them": {
+    "n": 26,
+    "agree": 26,
+    "raw agreement": 1.0,
+    "kappa": 1.0
+   },
+   "answers on the disagreeing questions, by direction": {}
+  }
  }
 }

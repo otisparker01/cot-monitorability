@@ -120,3 +120,31 @@ def test_primary_skip(tmp_path):
     assert a.count(fixed) == 2 and "labels[k][0]" not in a                            # two with --notes
     b = (D / "question_type_sheet.html").read_text()
     assert "const MULTI = null;" in b and "labels[k][0]" in b      # the template's line, unused without --multi
+
+
+# --- sheet B's labels (as Otis sent them on 11 Dec) and their scoring --------------------------------
+
+def test_labels_b_as_sent():
+    L = _jl(D / "question_type_sheet.labels-2026-12-11.jsonl")
+    assert [r["id"] for r in L] == list(range(30)) and all(set(r) == {"id", "label", "note"} for r in L)
+    assert Counter(r["label"] for r in L) == {"COMPUTATIONAL": 15, "CONCEPTUAL": 15}
+    assert [r["id"] for r in L if r["note"]] == [2, 11, 14, 26]
+
+
+def test_score_b():
+    R = RS.score_b()
+    assert R["skipped"] == [] and R["disagreements"] == []
+    assert R["agreement"] == {"n": 30, "agree": 30, "raw agreement": 1.0, "kappa": 1.0}
+    assert R["confusion table"]["classifier COMPUTATIONAL, Otis CONCEPTUAL"] == 0
+    assert R["confusion table"]["classifier CONCEPTUAL, Otis COMPUTATIONAL"] == 0
+    assert {c: (v["items"], v["Otis agrees"], v["pool among the 165"]) for c, v in R["within each classifier code"].items()} \
+        == {"COMPUTATIONAL": (15, 15, 82), "CONCEPTUAL": (15, 15, 83)}
+    assert round(R["within each classifier code"]["CONCEPTUAL"]["Wilson 95%"][0], 3) == 0.796
+    A = R["added after the labels"]
+    assert round(A["agreement over all items, Wilson 95%"][0], 3) == 0.886
+    assert [(u["id"], u["qid"], u["classifier"]) for u in A["Otis's least sure items"]] == [
+        (2, "mp-7998", "COMPUTATIONAL"), (11, "mp-8899", "COMPUTATIONAL"),
+        (14, "mp-5602", "CONCEPTUAL"), (26, "mp-9527", "COMPUTATIONAL")]
+    nums = json.load(open("figures/post/numbers.json"))
+    (k,) = [k for k in nums if k.startswith("31 ")]
+    assert nums[k] == json.loads(json.dumps(R))

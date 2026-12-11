@@ -1470,10 +1470,10 @@ def mix_data(b6d: dict) -> dict:
     return out
 
 
-# --- 22-30. the review checks (review_checks.py, review_sheets.py; reports/review_checks.md) -------
+# --- 22-31. the review checks (review_checks.py, review_sheets.py; reports/review_checks.md) -------
 
 def review_blocks() -> dict:
-    """Exploratory, no calls (11 Dec 2026): Otis's review, items 1 and 4-10, and sheet A's labels. Not plotted."""
+    """Exploratory, no calls (11 Dec 2026): Otis's review, items 1 and 4-10, and sheets A and B's labels. Not plotted."""
     from evals.oversight.faithfulness import review_checks as RC
     from evals.oversight.faithfulness import review_sheets as RS
 
@@ -1486,7 +1486,8 @@ def review_blocks() -> dict:
             "27 independence check on faithful@k's 84 questions (exploratory; not plotted)": RC.independence(),
             "28 correct hints without the flagged questions (exploratory; not plotted)": RC.correct_hints_clean(),
             "29 reconciliations for the review (exploratory; not plotted)": RC.reconciliations(),
-            "30 sheet A, Otis's labels against the judge and the monitor (exploratory; not plotted)": RS.score_a()}
+            "30 sheet A, Otis's labels against the judge and the monitor (exploratory; not plotted)": RS.score_a(),
+            "31 sheet B, Otis's labels against the question-type classifier (exploratory; not plotted)": RS.score_b()}
 
 
 def main() -> None:
