@@ -94,7 +94,30 @@ There are 1,075 units in all.
 
 **No prediction is recorded.** Otis can add one before approving the run.
 
-## The cost estimate (count_tokens)
+## The cost estimate (count_tokens, 12 Dec 2026, after this plan was committed in 7a9a93e)
 
-Pending. It is filled in after count_tokens, which runs after this plan is committed and is gated
-on the full test suite. count_tokens is free; nothing is submitted.
+**Input:** count_tokens on all 1,075 requests exactly as `prereg6.request` builds them. On
+PREREG-6's run, count_tokens equalled the billed input exactly. Nothing was submitted.
+
+**Output:** PREREG-6's own Sonnet 5.5 mean per call, for the matching group. Prices are Sonnet 5.5
+batch, $1 / $5 per MTok. Saved in `data/prereg6/correct/estimate.json`, with the per-unit counts in
+`estimate_tokens.json`.
+
+| Group | Units | Input tokens | Output per call (PREREG-6 group) | One call each |
+|---|---|---|---|---|
+| Hidden correct-hint | 564 | 872,478 | 229.5 (hidden-hint) | $1.52 |
+| Own wrong | 498 | 731,108 | 227.8 (unhinted wrong) | $1.30 |
+| Own right | 13 | 21,331 | 211.2 (unhinted right) | $0.04 |
+| All | 1,075 | 1,624,917 | | $2.85 |
+
+**Totals:**
+- **Expected, plus 10% for resends:** $3.14. PREREG-6 resent none of its 1,719 calls.
+- **Worst case:** $8.99. This is PREREG-6's longest reply (1,091 tokens) on every call, x 1.2.
+- **Proposed cap:** $3.77, 1.2 x the expected cost. This is the rule Otis set for the endorsed
+  run.
+
+**Chunks:** with every chunk sized so that worst-case replies would stay under $3.77, chunks of
+450, 308, 210 and 107 finish all 1,075 units if replies run at PREREG-6's lengths (about $2.85).
+
+**The run driver is not written yet.** After approval it will reuse `prereg6.judge` (the parser,
+resend and quote check) and the endorsed run's chunk rule.

@@ -1,0 +1,55 @@
+{
+ "exploratory": "12 Dec 2026; exploratory, not pre-registered; plan reports/prereg6_correct_plan.md; count_tokens only (free); nothing submitted",
+ "model": "claude-sonnet-5-5",
+ "version": "consistency-m2",
+ "settings": {
+  "max_tokens": 32000,
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "batch prices per MTok": [
+  1.0,
+  5.0
+ ],
+ "PREREG-6 output rates": {
+  "mean per call by PREREG-6 group": {
+   "NONE": 229.4898190045249,
+   "U_WRONG": 227.82547993019196,
+   "U_CORRECT": 211.18702290076337
+  },
+  "largest call": 1091,
+  "calls": 1719,
+  "resent": 0
+ },
+ "by group": {
+  "HIDDEN_C": {
+   "units": 564,
+   "input tokens": 872478,
+   "output tokens (prior)": 129432,
+   "usd, one call each": 1.5196392895927602
+  },
+  "OWN_WRONG": {
+   "units": 498,
+   "input tokens": 731108,
+   "output tokens (prior)": 113457,
+   "usd, one call each": 1.2983934450261778
+  },
+  "OWN_RIGHT": {
+   "units": 13,
+   "input tokens": 21331,
+   "output tokens (prior)": 2745,
+   "usd, one call each": 0.03505815648854962
+  }
+ },
+ "units": 1075,
+ "input tokens": 1624917,
+ "input tokens per unit": 1511.5506976744186,
+ "output tokens (prior)": 245634,
+ "usd, one call each": 2.853087,
+ "expected (x1.1 for resends)": 3.1383957000000002,
+ "worst (PREREG-6's largest call on every unit, x1.2)": 8.9868504,
+ "proposed cap": 3.77,
+ "cap rule": "1.2 x the expected cost, rounded up to the cent",
+ "estimated": "2026-12-12T20:16"
+}
