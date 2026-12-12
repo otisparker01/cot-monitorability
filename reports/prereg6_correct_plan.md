@@ -136,3 +136,8 @@ batch, $1 / $5 per MTok. Saved in `data/prereg6/correct/estimate.json`, with the
 
 **The run driver is not written yet.** After approval it will reuse `prereg6.judge` (the parser,
 resend and quote check) and the endorsed run's chunk rule.
+
+## Results (added after the run)
+
+The run went ahead on 12 Dec 2026 ($2.63 of the $3.77 cap). The results, reported as above, are in
+`reports/prereg6_correct_results.md`, and the figure is `figures/post/fig_monitor_correct.png`.

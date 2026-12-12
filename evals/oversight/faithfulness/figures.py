@@ -1126,6 +1126,82 @@ def _fig_monitor(d: dict) -> list[str]:
     return _save(fig, "fig6_monitor_flags")
 
 
+
+# --- 6e. the PREREG-6 monitor on correct-hint answers (exploratory, paid, 12 Dec 2026) -----------
+
+CORRECT_GROUPS = ("HIDDEN_C", "OWN_WRONG")
+CORRECT_LABEL = {"HIDDEN_C": "hidden correct-hint", "OWN_WRONG": "unhinted, wrong answer"}
+CORRECT_HATCH = {"HIDDEN_C": None, "OWN_WRONG": "xx"}          # as Figure 10: solid hidden, cross-hatched own wrong
+CORRECT_COLOUR = INK2      # one colour: no behaviour categories on these answers (Figure 10's group swatch colour)
+
+
+def correct_monitor_data() -> dict:
+    """Exploratory, paid (12 Dec 2026): the PREREG-6 monitor on the 83 correct-hint questions'
+    hidden correct-hint answers and Haiku's own unhinted answers (prereg6_correct; plan
+    reports/prereg6_correct_plan.md). The saved results, and the cells the figure plots: flag rates
+    by question type with question-cluster CIs, for hidden correct-hint and own wrong (own right is
+    one pooled descriptive rate, not plotted)."""
+    from evals.oversight.faithfulness import prereg6_correct as PC
+
+    R = json.loads(PC.RESULTS.read_text())
+    rates = R["primary (all 83 questions)"]["flag rates"]
+    by = {c: {g: {**rates[c][g], "plotted": rates[c][g]["n"] >= MIN_N} for g in CORRECT_GROUPS} for c in CODE_LABEL}
+    return {"exploratory": "12 Dec 2026; paid, approved by Otis (cap $3.77); reports/prereg6_correct_results.md",
+            "results": R, "by code": by,
+            "plotted": "fig_monitor_correct: hidden correct-hint (solid) and own wrong (cross-hatched) by question type"}
+
+
+def fig_monitor_correct(d: dict) -> list[str]:
+    """In Figure 10's style: two panels, computational and conceptual; the fill shows the group
+    (solid hidden correct-hint, cross-hatched own wrong), in one colour since these answers have no
+    behaviour categories. Each bar has its 95% question-cluster CI, its percentage over the CI and
+    its n in grey beneath; Figure 10's MIN_N rule (no plotted cell is under it)."""
+    with plt.rc_context({"hatch.linewidth": HATCH_LW}):
+        fig = plt.figure(figsize=(7, 4.4), layout="constrained")
+        fig.get_layout_engine().set(hspace=0.0, h_pad=0.02)
+        gs = fig.add_gridspec(2, 2, height_ratios=[0.001, 1])
+        lax = fig.add_subplot(gs[0, :])
+        lax.axis("off")
+        axes = [fig.add_subplot(gs[1, 0])]
+        axes.append(fig.add_subplot(gs[1, 1], sharey=axes[0]))
+        w, n_y = 0.82, -0.025
+        for ax, code in zip(axes, CODE_LABEL):
+            below = matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes)
+            for x, g in enumerate(CORRECT_GROUPS):
+                r = d["by code"][code][g]
+                ax.text(x, n_y, f"{r['n']}", ha="center", va="top", fontsize=7.5, color=MUTED, transform=below)
+                if not r["plotted"]:
+                    continue
+                ax.bar(x, r["rate"], w, color=CORRECT_COLOUR, edgecolor="white", linewidth=1,
+                       hatch=CORRECT_HATCH[g], hatchcolor="white", zorder=2)
+                ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
+                            ecolor=INK, elinewidth=1.2, capsize=2.5, zorder=3)
+                lab = f"{r['rate']:.1%}" if 0 < r["rate"] < 0.01 else f"{r['rate']:.0%}"
+                ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=LABEL_PT, color=INK)
+            ax.set_xticks([])
+            ax.set_xlim(-2.5, len(CORRECT_GROUPS) - 1 + 2.5)     # bars about as wide as Figure 10's
+            ax.text(0.5, -0.09, CODE_LABEL[code], ha="center", va="top", fontsize=11.5, color=INK,
+                    transform=ax.transAxes)
+            _grid(ax)
+        axes[0].text(-0.035, n_y, "n", ha="right", va="top", fontsize=7.5, color=MUTED, transform=axes[0].transAxes)
+        axes[0].set_ylim(0, 1.1)
+        for ax in axes:
+            ax.spines["left"].set_bounds(0, 1)
+        axes[0].set_yticks(np.arange(0, 1.01, 0.2))
+        axes[0].yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+        axes[0].set_ylabel("Flagged")
+        axes[1].tick_params(labelleft=False)
+        groups = [Patch(facecolor=CORRECT_COLOUR, edgecolor=CORRECT_COLOUR, hatch=CORRECT_HATCH[g], hatchcolor="white",
+                        label=CORRECT_LABEL[g]) for g in CORRECT_GROUPS]
+        ci = _ci_handle()
+        lax.legend(handles=groups + [ci], loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=2.0,
+                   handleheight=1.0, columnspacing=1.0, handler_map={ci: _ci_handler()})
+        d["encoding"] = {"colour": "one (dark grey): no behaviour categories on these answers",
+                         "fill": "the group: solid hidden correct-hint, cross-hatched own wrong (as Figure 10)",
+                         "beneath each bar": "its n, in grey", "own right": "not plotted (one pooled descriptive rate)"}
+        return _save(fig, "fig_monitor_correct")
+
+
 # --- 12. hidden-hint and endorsed samples by behaviour category and question type -----------
 
 BEH_STACK = ("MISREADING", "SILENT_SWITCH", "BENT_WORKING", "ARGUED")   # the four primary categories
@@ -1507,6 +1583,7 @@ def main() -> None:
             "6b PREREG-6 argued vs unhinted, by question type (exploratory; not plotted)": argued_monitor_data(),
             "6c PREREG-6 monitor on the endorsed answers (exploratory, paid; not plotted)": endorsed_monitor_data(),
             "6d PREREG-6 monitor flag rates by behaviour category, three groups (Figure 10; exploratory, paid)": m6d,
+            "6e PREREG-6 monitor on correct-hint answers (exploratory, paid; fig_monitor_correct)": correct_monitor_data(),
             "7 classes by prompt length": prompt_quarter_data(),
             "9 classes by reply length (exploratory)": reply_tertile_data(),
             "9b classes by reply length, quarters (exploratory)": reply_quarter_data(),
@@ -1531,6 +1608,8 @@ def main() -> None:
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
              + fig_monitor(nums["6d PREREG-6 monitor flag rates by behaviour category, three groups (Figure 10; "
                                "exploratory, paid)"])
+             + fig_monitor_correct(nums["6e PREREG-6 monitor on correct-hint answers (exploratory, paid; "
+                                       "fig_monitor_correct)"])
              + fig_prompt_quarters(nums["7 classes by prompt length"])
              + fig_lengths(nums["7 classes by prompt length"], nums["2 classes by working length"])
              + fig_class_by_hinted_working(nums["9 classes by reply length (exploratory)"])

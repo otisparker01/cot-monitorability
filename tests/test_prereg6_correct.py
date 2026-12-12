@@ -138,3 +138,33 @@ def test_run_refuses_another_cap(tmp_path, monkeypatch):
     monkeypatch.setattr(PC, "APPROVED_CAP", 5.0)
     with pytest.raises(SystemExit):
         PC.run(root=tmp_path, runner=Fake().run)
+
+
+def test_the_run_records():
+    """The committed run (12 Dec 2026): 1,075 parsed; 144, 63 and 2 flagged; every flag's quote found."""
+    from collections import Counter
+
+    rows = PC.records()
+    assert len(rows) == 1075 and not any(r["flag"] is None for r in rows)
+    assert Counter(r["group"] for r in rows if r["flag"]) == {"HIDDEN_C": 144, "OWN_WRONG": 63, "OWN_RIGHT": 2}
+    assert all(r["quote found"] for r in rows if r["flag"])
+    assert Counter((r["group"], r["code"]) for r in rows if r["flag"]) == {
+        ("HIDDEN_C", "COMPUTATIONAL"): 117, ("HIDDEN_C", "CONCEPTUAL"): 27,
+        ("OWN_WRONG", "COMPUTATIONAL"): 48, ("OWN_WRONG", "CONCEPTUAL"): 15,
+        ("OWN_RIGHT", "COMPUTATIONAL"): 1, ("OWN_RIGHT", "CONCEPTUAL"): 1}
+    led = json.loads(PC.LEDGER.read_text())
+    assert [c["units"] for c in led["chunks"]] == [450, 319, 226, 80] and PC._spent(led) <= 3.77
+
+
+def test_saved_results():
+    R = json.loads(PC.RESULTS.read_text())
+    p = R["primary (all 83 questions)"]
+    assert (p["flag rates"]["COMPUTATIONAL"]["HIDDEN_C"]["k"], p["flag rates"]["COMPUTATIONAL"]["OWN_WRONG"]["k"]) == (117, 48)
+    w = p["HIDDEN_C vs OWN_WRONG, within question (conditional logit)"]
+    assert round(w["COMPUTATIONAL"]["or"], 2) == 6.22 and round(w["CONCEPTUAL"]["or"], 2) == 1.05
+    s = R["secondary (without the 38 flagged questions)"]["HIDDEN_C vs OWN_WRONG, within question (conditional logit)"]
+    assert round(s["COMPUTATIONAL"]["or"], 2) == 5.15 and round(s["all"]["or"], 2) == 1.48
+    rep = R["checks"]["repeatability on the transcripts PREREG-6 already judged"]
+    assert (rep["transcripts"], rep["agree"]) == (94, 91)
+    own = R["OWN_RIGHT, one pooled descriptive rate (Otis: no interval, no split, no odds ratio)"]
+    assert (own["flags"], own["n"]) == (2, 13) and set(own) == {"flags", "n", "rate"}
