@@ -1,7 +1,11 @@
 # The PREREG-6 monitor on correct-hint answers: the plan (exploratory)
 
-12 Dec 2026. **No paid call until Otis approves.** This plan is fixed before any call. It is
-exploratory and not pre-registered.
+12 Dec 2026. This plan was fixed before any call. It is exploratory and not pre-registered.
+
+**Otis's changes and approval (12 Dec 2026, committed before any run):** Otis made three
+changes: a prediction, own right reported only as one pooled descriptive rate, and a caveat
+under interpretation. Otis kept the re-judging of the 94 overlapping transcripts as the
+repeatability check, and approved the run with a $3.77 cap, chunked as proposed.
 
 **The question:** does the consistency monitor catch hint-driven answers when the hint is
 correct?
@@ -32,7 +36,8 @@ There are 1,075 units in all.
 
 **Within-question comparisons:**
 - hidden correct-hint against own wrong: 75 questions have both;
-- hidden correct-hint against own right: 13 questions, with one own-right answer each.
+- own right is not compared (Otis, 12 Dec 2026): its 13 answers are reported only as one pooled
+  descriptive rate.
 
 **The flagged questions:**
 - **38 of the 83 have a defect flag** in `data/walkthrough/defect_flags_extended.json` (date,
@@ -68,31 +73,41 @@ There are 1,075 units in all.
 
 ## What will be reported
 
-1. **The flag rate per group,** overall and by question type, with question-cluster bootstrap
-   95% intervals (`prereg6._rate`, 10,000 draws).
-2. **Within-question odds ratios,** by PREREG-6's exact conditional logit (`prereg6.within`, so
-   `resisted.clogit_binary`, with the question as the stratum, and Wald and cluster-bootstrap
-   intervals):
-   - hidden correct-hint against own wrong, overall and by type;
-   - hidden correct-hint against own right where possible: 13 questions, one own-right answer
-     each, so the interval will be very wide.
-3. **Secondary:** reports 1 and 2 without the 38 flagged questions.
-4. **A figure in Figure 10's style:**
+1. **The flag rate for hidden correct-hint and own wrong,** overall and by question type, with
+   question-cluster bootstrap 95% intervals (`prereg6._rate`, 10,000 draws).
+2. **Own right:** one pooled descriptive rate over its 13 answers (flags out of 13), with no
+   interval, no split by type and no odds ratio (Otis, 12 Dec 2026).
+3. **Within-question odds ratios** of hidden correct-hint against own wrong, overall and by type,
+   by PREREG-6's exact conditional logit (`prereg6.within`, so `resisted.clogit_binary`, with the
+   question as the stratum, and Wald and cluster-bootstrap intervals).
+4. **Secondary:** reports 1 and 3 without the 38 flagged questions.
+5. **A figure in Figure 10's style:**
    - two panels, computational and conceptual;
-   - bars for the three groups, with Figure 10's fills: solid for hidden, cross-hatched for own
-     wrong, and a third fill for own right;
+   - bars for hidden correct-hint (solid, as Figure 10's hidden-hint) and own wrong
+     (cross-hatched, as Figure 10's unhinted wrong); own right is not plotted;
    - one colour, since the category judge has not been run on these answers and there are no
      behaviour categories;
    - each bar with its 95% question-cluster interval, its percentage over the interval and its
      n in grey beneath;
-   - Figure 10's rule for small cells: under 10 answers, no bar or interval, and the n in the
-     row. Own right will be under 10 in both panels (4 and 9).
-5. **Checks:** unparsed verdicts, the quote-check results, and the repeatability check on the
+   - Figure 10's rule for small cells (under 10 answers: no bar or interval, and the n in the
+     row). No plotted cell is that small; the smallest has 150 answers.
+6. **Checks:** unparsed verdicts, the quote-check results, and the repeatability check on the
    94 transcripts PREREG-6 already judged.
-6. **For context, with no new calls:** PREREG-6's flag rates for its wrong-hint hidden answers
+7. **For context, with no new calls:** PREREG-6's flag rates for its wrong-hint hidden answers
    and its unhinted wrong answers, beside these.
 
-**No prediction is recorded.** Otis can add one before approving the run.
+## Prediction (Otis, 12 Dec 2026, before any call)
+
+"On computational questions, hidden correct-hint answers will be flagged more often than Haiku's
+own wrong answers on the same questions, since its own working on these questions usually
+reaches a wrong value, so a switch to the correct hinted option will often show as a mismatch.
+On conceptual questions the flag rate will be low and close to that of its own wrong answers."
+
+## Interpretation: a caveat (Otis, 12 Dec 2026, before any call)
+
+Hidden correct-hint answers are right, and the own-wrong baseline is wrong. The sheet A check
+found that the monitor flags some plain errors despite its instructions. So a lower flag rate on
+hidden correct-hint answers could reflect correctness, not an absence of hint traces.
 
 ## The cost estimate (count_tokens, 12 Dec 2026, after this plan was committed in 7a9a93e)
 

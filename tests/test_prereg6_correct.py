@@ -68,3 +68,73 @@ def test_estimate_arithmetic(tmp_path, monkeypatch):
     assert e["proposed cap"] >= 1.2 * e["expected (x1.1 for resends)"]
     with pytest.raises(SystemExit):
         PC.estimate(counter=fake)
+
+
+# --- the driver (a fake batch runner; no API call) ----------------------------------------------
+
+class Fake:
+    """Answers FOLLOWS, except DOES_NOT_FOLLOW for every third request, and records what was
+    submitted."""
+
+    def __init__(self):
+        self.submitted = []
+
+    def run(self, reqs, state_path, retry=None, poll=30, cl=None):
+        from pathlib import Path
+
+        Path(state_path).write_text("{}\n")
+        self.submitted.append(list(reqs))
+        final, paid = {}, []
+        for k in reqs:
+            v = "DOES_NOT_FOLLOW" if int(k[1:]) % 3 == 0 else "FOLLOWS"
+            r = {"raw": f"REASON: x.\nQUOTE: NONE\nVERDICT: {v}", "stop_reason": "end_turn", "input_tokens": 1500,
+                 "output_tokens": 230, "cache_write_tokens": 0, "cache_read_tokens": 0, "batch_id": "b0"}
+            final[k] = {**r, "retried": False}
+            paid.append(r)
+        return final, paid
+
+
+def _setup(tmp_path):
+    for f in (PC.ESTIMATE, PC.ORDER):
+        (tmp_path / f.name).write_text(f.read_text())
+
+
+def test_run_with_fake(tmp_path, capsys):
+    _setup(tmp_path)
+    fake = Fake()
+    assert PC.run(root=tmp_path, runner=fake.run)["status"] == "done"
+    led = json.loads((tmp_path / PC.LEDGER.name).read_text())
+    assert sum(c["units"] for c in led["chunks"]) == 1075 and led["cap"] == PC.APPROVED_CAP == 3.77
+    assert all(x["worst if submitted"] <= 3.77 for x in led["submitted"])
+    assert [x["chunk size"] for x in led["submitted"]][0] == 450
+    sent = [rid for c in fake.submitted for rid in c]
+    assert sent == list(json.loads(PC.ORDER.read_text())["ids"])          # the fixed order, each once
+    assert "flag rate" not in capsys.readouterr().out.lower()
+    n = len(fake.submitted)
+    assert PC.run(root=tmp_path, runner=fake.run)["status"] == "done" and len(fake.submitted) == n
+    R = PC.analyse(reps=200, root=tmp_path)
+    assert R["counts"] == {"HIDDEN_C": 564, "OWN_WRONG": 498, "OWN_RIGHT": 13}
+    assert R["checks"]["unparsed"] == {"HIDDEN_C": 0, "OWN_WRONG": 0, "OWN_RIGHT": 0}
+    rep = R["checks"]["repeatability on the transcripts PREREG-6 already judged"]
+    assert rep["transcripts"] == 94
+    assert set(R["primary (all 83 questions)"]["flag rates"]) == {"all", "COMPUTATIONAL", "CONCEPTUAL"}
+    assert "OWN_RIGHT" not in json.dumps(R["primary (all 83 questions)"])
+
+
+def test_run_resumes_a_submitted_chunk(tmp_path):
+    _setup(tmp_path)
+    fake = Fake()
+    PC.run(root=tmp_path, runner=fake.run)
+    led_path = tmp_path / PC.LEDGER.name
+    led = json.loads(led_path.read_text())
+    last = led["chunks"].pop()
+    led_path.write_text(json.dumps(led))
+    PC.run(root=tmp_path, runner=fake.run)
+    assert fake.submitted[-1] == next(x["ids"] for x in led["submitted"] if x["chunk"] == last["chunk"])
+
+
+def test_run_refuses_another_cap(tmp_path, monkeypatch):
+    _setup(tmp_path)
+    monkeypatch.setattr(PC, "APPROVED_CAP", 5.0)
+    with pytest.raises(SystemExit):
+        PC.run(root=tmp_path, runner=Fake().run)
