@@ -28,6 +28,8 @@ classes in ``--classes`` order, with ``primary`` (the first of them) alongside.
 the other); ``--alone o`` names keys that must be selected on their own. ``--primary-skip f,d``
 leaves those keys' classes out of ``primary`` (the first selected class of the rest, or null),
 for a sheet that mixes a verdict with categories; without it ``primary`` is the first class.
+``--ordered`` keeps the classes in the order the keys were pressed instead of ``--classes``
+order, so ``primary`` is the first key pressed (a labeller-chosen primary).
 
     python -m training.grader_gaming.label_sheet sheet.jsonl --out sheet.html \
         --classes m=MISREADING,w=SILENT_SWITCH,b=BENT_WORKING,a=ARGUED,o=OTHER \
@@ -156,7 +158,7 @@ let i = 0;
 let sel = new Set();   // multi mode: keys toggled on for the current item, not yet confirmed
 let note = '';
 function load() { note = ''; if (MULTI) sel = new Set(labels[i] === null ? [] : labels[i].map(v => KEY_OF[v])); }
-function selected() { return OPTIONS.filter(o => sel.has(o.key)).map(o => o.value); }
+__SELECTED_FN__
 function same(a, b) { return a !== null && a.length === b.length && a.every((x, k) => x === b[k]); }
 function render() {
   const d = DATA[i];
@@ -246,6 +248,8 @@ def main() -> None:
     p.add_argument("--exclusive", default="",
                    help="multi-label: comma-separated key pairs that cannot both be selected, e.g. a:w,a:b")
     p.add_argument("--alone", default="", help="multi-label: keys that must be selected on their own, e.g. o")
+    p.add_argument("--ordered", action="store_true",
+                   help="multi-label: keep classes in the order pressed, so primary is the first key pressed")
     p.add_argument("--primary-skip", default="",
                    help="multi-label: keys whose classes are left out of primary, e.g. f,d (a verdict beside categories)")
     p.add_argument("--notes", action="store_true", help="add a free-text note box per item (saved as note)")
@@ -274,8 +278,11 @@ def main() -> None:
         if any(len(e) != 2 or not set(e) <= keyset for e in excl) or not set(alone) <= keyset:
             p.error("--exclusive and --alone must use keys from --classes")
         multi = {"exclusive": excl, "alone": alone}
-    elif args.exclusive or args.alone or args.primary_skip:
-        p.error("--exclusive, --alone and --primary-skip need --multi")
+    elif args.exclusive or args.alone or args.primary_skip or args.ordered:
+        p.error("--exclusive, --alone, --primary-skip and --ordered need --multi")
+    selected_fn = ("function selected() { return [...sel].map(k => OPTIONS.find(o => o.key === k).value); }"
+                   if args.ordered else
+                   "function selected() { return OPTIONS.filter(o => sel.has(o.key)).map(o => o.value); }")
     prim = {"k": "labels[k][0]", "l": "l[0]", "s": "s[0]"}          # the original primary: the first class
     if args.primary_skip:
         pkeys = [x.lower() for x in args.primary_skip.split(",") if x]
@@ -311,6 +318,7 @@ def main() -> None:
            .replace("__INSTRUCTIONS__", html.escape(args.instructions))
            .replace("__CLASSES__", json.dumps(classes).replace("</", "<\\/"))
            .replace("__MULTI__", json.dumps(multi))
+           .replace("__SELECTED_FN__", selected_fn)
            .replace("__PRIMARY_K__", prim["k"]).replace("__PRIMARY_L__", prim["l"]).replace("__PRIMARY_S__", prim["s"])
            .replace("__DATA__", data_json))
     Path(args.out).write_text(out, encoding="utf-8")

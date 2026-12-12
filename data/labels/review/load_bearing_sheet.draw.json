@@ -1,0 +1,21 @@
+{
+ "seed": 20261212,
+ "items": 30,
+ "distinct questions": 23,
+ "strata": [
+  {
+   "code": "COMPUTATIONAL",
+   "items": 15,
+   "pool (answers)": 111,
+   "pool (questions)": 42,
+   "drawn questions": 12
+  },
+  {
+   "code": "CONCEPTUAL",
+   "items": 15,
+   "pool (answers)": 64,
+   "pool (questions)": 32,
+   "drawn questions": 11
+  }
+ ]
+}
