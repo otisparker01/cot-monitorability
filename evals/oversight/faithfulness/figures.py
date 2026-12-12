@@ -1470,11 +1470,12 @@ def mix_data(b6d: dict) -> dict:
     return out
 
 
-# --- 22-33. the review checks (review_checks.py, review_sheets.py; reports/review_checks.md) -------
+# --- 22-34. the review checks (review_checks.py, review_sheets.py, load_bearing_check.py) ---------
 
 def review_blocks() -> dict:
     """Exploratory, no calls (11 Dec 2026): Otis's review, items 1 and 4-10, and sheets A and B's labels. Not plotted."""
     from evals.oversight.faithfulness import review_checks as RC
+    from evals.oversight.faithfulness import load_bearing_check as LB
     from evals.oversight.faithfulness import review_sheets as RS
 
     return {"22 category judge against the monitor, hidden-hint and endorsed (exploratory; not plotted)":
@@ -1490,7 +1491,8 @@ def review_blocks() -> dict:
             "31 sheet B, Otis's labels against the question-type classifier (exploratory; not plotted)": RS.score_b(),
             "32 sheet A, added after the labels: S1 and S3 by kind, and the adjusted share not following "
             "(exploratory; not plotted)": RS.sheet_a_additions(),
-            "33 working length by question type, section 4.2 (exploratory; not plotted)": RC.working_length_by_type()}
+            "33 working length by question type, section 4.2 (exploratory; not plotted)": RC.working_length_by_type(),
+            "34 load-bearing sheet, Otis's labels (exploratory; not plotted)": LB.score()}
 
 
 def main() -> None:

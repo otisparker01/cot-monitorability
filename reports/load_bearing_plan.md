@@ -155,3 +155,34 @@ free and nothing was submitted. The record is `data/behaviour/load_bearing/estim
   $1.40.
 - **Nothing has been run.** A run would need Otis's approval, the `behaviour.py` changes above,
   and a cap. A $3 cap, as for the endorsed run, covers both priors.
+
+## After labelling (added 12 Dec 2026)
+
+**The labels:**
+- **Source:** Otis labelled the sheet by hand on 12 Dec 2026 and sent the labels as text in a
+  message.
+- **Transcription:** Claude Code transcribed them into
+  `data/labels/review/load_bearing_sheet.labels-2026-12-12.jsonl`. Each record has:
+  - `id`;
+  - `primary`, the first key Otis gave;
+  - `secondary`, the second key, or null;
+  - `note`, verbatim.
+- **Judgement calls:** Otis's judgement calls are recorded verbatim as `judgement_call` on each
+  item they name: 2, 5, 8, 9, 15, 18, 21 and 27.
+- **Completeness:** all 30 are labelled. None was skipped, and none has more than two keys.
+
+**Changes to the reporting, at Otis's request:**
+- **Intervals:** these are question-cluster bootstraps (seed 0, 10,000 draws; questions
+  resampled within type), because the 30 items fall on 23 questions. They replace the plan's
+  Wilson intervals and item bootstrap.
+- **Two readings:**
+  - **the sheet's rule:** the primary is m or b;
+  - **any m or b among the keys.**
+- **What was planned for the second reading:** its share by type was planned (report 2). Its
+  share weighted to the 175, and the strict rate under it, were added after the labels.
+- **No Jeffreys interval was needed.** Both types have some m or b under both readings.
+
+**Where the results are:** `reports/review_checks.md` §12, and numbers.json block 34.
+
+**No judge run for now.**
+
