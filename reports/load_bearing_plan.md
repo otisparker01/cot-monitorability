@@ -132,4 +132,26 @@ working outranks open deference in the same answer.
 
 ## The cost estimate (count_tokens only)
 
-Pending. This section is filled in after count_tokens, which is gated on the full test suite.
+**Done on 12 Dec 2026, after the full test suite passed** (408 tests). count_tokens calls are
+free and nothing was submitted. The record is `data/behaviour/load_bearing/estimate.json`.
+
+**The setup:**
+- **Prompts:** the 175 first-round prompts with `TEMPLATE_DEFERENCE`.
+- **Judge:** as for v3-bridge-3: Opus 5.5, effort high, max_tokens 32,000.
+- **Prices:** Batch API, $2 input and $10 output per MTok.
+- **Allowance:** × 1.10 for resends and quote re-asks.
+
+| Output prior per item | Input tokens | Output tokens | First round, × 1.10 |
+|---|---|---|---|
+| Endorsed run, 543.8 (central) | 472,026 | 95,168 | **$2.09** |
+| 884 run, 652.7 (higher) | 472,026 | 114,223 | $2.29 |
+
+- **Input** averages 2,697 tokens per item.
+- **The output priors:**
+  - 543.8 is the endorsed run's actual output per item (78,310 over 144, re-asks included). Of
+    the earlier runs, it is the one on answers that mention the hint.
+  - 652.7 is the 884 run's.
+- **Calibration:** last time, the same method estimated the endorsed run at $1.70, and it cost
+  $1.40.
+- **Nothing has been run.** A run would need Otis's approval, the `behaviour.py` changes above,
+  and a cap. A $3 cap, as for the endorsed run, covers both priors.

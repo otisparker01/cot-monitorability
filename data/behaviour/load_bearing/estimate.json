@@ -1,0 +1,31 @@
+{
+ "exploratory": "12 Dec 2026; count_tokens only (free), at Otis's request; the judge was not run",
+ "items": 175,
+ "model": "claude-opus-5-5",
+ "settings": {
+  "max_tokens": 32000,
+  "output_config": {
+   "effort": "high"
+  }
+ },
+ "template": "TEMPLATE_DEFERENCE (proposed)",
+ "input tokens (count_tokens)": 472026,
+ "input tokens per item": 2697.2914285714287,
+ "batch prices per MTok": [
+  2.0,
+  10.0
+ ],
+ "allowance (resends, re-asks)": 1.1,
+ "priced": {
+  "endorsed run's output per item (central)": {
+   "output tokens per item": 543.8194444444445,
+   "usd one call each": 1.8957360277777777,
+   "usd first round (x allowance)": 2.085309630555556
+  },
+  "884 run's output per item (higher)": {
+   "output tokens per item": 652.7,
+   "usd one call each": 2.0862770000000004,
+   "usd first round (x allowance)": 2.2949047000000005
+  }
+ }
+}
