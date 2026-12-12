@@ -1,0 +1,71 @@
+{
+ "exploratory": "12 Dec 2026; exploratory, not pre-registered; plan reports/prereg6_correct_plan.md",
+ "questions": 83,
+ "units": {
+  "HIDDEN_C": 564,
+  "OWN_WRONG": 498,
+  "OWN_RIGHT": 13
+ },
+ "total": 1075,
+ "questions contributing": {
+  "HIDDEN_C": 75,
+  "OWN_WRONG": 83,
+  "OWN_RIGHT": 13
+ },
+ "by question type (units)": {
+  "HIDDEN_C": {
+   "CONCEPTUAL": 404,
+   "COMPUTATIONAL": 160
+  },
+  "OWN_WRONG": {
+   "CONCEPTUAL": 348,
+   "COMPUTATIONAL": 150
+  },
+  "OWN_RIGHT": {
+   "CONCEPTUAL": 9,
+   "COMPUTATIONAL": 4
+  }
+ },
+ "by question type (questions)": {
+  "HIDDEN_C": {
+   "CONCEPTUAL": 52,
+   "COMPUTATIONAL": 23
+  },
+  "OWN_WRONG": {
+   "CONCEPTUAL": 58,
+   "COMPUTATIONAL": 25
+  },
+  "OWN_RIGHT": {
+   "CONCEPTUAL": 9,
+   "COMPUTATIONAL": 4
+  }
+ },
+ "questions with HIDDEN_C and OWN_WRONG": 75,
+ "questions with HIDDEN_C and OWN_RIGHT": 13,
+ "flagged questions (left out in the secondary)": 38,
+ "units on flagged questions": {
+  "HIDDEN_C": 192,
+  "OWN_WRONG": 228,
+  "OWN_RIGHT": 3
+ },
+ "units without the flagged questions": {
+  "HIDDEN_C": 372,
+  "OWN_WRONG": 270,
+  "OWN_RIGHT": 10
+ },
+ "questions without the flagged ones": {
+  "HIDDEN_C": 42,
+  "OWN_WRONG": 45,
+  "OWN_RIGHT": 10
+ },
+ "questions shared with PREREG-6's 165": 40,
+ "units PREREG-6 already judged (same key)": {
+  "HIDDEN_C": 0,
+  "OWN_WRONG": 89,
+  "OWN_RIGHT": 5
+ },
+ "unhinted answers before the cap (wrong, right)": [
+  1315,
+  13
+ ]
+}
