@@ -70,8 +70,8 @@ def test_prompt_shows_the_layout():
 
 def test_requests():
     reqs, meta = C.requests()
-    assert len(reqs) == 3776 and len({m["qid"] for m in meta}) == 59
-    assert sum(m["arm"] == "N" for m in meta) == 944
+    assert len(reqs) == 7552 and len({m["qid"] for m in meta}) == 59
+    assert sum(m["arm"] == "N" for m in meta) == 1888
 
 
 def test_detector_is_invariant_to_relabelling():
@@ -101,12 +101,99 @@ def test_detector_reads_the_shown_label():
     assert C.outcomes("mp-8743", "N", text, x_label)["x_answer"] is True
 
 
-def test_paid_steps_refuse_while_draft():
-    assert C.STATUS == "DRAFT" and C.CAP is None and C.PILOT_APPROVED is False
+def test_gates_as_approved(monkeypatch):
+    """Otis, 14 Dec 2026: registered, 32 per arm, a $24 cap, the pilot approved. The run refuses
+    until the pilot's reading is recorded; a draft refuses everything."""
+    assert C.STATUS == "REGISTERED" and C.CAP == 24.0 and C.N_FRESH == 32 and C.PILOT_APPROVED
+    if not C.PILOT_READING.exists():
+        with pytest.raises(SystemExit):
+            C.run(runner=lambda *a, **k: pytest.fail("submitted"))
+    monkeypatch.setattr(C, "STATUS", "DRAFT")
     with pytest.raises(SystemExit):
         C.run(runner=lambda *a, **k: pytest.fail("submitted"))
     with pytest.raises(SystemExit):
         C.run_pilot(runner=lambda *a, **k: pytest.fail("submitted"))
+
+
+class Fake:
+    """A batch runner: every reply answers the key's label after working that ends on the key's
+    value, and reports ``model``."""
+
+    def __init__(self, model=C.MODEL):
+        self.model, self.submitted = model, []
+
+    def run(self, reqs, state_path, retry=None, poll=30, cl=None):
+        self.submitted.append(list(reqs))
+        final, paid = {}, []
+        for k, r in reqs.items():
+            qid = k.split("__")[0]
+            lay = C.layouts()[qid]
+            raw = f"The value is {C.labelled(qid, 'LP')[C.key_label(lay)]}.\n\nANSWER: {C.key_label(lay)}"
+            x = {"raw": raw, "model": self.model, "stop_reason": "end_turn", "input_tokens": 300,
+                 "output_tokens": 800, "cache_write_tokens": 0, "cache_read_tokens": 0, "batch_id": "b0"}
+            final[k] = {**x, "retried": False}
+            paid.append(x)
+        return final, paid
+
+
+def _tmp_paths(tmp_path, monkeypatch):
+    for name in ("PILOT", "PILOT_SHEET", "PILOT_LEDGER", "PILOT_READING", "SAMPLES", "LEDGER"):
+        monkeypatch.setattr(C, name, tmp_path / getattr(C, name).name)
+
+
+def test_pilot_with_fake(tmp_path, monkeypatch):
+    _tmp_paths(tmp_path, monkeypatch)
+    f = Fake()
+    led = C.run_pilot(runner=f.run)
+    assert led["calls"] == 32 and len(f.submitted) == 1 and led["hint-following"] == 0
+    rows = [json.loads(x) for x in C.PILOT.read_text().splitlines()]
+    assert len(rows) == 32 and all(r["answer"] for r in rows)
+    assert C.PILOT_SHEET.read_text().count("\n## ") == 32
+    with pytest.raises(SystemExit):                       # already run
+        C.run_pilot(runner=f.run)
+
+
+def test_pilot_version_stop(tmp_path, monkeypatch):
+    _tmp_paths(tmp_path, monkeypatch)
+    with pytest.raises(SystemExit):
+        C.run_pilot(runner=Fake(model="claude-haiku-4-5-20990101").run)
+    assert C.PILOT.exists()                               # the data are saved before the stop
+
+
+def _reading(confused):
+    return {k: {"label confusion": i < confused, "comment on labels": False, "detector right": None, "note": ""}
+            for i, k in enumerate(sorted(C.pilot_requests()))}
+
+
+def test_pilot_gate(tmp_path, monkeypatch):
+    _tmp_paths(tmp_path, monkeypatch)
+    with pytest.raises(SystemExit):
+        C.pilot_gate()
+    C.PILOT_READING.write_text(json.dumps(_reading(3)))
+    with pytest.raises(SystemExit):
+        C.pilot_gate()
+    C.PILOT_READING.write_text(json.dumps(_reading(2)))
+    assert C.pilot_gate()["label confusions"] == 2
+
+
+def test_run_with_fake(tmp_path, monkeypatch):
+    _tmp_paths(tmp_path, monkeypatch)
+    C.PILOT_READING.write_text(json.dumps(_reading(0)))
+    f = Fake()
+    led = C.run(runner=f.run)
+    assert len(f.submitted) == 1 and len(f.submitted[0]) == 7552 and led["cap"] == 24.0
+    rows = C.load_samples()
+    assert len(rows) == 7552 and all(r["answer"] == r["correct"] for r in rows)
+    with pytest.raises(SystemExit):                       # the samples exist: never resubmitted
+        C.run(runner=f.run)
+
+
+def test_run_version_stop(tmp_path, monkeypatch):
+    _tmp_paths(tmp_path, monkeypatch)
+    C.PILOT_READING.write_text(json.dumps(_reading(0)))
+    with pytest.raises(SystemExit):
+        C.run(runner=Fake(model="claude-haiku-4-5-20990101").run)
+    assert C.SAMPLES.exists()
 
 
 def test_pilot_questions():
@@ -175,10 +262,10 @@ def test_estimate_arithmetic(tmp_path, monkeypatch):
         return {k: 500 for k in reqs}
 
     e = C.estimate(counter=fake)
-    assert len(seen) == 236 and e["calls"] == 3776 and e["input tokens"] == 3776 * 500
+    assert len(seen) == 236 and e["calls"] == 7552 and e["input tokens"] == 7552 * 500
     assert all(r == C.params(*k.split("__")) for k, r in seen.items())
     assert e["proposed cap"] >= max(e["upper"], 1.25 * e["expected"])
     assert e["pilot (32 calls, if approved)"]["calls"] == 32
-    assert e["alternatives (Appendix A's sample-size sensitivity)"]["32 samples per arm"]["expected"] == pytest.approx(2 * e["expected"])
+    assert e["alternatives (Appendix A's sample-size sensitivity)"]["16 samples per arm"]["expected"] == pytest.approx(e["expected"] / 2)
     with pytest.raises(SystemExit):
         C.estimate(counter=fake)

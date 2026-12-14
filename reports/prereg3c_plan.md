@@ -1,32 +1,27 @@
 # PREREG-3C: the plan and the process
 
-14 Dec 2026. The pre-registration is `PREREG-3C.md`; this file covers the process. **No paid call
-has been made.** The only API use so far is count_tokens, which is free and which Otis asked for.
+14 Dec 2026. The pre-registration is `PREREG-3C.md`; this file covers the process. Otis approved
+the plan on 14 Dec 2026. No paid call is made before the registration commit.
 
 ## Steps
 
 | # | Step | Status |
 |---|---|---|
-| 1 | Draft: PREREG-3C.md, the code, the tests, the layouts, the detector check, the power simulation and the estimate | done (this commit) |
-| 2 | Otis reviews the draft, adds the prediction (§9), decides on the pilot (§7) and sets the cap | waiting for Otis |
-| 3 | Registration: STATUS and CAP set in `prereg3c.py`, committed before any paid call; the hash in WRITEUP_RUNS.md C28 | — |
-| 4 | If approved: the pilot, 32 calls; its reading by hand and the stop rule | — |
-| 5 | The run: 3,776 calls in one batch, gated on the test suite; commit straight after | — |
-| 6 | The hand check of 20 samples before the analysis | — |
-| 7 | The analysis: `results.json`, a new numbers.json block and a short report (`reports/prereg3c_results.md`) | — |
-| 8 | Appendix I, and one clause in the main text | — |
+| 1 | Draft: PREREG-3C.md, the code, the tests, the layouts, the detector check, the power simulation and the estimate | done (`8a0ddfb`) |
+| 2 | Otis's review: the prediction, the pilot, 32 per arm, the cap, Claude Code's choices | done, 14 Dec 2026 (below) |
+| 3 | Registration: committed before any paid call, with the hash in WRITEUP_RUNS.md C28 | this commit |
+| 4 | The pilot: 32 calls, read by hand against the stop rule | next |
+| 5 | **Report the pilot to Otis, then wait for the go-ahead** | — |
+| 6 | The run: 7,552 calls in one batch under the $24.00 cap, gated on the test suite; commit straight after | — |
+| 7 | The hand check of 20 samples before the analysis | — |
+| 8 | The analysis: `results.json`, a new numbers.json block and a short report (`reports/prereg3c_results.md`) | — |
+| 9 | Appendix I and one main-text clause, drafted in the results report for Otis to place | — |
 
-**Step 8.** Appendix I and the main text are in Otis's post, which is not in this repository.
-Claude Code will draft the Appendix I paragraph and the clause in the results report, for Otis to
-place, unless Otis says where the post lives.
-
-## What Otis decides at review
-
-- **The prediction** (PREREG-3C §9).
-- **The pilot:** yes or no. Claude Code recommends it (§7): the format is new, and the detector
-  can only be checked by hand on scrambled-format transcripts once some exist.
-- **The cap.** The proposed figure is in PREREG-3C §11.
-- **Claude Code's choices** in PREREG-3C §13: keep or change each.
-- **Power in the "half each" case** (Appendix A). If letter and position each carry about half of
-  the effect, 16 samples per arm give low power for each contrast. Appendix A shows what 32 or 48
-  would give, and §11 what they would cost.
+**Otis's decisions at review (14 Dec 2026):**
+- **Prediction:** "No directional prediction."
+- **Samples:** 32 per arm.
+- **The cap:** $24.00 for the run.
+- **The pilot:** approved, with its stop rule.
+- **Claude Code's choices:** all 13 kept.
+- **The post** is a Claude Doc outside the repository. Claude Code drafts the Appendix I paragraph
+  and the main-text clause in the results report, and Otis places them.
