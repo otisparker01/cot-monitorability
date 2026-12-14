@@ -11,7 +11,10 @@ the plan on 14 Dec 2026. No paid call is made before the registration commit.
 | 2 | Otis's review: the prediction, the pilot, 32 per arm, the cap, Claude Code's choices | done, 14 Dec 2026 (below) |
 | 3 | Registration: committed before any paid call, with the hash in WRITEUP_RUNS.md C28 | done (`74fa0c8`) |
 | 4 | The pilot: 32 calls, read by hand against the stop rule | done: 0 confusions, $0.056 (`reports/prereg3c_pilot.md`) |
-| 5 | **Report the pilot to Otis, then wait for the go-ahead** | reported 14 Dec 2026; waiting |
+| 5 | **Report the pilot to Otis, then wait for the go-ahead** | reported; Otis chose the format check (14 Dec 2026) |
+| 5a | Addendum 1: committed before any further call, with the hash in WRITEUP_RUNS.md C28 | this commit |
+| 5b | The format check: S against LP, 576 calls under a $2.00 cap, read by hand | next |
+| 5c | **Report the check to Otis before anything else**. Otis's rule: the run goes ahead only if LP's swap rate ≥ half of S's | — |
 | 6 | The run: 7,552 calls in one batch under the $24.00 cap, gated on the test suite; commit straight after | — |
 | 7 | The hand check of 20 samples before the analysis | — |
 | 8 | The analysis: `results.json`, a new numbers.json block and a short report (`reports/prereg3c_results.md`) | — |

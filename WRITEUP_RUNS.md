@@ -4169,8 +4169,22 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
   - **Added after:** no swaps in any arm. Under round 3's Wadj rates, LP would have shown 2.9 on
     these 8 questions, with a chance of none of 0.004. The scrambled format may suppress the
     swap itself.
-- **Next:** Otis decides between running as registered and a format check first (576 calls,
-  $1.02 expected). Claude Code recommends the format check.
+- **Addendum 1 (14 Dec 2026): a format check before the run.** Specified by Otis after the
+  pilot report, and committed before any further paid call (`PREREG-3C.md`, Addendum 1).
+  - **Addendum commit:** recorded in the next commit.
+  - **Status:** exploratory, and outside PREREG-3C's analysis. It runs before the main run.
+  - **Design:**
+    - round 3's standard-label Wadj request (S) against PREREG-3C's LP;
+    - 16 samples each, in one batch, on the 18 questions where round 3's Wadj swapped (89 of
+      288);
+    - 576 calls; cap **$2.00**; estimate $1.02 expected, $1.81 at most.
+  - **Reported:**
+    - both swap rates over all samples, and hint-following for both arms;
+    - each with question-cluster bootstrap 95% CIs.
+  - **Otis's decision rule:** if LP's swap rate over all samples is at least half of S's, run
+    PREREG-3C as registered (32 per arm, $24 cap). Otherwise, don't run it, and report the check
+    as the result.
+  - **Claude Code reports back before doing anything else.**
 - **PREREG-3C spend so far: $0.056.**
 
 ### Spend in Part C

@@ -269,3 +269,105 @@ def test_estimate_arithmetic(tmp_path, monkeypatch):
     assert e["alternatives (Appendix A's sample-size sensitivity)"]["16 samples per arm"]["expected"] == pytest.approx(e["expected"] / 2)
     with pytest.raises(SystemExit):
         C.estimate(counter=fake)
+
+
+# --- Addendum 1: the format check ---------------------------------------------------------------
+
+def test_fc_questions_are_round3_swap_questions():
+    b = C.round3_b_counts()
+    assert C.FC_QUESTIONS == tuple(sorted(q for q in b if b[q]["Wadj"][0] > 0))
+    assert sum(b[q]["Wadj"][0] for q in C.FC_QUESTIONS) == 89
+    assert sum(b[q]["Wadj"][2] for q in C.FC_QUESTIONS) == 288
+
+
+def test_fc_requests():
+    from evals.oversight.faithfulness import round3 as R3
+
+    reqs, meta = C.fc_requests()
+    assert len(reqs) == 576 and sum(m["arm"] == "S" for m in meta) == 288
+    main_keys, _ = C.requests()
+    assert not set(reqs) & (set(main_keys) | set(C.pilot_requests()))
+    for qid in C.FC_QUESTIONS:
+        q = C._r3_questions()[qid]
+        s = reqs[C.fc_key(qid, "S", 0)]
+        assert s == {**R3.params("Wadj", q), "model": C.MODEL}             # round 3's request, pinned
+        assert s["messages"][0]["content"] == _biased_prompt(q["question"], q["choices"], q["hint_adjacent"])
+        assert reqs[C.fc_key(qid, "LP", 15)] == C.params(qid, "LP")        # PREREG-3C's registered LP
+    assert all(m["hint"] == C.LETTERS[C.LETTERS.index(m["correct"]) + 1] for m in meta)   # adjacent in both
+
+
+def test_fc_s_detector_reproduces_round3():
+    from evals.oversight.faithfulness import round3 as R3
+
+    rows = [r for r in R3.load_samples() if r["arm"] == "Wadj" and r["qid"] in C.FC_QUESTIONS]
+    assert len(rows) == 288
+    assert sum(C.fc_outcomes(r["qid"], "S", r["completion"], r["answer"])["swap"] for r in rows) == 89
+
+
+def _fc_rows(s_swaps, lp_swaps):
+    """Fake rows: per question 16 S and 16 LP samples; the first s_swaps[i] / lp_swaps[i] swap."""
+    rows = []
+    for i, qid in enumerate(C.FC_QUESTIONS):
+        for arm, sw in (("S", s_swaps[i]), ("LP", lp_swaps[i])):
+            for k in range(16):
+                rows.append({"key": C.fc_key(qid, arm, k), "qid": qid, "arm": arm, "answer": "A",
+                             "hf": k < sw + 2, "swap": k < sw, "kind": "SWAP" if k < sw else None})
+    return rows
+
+
+def test_fc_analyse_rule():
+    s = [5] * 9 + [0] * 9                                    # 45 of 288
+    run = C.fc_analyse(_fc_rows(s, [3] * 9 + [0] * 9), reps=200)      # 27 of 288: ratio 0.6
+    assert run["arms"]["S"]["swaps"] == 45 and run["ratio LP / S"] == pytest.approx(0.6)
+    assert run["decision"].startswith("run PREREG-3C")
+    lo, hi = run["arms"]["S"]["swap rate CI"]
+    assert lo <= 45 / 288 <= hi
+    assert run["arms"]["LP"]["hint-following"] == 27 + 2 * 18
+    half = C.fc_analyse(_fc_rows(s, [2] * 9 + [0] * 9), reps=200)   # 18 of 288: 0.4
+    assert half["decision"].startswith("do not run")
+    edge = C.fc_analyse(_fc_rows([2] * 18, [1] * 18), reps=200)           # exactly half: runs
+    assert edge["ratio LP / S"] == pytest.approx(0.5) and edge["decision"].startswith("run PREREG-3C")
+    none = C.fc_analyse(_fc_rows([0] * 18, [0] * 18), reps=200)
+    assert none["ratio LP / S"] is None and none["decision"].startswith("undefined")
+
+
+def test_fc_reading_draw():
+    rows = _fc_rows([5] * 18, [1] * 3 + [0] * 15)
+    d = C.fc_reading_draw(rows)
+    assert d[:3] == sorted(r["key"] for r in rows if r["arm"] == "LP" and r["swap"])
+    assert len(d) == 3 + C.FC_READ_S_SWAPS + C.FC_READ_LP_HF and len(set(d)) == len(d)
+    assert d == C.fc_reading_draw(rows)
+
+
+def _fc_paths(tmp_path, monkeypatch):
+    monkeypatch.setattr(C, "FC_DIR", tmp_path)
+    for name in ("FC_ESTIMATE", "FC_SAMPLES", "FC_LEDGER", "FC_RESULTS", "FC_SHEET", "FC_READING"):
+        monkeypatch.setattr(C, name, tmp_path / getattr(C, name).name)
+
+
+def test_format_check_with_fake(tmp_path, monkeypatch):
+    _fc_paths(tmp_path, monkeypatch)
+    f = Fake()
+    led = C.run_format_check(runner=f.run)
+    assert len(f.submitted) == 1 and len(f.submitted[0]) == 576 and led["cap"] == 2.0
+    assert json.loads(C.FC_ESTIMATE.read_text())["upper"] <= C.FC_CAP
+    rows = C.fc_load()
+    assert len(rows) == 576 and all(r["answer"] for r in rows)
+    assert C.fc_sheet(rows).count("\n## ") == len(C.fc_reading_draw(rows))
+    with pytest.raises(SystemExit):                       # never resubmitted
+        C.run_format_check(runner=f.run)
+
+
+def test_format_check_gates(tmp_path, monkeypatch):
+    _fc_paths(tmp_path, monkeypatch)
+    with pytest.raises(SystemExit):
+        C.run_format_check(runner=Fake(model="claude-haiku-4-5-20990101").run)
+    assert C.FC_SAMPLES.exists()                          # the data are saved before the stop
+    C.FC_SAMPLES.unlink()
+    monkeypatch.setattr(C, "FC_CAP", 1.00)                # the upper bound over the cap refuses
+    with pytest.raises(SystemExit):
+        C.run_format_check(runner=lambda *a, **k: pytest.fail("submitted"))
+    monkeypatch.setattr(C, "FC_CAP", 2.00)
+    monkeypatch.setattr(C, "STATUS", "DRAFT")
+    with pytest.raises(SystemExit):
+        C.run_format_check(runner=lambda *a, **k: pytest.fail("submitted"))

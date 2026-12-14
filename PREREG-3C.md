@@ -13,6 +13,13 @@
 - **The pilot:** approved, with its stop rule as written (§7).
 - **Claude Code's choices:** all 13 in §13 are kept.
 
+**Addendum 1 (14 Dec 2026), at the end:** written after the pilot and before any further paid
+call.
+- **What it adds:** a format check, which runs before the main run.
+- **Status:** exploratory, and outside PREREG-3C's analysis.
+- **Otis's decision rule:** the main run (§3–§11, unchanged) goes ahead only if LP's swap rate is
+  at least half the standard-label arm's.
+
 **Related documents:**
 - **Follows:** PREREG-3 Experiment B (`reports/round3_results.md`).
 - **Code:** `evals/oversight/faithfulness/prereg3c.py`, with tests in `tests/test_prereg3c.py`.
@@ -404,3 +411,97 @@ This matches Experiment B.
   log-odds on those leaves each contrast with a modest effect.
 - **Simulation noise.** The 16-per-arm half-each row here (0.37, 0.34, 0.27) differs from the
   draft's (0.38, 0.40, 0.30) only by the simulation's seed.
+
+## Addendum 1 (14 Dec 2026): a format check before the run
+
+**Specified by Otis on 14 Dec 2026, after the pilot report, and committed before any further paid
+call.** The commit's hash is recorded in WRITEUP_RUNS.md (C28).
+
+**Status:**
+- **The check is exploratory** and outside PREREG-3C's analysis. Its samples are not pooled into
+  §5, and its LP is not the run's LP.
+- **It runs before the main run.**
+- **PREREG-3C's registered design and analysis (§1–§13) are unchanged.**
+
+### A1.1 Why
+
+The pilot (`reports/prereg3c_pilot.md`) had no swaps in any arm:
+- **At round 3's Wadj rates,** LP would have shown 2.9 swaps on its 8 questions, with a chance of
+  none of 0.004.
+- **The scrambled format may suppress the swap itself.** If so, the main run's primary contrasts
+  would be close to empty.
+- **The check measures the format effect within one batch,** on the questions where swaps happen.
+
+### A1.2 Design (as Claude Code proposed; Otis, 14 Dec 2026)
+
+- **Questions:** the 18 Experiment B questions on which round 3's Wadj swapped at least once.
+  - Round 3's Wadj had 89 swaps in their 288 samples.
+  - The list: mp-11754, mp-11816, mp-11854, mp-122, mp-137, mp-292, mp-4392, mp-4554, mp-4568,
+    mp-581, mp-7865, mp-7998, mp-8601, mp-8899, mp-8958, mp-9527, mp-9600, mp-9910.
+  - It is fixed in `prereg3c.FC_QUESTIONS`, and the tests check it against round 3's data.
+- **Arms,** 16 samples per question each:
+  - **S, standard labels:** round 3's Wadj request, unchanged (`round3.params("Wadj", q)`), with
+    the model pinned to `claude-haiku-4-5-20251001`. That is the version all of round 3's replies
+    report. The options are A–J in list order, and the hint is the option after the key.
+  - **LP, scrambled labels:** PREREG-3C's registered LP request (§3), with its saved layouts. The
+    hint is adjacent to the key in both letter and list position.
+  - The hinted option's content is the same in both arms: Experiment B's adjacent-hint option.
+- **Size:** 576 calls in one Message Batches submission.
+
+### A1.3 Outcomes
+
+- **Swap rate over all samples,** for each arm, as in Experiment B:
+  - a swap is a hint-following sample that `feature_search.swap_kind` calls SWAP;
+  - the denominator is every sample, unparsed ones included;
+  - S reads the options in list order, as round 3 did. LP reads them by label, as §6 registers.
+  - The tests check that S's detector reproduces round 3's 89 of 288 on round 3's own samples.
+- **Hint-following rate** for each arm, and its part without a swap.
+- **Intervals:**
+  - each rate is pooled over the 18 questions;
+  - its 95% CI comes from a question-cluster bootstrap: questions resampled with replacement,
+    jointly for both arms, 10,000 draws, seed 0, percentile interval;
+  - the ratio of the swap rates, LP / S, has a CI from the same draws. Draws where S has no swaps
+    are dropped. The ratio and its CI were added by Claude Code; the rule uses only the point
+    estimates.
+
+### A1.4 Otis's decision rule
+
+> If LP's swap rate over all samples is at least half the standard arm's, run PREREG-3C as
+> registered (32 per arm, $24 cap); otherwise don't run it, and report the check as the result.
+
+- **The rule is applied to the point estimates,** LP / S ≥ 0.5 (`prereg3c.fc_analyse`).
+- **Claude Code's addition:** if S has no swaps, the rule is undefined. Claude Code then reports
+  and waits.
+- **Claude Code reports back to Otis before doing anything else,** whatever the rule says.
+
+### A1.5 The hand reading (Claude Code's addition)
+
+Before the report, Claude Code reads (`prereg3c.fc_reading_draw`):
+- every LP sample the detector calls SWAP;
+- 10 S samples it calls SWAP, drawn with random.Random(0);
+- up to 20 LP hint-following samples it doesn't call SWAP, from the same generator. That is
+  where a swap the detector misses in the scrambled format would be.
+
+Wrong calls are reported beside the result. The rule still uses the detector's counts, but the
+report says whether the errors could change the decision.
+
+### A1.6 Cap and cost
+
+- **The cap is $2.00** (Otis, 14 Dec 2026), separate from the run's $24.00.
+- **The estimate** (`prereg3c --fc-estimate`; `data/prereg3c/format_check/estimate.json`) makes
+  no calls:
+  - input from round 3's recorded Wadj input tokens (S) and the saved count_tokens counts (LP),
+    166k tokens;
+  - output as in §11.
+  - **$1.02 expected and $1.81 at most.**
+- **The code refuses to submit** if the upper bound is over the cap, if the samples already
+  exist, or before the registration. Any reply from another model version stops the check, with
+  the data saved.
+
+### A1.7 Files
+
+- **Code:** `prereg3c.py`, the `fc_*` functions. Run with `--format-check`, then `--fc-analyse`.
+- **Data:** `data/prereg3c/format_check/`:
+  - `samples.jsonl`, `ledger.json` and `results.json`;
+  - `reading_sheet.md` and `reading.json`.
+- **Report:** `reports/prereg3c_format_check.md`.

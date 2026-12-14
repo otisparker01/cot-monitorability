@@ -1,0 +1,8 @@
+{
+ "calls": 576,
+ "input tokens": 165792.0,
+ "output tokens (expected)": 376569.0,
+ "expected": 1.0243185,
+ "upper": 1.8060719999999997,
+ "cap": 2.0
+}
