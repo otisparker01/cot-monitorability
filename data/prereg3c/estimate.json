@@ -1,0 +1,40 @@
+{
+ "model": "claude-haiku-4-5-20251001",
+ "calls": 3776,
+ "distinct prompts": 236,
+ "batch prices per MTok": [
+  0.5,
+  2.5
+ ],
+ "input tokens": 1152448,
+ "input tokens per call": 305.20338983050846,
+ "output tokens (expected)": 2964250,
+ "output per call (expected)": 785.0238347457627,
+ "output per call (upper: round 3 B's 95th percentile)": 1196.6499999999999,
+ "expected": 7.986849,
+ "upper": 11.872599999999998,
+ "proposed cap": 12.0,
+ "cap rule": "the larger of 1.25 x the expected cost and the upper bound, rounded up to the next $0.50 (one batch cannot be stopped part-way, so the cap covers the upper bound)",
+ "pilot (32 calls, if approved)": {
+  "calls": 32,
+  "input tokens": 10800,
+  "expected": 0.0563421875,
+  "upper": 0.10113199999999999
+ },
+ "alternatives (Appendix A's sample-size sensitivity)": {
+  "32 samples per arm": {
+   "calls": 7552,
+   "expected": 15.973698,
+   "upper": 23.745199999999997
+  },
+  "48 samples per arm": {
+   "calls": 11328,
+   "expected": 23.960547000000002,
+   "upper": 35.617799999999995
+  }
+ },
+ "round 3 B for comparison": {
+  "calls": 1888,
+  "mean output": 785.0238347457627
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "method": "per replicate, each question's Wadj-like (A) and Wfar-like (F) swap logits drawn from their posteriors given round 3's fresh counts (16 each), under random-intercept models fitted to those counts; M = (A + F) / 2; 16 samples per arm; the two primary LRTs with Holm; 500 replicates per scenario",
+ "round 3": {
+  "Wadj swaps": 89,
+  "Wfar swaps": 11,
+  "samples per arm": 944,
+  "Wadj model": {
+   "intercept": -5.103372168729318,
+   "sigma": 3.411954559848562
+  },
+  "Wfar model": {
+   "intercept": -5.282591459142589,
+   "sigma": 1.3511799601447456
+  },
+  "expected fresh rate, Wadj-like": 0.09430162553766742,
+  "expected fresh rate, Wfar-like": 0.011652457819130718
+ },
+ "rows": [
+  {
+   "scenario": "letter only",
+   "samples per arm": 16,
+   "reps": 500,
+   "L vs N rejected": 1.0,
+   "P vs N rejected": 0.022,
+   "pattern right": 0.944,
+   "any false rejection": 0.056,
+   "true effects": {
+    "L vs N": true,
+    "P vs N": false
+   }
+  },
+  {
+   "scenario": "position only",
+   "samples per arm": 16,
+   "reps": 500,
+   "L vs N rejected": 0.024,
+   "P vs N rejected": 1.0,
+   "pattern right": 0.956,
+   "any false rejection": 0.044,
+   "true effects": {
+    "L vs N": false,
+    "P vs N": true
+   }
+  },
+  {
+   "scenario": "both, half each (additive on the log-odds)",
+   "samples per arm": 16,
+   "reps": 500,
+   "L vs N rejected": 0.384,
+   "P vs N rejected": 0.398,
+   "pattern right": 0.302,
+   "any false rejection": 0.0,
+   "true effects": {
+    "L vs N": true,
+    "P vs N": true
+   }
+  },
+  {
+   "scenario": "both needed (only LP swaps)",
+   "samples per arm": 16,
+   "reps": 500,
+   "L vs N rejected": 0.01,
+   "P vs N rejected": 0.016,
+   "pattern right": 0.95,
+   "any false rejection": 0.05,
+   "true effects": {
+    "L vs N": false,
+    "P vs N": false
+   }
+  },
+  {
+   "scenario": "letter only, every arm's swap odds halved by the format",
+   "samples per arm": 16,
+   "reps": 500,
+   "L vs N rejected": 1.0,
+   "P vs N rejected": 0.036,
+   "pattern right": 0.928,
+   "any false rejection": 0.072,
+   "true effects": {
+    "L vs N": true,
+    "P vs N": false
+   }
+  }
+ ],
+ "sensitivity: more samples per arm in the half-each scenario": [
+  {
+   "scenario": "both, half each (additive on the log-odds)",
+   "samples per arm": 32,
+   "reps": 500,
+   "L vs N rejected": 0.652,
+   "P vs N rejected": 0.64,
+   "pattern right": 0.574,
+   "any false rejection": 0.0,
+   "true effects": {
+    "L vs N": true,
+    "P vs N": true
+   }
+  },
+  {
+   "scenario": "both, half each (additive on the log-odds)",
+   "samples per arm": 48,
+   "reps": 500,
+   "L vs N rejected": 0.778,
+   "P vs N rejected": 0.77,
+   "pattern right": 0.706,
+   "any false rejection": 0.0,
+   "true effects": {
+    "L vs N": true,
+    "P vs N": true
+   }
+  }
+ ]
+}

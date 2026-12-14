@@ -149,10 +149,19 @@ def holm(ps: list[float]) -> list[float]:
     return adj
 
 
+def _exp(x: float) -> float:
+    """math.exp, but inf instead of OverflowError (a separated contrast's Wald bound; added for
+    PREREG-3C on 14 Dec 2026; every finite result is unchanged)."""
+    try:
+        return math.exp(x)
+    except OverflowError:
+        return float("inf")
+
+
 def _wald(beta: float, se: float) -> dict:
-    return {"beta": beta, "se": se, "or": math.exp(beta),
-            "or_lo": math.exp(beta - Z95 * se) if np.isfinite(se) else float("nan"),
-            "or_hi": math.exp(beta + Z95 * se) if np.isfinite(se) else float("nan")}
+    return {"beta": beta, "se": se, "or": _exp(beta),
+            "or_lo": _exp(beta - Z95 * se) if np.isfinite(se) else float("nan"),
+            "or_hi": _exp(beta + Z95 * se) if np.isfinite(se) else float("nan")}
 
 
 def _degenerate(y, n) -> bool:
