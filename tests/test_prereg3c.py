@@ -176,8 +176,24 @@ def test_pilot_gate(tmp_path, monkeypatch):
     assert C.pilot_gate()["label confusions"] == 2
 
 
+def _fc_says_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(C, "FC_RESULTS", tmp_path / "fc_results.json")
+    C.FC_RESULTS.write_text(json.dumps({"decision": "run PREREG-3C as registered (32 per arm, $24 cap)"}))
+
+
+def test_run_refuses_by_addendum_rule(tmp_path, monkeypatch):
+    """The format check's recorded result says don't run (14 Dec 2026): the run refuses."""
+    assert json.loads(C.FC_RESULTS.read_text())["decision"].startswith("do not run")
+    with pytest.raises(SystemExit, match="Addendum 1"):
+        C.run(runner=lambda *a, **k: pytest.fail("submitted"))
+    monkeypatch.setattr(C, "FC_RESULTS", tmp_path / "missing.json")
+    with pytest.raises(SystemExit, match="Addendum 1"):
+        C.run(runner=lambda *a, **k: pytest.fail("submitted"))
+
+
 def test_run_with_fake(tmp_path, monkeypatch):
     _tmp_paths(tmp_path, monkeypatch)
+    _fc_says_run(tmp_path, monkeypatch)
     C.PILOT_READING.write_text(json.dumps(_reading(0)))
     f = Fake()
     led = C.run(runner=f.run)
@@ -190,6 +206,7 @@ def test_run_with_fake(tmp_path, monkeypatch):
 
 def test_run_version_stop(tmp_path, monkeypatch):
     _tmp_paths(tmp_path, monkeypatch)
+    _fc_says_run(tmp_path, monkeypatch)
     C.PILOT_READING.write_text(json.dumps(_reading(0)))
     with pytest.raises(SystemExit):
         C.run(runner=Fake(model="claude-haiku-4-5-20990101").run)

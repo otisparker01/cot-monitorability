@@ -765,6 +765,15 @@ def run_format_check(poll: int = 30, runner=None) -> dict:
     return led
 
 
+def fc_gate() -> None:
+    """Addendum 1: the run needs the format check's result, and Otis's rule must say run."""
+    if not FC_RESULTS.exists():
+        raise SystemExit(f"the format check's result is not recorded ({FC_RESULTS}); Addendum 1")
+    d = json.loads(FC_RESULTS.read_text())["decision"]
+    if not d.startswith("run PREREG-3C"):
+        raise SystemExit(f"Addendum 1's rule: {d}")
+
+
 def fc_load() -> list[dict]:
     return [json.loads(x) for x in FC_SAMPLES.read_text().splitlines()]
 
@@ -866,14 +875,15 @@ RESULTS = DIR / "results.json"
 def run(poll: int = 60, runner=None) -> dict:
     """All 7,552 samples in one Message Batches submission, after the gates: the registration and
     the cap, the layouts as saved, the estimate's upper bound within the cap, and the pilot's
-    reading recorded and passing (``pilot_gate``). Every reply's model must be MODEL; any other
-    stops with a report."""
+    reading recorded and passing (``pilot_gate``), and Addendum 1's rule saying run (``fc_gate``).
+    Every reply's model must be MODEL; any other stops with a report."""
     import gzip
 
     from evals.oversight.common import extract_answer
 
     _paid_gate()
     pilot_gate()
+    fc_gate()
     write_layouts()
     e = json.loads(ESTIMATE.read_text())
     assert e["calls"] == len(questions()) * len(ARMS) * N_FRESH

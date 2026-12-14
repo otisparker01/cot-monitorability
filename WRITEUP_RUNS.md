@@ -4185,7 +4185,20 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
     PREREG-3C as registered (32 per arm, $24 cap). Otherwise, don't run it, and report the check
     as the result.
   - **Claude Code reports back before doing anything else.**
-- **PREREG-3C spend so far: $0.056.**
+- **The format check** (`reports/prereg3c_format_check.md`; data `8d8609b`):
+  - 576 calls (Haiku 4.5, batch), **$1.015** of the $2.00 cap, all from the pinned version.
+  - **Swap rate over all samples:** S 97 of 288 (33.7%, [21.2, 46.9]); LP 17 of 288 (5.9%,
+    [1.4, 13.2]); question-cluster CIs. LP / S = 0.18 [0.04, 0.36].
+  - **Hint-following:** S 52.4% and LP 21.2%. Without a swap: 54 and 44.
+  - **By Otis's rule, PREREG-3C is not run;** the check is the result.
+  - **Hand reading:** 47 transcripts, 3 wrong calls (one false LP swap, two missed LP swaps on
+    mp-292). They can't change the decision: the worst case is a ratio of 0.43.
+  - **Added after:**
+    - LP's swaps don't move to position letters (5 of 288 answers).
+    - The surviving swaps sit mostly on the four questions with the key on line 1 (14 of 18);
+      mp-581 alone has 10.
+- **Waiting for Otis** before anything else.
+- **PREREG-3C spend: $1.071** (pilot $0.056, format check $1.015).
 
 ### Spend in Part C
 

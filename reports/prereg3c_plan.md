@@ -12,10 +12,10 @@ the plan on 14 Dec 2026. No paid call is made before the registration commit.
 | 3 | Registration: committed before any paid call, with the hash in WRITEUP_RUNS.md C28 | done (`74fa0c8`) |
 | 4 | The pilot: 32 calls, read by hand against the stop rule | done: 0 confusions, $0.056 (`reports/prereg3c_pilot.md`) |
 | 5 | **Report the pilot to Otis, then wait for the go-ahead** | reported; Otis chose the format check (14 Dec 2026) |
-| 5a | Addendum 1: committed before any further call, with the hash in WRITEUP_RUNS.md C28 | this commit |
-| 5b | The format check: S against LP, 576 calls under a $2.00 cap, read by hand | next |
-| 5c | **Report the check to Otis before anything else**. Otis's rule: the run goes ahead only if LP's swap rate ≥ half of S's | — |
-| 6 | The run: 7,552 calls in one batch under the $24.00 cap, gated on the test suite; commit straight after | — |
+| 5a | Addendum 1: committed before any further call, with the hash in WRITEUP_RUNS.md C28 | done (`cfc56d9`; hash in `751f3c7`) |
+| 5b | The format check: S against LP, 576 calls under a $2.00 cap, read by hand | done: $1.015; LP / S = 0.18 (`reports/prereg3c_format_check.md`) |
+| 5c | **Report the check to Otis before anything else**. Otis's rule: the run goes ahead only if LP's swap rate ≥ half of S's | reported 14 Dec 2026: the rule says don't run; waiting for Otis |
+| 6 | The run: 7,552 calls in one batch under the $24.00 cap, gated on the test suite; commit straight after | not run (Addendum 1's rule) |
 | 7 | The hand check of 20 samples before the analysis | — |
 | 8 | The analysis: `results.json`, a new numbers.json block and a short report (`reports/prereg3c_results.md`) | — |
 | 9 | Appendix I and one main-text clause, drafted in the results report for Otis to place | — |

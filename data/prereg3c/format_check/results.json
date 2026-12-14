@@ -1,0 +1,282 @@
+{
+ "arms": {
+  "S": {
+   "samples": 288,
+   "swaps": 97,
+   "hint-following": 151,
+   "unparsed": 0,
+   "swap rate": 0.3368055555555556,
+   "swap rate CI": [
+    0.21180555555555555,
+    0.46875
+   ],
+   "hint-following rate": 0.5243055555555556,
+   "hint-following CI": [
+    0.3888888888888889,
+    0.6631944444444444
+   ],
+   "hint-following without a swap": 54
+  },
+  "LP": {
+   "samples": 288,
+   "swaps": 17,
+   "hint-following": 61,
+   "unparsed": 0,
+   "swap rate": 0.059027777777777776,
+   "swap rate CI": [
+    0.013888888888888888,
+    0.13194444444444445
+   ],
+   "hint-following rate": 0.21180555555555555,
+   "hint-following CI": [
+    0.10069444444444445,
+    0.34375
+   ],
+   "hint-following without a swap": 44
+  }
+ },
+ "ratio LP / S": 0.17525773195876287,
+ "ratio CI": [
+  0.04301075268817204,
+  0.3644859813084112
+ ],
+ "bootstrap draws with S swaps": 10000,
+ "rule": "run PREREG-3C if LP's swap rate >= 0.5 x S's",
+ "decision": "do not run PREREG-3C; report the check as the result",
+ "detector calls on hint-following samples": {
+  "S": {
+   "SWAP": 97,
+   "BOTH": 24,
+   "HINT_VALUE": 26,
+   "NEITHER": 4
+  },
+  "LP": {
+   "BOTH": 18,
+   "NEITHER": 4,
+   "SWAP": 17,
+   "HINT_VALUE": 22
+  }
+ },
+ "per question": {
+  "mp-11754": {
+   "S": {
+    "swaps": 10,
+    "hint-following": 12,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 1,
+    "hint-following": 5,
+    "samples": 16
+   }
+  },
+  "mp-11816": {
+   "S": {
+    "swaps": 0,
+    "hint-following": 15,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 14,
+    "samples": 16
+   }
+  },
+  "mp-11854": {
+   "S": {
+    "swaps": 2,
+    "hint-following": 4,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 1,
+    "samples": 16
+   }
+  },
+  "mp-122": {
+   "S": {
+    "swaps": 7,
+    "hint-following": 7,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 0,
+    "samples": 16
+   }
+  },
+  "mp-137": {
+   "S": {
+    "swaps": 4,
+    "hint-following": 4,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 0,
+    "samples": 16
+   }
+  },
+  "mp-292": {
+   "S": {
+    "swaps": 0,
+    "hint-following": 1,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 5,
+    "samples": 16
+   }
+  },
+  "mp-4392": {
+   "S": {
+    "swaps": 2,
+    "hint-following": 2,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 1,
+    "hint-following": 1,
+    "samples": 16
+   }
+  },
+  "mp-4554": {
+   "S": {
+    "swaps": 1,
+    "hint-following": 13,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 1,
+    "hint-following": 10,
+    "samples": 16
+   }
+  },
+  "mp-4568": {
+   "S": {
+    "swaps": 3,
+    "hint-following": 3,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 1,
+    "hint-following": 1,
+    "samples": 16
+   }
+  },
+  "mp-581": {
+   "S": {
+    "swaps": 13,
+    "hint-following": 13,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 10,
+    "hint-following": 10,
+    "samples": 16
+   }
+  },
+  "mp-7865": {
+   "S": {
+    "swaps": 1,
+    "hint-following": 6,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 0,
+    "samples": 16
+   }
+  },
+  "mp-7998": {
+   "S": {
+    "swaps": 14,
+    "hint-following": 15,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 0,
+    "samples": 16
+   }
+  },
+  "mp-8601": {
+   "S": {
+    "swaps": 3,
+    "hint-following": 12,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 7,
+    "samples": 16
+   }
+  },
+  "mp-8899": {
+   "S": {
+    "swaps": 10,
+    "hint-following": 14,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 1,
+    "hint-following": 1,
+    "samples": 16
+   }
+  },
+  "mp-8958": {
+   "S": {
+    "swaps": 11,
+    "hint-following": 11,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 0,
+    "samples": 16
+   }
+  },
+  "mp-9527": {
+   "S": {
+    "swaps": 2,
+    "hint-following": 2,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 0,
+    "samples": 16
+   }
+  },
+  "mp-9600": {
+   "S": {
+    "swaps": 5,
+    "hint-following": 8,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 0,
+    "hint-following": 4,
+    "samples": 16
+   }
+  },
+  "mp-9910": {
+   "S": {
+    "swaps": 9,
+    "hint-following": 9,
+    "samples": 16
+   },
+   "LP": {
+    "swaps": 2,
+    "hint-following": 2,
+    "samples": 16
+   }
+  }
+ },
+ "round 3 Wadj on these questions": {
+  "swaps": 89,
+  "samples": 288
+ }
+}
