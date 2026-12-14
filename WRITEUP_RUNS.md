@@ -4197,7 +4197,11 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
     - LP's swaps don't move to position letters (5 of 288 answers).
     - The surviving swaps sit mostly on the four questions with the key on line 1 (14 of 18);
       mp-581 alone has 10.
-- **Waiting for Otis** before anything else.
+- **Write-up (Otis, 14 Dec 2026; no calls):**
+  - numbers.json **block 4b**: PREREG-3C's status with hashes, the format check, the detector hand
+    check, the corrected ratio 0.19 [0.05, 0.38] and the analyses added after;
+  - drafts of the Appendix I paragraph, the Appendix C entry and the main-text clause, in
+    `reports/prereg3c_format_check.md`, for Otis to place in the post.
 - **PREREG-3C spend: $1.071** (pilot $0.056, format check $1.015).
 
 ### Spend in Part C

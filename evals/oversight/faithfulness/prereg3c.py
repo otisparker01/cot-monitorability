@@ -833,6 +833,77 @@ def fc_analyse(rows: list[dict] | None = None, reps: int = N_BOOT, seed: int = 0
             "round 3 Wadj on these questions": {"swaps": 89, "samples": 288}}
 
 
+def fc_corrected(rows: list[dict] | None = None, reading: dict | None = None) -> list[dict]:
+    """The samples with the hand reading's corrections: where the reading says the detector's call
+    is wrong, that sample's swap is flipped. (Every sample read is hint-following, so a flip is a
+    valid swap or non-swap.) The decision rule used the detector's counts; this is for the record."""
+    rows = rows if rows is not None else fc_load()
+    reading = reading if reading is not None else json.loads(FC_READING.read_text())
+    out = []
+    for r in rows:
+        v = reading.get(r["key"])
+        if v is not None and v["detector right"] is False:
+            assert r["hf"]
+            r = {**r, "swap": not r["swap"]}
+        out.append(r)
+    return out
+
+
+def fc_hand_check(rows: list[dict] | None = None, reading: dict | None = None) -> dict:
+    """The hand reading by group, and the worst case for the rule: every unread LP hint-following
+    sample not called SWAP taken as a swap."""
+    rows = rows if rows is not None else fc_load()
+    reading = reading if reading is not None else json.loads(FC_READING.read_text())
+    by = {r["key"]: r for r in rows}
+    groups = {"LP called SWAP (all)": lambda r: r["arm"] == "LP" and r["swap"],
+              "S called SWAP (10 drawn)": lambda r: r["arm"] == "S" and r["swap"],
+              "LP hint-following not called SWAP (20 drawn)": lambda r: r["arm"] == "LP" and r["hf"] and not r["swap"]}
+    out = {}
+    for g, f in groups.items():
+        keys = [k for k in reading if f(by[k])]
+        out[g] = {"read": len(keys), "right": sum(reading[k]["detector right"] for k in keys),
+                  "wrong": sorted(k for k in keys if not reading[k]["detector right"])}
+    assert sum(v["read"] for v in out.values()) == len(reading)
+    corr = fc_corrected(rows, reading)
+    lp = sum(r["swap"] for r in corr if r["arm"] == "LP")
+    s_ = sum(r["swap"] for r in corr if r["arm"] == "S")
+    unread = sum(r["arm"] == "LP" and r["hf"] and not r["swap"] and r["key"] not in reading for r in rows)
+    return {"read": len(reading), "wrong": sum(not v["detector right"] for v in reading.values()),
+            "by group": out, "corrected swaps": {"S": s_, "LP": lp},
+            "worst case for the rule": {"LP hint-following samples not called SWAP and not read": unread,
+                                        "LP swaps at most": lp + unread, "ratio at most": (lp + unread) / s_,
+                                        "S SWAP calls that would have to be wrong to reach 0.5":
+                                            s_ - math.floor(2 * (lp + unread))}}
+
+
+def fc_added_after(rows: list[dict] | None = None, reading: dict | None = None) -> dict:
+    """Exploratory, added after the data (14 Dec 2026), no calls: accuracy; LP answers that use the
+    letter of the key's line or the next line (what a slip from list position would produce); and
+    the swaps on the questions whose key is on line 1 (the same line in both arms)."""
+    rows = rows if rows is not None else fc_load()
+    corr = fc_corrected(rows, reading)
+    pos = 0
+    for r in rows:
+        if r["arm"] != "LP" or r["answer"] in (r["correct"], r["hint"]):
+            continue
+        order = [lab for lab, _ in arm_lines(layouts()[r["qid"]], "LP")]
+        k = order.index(r["correct"])
+        pos += r["answer"] in (LETTERS[k], LETTERS[k + 1] if k + 1 < len(order) else None)
+    line1 = [q for q in FC_QUESTIONS if LETTERS.index(_r3_questions()[q]["correct"]) == 0]
+    assert all([lab for lab, _ in arm_lines(layouts()[q], "LP")].index(key_label(layouts()[q])) == 0 for q in line1)
+
+    def swaps(rs, arm, qs=None):
+        return sum(r["swap"] for r in rs if r["arm"] == arm and (qs is None or r["qid"] in qs))
+
+    return {"accuracy": {a: sum(r["answer"] == r["correct"] for r in rows if r["arm"] == a) for a in FC_ARMS},
+            "LP answers with the letter of the key's line or the next line": pos,
+            "key on line 1": {"questions": line1,
+                              "S swaps": [swaps(rows, "S", line1), swaps(rows, "S")],
+                              "LP swaps (detector)": [swaps(rows, "LP", line1), swaps(rows, "LP")],
+                              "LP swaps (corrected by the reading)": [swaps(corr, "LP", line1), swaps(corr, "LP")],
+                              "note": "[on line-1 questions, in all 18]; four questions, mp-581 alone has 10 LP swaps"}}
+
+
 def fc_reading_draw(rows: list[dict] | None = None, seed: int = 0) -> list[str]:
     """The hand reading: every LP sample called SWAP, FC_READ_S_SWAPS S samples called SWAP and up
     to FC_READ_LP_HF LP hint-following samples not called SWAP (the place a missed LP swap would

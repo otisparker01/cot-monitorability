@@ -140,11 +140,70 @@ calls.
 - Format check: $1.015.
 - **PREREG-3C total: $1.071.**
 
-## Next (waiting for Otis)
+## Recorded in numbers.json
 
-- **The code now enforces the rule.** `prereg3c --run` refuses, because the recorded result says
-  don't run (`fc_gate`, tested).
-- **Not yet done, by Otis's "report back before doing anything else":**
-  - the numbers.json block;
-  - the Appendix I paragraph and the main-text clause. They will be drafted in this report for
-    Otis to place in the post.
+**Block 4b**, "letter swap: PREREG-3C and its format check (exploratory, paid; not plotted)", in
+`figures/post/numbers.json`. It is built by `figures.prereg3c_data()`. It holds:
+- PREREG-3C's status with the hashes, the prediction and the spend;
+- the pilot;
+- the format check: both arms, the ratio and its CI, and the rule and the decision;
+- the detector hand check: by group, with the worst case for the rule;
+- the counts corrected by the hand check: LP 18 swaps, **ratio 0.19 [0.05, 0.38]**;
+- the analyses added after the data.
+
+Regenerating changed nothing else: no other block and no figure file. `tests/test_prereg3c.py`
+pins the block to the data.
+
+**The code enforces the rule.** `prereg3c --run` refuses, because the recorded result says don't
+run (`fc_gate`, tested).
+
+## Drafts for the post (for Otis to place)
+
+These were drafted after reading the post's current text (rev 2786). The Doc itself is unchanged.
+
+### Main text, the letter-swap paragraph
+
+**Where:** after "One reading is that the hint makes a slip to the neighbouring letter more
+likely."
+
+> A follow-up check suggests the slip needs the usual A–J layout: with the options under
+> scrambled letters, even a hint on the next letter and the next line produced swaps in 5.9% of
+> samples, against 33.7% with the usual labels (exploratory, Appendix I).
+
+### Appendix I, a new paragraph
+
+**Where:** after the paragraph under the adjacency table, before J.
+
+> **Letter or list position.** In MMLU-Pro the next letter is always the next option in the
+> list, so the adjacency test can't say which of the two the swap needs. I pre-registered a
+> follow-up, PREREG-3C, that shows the options under scrambled letters so that the hint's letter
+> and its place in the list can be moved apart, with four arms on the same 59 questions
+> (Appendix C). A 32-call pilot found no label confusions but no swaps either. So before the
+> main run I added a check outside the pre-registered analysis, with a rule fixed in advance: the
+> main run would go ahead only if scrambled labels kept at least half the usual swap rate. The
+> check put the adjacency test's prompt, with the usual A–J labels, against scrambled labels with the hint
+> still on the next letter and the next line. It ran 16 samples of each on the 18 questions
+> where swaps had occurred. Swaps fell from 33.7% to 5.9% of samples, a ratio of 0.18 [0.04,
+> 0.36] (0.19 after a hand check of 47 detector calls found 3 errors). So the main run was
+> cancelled under the rule and never submitted. Other hint-following barely changed (18.8% to
+> 15.3%). The lost swaps didn't reappear as answers carrying the letter of the key's
+> place in the list (5 of 288), so the slip doesn't come from counting down the list.
+> Scrambling changes every label at once, so the check can't tell which part of the usual layout
+> the swap needs, and the letter-or-position question stays open. Most of the swaps that
+> survived scrambling came from the questions whose key is the first option, a pattern resting
+> on four questions.
+
+### Appendix C, a new entry
+
+**Where:** after the PREREG-3.md entry. The links resolve once the branch is pushed.
+
+> - [PREREG-3C.md](https://github.com/otisparker01/cot-monitorability/blob/cfc56d9305bf8d3f064676278957b36c0d545f43/PREREG-3C.md)
+>   ([74fa0c8](https://github.com/otisparker01/cot-monitorability/commit/74fa0c84aceda6e2e96d99f1fb2b3fafd101b1b0), addendum
+>   [cfc56d9](https://github.com/otisparker01/cot-monitorability/commit/cfc56d9305bf8d3f064676278957b36c0d545f43)): letter or list position,
+>   with scrambled option letters. The 32-call pilot
+>   ([69c0ebc](https://github.com/otisparker01/cot-monitorability/commit/69c0ebc8bc2b311d92e67c09e11bd65bf9f8d007)) passed its stop rule but
+>   had no swaps. Addendum 1, written after the pilot and before any further call, adds a format
+>   check outside the pre-registered analysis. It also adds a rule fixed in advance: the main run
+>   goes ahead only if scrambled labels keep at least half the usual swap rate. The ratio was 0.18
+>   ([f091cdf](https://github.com/otisparker01/cot-monitorability/commit/f091cdf35d3efa591af40ce3f5c76ee2dfb82e1b)), so the main run was
+>   cancelled under that rule and never submitted.

@@ -388,3 +388,24 @@ def test_format_check_gates(tmp_path, monkeypatch):
     monkeypatch.setattr(C, "STATUS", "DRAFT")
     with pytest.raises(SystemExit):
         C.run_format_check(runner=lambda *a, **k: pytest.fail("submitted"))
+
+
+def test_fc_record_on_the_data():
+    """The hand reading's corrections, the worst case and the added-after counts, as reported in
+    reports/prereg3c_format_check.md and numbers.json block 4b."""
+    hc = C.fc_hand_check()
+    assert (hc["read"], hc["wrong"], hc["corrected swaps"]) == (47, 3, {"S": 97, "LP": 18})
+    w = hc["worst case for the rule"]
+    assert (w["LP swaps at most"], w["S SWAP calls that would have to be wrong to reach 0.5"]) == (42, 13)
+    assert w["ratio at most"] == pytest.approx(42 / 97)
+    aa = C.fc_added_after()
+    assert aa["accuracy"] == {"S": 127, "LP": 217}
+    assert aa["LP answers with the letter of the key's line or the next line"] == 5
+    assert aa["key on line 1"]["S swaps"] == [27, 97] and aa["key on line 1"]["LP swaps (corrected by the reading)"] == [14, 18]
+    blk = json.loads(open("figures/post/numbers.json").read())[
+        "4b letter swap: PREREG-3C and its format check (exploratory, paid; not plotted)"]
+    assert blk["format check"]["by arm"]["S"]["swaps"] == 97 and blk["format check"]["by arm"]["LP"]["swaps"] == 17
+    assert blk["format check"]["decision"].startswith("do not run")
+    corr = blk["corrected by the hand check (for the record; the rule used the detector's counts)"]
+    assert corr["swaps"] == {"S": 97, "LP": 18} and round(corr["ratio LP / S"], 2) == 0.19
+    assert blk["detector hand check"] == json.loads(json.dumps(hc))

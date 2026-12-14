@@ -17,8 +17,8 @@ the plan on 14 Dec 2026. No paid call is made before the registration commit.
 | 5c | **Report the check to Otis before anything else**. Otis's rule: the run goes ahead only if LP's swap rate ≥ half of S's | reported 14 Dec 2026: the rule says don't run; waiting for Otis |
 | 6 | The run: 7,552 calls in one batch under the $24.00 cap, gated on the test suite; commit straight after | not run (Addendum 1's rule) |
 | 7 | The hand check of 20 samples before the analysis | — |
-| 8 | The analysis: `results.json`, a new numbers.json block and a short report (`reports/prereg3c_results.md`) | — |
-| 9 | Appendix I and one main-text clause, drafted in the results report for Otis to place | — |
+| 8 | The analysis: `results.json`, a new numbers.json block and a short report | the format check's instead: block 4b and `reports/prereg3c_format_check.md` |
+| 9 | Appendix I and one main-text clause, drafted in the results report for Otis to place | drafted, with an Appendix C entry, in `reports/prereg3c_format_check.md` |
 
 **Otis's decisions at review (14 Dec 2026):**
 - **Prediction:** "No directional prediction."

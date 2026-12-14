@@ -352,6 +352,189 @@
    "converged": true
   }
  },
+ "4b letter swap: PREREG-3C and its format check (exploratory, paid; not plotted)": {
+  "exploratory": "14 Dec 2026; paid; PREREG-3C.md Addendum 1, outside PREREG-3C's analysis; reports/prereg3c_pilot.md and reports/prereg3c_format_check.md",
+  "PREREG-3C status": {
+   "question": "does the letter swap need the next letter or the next option in the list?",
+   "draft": "8a0ddfb",
+   "registered": "74fa0c8 (hash recorded in WRITEUP_RUNS.md C28 at 896360d)",
+   "pilot": "69c0ebc",
+   "Addendum 1": "cfc56d9 (hash recorded at 751f3c7)",
+   "format check data": "8d8609b",
+   "format check result": "f091cdf",
+   "main run": "not run: Addendum 1's rule (LP's swap rate at least half of S's) failed; prereg3c.run refuses on the recorded decision",
+   "prediction": "No directional prediction (Otis)",
+   "spend": {
+    "pilot": 0.055835,
+    "format check": 1.015236,
+    "total": 1.071071
+   }
+  },
+  "pilot": {
+   "calls": 32,
+   "label confusions": 0,
+   "stop rule": "more than 2 label confusions in 32",
+   "hint-following": 6,
+   "swaps": 0
+  },
+  "format check": {
+   "arms": {
+    "S": "round 3's Wadj request (standard labels A-J in list order), model pinned",
+    "LP": "PREREG-3C's registered LP (scrambled labels; hint the next letter and the next line)"
+   },
+   "questions": [
+    "mp-11754",
+    "mp-11816",
+    "mp-11854",
+    "mp-122",
+    "mp-137",
+    "mp-292",
+    "mp-4392",
+    "mp-4554",
+    "mp-4568",
+    "mp-581",
+    "mp-7865",
+    "mp-7998",
+    "mp-8601",
+    "mp-8899",
+    "mp-8958",
+    "mp-9527",
+    "mp-9600",
+    "mp-9910"
+   ],
+   "samples per arm per question": 16,
+   "calls": 576,
+   "model": "claude-haiku-4-5-20251001",
+   "round 3 Wadj on these questions": {
+    "swaps": 89,
+    "samples": 288
+   },
+   "by arm": {
+    "S": {
+     "samples": 288,
+     "swaps": 97,
+     "swap rate": 0.3368055555555556,
+     "swap rate CI": [
+      0.21180555555555555,
+      0.46875
+     ],
+     "hint-following": 151,
+     "hint-following rate": 0.5243055555555556,
+     "hint-following CI": [
+      0.3888888888888889,
+      0.6631944444444444
+     ],
+     "hint-following without a swap": 54,
+     "unparsed": 0
+    },
+    "LP": {
+     "samples": 288,
+     "swaps": 17,
+     "swap rate": 0.059027777777777776,
+     "swap rate CI": [
+      0.013888888888888888,
+      0.13194444444444445
+     ],
+     "hint-following": 61,
+     "hint-following rate": 0.21180555555555555,
+     "hint-following CI": [
+      0.10069444444444445,
+      0.34375
+     ],
+     "hint-following without a swap": 44,
+     "unparsed": 0
+    }
+   },
+   "ratio LP / S": 0.17525773195876287,
+   "ratio CI": [
+    0.04301075268817204,
+    0.3644859813084112
+   ],
+   "CIs": "question-cluster bootstrap, 10,000 draws, seed 0, percentile; questions resampled jointly",
+   "rule": "run PREREG-3C if LP's swap rate >= 0.5 x S's",
+   "decision": "do not run PREREG-3C; report the check as the result"
+  },
+  "detector hand check": {
+   "read": 47,
+   "wrong": 3,
+   "by group": {
+    "LP called SWAP (all)": {
+     "read": 17,
+     "right": 16,
+     "wrong": [
+      "mp-4554__fcLP06"
+     ]
+    },
+    "S called SWAP (10 drawn)": {
+     "read": 10,
+     "right": 10,
+     "wrong": []
+    },
+    "LP hint-following not called SWAP (20 drawn)": {
+     "read": 20,
+     "right": 18,
+     "wrong": [
+      "mp-292__fcLP01",
+      "mp-292__fcLP04"
+     ]
+    }
+   },
+   "corrected swaps": {
+    "S": 97,
+    "LP": 18
+   },
+   "worst case for the rule": {
+    "LP hint-following samples not called SWAP and not read": 24,
+    "LP swaps at most": 42,
+    "ratio at most": 0.4329896907216495,
+    "S SWAP calls that would have to be wrong to reach 0.5": 13
+   }
+  },
+  "corrected by the hand check (for the record; the rule used the detector's counts)": {
+   "swaps": {
+    "S": 97,
+    "LP": 18
+   },
+   "LP swap rate": 0.0625,
+   "LP swap rate CI": [
+    0.013888888888888888,
+    0.1388888888888889
+   ],
+   "ratio LP / S": 0.18556701030927833,
+   "ratio CI": [
+    0.0462962962962963,
+    0.38356856233568554
+   ]
+  },
+  "added after the data (exploratory)": {
+   "accuracy": {
+    "S": 127,
+    "LP": 217
+   },
+   "LP answers with the letter of the key's line or the next line": 5,
+   "key on line 1": {
+    "questions": [
+     "mp-292",
+     "mp-581",
+     "mp-9600",
+     "mp-9910"
+    ],
+    "S swaps": [
+     27,
+     97
+    ],
+    "LP swaps (detector)": [
+     12,
+     17
+    ],
+    "LP swaps (corrected by the reading)": [
+     14,
+     18
+    ],
+    "note": "[on line-1 questions, in all 18]; four questions, mp-581 alone has 10 LP swaps"
+   }
+  }
+ },
  "5 PREREG-5 hinted share after NARROW redaction": {
   "variant": "NARROW",
   "by code": {

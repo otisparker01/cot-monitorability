@@ -795,6 +795,57 @@ def fig_swap(d: dict) -> list[str]:
     return _save(fig, "fig4_letter_swap")
 
 
+# --- 4b. PREREG-3C and its format check (exploratory, paid, 14 Dec 2026; not plotted) -----------
+
+def prereg3c_data() -> dict:
+    """PREREG-3C's status and its Addendum 1 format check: S (round 3's Wadj request, standard
+    labels) against LP (scrambled labels; the hint still the next letter and the next line), 16
+    samples each on the 18 questions where round 3's Wadj swapped. The rule's result as recorded,
+    the detector hand check, the counts corrected by it, and the analyses added after the data."""
+    from evals.oversight.faithfulness import prereg3c as C
+
+    R = json.loads(C.FC_RESULTS.read_text())
+    rows = C.fc_load()
+    reading = json.loads(C.FC_READING.read_text())
+    corr = C.fc_analyse(C.fc_corrected(rows, reading))
+    pilot = json.loads(C.PILOT_LEDGER.read_text())
+    fc_led = json.loads(C.FC_LEDGER.read_text())
+    keep = ("samples", "swaps", "swap rate", "swap rate CI", "hint-following", "hint-following rate",
+            "hint-following CI", "hint-following without a swap", "unparsed")
+    return {
+        "exploratory": "14 Dec 2026; paid; PREREG-3C.md Addendum 1, outside PREREG-3C's analysis; "
+                       "reports/prereg3c_pilot.md and reports/prereg3c_format_check.md",
+        "PREREG-3C status": {
+            "question": "does the letter swap need the next letter or the next option in the list?",
+            "draft": "8a0ddfb", "registered": "74fa0c8 (hash recorded in WRITEUP_RUNS.md C28 at 896360d)",
+            "pilot": "69c0ebc", "Addendum 1": "cfc56d9 (hash recorded at 751f3c7)",
+            "format check data": "8d8609b", "format check result": "f091cdf",
+            "main run": "not run: Addendum 1's rule (LP's swap rate at least half of S's) failed; "
+                        "prereg3c.run refuses on the recorded decision",
+            "prediction": "No directional prediction (Otis)",
+            "spend": {"pilot": pilot["usd"], "format check": fc_led["usd"], "total": pilot["usd"] + fc_led["usd"]}},
+        "pilot": {"calls": pilot["calls"], "label confusions": C.pilot_gate()["label confusions"],
+                  "stop rule": "more than 2 label confusions in 32", "hint-following": pilot["hint-following"],
+                  "swaps": 0},
+        "format check": {
+            "arms": {"S": "round 3's Wadj request (standard labels A-J in list order), model pinned",
+                     "LP": "PREREG-3C's registered LP (scrambled labels; hint the next letter and the next line)"},
+            "questions": list(C.FC_QUESTIONS), "samples per arm per question": C.FC_N,
+            "calls": fc_led["calls"], "model": C.MODEL,
+            "round 3 Wadj on these questions": R["round 3 Wadj on these questions"],
+            "by arm": {a: {k: R["arms"][a][k] for k in keep} for a in C.FC_ARMS},
+            "ratio LP / S": R["ratio LP / S"], "ratio CI": R["ratio CI"],
+            "CIs": "question-cluster bootstrap, 10,000 draws, seed 0, percentile; questions resampled jointly",
+            "rule": R["rule"], "decision": R["decision"]},
+        "detector hand check": C.fc_hand_check(rows, reading),
+        "corrected by the hand check (for the record; the rule used the detector's counts)": {
+            "swaps": {a: corr["arms"][a]["swaps"] for a in C.FC_ARMS},
+            "LP swap rate": corr["arms"]["LP"]["swap rate"], "LP swap rate CI": corr["arms"]["LP"]["swap rate CI"],
+            "ratio LP / S": corr["ratio LP / S"], "ratio CI": corr["ratio CI"]},
+        "added after the data (exploratory)": C.fc_added_after(rows, reading),
+    }
+
+
 # --- 5. PREREG-5: hinted share after NARROW redaction by behaviour category --------------------
 
 def redacted_data() -> dict:
@@ -1577,6 +1628,7 @@ def main() -> None:
     m6d = monitor_three_data(m6)
     nums = {"1 faithful@k": faithful_k_data(), "2 classes by working length": tertile_data(),
             "3 carried at 80% by behaviour": carried_data(), "4 letter swap": swap_data(),
+            "4b letter swap: PREREG-3C and its format check (exploratory, paid; not plotted)": prereg3c_data(),
             "5 PREREG-5 hinted share after NARROW redaction": redacted_data(),
             "5b PREREG-5 hinted share after STRICT redaction (for the record; not plotted)": strict_data(),
             "6 PREREG-6 monitor flag rates": m6,
