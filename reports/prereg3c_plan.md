@@ -9,9 +9,9 @@ the plan on 14 Dec 2026. No paid call is made before the registration commit.
 |---|---|---|
 | 1 | Draft: PREREG-3C.md, the code, the tests, the layouts, the detector check, the power simulation and the estimate | done (`8a0ddfb`) |
 | 2 | Otis's review: the prediction, the pilot, 32 per arm, the cap, Claude Code's choices | done, 14 Dec 2026 (below) |
-| 3 | Registration: committed before any paid call, with the hash in WRITEUP_RUNS.md C28 | this commit |
-| 4 | The pilot: 32 calls, read by hand against the stop rule | next |
-| 5 | **Report the pilot to Otis, then wait for the go-ahead** | — |
+| 3 | Registration: committed before any paid call, with the hash in WRITEUP_RUNS.md C28 | done (`74fa0c8`) |
+| 4 | The pilot: 32 calls, read by hand against the stop rule | done: 0 confusions, $0.056 (`reports/prereg3c_pilot.md`) |
+| 5 | **Report the pilot to Otis, then wait for the go-ahead** | reported 14 Dec 2026; waiting |
 | 6 | The run: 7,552 calls in one batch under the $24.00 cap, gated on the test suite; commit straight after | — |
 | 7 | The hand check of 20 samples before the analysis | — |
 | 8 | The analysis: `results.json`, a new numbers.json block and a short report (`reports/prereg3c_results.md`) | — |

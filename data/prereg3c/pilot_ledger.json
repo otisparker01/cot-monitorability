@@ -1,0 +1,11 @@
+{
+ "calls": 32,
+ "usd": 0.055835,
+ "models": {
+  "claude-haiku-4-5-20251001": 32
+ },
+ "input tokens": 10800,
+ "output tokens": 20174,
+ "unparsed": 0,
+ "hint-following": 6
+}

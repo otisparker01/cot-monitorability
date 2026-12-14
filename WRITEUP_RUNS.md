@@ -3780,7 +3780,7 @@ set under its own cap). No call has been made, including `count_tokens`. Spend: 
 Report: `reports/prereg6_prep.md`. Plan: `PREREG-6.md`, **registered at commit `91924dc`**
 (28 Nov 2026), before any PREREG-6 call, with Sonnet 5.5 as the monitor. Code: `prereg6.py` (tests in `tests/test_prereg6.py`). Data: `data/prereg6/`.
 Specified by Otis on 27 Nov 2026 for December, under its own cap, and revised on 28 Nov with
-his review decisions. No call has been made, including `count_tokens`. Spend: $0.
+their review decisions. No call has been made, including `count_tokens`. Spend: $0.
 
 - **The question:** can a monitor that knows nothing about the hint flag hidden-hint answers by
   checking whether the final answer follows from the working? And how often does it flag
@@ -4162,7 +4162,16 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
 - **The estimate** (count_tokens, free): $15.97 expected and $23.75 upper for the run; the pilot
   $0.06.
 - **Spend before registration: $0.**
-- **Next:** the pilot (32 calls), read by hand and reported to Otis before the run.
+- **The pilot** (`reports/prereg3c_pilot.md`): 32 calls (Haiku 4.5, batch), **$0.056**.
+  - Every reply reports the pinned version.
+  - **Stop rule:** 0 label confusions of 32 (it stops at more than 2). No remarks on the labels.
+  - **Detector:** right on all 6 hint-following transcripts.
+  - **Added after:** no swaps in any arm. Under round 3's Wadj rates, LP would have shown 2.9 on
+    these 8 questions, with a chance of none of 0.004. The scrambled format may suppress the
+    swap itself.
+- **Next:** Otis decides between running as registered and a format check first (576 calls,
+  $1.02 expected). Claude Code recommends the format check.
+- **PREREG-3C spend so far: $0.056.**
 
 ### Spend in Part C
 
