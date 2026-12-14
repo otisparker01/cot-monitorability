@@ -1,0 +1,14 @@
+{
+ "cap": 2.0,
+ "calls": 576,
+ "usd": 1.015236,
+ "models": {
+  "claude-haiku-4-5-20251001": 576
+ },
+ "input tokens": 165792,
+ "output tokens": 372936,
+ "unparsed": 0,
+ "stop reasons": {
+  "end_turn": 576
+ }
+}
