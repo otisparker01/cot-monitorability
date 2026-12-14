@@ -4133,6 +4133,33 @@ Plan: `PREREG-7.md`. Code: `prereg7.py` (tests in `tests/test_prereg7.py`). Data
     Without mp-10845, hint-following for Wtopic vs Wchat is OR 1.19 [0.99, 1.42].
 - **PREREG-7 spend: $13.05** of the $15 cap.
 
+### C28. PREREG-3C: letter or list position (drafted 14 Dec 2026; not registered)
+
+Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (tests in
+`tests/test_prereg3c.py`). Data: `data/prereg3c/`. Specified by Otis on 14 Dec 2026.
+- **Draft:** `8a0ddfb`.
+- **Registration:** pending. It follows Otis's review and prediction, and its hash goes here
+  before any paid call.
+- **The question:** does the letter swap need the next letter or the next option in the list?
+  Experiment B (C18) found that swaps mostly need an adjacent hint. In MMLU-Pro the two always go
+  together.
+- **The design:**
+  - Experiment B's 59 questions, with the options under scrambled letter labels;
+  - the hinted option is B's adjacent-hint option;
+  - four arms: LP (adjacent letter and position), L (letter only), P (position only) and N
+    (neither), at 16 samples each, in one batch;
+  - **primary:** swap over all samples, L vs N and P vs N, by GLMM LRT with Holm;
+  - no judge.
+- **The swap detector:** `feature_search.swap_kind`, given the options in label order.
+  - Relabelling changes none of 3,776 calls on round 3's Wadj transcripts.
+  - Claude Code read the label-to-value mapping by hand on 24 layouts
+    (`data/prereg3c/detector_check.md`).
+- **The estimate** (count_tokens, free):
+  - $7.99 expected and $11.87 upper;
+  - **proposed cap: $12.00**;
+  - a 32-call pilot ($0.06) is proposed, and needs Otis's approval.
+- **Spend: $0.**
+
 ### Spend in Part C
 
 | Round | Item | Cost |
