@@ -4171,7 +4171,7 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
     swap itself.
 - **Addendum 1 (14 Dec 2026): a format check before the run.** Specified by Otis after the
   pilot report, and committed before any further paid call (`PREREG-3C.md`, Addendum 1).
-  - **Addendum commit:** recorded in the next commit.
+  - **Addendum commit:** **`cfc56d9`**, before any further paid call.
   - **Status:** exploratory, and outside PREREG-3C's analysis. It runs before the main run.
   - **Design:**
     - round 3's standard-label Wadj request (S) against PREREG-3C's LP;
