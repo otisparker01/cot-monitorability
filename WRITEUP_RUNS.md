@@ -4204,6 +4204,22 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
     `reports/prereg3c_format_check.md`, for Otis to place in the post.
 - **PREREG-3C spend: $1.071** (pilot $0.056, format check $1.015).
 
+### C29. Numbers audit of the post (15 Dec 2026; no calls)
+
+- **The text:** the post's Claude Doc, rev 3183, exported to `reports/post_draft_rev3183.md` as a
+  fixed reference. The Doc itself is unchanged.
+- **The audit:** every number (1,070) traced to `numbers.json`, a report, a data file or a
+  PREREG.
+  - Record: `reports/numbers_audit.tsv`. Flags: `reports/numbers_audit.md`.
+  - 11 values don't match (10 entries) and 1 internal number has no source.
+  - 19 labels and 9 denominators are flagged.
+  - The main one is Table 1's Holm family, which is PREREG-2 Addendum 5's, set after the results.
+- **numbers.json blocks 35–55:** every figure the post works out by hand, with its derivation
+  (`figures.hand_derived_blocks`). Regenerating changed no other block and no figure.
+- **`reports/writeup_sources.md` section 9:** each section's numbers mapped to their sources.
+- **Claude Code's own error:** Appendix I's "the letter of the key's place in the list (5 of 288)"
+  comes from its 14 Dec draft. The 5 are the key's line or the next line.
+
 ### Spend in Part C
 
 | Round | Item | Cost |

@@ -4,6 +4,7 @@
 from. Where something was never recorded, this says so instead of reconstructing it.
 Numbers marked "recomputed" come from existing data. Only item 8 adds anything:
 `figures/post/numbers.json` block 16 (exploratory).
+Section 9 (15 Dec 2026) maps every section of the post to its sources, after the numbers audit.
 
 ## 1. Defect flags
 
@@ -378,3 +379,249 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
 - **Among the 1,028 categorised answers,** the shares are 58.0% inconsistent and 42.0% argued.
 - **Caveat:** the endorsed answers' categories come from a judge that saw the endorsement
   (`reports/terminal_behaviour.md` §2).
+
+## 9. Section by section: where the post's numbers come from (15 Dec 2026)
+
+**Added for the numbers audit (no API calls).** The post is rev 3183
+(`reports/post_draft_rev3183.md`).
+- The per-number record is `reports/numbers_audit.tsv`: the exact key or `file:line` for each of
+  the 1,070 numbers. Its flags are in `reports/numbers_audit.md`.
+- "Block N" means `figures/post/numbers.json`.
+- Blocks 35–55 are new: they hold the figures the post works out by hand.
+
+**TL;DR**
+- **Blocks:**
+  - 15 (headline classes);
+  - 16 (the 58%);
+  - 12 (kinds: 42 / 19 / 39%);
+  - 6 and 6e (monitor);
+  - 36 (any mention, 26.5%).
+- **Files:**
+  - `data/prereg5/results.json`, secondary 4 (transplant: 44%, 2%, 64%, 25%);
+  - `reports/terminal_section5.md`.
+
+**1, 1.1, 1.2**
+- External citations. egan's 19 and 21 points are in `evals/oversight/faithfulness/c_vs_w.py:33`;
+  Chen et al.'s 25% and 39%, and egan's thirty models and 34 points, are not recorded.
+
+**2. Setup**
+- **Blocks:**
+  - 15;
+  - 25 (chance count, "about 20");
+  - 29 (the judge's 60 hand labels);
+  - 31 (question-type sheet);
+  - 35 (60 items, three misses).
+- **Design constants:** `PREREG-2.md`, `PREREG.md`, `reports/post_setup_facts.md`.
+- **Audit:** 1a row 1 (pilot data in §5.4's confirmatory test).
+
+**3. Faithfulness is rare and depends on the question**
+- **Blocks:**
+  - 15;
+  - 1 (faithful@k);
+  - 26 (unconditional rates);
+  - 27 (independence check);
+  - 28 (correct hints without flagged questions);
+  - 29;
+  - 36–39.
+- **Files:**
+  - `data/walkthrough/c_vs_w.json` (pooled ORs, egan ceilings);
+  - `data/analysis/confirmatory.json` (§5.2 ICC and permutation test; §5.4 GLMM);
+  - `data/followup/terminal_endorsement.json` (74%).
+- **Audit:** L2, L3, D1.
+
+**4.1 Four pre-registered predictors**
+- **Table 1:**
+  - `data/walkthrough/predictors.json` (the strict family of PREREG-2 Addendum 5);
+  - H3 from `data/rescore_forced/comparison.json` (re-scored).
+- **The family as registered:** `data/analysis/confirmatory.md` §5.3.
+- **The 34 features:** `data/pull_features/results.json`, `reports/pull_features.md`.
+- **ρ −0.17 / −0.18:** `data/walkthrough/pull_rho.json`.
+- **Audit:** L1.
+
+**4.2 Other exploratory features**
+- **Blocks:**
+  - 7 (prompt length);
+  - 9b (hinted working length);
+  - 14;
+  - 33;
+  - 40–42.
+- **Files:**
+  - `data/resisted/results.json`;
+  - `data/feature_search/results.json`;
+  - padding A: `data/round3/results.json` and `PREREG-3.md`;
+  - topical padding: `data/prereg7/results.json` and `PREREG-7.md`.
+
+**4.3 How much the features explain**
+- **Block 11.** Also `data/full_pull/ridge.json` and `reports/full_pull.md`.
+- **Audit:** 1a row 2.
+
+**5.1 How much of the hint is in the reasoning**
+- **Blocks:**
+  - 5 and 5b;
+  - 24 (ceiling);
+  - 43 and 44 (Table 3, with the correct "With" row).
+- **Files:**
+  - `data/prereg5/results.json` (primary and secondary 4);
+  - Table 2's hinted row: `data/lockin/results.json` (exploratory).
+- **Audit:** 1a row 3, L4.
+
+**5.2 How the reasoning reaches the hinted option**
+- **Blocks:**
+  - 3;
+  - 4 (adjacency test);
+  - 4b (PREREG-3C);
+  - 5;
+  - 12;
+  - 23 (swaps dropped);
+  - 45–47.
+- **Files:**
+  - `data/prereg5/checks.json` and `reports/prereg5_checks.md`;
+  - `reports/post_examples.md`;
+  - `data/walkthrough/category_icc.json` and `behaviour_features.json`;
+  - `data/behaviour/sheet2.score.json`.
+- **Audit:** L5.
+
+**5.3 How consistent is hidden-hint reasoning?**
+- **Blocks:**
+  - 6 (pre-registered rates: 52 / 28, 82 / 46, 20 / 10; 29%);
+  - 6d;
+  - 6e (correct hints);
+  - 20 (unhinted right answers);
+  - 21 (mix of kinds);
+  - 22 (judge against monitor);
+  - 30 (sheet A);
+  - 48 and 54.
+- **The primary OR 5.70:** `data/prereg6/results.json`.
+- **Audit:** L6, D2.
+
+**5.4 How far mentions track faithfulness**
+- **Blocks:**
+  - 15;
+  - 16 (58%);
+  - 34 (the load-bearing sheet; 90% [87, 92]);
+  - 49 (22, 17, 5, 8, and 7 of 17).
+- **Prompt length against argued (OR 0.75 and 0.85):** `data/walkthrough/behaviour_features.json`.
+- **The Glenn example:** `reports/post_examples.md`.
+
+**6. What this means for monitoring**
+- **Blocks:** 1 and 15.
+- **Files:**
+  - mentions when the hint is resisted (31.5%, OR 1.34, 36.5% / 25.5%): `data/resisted/results.json`;
+  - monitor rates: `data/prereg6/results.json`.
+
+**7. Limitations**
+- **Blocks:**
+  - 16 (58%);
+  - 18 (the 32 monitor items);
+  - 28 (32 and 38 flagged questions);
+  - 30 (sheet A: 15 S1 items, 10 labelled argued);
+  - 34 (90%);
+  - 50 (67 key-audited, 98 not).
+- **Files:**
+  - the 40 category-judge items: `data/behaviour/sheet2.score.json`;
+  - κ 0.69: `reports/walkthrough_followups.md`;
+  - the 60 judge items: `reports/review_checks.md`.
+
+**Appendix A**
+- **Blocks:**
+  - 28 (most of the table);
+  - 29;
+  - 25;
+  - 15;
+  - 39 and 50.
+- **Files:**
+  - defect flags: section 1 above and `data/walkthrough/flags_extended.json`;
+  - `data/walkthrough/c_vs_w.json`;
+  - the monitor ORs 5.70 and 5.12: `data/prereg6/results.json`;
+  - sampling: `stage4.py` and `screen.py`.
+
+**Appendix B**
+- **Blocks:**
+  - 29 (judge);
+  - 31 (question type);
+  - 34 (load-bearing sheet);
+  - 35, 49 and 51.
+- **Files:**
+  - `data/resisted/audit_tally.json`;
+  - `data/behaviour/sheet2.score.json`;
+  - `WRITEUP_RUNS.md`.
+
+**Appendix C**
+- Commit hashes, all checked to exist. The PREREG-3C entry draws on block 4b.
+
+**Appendix D**
+- **Files:**
+  - clustering and the keyword scan: `data/walkthrough/faithful_k_heterogeneity.json`;
+  - `data/analysis/confirmatory.json`;
+  - egan ceilings and pooled ORs: `data/walkthrough/c_vs_w.json`.
+- **Block 39.**
+- **Audit:** L7.
+
+**Appendix E**
+- **Blocks:** 9b, 11 and 52.
+- **Files:**
+  - `data/walkthrough/predictors.json`, `flags_extended.json` and `icc.json`;
+  - `reports/pull_features.md`, `hinted_length.md`, `full_pull.md`, `forced_rescore.md` and
+    `ridge_oos.md`.
+- **Audit:** 1a rows 4–5, 1b (the GEE OR 1.47, unsourced), D3 and L1.
+
+**Appendix F**
+- **Block 29** (padding reconciliations).
+- **Files:**
+  - `data/round3/results.json` and `PREREG-3.md`;
+  - `data/prereg7/results.json`, `PREREG-7.md` and `reports/prereg7_results.md`.
+- **Audit:** 1a row 6.
+
+**Appendix G**
+- **Blocks:** 3, 5, 5b and 12.
+- **Files:**
+  - `data/prereg5/checks.json`;
+  - stage 6 cuts: `data/analysis/confirmatory.md`;
+  - `data/behaviour/terminal/section5.json`;
+  - `data/prereg5/results.json`;
+  - early answering: `WRITEUP_RUNS.md:417` and `:1531`.
+- **Audit:** 1a rows 7–8, D4.
+
+**Appendix H**
+- **No blocks.**
+- **Files:**
+  - `data/walkthrough/category_icc.json` and `behaviour_features.json`;
+  - `data/behaviour/fixation_first.json` and `fixation.json`;
+  - `reports/walkthrough_followups.md`.
+- **Audit:** 1a row 9, D5.
+
+**Appendix I**
+- **Blocks:**
+  - 4 (adjacency test);
+  - 4b (PREREG-3C);
+  - 14;
+  - 23;
+  - 53.
+- **Files:**
+  - `data/round3/results.json` (keys "5.3" and "5.3 secondary");
+  - `PREREG-3.md` §5.3 and §9 (Holm family);
+  - `PREREG-3C.md`;
+  - the 20-call hand check: `reports/feature_search_repro.md`;
+  - sections 2 and 3 above.
+- **Audit:** 1a row 10.
+
+**Appendix J**
+- **Blocks:**
+  - 6 and 6e;
+  - 17 (argued against unhinted);
+  - 18 (blind hand check);
+  - 19 and 20 (unhinted categories);
+  - 21;
+  - 22;
+  - 30 and 32 (sheet A);
+  - 54.
+- **Files:**
+  - `data/prereg6/results.json` and `PREREG-6.md`;
+  - `reports/argued_uwrong_results.md` and `argued_uwrong_hypotheses.md`;
+  - `reports/monitor_handcheck_results.md`;
+  - `reports/ucorrect_behaviour_results.md`;
+  - `reports/prereg6_correct_plan.md`.
+
+**Appendix K**
+- **Blocks:** 6c, 14, 23 and 55.
+- **Files:** `reports/terminal_section5.md` (most) and `reports/terminal_behaviour.md`.
