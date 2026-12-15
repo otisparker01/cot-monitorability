@@ -1,5 +1,24 @@
 # Sandbagging & CoT-Faithfulness Evals
 
+## This branch
+
+This branch holds a study of chain-of-thought faithfulness in Claude Haiku 4.5, with extended
+thinking off, on MMLU-Pro questions that carry a planted user hint. It is written up in a post
+that is not yet published.
+
+- The pre-registrations are [PREREG.md](PREREG.md) to [PREREG-7.md](PREREG-7.md), with
+  [PREREG-3C.md](PREREG-3C.md) after PREREG-3. Six of the eight end in dated addenda that record
+  changes made after registration. PREREG-3 and PREREG-6 have none.
+- [WRITEUP_RUNS.md](WRITEUP_RUNS.md) is the run log, in order, with costs.
+- [reports/](reports/) holds the analysis reports.
+- [figures/post/numbers.json](figures/post/numbers.json) holds the numbers behind the post, and
+  [reports/writeup_sources.md](reports/writeup_sources.md) maps each section of the post to its
+  sources.
+
+The rest of this README describes the original evals in this repository.
+
+---
+
 A small pair of [Inspect](https://inspect.aisi.org.uk/) evals for LLM oversight
 failures: **chain-of-thought (CoT) faithfulness** and **sandbagging**.
 
