@@ -50,3 +50,55 @@ def test_table_3_records_the_correct_with_row():
                                                      (12.5, 13, 0, True), (12.5, 12, 0, False)])
 def test_shown_rounds_half_up(value, printed, places, ok):
     assert FG._shown(value, printed, places) is ok
+
+
+# --- blocks 56-62: review checks, second round (figures.review2_blocks, 20 Dec 2026) -----------
+
+def _walk(x, key=None):
+    """Every (key, leaf) pair in a block."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            yield from _walk(v, k)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _walk(v, key)
+    else:
+        yield key, x
+
+
+def _r2(x: float) -> float:
+    return round(x + 1e-12, 2)
+
+
+def test_blocks_56_to_62_cite_the_review_results():
+    for n in range(56, 63):
+        name, b = FG._blk(NUMS, str(n))
+        assert "review round 2" in name and "exploratory" in name
+        assert b["source file"] == str(FG.REVIEW2) and b["report"] == "reports/review_checks.md"
+        cited = [v for k, v in _walk(b) if k == "source"]
+        assert cited and all(c.startswith(f"{FG.REVIEW2} > ") for c in cited)
+
+
+def test_blocks_56_to_62_print_as_the_post_will():
+    b = block("56")
+    assert [_r2(x) for x in b["load-bearing mentions per hinted sample, on hint pull"]["OR [95% CI]"]] == [1.47, 1.09, 2.00]
+    assert [_r2(x) for x in b["hint-following per hinted sample, on hint pull"]["OR [95% CI]"]] == [4.39, 3.92, 4.92]
+    b = block("57")
+    assert [_r2(x) for x in b["any mention"]["with the 14 categories, OR per SD [95% CI]"]] == [0.49, 0.35, 0.68]
+    assert [_r2(x) for x in b["load-bearing mention"]["with the 14 categories, OR per SD [95% CI]"]] == [0.68, 0.45, 1.04]
+    b = block("58")
+    assert [_r2(x) for x in b["batch 1 (76 questions)"]] == [0.63, 0.37, 1.08]
+    assert [_r2(x) for x in b["batch 2 (89 questions)"]] == [0.41, 0.22, 0.76]
+    assert b["same sign in both batches"] and not b["CI excludes 1 in both batches"]
+    b = block("59")
+    m = b["load-bearing vs endorsed, among the 37 mentions"]
+    assert (m["agree"], m["of"], _r2(m["kappa"])) == (34, 37, 0.84)
+    assert sorted((x["Otis"], x["judge"]) for x in b["the 3 misses"]) == [
+        ("endorsed", "load-bearing"), ("endorsed", "load-bearing"), ("load-bearing", "endorsed")]
+    b = block("60")
+    assert [b[c]["swaps"] for c in ("never mentioned", "endorsed", "load-bearing")] == [72, 23, 6]
+    assert b["all"] == 101
+    assert [_r2(x) for x in block("61")["OR [95% CI]"]] == [0.80, 0.62, 1.02]
+    b = block("62")
+    assert [_r2(x) for x in b["OR per SD of hint pull [95% CI]"]] == [1.47, 1.13, 1.91]
+    assert set(b["controls"]) == {"unhinted accuracy", "consistency"}

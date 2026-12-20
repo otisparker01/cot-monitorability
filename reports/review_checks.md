@@ -8,8 +8,8 @@ labels are scored by `review_sheets.py`, and the load-bearing sheet's by
 `figures/post/numbers.json` block, 22–34; the block is named under each item. Tests are in
 `tests/test_review_checks.py`, `tests/test_review_sheets.py` and `tests/test_load_bearing_check.py`.
 "Claude Code's reading" marks
-my interpretation. §§13–19 are a second round (20 Dec 2026) with their own script and no
-numbers.json blocks; see the note above §13.
+my interpretation. §§13–19 are a second round (20 Dec 2026) with their own script; the figures going into the
+post are in blocks 56–62, added afterwards (see the note above §13).
 
 ## 1. The category judge against the monitor
 
@@ -700,8 +700,9 @@ Nothing is wrong in the data:
 - **Code and output:** every number below comes from
   `evals/oversight/faithfulness/review_checks2.py`, which writes
   `data/review_checks2/results.json`. `tests/test_review_checks2.py` pins the figures.
-- **No existing results file changed,** `numbers.json` included, so none of these figures has a
-  numbers.json block yet.
+- **No existing results file changed.** Blocks 56–62 of `numbers.json`, added afterwards on the
+  same day, hold the figures going into the post. Each cites its key in `results.json`; the map
+  is `reports/writeup_sources.md` section 10.
 
 **What this changes in the post** (Claude Code's reading; details in each section):
 - **Limitations, "only hint pull and working length replicate":** not supported for load-bearing
@@ -1009,8 +1010,7 @@ takes."
 
 - **The first row** is the GEE row in `reports/walkthrough_followups.md` (pull from all 16).
 - **"Consistency"** therefore means the modal share (`U_modal`).
-- **Where it is recorded:** `data/review_checks2/results.json` only. It has no numbers.json
-  block, because this round changes no existing results file.
+- **Where it is recorded:** `data/review_checks2/results.json`, and now block 62.
 
 **Appendix I's "p 0.069".**
 - **What is stored:** `round3.other_hint_following`, in block 4 under "other hint-following,

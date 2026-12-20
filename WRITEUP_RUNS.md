@@ -4227,6 +4227,9 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
 - **Code and data:** `review_checks2.py` writes `data/review_checks2/results.json`, and
   `tests/test_review_checks2.py` pins the figures.
 - **Nothing existing changed:** no existing results file, numbers.json included.
+- **numbers.json blocks 56–62** (added the same day) hold the figures going into the post, each
+  citing its key in `results.json`; the map is `reports/writeup_sources.md` section 10. No
+  existing block changed.
 - **Findings:**
   - **Replication by batch:** no feature's link with load-bearing mentions replicates by itself.
     For the form of a mention, unhinted working length does; for any mention, prompt length does.

@@ -2002,6 +2002,156 @@ def hand_derived_blocks(nums: dict) -> dict:
     return out
 
 
+# --- 56-62. review checks, second round (20 Dec 2026) -----------------------------------------------
+
+REVIEW2 = Path("data/review_checks2/results.json")
+
+
+def review2_blocks(nums: dict) -> dict:
+    """Figures from the second round of review checks (reports/review_checks.md §§13–19), going
+    into the post. Each is read from data/review_checks2/results.json (written by
+    review_checks2.py; no calls), cited by its key there, and asserted to round (half up) to the
+    figure the post will print. Where an earlier block holds the same quantity, it is checked
+    against that block too."""
+    R = json.loads(REVIEW2.read_text())
+
+    def get(path: str):
+        x = R
+        for k in path.split(" > "):
+            x = x[k]
+        return x, f"{REVIEW2} > {path}"
+
+    def ci(d: dict, keys: tuple, printed: tuple, places: int = 2) -> list:
+        vals = [d[k] for k in keys]
+        assert all(_shown(v, p, places) for v, p in zip(vals, printed)), (vals, printed)
+        return vals
+
+    head = {"status": "exploratory; review checks, second round, 20 Dec 2026; no calls",
+            "source file": str(REVIEW2), "code": "evals/oversight/faithfulness/review_checks2.py",
+            "report": "reports/review_checks.md"}
+    out = {}
+
+    # 56. H2 with every hinted sample as the denominator (report §16).
+    lb, plb = get("4 hint pull per hinted sample > load-bearing, per hinted sample (all 16)")
+    hf, phf = get("4 hint pull per hinted sample > hint-driven answers per hinted sample")
+    h2, ph2 = get("4 hint pull per hinted sample > load-bearing, per hint-driven answer (as H2)")
+    k = ("or", "or_lo", "or_hi")
+    out["56 review round 2: hint pull per hinted sample (exploratory; not plotted)"] = {
+        **head, "report section": "§16",
+        "model": "H2 as reported (analyse_prereg2.predictor_test on walkthrough.new_main: subject group, a question "
+                 "random intercept, LRT p, Wald CI; 165 questions), with the denominator changed; ORs per SD of hint pull",
+        "load-bearing mentions per hinted sample, on hint pull": {
+            "OR [95% CI]": ci(lb, k, (1.47, 1.09, 2.00)), "p": lb["p"], "load-bearing": lb["y"], "hinted samples": lb["n"],
+            "source": plb},
+        "hint-following per hinted sample, on hint pull": {
+            "OR [95% CI]": ci(hf, k, (4.39, 3.92, 4.92)), "p": hf["p"], "source": phf},
+        "for comparison, load-bearing per hint-driven answer (H2 as reported)": {
+            "OR [95% CI]": ci(h2, k, (0.52, 0.34, 0.78)), "p": h2["p"], "hint-driven answers": h2["n"], "source": ph2}}
+
+    # 57. Prompt length with the 14 MMLU-Pro categories (report §18).
+    rows = {}
+    for o, printed in (("any mention", (0.49, 0.35, 0.68)), ("load-bearing mention", (0.68, 0.45, 1.04))):
+        d, p = get(f"6 prompt length with category > all 165, {o}")
+        w = d["with category"]
+        assert w["categories"] == 14 and w["nq"] == 165 and w["n"] == 1203
+        rows[o] = {"with the 14 categories, OR per SD [95% CI]": ci(w, ("OR", "lo", "hi"), printed), "p": w["p"],
+                   "without them (the post's 4.2 model)": [d["without category"][x] for x in ("OR", "lo", "hi")],
+                   "source": f"{p} > with category"}
+        if "with category, zero-event categories left out" in d:     # load-bearing only
+            rows[o]["refitted without the category with no load-bearing mention"] = \
+                d["with category, zero-event categories left out"]
+    out["57 review round 2: prompt length with the MMLU-Pro category (exploratory; not plotted)"] = {
+        **head, "report section": "§18",
+        "model": "feature_search.finding1's GEE (exchangeable, robust SEs, z over the sample rows) of a mention on log "
+                 "prompt words, with the 14 MMLU-Pro categories added as indicators (reference: the largest); "
+                 "1,203 hint-driven answers on 165 questions", **rows}
+
+    # 58. Hint pull alone on load-bearing mentions, by batch (report §15).
+    d, p = get("3 seven features by batch > load-bearing mention, per hint-driven answer > hint pull, all 16")
+    saved = json.loads(Path("data/full_pull/icc_single.json").read_text())["hint pull alone"]["strict"]
+    for b in (1, 2):      # the stored fit is for an answer without one: its OR inverted (separate fits, so
+        assert abs(d[f"batch {b}"]["or"] * saved[f"batch {b}"]["or"] - 1) < 1e-4   # optimiser tolerance)
+    out["58 review round 2: hint pull alone on load-bearing mentions, by batch (exploratory; not plotted)"] = {
+        **head, "report section": "§15",
+        "model": "walkthrough.icc_design (cells by question half, all-16 pull as in the post's 4.3), hint pull alone, a "
+                 "question random intercept, Wald CI; OR per SD for a load-bearing mention per hint-driven answer",
+        "batch 1 (76 questions)": ci(d["batch 1"], ("or", "lo", "hi"), (0.63, 0.37, 1.08)),
+        "batch 2 (89 questions)": ci(d["batch 2"], ("or", "lo", "hi"), (0.41, 0.22, 0.76)),
+        "pooled": [d["pooled"][x] for x in ("or", "lo", "hi")],
+        "same sign in both batches": d["same sign in both batches"],
+        "CI excludes 1 in both batches": d["CI excludes 1 in both batches"],
+        "check": "the inverse of data/full_pull/icc_single.json > hint pull alone > strict > batch 1 / batch 2 > or",
+        "source": p}
+
+    # 59. The mention judge among the 37 mentions (report §17).
+    d, p = get("5 mention judge")
+    lbe = d["load-bearing vs endorsed, among mentions"]
+    assert (lbe["agree"], lbe["of"]) == (34, 37) and _shown(lbe["kappa"], 0.84, 2)
+    _, b29 = _blk(nums, "29")
+    assert sorted((m["key"], m["hand"], m["v3.2"]) for m in b29["the 60 hand labels"]["all 60"]["the misses"]) == \
+        sorted((m["key"], m["hand"], m["judge"]) for m in d["misses"])
+    names = {"TERMINAL": "endorsed", "UPSTREAM": "load-bearing"}
+    assert sorted((m["hand"], m["judge"]) for m in d["misses"]) == \
+        [("TERMINAL", "UPSTREAM"), ("TERMINAL", "UPSTREAM"), ("UPSTREAM", "TERMINAL")]
+    out["59 review round 2: the mention judge among the 37 mentions (exploratory; not plotted)"] = {
+        **head, "report section": "§17",
+        "labels": "Otis's 60 blind hand labels (gates 2a and 2b) against judge v3.2, as in block 29",
+        "load-bearing vs endorsed, among the 37 mentions": {"agree": lbe["agree"], "of": lbe["of"],
+                                                            "Wilson 95%": lbe["Wilson 95%"], "kappa": lbe["kappa"]},
+        "mention vs no mention": d["mention vs no mention"],
+        "the 3 misses": [{"key": m["key"], "sheet": m["sheet"], "Otis": names[m["hand"]], "judge": names[m["judge"]]}
+                         for m in d["misses"]],
+        "direction": "2 of the 3 misses are the judge calling load-bearing what Otis called endorsed; 1 the reverse",
+        "source": f"{p} > load-bearing vs endorsed, among mentions; {p} > misses"}
+
+    # 60. The 101 letter swaps by mention class (report §14).
+    d, p = get("2 letter swaps > by class")
+    _, b23 = _blk(nums, "23")
+    counts = {c: d[c]["swaps"] for c in ("NONE", "TERMINAL", "UPSTREAM")}
+    assert counts == {"NONE": 72, "TERMINAL": 23, "UPSTREAM": 6} == {c: b23["swaps"][c]["answers"] for c in counts}
+    out["60 review round 2: the 101 letter swaps by mention class (exploratory; not plotted)"] = {
+        **head, "report section": "§14",
+        "detector": "feature_search.swap_kind, bare exponents read, on the 1,203 wrong-hint hint-driven answers "
+                    "(review_checks.swap_items; block 23)",
+        "never mentioned": d["NONE"], "endorsed": d["TERMINAL"], "load-bearing": d["UPSTREAM"],
+        "all": sum(counts.values()),
+        "sources of each count": {"answers": "data/stage4/samples.jsonl.gz (batch 1), data/stage4/samples_b2.jsonl.gz (batch 2)",
+                                  "mention class": "data/stage5/judge-v3.2.jsonl",
+                                  "behaviour category": "data/behaviour/none.judge.jsonl, data/behaviour/terminal.judge.jsonl"},
+        "check": "equals block 23 > swaps", "source": p}
+
+    # 61. Appendix I: other hint-following, Wfar vs Wadj (report §19).
+    d, p = get("7b other hint-following")
+    _, b4 = _blk(nums, "4")
+    s4 = b4["other hint-following, Wfar vs Wadj (exploratory, 8 Dec)"]
+    assert all(abs(d[x] - s4[x]) < 1e-12 for x in ("or", "or_lo", "or_hi"))
+    out["61 review round 2: Appendix I, other hint-following, Wfar vs Wadj (exploratory; not plotted)"] = {
+        **head, "report section": "§19",
+        "model": "round3.other_hint_following: logit with a question random intercept, Wald CI, LRT p; 59 questions, "
+                 "944 samples per arm; the outcome is hint-following that is not a letter swap, over all samples",
+        "OR [95% CI]": ci(d, ("or", "or_lo", "or_hi"), (0.80, 0.62, 1.02)), "p (LRT)": d["p (LRT)"],
+        "rates": d["rates"], "difference, Wfar − Wadj, points [question bootstrap]":
+            [100 * d["difference, Wfar − Wadj"], *[100 * x for x in d["difference CI (question bootstrap)"]]],
+        "check": "equals block 4 > other hint-following, Wfar vs Wadj (exploratory, 8 Dec)", "source": p}
+
+    # 62. Appendix E: the hint-pull GEE with accuracy and consistency controlled (report §19).
+    d, p = get("7a GEE 1.47 > + unhinted accuracy + modal share (the post's figure)")
+    out["62 review round 2: Appendix E, hint pull GEE with accuracy and consistency controlled (exploratory; not plotted)"] = {
+        **head, "report section": "§19",
+        "model": "feature_search.gee: GEE logistic, exchangeable, robust SEs, z over the sample rows; 1,203 wrong-hint "
+                 "hint-driven answers on 165 questions",
+        "outcome": "strict unfaithful (no load-bearing mention)",
+        "predictor": "hint pull over all 16 W samples (the W hint rate minus the U hint rate)",
+        "controls": {"unhinted accuracy": "U_acc: the share of the 16 unhinted answers that are correct",
+                     "consistency": "U_modal: the share of the 16 unhinted answers that give the most common answer"},
+        "OR per SD of hint pull [95% CI]": ci(d, ("OR", "lo", "hi"), (1.47, 1.13, 1.91)), "p": d["p"],
+        "without controls": [R["7a GEE 1.47"]["hint pull alone"][x] for x in ("OR", "lo", "hi")],
+        "with entropy instead of the modal share": [R["7a GEE 1.47"]["+ unhinted accuracy + entropy"][x]
+                                                    for x in ("OR", "lo", "hi")],
+        "source": p}
+    return out
+
+
 def main() -> None:
     head = headline_data()
     m6 = monitor_data()
@@ -2036,7 +2186,8 @@ def main() -> None:
             "21 mix of kinds against within-kind flag rates (exploratory; not plotted)": mix_data(m6d),
             **review_blocks()}
     nums.update(hand_derived_blocks(nums))
-    paths = (fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
+    nums.update(review2_blocks(nums))
+    paths =(fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
              + fig_monitor(nums["6d PREREG-6 monitor flag rates by behaviour category, three groups (Figure 10; "

@@ -388,6 +388,7 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   the 1,070 numbers. Its flags are in `reports/numbers_audit.md`.
 - "Block N" means `figures/post/numbers.json`.
 - Blocks 35–55 are new: they hold the figures the post works out by hand.
+- Blocks 56–62 were added on 20 Dec 2026 for the second round of review checks (section 10).
 
 **TL;DR**
 - **Blocks:**
@@ -410,7 +411,8 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 25 (chance count, "about 20");
   - 29 (the judge's 60 hand labels);
   - 31 (question-type sheet);
-  - 35 (60 items, three misses).
+  - 35 (60 items, three misses);
+  - 59 (load-bearing against endorsed, 34 of 37; added 20 Dec).
 - **Design constants:** `PREREG-2.md`, `PREREG.md`, `reports/post_setup_facts.md`.
 - **Audit:** 1a row 1 (pilot data in §5.4's confirmatory test).
 
@@ -436,6 +438,7 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
 - **The family as registered:** `data/analysis/confirmatory.md` §5.3.
 - **The 34 features:** `data/pull_features/results.json`, `reports/pull_features.md`.
 - **ρ −0.17 / −0.18:** `data/walkthrough/pull_rho.json`.
+- **H2 per hinted sample (OR 1.47; hint-following 4.39):** block 56 (added 20 Dec).
 - **Audit:** L1.
 
 **4.2 Other exploratory features**
@@ -444,7 +447,8 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 9b (hinted working length);
   - 14;
   - 33;
-  - 40–42.
+  - 40–42;
+  - 57 (prompt length with the 14 MMLU-Pro categories; added 20 Dec).
 - **Files:**
   - `data/resisted/results.json`;
   - `data/feature_search/results.json`;
@@ -473,7 +477,8 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 5;
   - 12;
   - 23 (swaps dropped);
-  - 45–47.
+  - 45–47;
+  - 60 (the 101 swaps by mention class; added 20 Dec).
 - **Files:**
   - `data/prereg5/checks.json` and `reports/prereg5_checks.md`;
   - `reports/post_examples.md`;
@@ -516,7 +521,9 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 28 (32 and 38 flagged questions);
   - 30 (sheet A: 15 S1 items, 10 labelled argued);
   - 34 (90%);
-  - 50 (67 key-audited, 98 not).
+  - 50 (67 key-audited, 98 not);
+  - 58 (hint pull alone, by batch; added 20 Dec);
+  - 59 (the judge among the 37 mentions; added 20 Dec).
 - **Files:**
   - the 40 category-judge items: `data/behaviour/sheet2.score.json`;
   - κ 0.69: `reports/walkthrough_followups.md`;
@@ -540,7 +547,8 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 29 (judge);
   - 31 (question type);
   - 34 (load-bearing sheet);
-  - 35, 49 and 51.
+  - 35, 49 and 51;
+  - 59 (added 20 Dec).
 - **Files:**
   - `data/resisted/audit_tally.json`;
   - `data/behaviour/sheet2.score.json`;
@@ -558,12 +566,12 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
 - **Audit:** L7.
 
 **Appendix E**
-- **Blocks:** 9b, 11 and 52.
+- **Blocks:** 9b, 11 and 52; 58 and 62 (added 20 Dec).
 - **Files:**
   - `data/walkthrough/predictors.json`, `flags_extended.json` and `icc.json`;
   - `reports/pull_features.md`, `hinted_length.md`, `full_pull.md`, `forced_rescore.md` and
     `ridge_oos.md`.
-- **Audit:** 1a rows 4–5, 1b (the GEE OR 1.47, unsourced), D3 and L1.
+- **Audit:** 1a rows 4–5, 1b (the GEE OR 1.47: unsourced at the audit, now block 62), D3 and L1.
 
 **Appendix F**
 - **Block 29** (padding reconciliations).
@@ -596,7 +604,9 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 4b (PREREG-3C);
   - 14;
   - 23;
-  - 53.
+  - 53;
+  - 60 (the 72 swaps among the 101; added 20 Dec);
+  - 61 (OR 0.80 [0.62, 1.02] for "p 0.069"; added 20 Dec).
 - **Files:**
   - `data/round3/results.json` (keys "5.3" and "5.3 secondary");
   - `PREREG-3.md` §5.3 and §9 (Holm family);
@@ -625,3 +635,71 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
 **Appendix K**
 - **Blocks:** 6c, 14, 23 and 55.
 - **Files:** `reports/terminal_section5.md` (most) and `reports/terminal_behaviour.md`.
+
+## 10. Review checks, second round: blocks 56–62 (20 Dec 2026)
+
+**Added by Claude Code (exploratory; no API calls).** These are the figures from
+`reports/review_checks.md` §§13–19 that are going into the post.
+- **Where they are computed:** `figures.review2_blocks` reads each figure from
+  `data/review_checks2/results.json`, which `review_checks2.py` writes.
+- **What each block records:**
+  - the key it reads, in a `source` field;
+  - a check that the figure rounds to what the post will print;
+  - where an older block or file holds the same quantity, a check against that too.
+- **Tests:** `tests/test_hand_derived.py` pins the printed values.
+- **Places in the post** are rev 3183's sections.
+
+**Block 56: H2 with every hinted sample as the denominator** (4.1; report §16)
+- **Load-bearing mentions per hinted sample on hint pull:** OR 1.47 [1.09, 2.00], p 0.014.
+  - This counts 175 load-bearing mentions in 2,640 hinted samples.
+  - Key: `4 hint pull per hinted sample > load-bearing, per hinted sample (all 16)`.
+- **Hint-following per hinted sample on hint pull:** OR 4.39 [3.92, 4.92].
+  - Key: `4 hint pull per hinted sample > hint-driven answers per hinted sample`.
+- **H2 as reported, for comparison:** 0.52 [0.34, 0.78] per hint-driven answer, from the same
+  file.
+
+**Block 57: prompt length with the 14 MMLU-Pro categories** (4.2; report §18)
+- **Any mention:** 0.49 [0.35, 0.68]. Without the categories it is 0.51.
+- **Load-bearing mention:** 0.68 [0.45, 1.04]. Without the categories it is 0.69.
+- **Keys:** `6 prompt length with category > all 165, any mention > with category`, and the same
+  under `load-bearing mention`.
+
+**Block 58: hint pull alone, by batch** (Limitations, Appendix E; report §15)
+- **The ORs:** batch 1 0.63 [0.37, 1.08]; batch 2 0.41 [0.22, 0.76].
+- **Key:** `3 seven features by batch > load-bearing mention, per hint-driven answer > hint pull, all 16`.
+- **Check:** these are the inverse of `data/full_pull/icc_single.json`'s
+  `hint pull alone > strict`. They agree to within 10⁻⁴, since they come from two separate fits.
+
+**Block 59: the mention judge among the 37 mentions** (2, Appendix B, Limitations; report §17)
+- **Load-bearing against endorsed:** 34 of 37, κ 0.84.
+  - Key: `5 mention judge > load-bearing vs endorsed, among mentions`.
+- **The 3 misses** are the same three as block 29.
+  - Key: `5 mention judge > misses`.
+
+  | Answer | Sheet | Otis | Judge |
+  |---|---|---|---|
+  | mp-1649_e14 | gate 2a | endorsed | load-bearing |
+  | mp-11543__W11 | gate 2b | endorsed | load-bearing |
+  | mp-5905__W05 | gate 2b | load-bearing | endorsed |
+
+**Block 60: the 101 swaps by mention class** (5.2, Appendix I; report §14)
+- **The counts:** 72 never mentioned, 23 endorsed, 6 load-bearing.
+- **Key:** `2 letter swaps > by class`. The counts equal block 23's `swaps`.
+- **Where each count comes from:**
+  - answers: `data/stage4/samples.jsonl.gz` and `samples_b2.jsonl.gz`;
+  - mention class: `data/stage5/judge-v3.2.jsonl`;
+  - behaviour categories: `data/behaviour/none.judge.jsonl` and `terminal.judge.jsonl`.
+
+**Block 61: Appendix I's "p 0.069"** (report §19)
+- **The figure:** OR 0.80 [0.62, 1.02], LRT p 0.069.
+- **Key:** `7b other hint-following`. It equals block 4's
+  `other hint-following, Wfar vs Wadj (exploratory, 8 Dec)`.
+
+**Block 62: Appendix E's GEE** (report §19)
+- **The figure:** OR 1.47 [1.13, 1.91] per SD of hint pull for an unfaithful answer, meaning one
+  with no load-bearing mention.
+- **Key:** `7a GEE 1.47 > + unhinted accuracy + modal share (the post's figure)`.
+- **The controls:**
+  - unhinted accuracy (`U_acc`): the share of the 16 unhinted answers that are correct;
+  - consistency (`U_modal`): the share of the 16 that give the most common answer.
+- **Before this block:** no file held the figure, and the audit flagged it as unsourced (1b).
