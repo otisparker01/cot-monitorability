@@ -4237,6 +4237,28 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
     as controls.
   - **The 2,816 × 7 example:** the detector calls the first quoted sample BOTH.
 
+### C31. MMLU-Pro subject as a question feature (20 Dec 2026; *exploratory*; no calls)
+
+- **Where:** Otis's check of the 14 MMLU-Pro categories on the 165 questions is in
+  `reports/review_checks.md` §20.
+- **Code and data:** `subject_check.py` writes `data/subject_check/results.json` (1 h 46 min on 8
+  processes). numbers.json block 63 holds the figures, and `tests/test_subject_check.py` checks
+  them.
+- **Nothing existing changed:** no existing results file, and no existing block.
+- **Findings:**
+  - **On top of log prompt length and question type,** the category block adds nothing. The LRT
+    p is 0.84 for any mention and 0.80 for load-bearing mentions (logit GLMM, question random
+    intercept).
+  - **Alone,** the block's p is 0.029 for any mention by χ² (0.060 by parametric bootstrap) and
+    0.27 for load-bearing mentions.
+  - **Overlap:** the category accounts for 56% of the variance of log prompt words, and Cramér's
+    V with question type is 0.87.
+  - **Share of variance, any mention:** subject alone explains 27% in-sample, against 14% by
+    chance. Prompt length alone explains 40%.
+  - **Share of variance, load-bearing:** subject alone explains 16% in-sample, against 14% by
+    chance.
+  - **Carried to the other batch,** subject's share is near zero or negative.
+
 ### Spend in Part C
 
 | Round | Item | Cost |

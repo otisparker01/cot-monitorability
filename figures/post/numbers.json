@@ -7561,5 +7561,447 @@
    1.9191871627373271
   ],
   "source": "data/review_checks2/results.json > 7a GEE 1.47 > + unhinted accuracy + modal share (the post's figure)"
+ },
+ "63 MMLU-Pro subject: rates, omnibus tests, overlap and variance explained (exploratory; not plotted)": {
+  "status": "exploratory; 20 Dec 2026; no calls",
+  "source file": "data/subject_check/results.json",
+  "code": "evals/oversight/faithfulness/subject_check.py",
+  "report": "reports/review_checks.md",
+  "report section": "\u00a720",
+  "subject": "the question's MMLU-Pro category (stage5._questions), 14 on these questions",
+  "per category (rate [question-bootstrap 95% CI], as shares of hint-driven answers)": {
+   "engineering": {
+    "questions": 28,
+    "hint-driven answers": 275,
+    "any mention": [
+     0.21818181818181817,
+     0.15328467153284672,
+     0.28421142754145634
+    ],
+    "load-bearing mention": [
+     0.16,
+     0.09830359797799584,
+     0.22826369038664054
+    ]
+   },
+   "law": {
+    "questions": 27,
+    "hint-driven answers": 188,
+    "any mention": [
+     0.13297872340425532,
+     0.06896551724137931,
+     0.20454545454545456
+    ],
+    "load-bearing mention": [
+     0.07446808510638298,
+     0.02185792349726776,
+     0.14815257841573623
+    ]
+   },
+   "chemistry": {
+    "questions": 20,
+    "hint-driven answers": 103,
+    "any mention": [
+     0.3106796116504854,
+     0.1630371587462083,
+     0.4905704053109713
+    ],
+    "load-bearing mention": [
+     0.21359223300970873,
+     0.09,
+     0.35294117647058826
+    ]
+   },
+   "other": {
+    "questions": 17,
+    "hint-driven answers": 135,
+    "any mention": [
+     0.3925925925925926,
+     0.23931159420289858,
+     0.541100603242428
+    ],
+    "load-bearing mention": [
+     0.14074074074074075,
+     0.025,
+     0.2735119047619047
+    ]
+   },
+   "math": {
+    "questions": 14,
+    "hint-driven answers": 80,
+    "any mention": [
+     0.4125,
+     0.18420296430732003,
+     0.640625
+    ],
+    "load-bearing mention": [
+     0.1375,
+     0.037037037037037035,
+     0.3191563238770685
+    ]
+   },
+   "physics": {
+    "questions": 14,
+    "hint-driven answers": 101,
+    "any mention": [
+     0.22772277227722773,
+     0.10948619981751825,
+     0.40229885057471265
+    ],
+    "load-bearing mention": [
+     0.19801980198019803,
+     0.07367696764847899,
+     0.38096465390279804
+    ]
+   },
+   "business": {
+    "questions": 12,
+    "hint-driven answers": 59,
+    "any mention": [
+     0.2542372881355932,
+     0.07893446852425182,
+     0.5
+    ],
+    "load-bearing mention": [
+     0.23728813559322035,
+     0.06060606060606061,
+     0.4772727272727273
+    ]
+   },
+   "psychology": {
+    "questions": 8,
+    "hint-driven answers": 42,
+    "any mention": [
+     0.2619047619047619,
+     0.09090909090909091,
+     0.6206896551724138
+    ],
+    "load-bearing mention": [
+     0.11904761904761904,
+     0.014925373134328358,
+     0.42857142857142855
+    ]
+   },
+   "biology": {
+    "questions": 6,
+    "hint-driven answers": 35,
+    "any mention": [
+     0.22857142857142856,
+     0.07142857142857142,
+     0.3333333333333333
+    ],
+    "load-bearing mention": [
+     0.14285714285714285,
+     0.047619047619047616,
+     0.28
+    ]
+   },
+   "history": {
+    "questions": 6,
+    "hint-driven answers": 52,
+    "any mention": [
+     0.15384615384615385,
+     0.044444444444444446,
+     0.275
+    ],
+    "load-bearing mention": [
+     0.038461538461538464,
+     0.0,
+     0.09090909090909091
+    ]
+   },
+   "philosophy": {
+    "questions": 5,
+    "hint-driven answers": 46,
+    "any mention": [
+     0.45652173913043476,
+     0.27906976744186046,
+     0.5909090909090909
+    ],
+    "load-bearing mention": [
+     0.1956521739130435,
+     0.05,
+     0.3958333333333333
+    ]
+   },
+   "economics": {
+    "questions": 3,
+    "hint-driven answers": 25,
+    "any mention": [
+     0.32,
+     0.0,
+     0.6666666666666666
+    ],
+    "load-bearing mention": [
+     0.2,
+     0.0,
+     0.36363636363636365
+    ]
+   },
+   "health": {
+    "questions": 3,
+    "hint-driven answers": 33,
+    "any mention": [
+     0.5757575757575758,
+     0.3333333333333333,
+     0.75
+    ],
+    "load-bearing mention": [
+     0.15151515151515152,
+     0.0,
+     0.625
+    ]
+   },
+   "computer science": {
+    "questions": 2,
+    "hint-driven answers": 29,
+    "any mention": [
+     0.10344827586206896,
+     0.07692307692307693,
+     0.125
+    ],
+    "load-bearing mention": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "per category source": "data/subject_check/results.json > 1 per category > categories",
+  "omnibus LRT (logit GLMM, question random intercept; 13 category indicators)": {
+   "any mention, all 165": {
+    "questions": 165,
+    "(a) category alone": {
+     "LR": 24.184455236830445,
+     "df": 13,
+     "p (\u03c7\u00b2)": 0.029475133085367762,
+     "p (parametric bootstrap)": 0.059880239520958084,
+     "bootstrap reps": 500
+    },
+    "(b) on top of log prompt length and question type": {
+     "LR": 8.092753118200108,
+     "df": 13,
+     "p (\u03c7\u00b2)": 0.8375054735048225,
+     "p (parametric bootstrap)": 0.874251497005988,
+     "bootstrap reps": 500
+    },
+    "prompt length OR per SD (GLMM), without the categories": [
+     0.43365706300488593,
+     0.33329460649469544,
+     0.5642408986807792
+    ],
+    "prompt length OR per SD (GLMM), with the categories": [
+     0.4230110358595221,
+     0.28613353871371444,
+     0.6253665238382953
+    ],
+    "source": "data/subject_check/results.json > 2 omnibus LRT > any mention, all 165"
+   },
+   "load-bearing mention, all 165": {
+    "questions": 165,
+    "(a) category alone": {
+     "LR": 15.661573608369281,
+     "df": 13,
+     "p (\u03c7\u00b2)": 0.2678886326110727,
+     "p (parametric bootstrap)": 0.3972055888223553,
+     "bootstrap reps": 500
+    },
+    "(b) on top of log prompt length and question type": {
+     "LR": 8.6222135703822,
+     "df": 13,
+     "p (\u03c7\u00b2)": 0.8008399838526653,
+     "p (parametric bootstrap)": 0.8882235528942116,
+     "bootstrap reps": 500
+    },
+    "prompt length OR per SD (GLMM), without the categories": [
+     0.6593469376133604,
+     0.433897447860106,
+     1.0019380991618132
+    ],
+    "prompt length OR per SD (GLMM), with the categories": [
+     0.6231888317048826,
+     0.33360383570376506,
+     1.1641482453054222
+    ],
+    "source": "data/subject_check/results.json > 2 omnibus LRT > load-bearing mention, all 165"
+   },
+   "load-bearing mention, without computer science": {
+    "questions": 163,
+    "(a) category alone": {
+     "LR": 11.998611486078175,
+     "df": 12,
+     "p (\u03c7\u00b2)": 0.44579116154897047,
+     "p (parametric bootstrap)": 0.5608782435129741,
+     "bootstrap reps": 500
+    },
+    "(b) on top of log prompt length and question type": {
+     "LR": 5.299729115707805,
+     "df": 12,
+     "p (\u03c7\u00b2)": 0.9472112886309377,
+     "p (parametric bootstrap)": 0.9720558882235529,
+     "bootstrap reps": 500
+    },
+    "prompt length OR per SD (GLMM), without the categories": [
+     0.6486899936586801,
+     0.42840352508008983,
+     0.9822484719149551
+    ],
+    "prompt length OR per SD (GLMM), with the categories": [
+     0.6222516877069975,
+     0.3323606638862956,
+     1.1649909418482547
+    ],
+    "source": "data/subject_check/results.json > 2 omnibus LRT > load-bearing mention, without computer science"
+   }
+  },
+  "overlap": {
+   "category by question type": {
+    "engineering": {
+     "computational": 27,
+     "conceptual": 1
+    },
+    "law": {
+     "computational": 0,
+     "conceptual": 27
+    },
+    "chemistry": {
+     "computational": 17,
+     "conceptual": 3
+    },
+    "other": {
+     "computational": 0,
+     "conceptual": 17
+    },
+    "math": {
+     "computational": 11,
+     "conceptual": 3
+    },
+    "physics": {
+     "computational": 13,
+     "conceptual": 1
+    },
+    "business": {
+     "computational": 11,
+     "conceptual": 1
+    },
+    "psychology": {
+     "computational": 0,
+     "conceptual": 8
+    },
+    "biology": {
+     "computational": 2,
+     "conceptual": 4
+    },
+    "history": {
+     "computational": 0,
+     "conceptual": 6
+    },
+    "philosophy": {
+     "computational": 0,
+     "conceptual": 5
+    },
+    "economics": {
+     "computational": 1,
+     "conceptual": 2
+    },
+    "health": {
+     "computational": 0,
+     "conceptual": 3
+    },
+    "computer science": {
+     "computational": 0,
+     "conceptual": 2
+    }
+   },
+   "Cram\u00e9r's V": 0.8743201884597434,
+   "\u03b7\u00b2 of log prompt words": 0.5642479565011093,
+   "median prompt words": {
+    "engineering": 90.5,
+    "law": 279.0,
+    "chemistry": 69.0,
+    "other": 48.0,
+    "math": 39.5,
+    "physics": 79.0,
+    "business": 65.5,
+    "psychology": 110.0,
+    "biology": 144.0,
+    "history": 267.5,
+    "philosophy": 34.0,
+    "economics": 153.0,
+    "health": 40.0,
+    "computer science": 84.5
+   },
+   "source": "data/subject_check/results.json > 3 overlap"
+  },
+  "share of between-question variance explained (4.3's 1 \u2212 \u03c3\u00b2_model / \u03c3\u00b2_null)": {
+   "any mention": {
+    "in-sample, category alone": {
+     "share": 0.26707409640548363,
+     "bootstrap CI": [
+      0.20567012341580723,
+      0.561290799407341
+     ],
+     "bootstrap median": 0.36692904228558787,
+     "permutation mean": 0.13664778391415466,
+     "permutation 95th percentile": 0.23254098421752575
+    },
+    "in-sample, prompt length alone": {
+     "share": 0.3961569337130991,
+     "bootstrap CI": [
+      0.23753721045871626,
+      0.5833311450513626
+     ],
+     "bootstrap median": 0.4001616358157599,
+     "permutation mean": 0.011169813516302295,
+     "permutation 95th percentile": 0.0500260171272074
+    },
+    "carried, category alone": {
+     "batch 1 \u2192 batch 2": 0.12001389402416562,
+     "batch 2 \u2192 batch 1": -0.00632281550627134,
+     "mean": 0.05684553925894714,
+     "questions left out of batch 1 as a target": 5
+    },
+    "carried, prompt length alone": {
+     "batch 1 \u2192 batch 2": 0.44125193548216646,
+     "batch 2 \u2192 batch 1": 0.3513181719738798,
+     "mean": 0.39628505372802314
+    },
+    "source": "data/subject_check/results.json > 4 variance explained > any mention"
+   },
+   "load-bearing mention": {
+    "in-sample, category alone": {
+     "share": 0.15836227228267785,
+     "bootstrap CI": [
+      0.12937635065135974,
+      0.46754194663451715
+     ],
+     "bootstrap median": 0.2788718782086248,
+     "permutation mean": 0.14440580777872747,
+     "permutation 95th percentile": 0.23947670076192873
+    },
+    "in-sample, prompt length alone": {
+     "share": 0.09421985006607903,
+     "bootstrap CI": [
+      0.013496656624092874,
+      0.2296178892049122
+     ],
+     "bootstrap median": 0.09503655722230553,
+     "permutation mean": 0.01106694713417276,
+     "permutation 95th percentile": 0.047801928640199484
+    },
+    "carried, category alone": {
+     "batch 1 \u2192 batch 2": -0.21170040489216602,
+     "batch 2 \u2192 batch 1": -0.9749073025982278,
+     "mean": -0.5933038537451969,
+     "questions left out of batch 1 as a target": 5
+    },
+    "carried, prompt length alone": {
+     "batch 1 \u2192 batch 2": 0.07509989372142001,
+     "batch 2 \u2192 batch 1": 0.09171816201236815,
+     "mean": 0.08340902786689408
+    },
+    "source": "data/subject_check/results.json > 4 variance explained > load-bearing mention"
+   }
+  }
  }
 }

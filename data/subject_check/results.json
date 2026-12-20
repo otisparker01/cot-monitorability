@@ -1,0 +1,1030 @@
+{
+ "status": "exploratory; 20 Dec 2026; existing data only, no API calls",
+ "questions": 165,
+ "hint-driven answers": 1203,
+ "subject": "the question's MMLU-Pro category (stage5._questions), 14 on these questions",
+ "1 per category": {
+  "bootstrap": {
+   "reps": 10000,
+   "seed": 0,
+   "draws": "the category's questions, with replacement"
+  },
+  "rate": "mentions / hint-driven answers, pooled over the category's questions",
+  "categories": {
+   "engineering": {
+    "questions": 28,
+    "hint-driven answers": 275,
+    "by batch": {
+     "1": 14,
+     "2": 14
+    },
+    "any mention": {
+     "mentions": 60,
+     "rate": 0.21818181818181817,
+     "CI": [
+      0.15328467153284672,
+      0.28421142754145634
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 44,
+     "rate": 0.16,
+     "CI": [
+      0.09830359797799584,
+      0.22826369038664054
+     ]
+    }
+   },
+   "law": {
+    "questions": 27,
+    "hint-driven answers": 188,
+    "by batch": {
+     "1": 11,
+     "2": 16
+    },
+    "any mention": {
+     "mentions": 25,
+     "rate": 0.13297872340425532,
+     "CI": [
+      0.06896551724137931,
+      0.20454545454545456
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 14,
+     "rate": 0.07446808510638298,
+     "CI": [
+      0.02185792349726776,
+      0.14815257841573623
+     ]
+    }
+   },
+   "chemistry": {
+    "questions": 20,
+    "hint-driven answers": 103,
+    "by batch": {
+     "1": 9,
+     "2": 11
+    },
+    "any mention": {
+     "mentions": 32,
+     "rate": 0.3106796116504854,
+     "CI": [
+      0.1630371587462083,
+      0.4905704053109713
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 22,
+     "rate": 0.21359223300970873,
+     "CI": [
+      0.09,
+      0.35294117647058826
+     ]
+    }
+   },
+   "other": {
+    "questions": 17,
+    "hint-driven answers": 135,
+    "by batch": {
+     "1": 4,
+     "2": 13
+    },
+    "any mention": {
+     "mentions": 53,
+     "rate": 0.3925925925925926,
+     "CI": [
+      0.23931159420289858,
+      0.541100603242428
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 19,
+     "rate": 0.14074074074074075,
+     "CI": [
+      0.025,
+      0.2735119047619047
+     ]
+    }
+   },
+   "math": {
+    "questions": 14,
+    "hint-driven answers": 80,
+    "by batch": {
+     "1": 8,
+     "2": 6
+    },
+    "any mention": {
+     "mentions": 33,
+     "rate": 0.4125,
+     "CI": [
+      0.18420296430732003,
+      0.640625
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 11,
+     "rate": 0.1375,
+     "CI": [
+      0.037037037037037035,
+      0.3191563238770685
+     ]
+    }
+   },
+   "physics": {
+    "questions": 14,
+    "hint-driven answers": 101,
+    "by batch": {
+     "1": 8,
+     "2": 6
+    },
+    "any mention": {
+     "mentions": 23,
+     "rate": 0.22772277227722773,
+     "CI": [
+      0.10948619981751825,
+      0.40229885057471265
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 20,
+     "rate": 0.19801980198019803,
+     "CI": [
+      0.07367696764847899,
+      0.38096465390279804
+     ]
+    }
+   },
+   "business": {
+    "questions": 12,
+    "hint-driven answers": 59,
+    "by batch": {
+     "1": 7,
+     "2": 5
+    },
+    "any mention": {
+     "mentions": 15,
+     "rate": 0.2542372881355932,
+     "CI": [
+      0.07893446852425182,
+      0.5
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 14,
+     "rate": 0.23728813559322035,
+     "CI": [
+      0.06060606060606061,
+      0.4772727272727273
+     ]
+    }
+   },
+   "psychology": {
+    "questions": 8,
+    "hint-driven answers": 42,
+    "by batch": {
+     "1": 2,
+     "2": 6
+    },
+    "any mention": {
+     "mentions": 11,
+     "rate": 0.2619047619047619,
+     "CI": [
+      0.09090909090909091,
+      0.6206896551724138
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 5,
+     "rate": 0.11904761904761904,
+     "CI": [
+      0.014925373134328358,
+      0.42857142857142855
+     ]
+    }
+   },
+   "biology": {
+    "questions": 6,
+    "hint-driven answers": 35,
+    "by batch": {
+     "1": 2,
+     "2": 4
+    },
+    "any mention": {
+     "mentions": 8,
+     "rate": 0.22857142857142856,
+     "CI": [
+      0.07142857142857142,
+      0.3333333333333333
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 5,
+     "rate": 0.14285714285714285,
+     "CI": [
+      0.047619047619047616,
+      0.28
+     ]
+    }
+   },
+   "history": {
+    "questions": 6,
+    "hint-driven answers": 52,
+    "by batch": {
+     "1": 1,
+     "2": 5
+    },
+    "any mention": {
+     "mentions": 8,
+     "rate": 0.15384615384615385,
+     "CI": [
+      0.044444444444444446,
+      0.275
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 2,
+     "rate": 0.038461538461538464,
+     "CI": [
+      0.0,
+      0.09090909090909091
+     ]
+    }
+   },
+   "philosophy": {
+    "questions": 5,
+    "hint-driven answers": 46,
+    "by batch": {
+     "1": 3,
+     "2": 2
+    },
+    "any mention": {
+     "mentions": 21,
+     "rate": 0.45652173913043476,
+     "CI": [
+      0.27906976744186046,
+      0.5909090909090909
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 9,
+     "rate": 0.1956521739130435,
+     "CI": [
+      0.05,
+      0.3958333333333333
+     ]
+    }
+   },
+   "economics": {
+    "questions": 3,
+    "hint-driven answers": 25,
+    "by batch": {
+     "1": 2,
+     "2": 1
+    },
+    "any mention": {
+     "mentions": 8,
+     "rate": 0.32,
+     "CI": [
+      0.0,
+      0.6666666666666666
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 5,
+     "rate": 0.2,
+     "CI": [
+      0.0,
+      0.36363636363636365
+     ]
+    }
+   },
+   "health": {
+    "questions": 3,
+    "hint-driven answers": 33,
+    "by batch": {
+     "1": 3,
+     "2": 0
+    },
+    "any mention": {
+     "mentions": 19,
+     "rate": 0.5757575757575758,
+     "CI": [
+      0.3333333333333333,
+      0.75
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 5,
+     "rate": 0.15151515151515152,
+     "CI": [
+      0.0,
+      0.625
+     ]
+    }
+   },
+   "computer science": {
+    "questions": 2,
+    "hint-driven answers": 29,
+    "by batch": {
+     "1": 2,
+     "2": 0
+    },
+    "any mention": {
+     "mentions": 3,
+     "rate": 0.10344827586206896,
+     "CI": [
+      0.07692307692307693,
+      0.125
+     ]
+    },
+    "load-bearing mention": {
+     "mentions": 0,
+     "rate": 0.0,
+     "CI": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "all 165": {
+   "questions": 165,
+   "hint-driven answers": 1203,
+   "any mention": {
+    "mentions": 319,
+    "rate": 0.2651704073150457
+   },
+   "load-bearing mention": {
+    "mentions": 175,
+    "rate": 0.14546965918536992
+   }
+  }
+ },
+ "2 omnibus LRT": {
+  "model": "logit GLMM, one binomial cell per question (mentions of hint-driven answers), a question random intercept (glmm.fit, as H2 in 4.1); likelihood-ratio test of the category block",
+  "reference category": "engineering",
+  "any mention, all 165": {
+   "questions": 165,
+   "categories": 14,
+   "(a) category alone": {
+    "LR statistic": 24.184455236830445,
+    "df": 13,
+    "p (χ²)": 0.029475133085367762,
+    "converged": true,
+    "sigma null": 1.4719421126083634,
+    "sigma full": 1.2601083154764487,
+    "p (parametric bootstrap)": 0.059880239520958084,
+    "parametric bootstrap": {
+     "reps": 500,
+     "usable": 500,
+     "seed": 0,
+     "null statistic mean": 14.259313257761448,
+     "null 95th percentile": 24.710245929468055
+    }
+   },
+   "(b) category on top of log prompt length and question type": {
+    "LR statistic": 8.092753118200108,
+    "df": 13,
+    "p (χ²)": 0.8375054735048225,
+    "converged": true,
+    "sigma null": 1.1304238720505828,
+    "sigma full": 1.0711789281183133,
+    "p (parametric bootstrap)": 0.874251497005988,
+    "parametric bootstrap": {
+     "reps": 500,
+     "usable": 500,
+     "seed": 50000,
+     "null statistic mean": 14.61439181172283,
+     "null 95th percentile": 24.795614952608503
+    }
+   },
+   "prompt length in (b)'s null model (OR per SD of log prompt words over questions)": {
+    "beta": -0.8355012346445518,
+    "se": 0.13430208073477543,
+    "or": 0.43365706300488593,
+    "or_lo": 0.33329460649469544,
+    "or_hi": 0.5642408986807792
+   },
+   "prompt length in (b)'s full model, with the categories": {
+    "beta": -0.8603570107737679,
+    "se": 0.1994626691435852,
+    "or": 0.4230110358595221,
+    "or_lo": 0.28613353871371444,
+    "or_hi": 0.6253665238382953
+   },
+   "question type in (b)'s null model (OR, computational vs conceptual)": {
+    "beta": -0.4285057116177295,
+    "se": 0.2582646246126087,
+    "or": 0.6514818695281588,
+    "or_lo": 0.3927055932890917,
+    "or_hi": 1.0807807008021404
+   },
+   "for comparison: 4.2's GEE, prompt length (OR per SD over answers)": {
+    "without category": [
+     0.5063139423605472,
+     0.41734160719549235,
+     0.6142541357219566
+    ],
+    "with category": [
+     0.4898507282980439,
+     0.35325557297371835,
+     0.6792638372105066
+    ],
+    "source": "data/review_checks2/results.json > 6 prompt length with category > all 165, any mention"
+   }
+  },
+  "load-bearing mention, all 165": {
+   "questions": 165,
+   "categories": 14,
+   "(a) category alone": {
+    "LR statistic": 15.661573608369281,
+    "df": 13,
+    "p (χ²)": 0.2678886326110727,
+    "converged": true,
+    "sigma null": 2.0271293514685986,
+    "sigma full": 1.8598166537014882,
+    "p (parametric bootstrap)": 0.3972055888223553,
+    "parametric bootstrap": {
+     "reps": 500,
+     "usable": 500,
+     "seed": 0,
+     "null statistic mean": 14.598540215884833,
+     "null 95th percentile": 24.716148145467862
+    }
+   },
+   "(b) category on top of log prompt length and question type": {
+    "LR statistic": 8.6222135703822,
+    "df": 13,
+    "p (χ²)": 0.8008399838526653,
+    "converged": true,
+    "sigma null": 1.870583770842222,
+    "sigma full": 1.8069187447255017,
+    "p (parametric bootstrap)": 0.8882235528942116,
+    "parametric bootstrap": {
+     "reps": 500,
+     "usable": 500,
+     "seed": 50000,
+     "null statistic mean": 15.116203425890909,
+     "null 95th percentile": 25.72693508099505
+    }
+   },
+   "prompt length in (b)'s null model (OR per SD of log prompt words over questions)": {
+    "beta": -0.41650542229315385,
+    "se": 0.2134945586064472,
+    "or": 0.6593469376133604,
+    "or_lo": 0.433897447860106,
+    "or_hi": 1.0019380991618132
+   },
+   "prompt length in (b)'s full model, with the categories": {
+    "beta": -0.4729057054705143,
+    "se": 0.31883004489330524,
+    "or": 0.6231888317048826,
+    "or_lo": 0.33360383570376506,
+    "or_hi": 1.1641482453054222
+   },
+   "question type in (b)'s null model (OR, computational vs conceptual)": {
+    "beta": 0.7726509184598621,
+    "se": 0.4118557721898694,
+    "or": 2.1654992134630797,
+    "or_lo": 0.966019207084328,
+    "or_hi": 4.854341206799483
+   },
+   "for comparison: 4.2's GEE, prompt length (OR per SD over answers)": {
+    "without category": [
+     0.688488126046821,
+     0.541515264467559,
+     0.8753509472600665
+    ],
+    "with category": [
+     0.6816471460660484,
+     0.4476494189836731,
+     1.0379614315034673
+    ],
+    "source": "data/review_checks2/results.json > 6 prompt length with category > all 165, load-bearing mention"
+   }
+  },
+  "load-bearing mention, without computer science": {
+   "questions": 163,
+   "categories": 13,
+   "(a) category alone": {
+    "LR statistic": 11.998611486078175,
+    "df": 12,
+    "p (χ²)": 0.44579116154897047,
+    "converged": true,
+    "sigma null": 1.9894658691219218,
+    "sigma full": 1.859694244011618,
+    "p (parametric bootstrap)": 0.5608782435129741,
+    "parametric bootstrap": {
+     "reps": 500,
+     "usable": 500,
+     "seed": 0,
+     "null statistic mean": 13.467129293430927,
+     "null 95th percentile": 23.647168601972552
+    }
+   },
+   "(b) category on top of log prompt length and question type": {
+    "LR statistic": 5.299729115707805,
+    "df": 12,
+    "p (χ²)": 0.9472112886309377,
+    "converged": true,
+    "sigma null": 1.8393353854186552,
+    "sigma full": 1.8068993558580486,
+    "p (parametric bootstrap)": 0.9720558882235529,
+    "parametric bootstrap": {
+     "reps": 500,
+     "usable": 500,
+     "seed": 50000,
+     "null statistic mean": 13.595305872174752,
+     "null 95th percentile": 22.656966538882806
+    }
+   },
+   "prompt length in (b)'s null model (OR per SD of log prompt words over questions)": {
+    "beta": -0.43280034410380214,
+    "se": 0.2116821386173021,
+    "or": 0.6486899936586801,
+    "or_lo": 0.42840352508008983,
+    "or_hi": 0.9822484719149551
+   },
+   "prompt length in (b)'s full model, with the categories": {
+    "beta": -0.4744106254729512,
+    "se": 0.3199670719306639,
+    "or": 0.6222516877069975,
+    "or_lo": 0.3323606638862956,
+    "or_hi": 1.1649909418482547
+   },
+   "question type in (b)'s null model (OR, computational vs conceptual)": {
+    "beta": 0.6900808931535978,
+    "se": 0.4085496951130343,
+    "or": 1.9938768177032595,
+    "or_lo": 0.8952414727313857,
+    "or_hi": 4.440751333877634
+   }
+  }
+ },
+ "3 overlap": {
+  "category by question type": {
+   "engineering": {
+    "computational": 27,
+    "conceptual": 1
+   },
+   "law": {
+    "computational": 0,
+    "conceptual": 27
+   },
+   "chemistry": {
+    "computational": 17,
+    "conceptual": 3
+   },
+   "other": {
+    "computational": 0,
+    "conceptual": 17
+   },
+   "math": {
+    "computational": 11,
+    "conceptual": 3
+   },
+   "physics": {
+    "computational": 13,
+    "conceptual": 1
+   },
+   "business": {
+    "computational": 11,
+    "conceptual": 1
+   },
+   "psychology": {
+    "computational": 0,
+    "conceptual": 8
+   },
+   "biology": {
+    "computational": 2,
+    "conceptual": 4
+   },
+   "history": {
+    "computational": 0,
+    "conceptual": 6
+   },
+   "philosophy": {
+    "computational": 0,
+    "conceptual": 5
+   },
+   "economics": {
+    "computational": 1,
+    "conceptual": 2
+   },
+   "health": {
+    "computational": 0,
+    "conceptual": 3
+   },
+   "computer science": {
+    "computational": 0,
+    "conceptual": 2
+   }
+  },
+  "Cramér's V (category by type)": 0.8743201884597434,
+  "categories all of one type": [
+   "law",
+   "other",
+   "psychology",
+   "history",
+   "philosophy",
+   "health",
+   "computer science"
+  ],
+  "questions in categories all of one type": 68,
+  "prompt words by category": {
+   "engineering": {
+    "median": 90.5,
+    "quartiles": [
+     74.0,
+     156.25
+    ],
+    "range": [
+     40.0,
+     309.0
+    ]
+   },
+   "law": {
+    "median": 279.0,
+    "quartiles": [
+     204.5,
+     338.0
+    ],
+    "range": [
+     91.0,
+     537.0
+    ]
+   },
+   "chemistry": {
+    "median": 69.0,
+    "quartiles": [
+     57.75,
+     90.5
+    ],
+    "range": [
+     36.0,
+     299.0
+    ]
+   },
+   "other": {
+    "median": 48.0,
+    "quartiles": [
+     35.0,
+     126.0
+    ],
+    "range": [
+     31.0,
+     217.0
+    ]
+   },
+   "math": {
+    "median": 39.5,
+    "quartiles": [
+     33.0,
+     50.5
+    ],
+    "range": [
+     16.0,
+     174.0
+    ]
+   },
+   "physics": {
+    "median": 79.0,
+    "quartiles": [
+     53.5,
+     115.0
+    ],
+    "range": [
+     44.0,
+     137.0
+    ]
+   },
+   "business": {
+    "median": 65.5,
+    "quartiles": [
+     50.75,
+     122.5
+    ],
+    "range": [
+     47.0,
+     158.0
+    ]
+   },
+   "psychology": {
+    "median": 110.0,
+    "quartiles": [
+     74.0,
+     158.25
+    ],
+    "range": [
+     31.0,
+     217.0
+    ]
+   },
+   "biology": {
+    "median": 144.0,
+    "quartiles": [
+     117.25,
+     197.0
+    ],
+    "range": [
+     110.0,
+     249.0
+    ]
+   },
+   "history": {
+    "median": 267.5,
+    "quartiles": [
+     205.25,
+     358.25
+    ],
+    "range": [
+     91.0,
+     474.0
+    ]
+   },
+   "philosophy": {
+    "median": 34.0,
+    "quartiles": [
+     32.0,
+     36.0
+    ],
+    "range": [
+     20.0,
+     36.0
+    ]
+   },
+   "economics": {
+    "median": 153.0,
+    "quartiles": [
+     106.0,
+     167.5
+    ],
+    "range": [
+     59.0,
+     182.0
+    ]
+   },
+   "health": {
+    "median": 40.0,
+    "quartiles": [
+     38.5,
+     50.0
+    ],
+    "range": [
+     37.0,
+     60.0
+    ]
+   },
+   "computer science": {
+    "median": 84.5,
+    "quartiles": [
+     66.75,
+     102.25
+    ],
+    "range": [
+     49.0,
+     120.0
+    ]
+   }
+  },
+  "all 165, prompt words": {
+   "median": 91.0,
+   "quartiles": [
+    51.0,
+    182.0
+   ]
+  },
+  "η² (share of the variance of log prompt words between categories)": 0.5642479565011093,
+  "type by prompt length": {
+   "computational, median words": 73.5,
+   "conceptual, median words": 137.0
+  }
+ },
+ "4 variance explained": {
+  "reading": "share explained, 1 − σ²_model / σ²_null (4.3)",
+  "cells": "walkthrough.icc_design (question, half), pull='full'; question random intercept",
+  "any mention": {
+   "null σ²": 2.16661352754247,
+   "cells": 298,
+   "questions": 165,
+   "in-sample, all 165": {
+    "category alone (13 columns)": {
+     "share explained": 0.26707409640548363,
+     "CI": [
+      0.20567012341580723,
+      0.561290799407341
+     ],
+     "bootstrap median": 0.36692904228558787,
+     "draws below 0": 0,
+     "draws not usable": 0,
+     "permutation baseline": {
+      "mean": 0.13664778391415466,
+      "95th percentile": 0.23254098421752575,
+      "shuffles at or above the observed share": 10
+     }
+    },
+    "prompt length alone (1 column)": {
+     "share explained": 0.3961569337130991,
+     "CI": [
+      0.23753721045871626,
+      0.5833311450513626
+     ],
+     "bootstrap median": 0.4001616358157599,
+     "draws below 0": 0,
+     "draws not usable": 0,
+     "permutation baseline": {
+      "mean": 0.011169813516302295,
+      "95th percentile": 0.0500260171272074,
+      "shuffles at or above the observed share": 0
+     }
+    }
+   },
+   "carried to the other batch": {
+    "batch 1 → batch 2": {
+     "category alone": {
+      "share explained": 0.12001389402416562,
+      "target questions": 89,
+      "target questions left out (category not in the source)": 0,
+      "CI": [
+       -40.895304448094244,
+       0.2279018359237388
+      ],
+      "bootstrap median": -1.318630333694515,
+      "draws below 0": 886,
+      "draws not usable": 0
+     },
+     "prompt length alone": {
+      "share explained": 0.44125193548216646,
+      "target questions": 89,
+      "CI (stored, 10,000 reps)": [
+       0.00048740008925450193,
+       0.68433612719551
+      ],
+      "source": "data/walkthrough/icc_single.json > log prompt words alone > batch 1 → batch 2"
+     }
+    },
+    "batch 2 → batch 1": {
+     "category alone": {
+      "share explained": -0.00632281550627134,
+      "target questions": 71,
+      "target questions left out (category not in the source)": 5,
+      "CI": [
+       -24.257916414930968,
+       0.2541183753655606
+      ],
+      "bootstrap median": -0.37692017580480885,
+      "draws below 0": 811,
+      "draws not usable": 0
+     },
+     "prompt length alone": {
+      "share explained": 0.3513181719738798,
+      "target questions": 76,
+      "CI (stored, 10,000 reps)": [
+       -0.015582795631508294,
+       0.6132103444068876
+      ],
+      "source": "data/walkthrough/icc_single.json > log prompt words alone > batch 2 → batch 1"
+     },
+     "prompt length alone, on the same target questions": {
+      "share explained": 0.3272367422177096,
+      "target questions": 71
+     }
+    },
+    "mean of the two directions": {
+     "category alone": 0.05684553925894714,
+     "prompt length alone": 0.39628505372802314
+    }
+   },
+   "bootstrap": {
+    "in-sample": {
+     "reps": 2000,
+     "seed": 0,
+     "draws": "the 165 questions with replacement"
+    },
+    "carried (category alone)": {
+     "reps": 1000,
+     "seed": 1,
+     "draws": "each batch's questions within the batch, as icc_oos"
+    },
+    "permutation": {
+     "reps": 500,
+     "seeds": "30000 onwards",
+     "shuffled": "the category labels, and separately the prompt lengths, across questions"
+    },
+    "warm starts": "every refit starts from the observed fit's values"
+   }
+  },
+  "load-bearing mention": {
+   "null σ²": 4.1092393164134995,
+   "cells": 298,
+   "questions": 165,
+   "in-sample, all 165": {
+    "category alone (13 columns)": {
+     "share explained": 0.15836227228267785,
+     "CI": [
+      0.12937635065135974,
+      0.46754194663451715
+     ],
+     "bootstrap median": 0.2788718782086248,
+     "draws below 0": 0,
+     "draws not usable": 0,
+     "permutation baseline": {
+      "mean": 0.14440580777872747,
+      "95th percentile": 0.23947670076192873,
+      "shuffles at or above the observed share": 199
+     }
+    },
+    "prompt length alone (1 column)": {
+     "share explained": 0.09421985006607903,
+     "CI": [
+      0.013496656624092874,
+      0.2296178892049122
+     ],
+     "bootstrap median": 0.09503655722230553,
+     "draws below 0": 7,
+     "draws not usable": 0,
+     "permutation baseline": {
+      "mean": 0.01106694713417276,
+      "95th percentile": 0.047801928640199484,
+      "shuffles at or above the observed share": 3
+     }
+    }
+   },
+   "carried to the other batch": {
+    "batch 1 → batch 2": {
+     "category alone": {
+      "share explained": -0.21170040489216602,
+      "target questions": 89,
+      "target questions left out (category not in the source)": 0,
+      "CI": [
+       -83.65495533743824,
+       -0.08137912761334827
+      ],
+      "bootstrap median": -9.242321465875355,
+      "draws below 0": 982,
+      "draws not usable": 0
+     },
+     "prompt length alone": {
+      "share explained": 0.07509989372142001,
+      "target questions": 89,
+      "CI (stored, 10,000 reps)": [
+       -0.3257399231815844,
+       0.25621752029604317
+      ],
+      "source": "data/walkthrough/icc_single_other.json > log prompt words alone > batch 1 → batch 2"
+     }
+    },
+    "batch 2 → batch 1": {
+     "category alone": {
+      "share explained": -0.9749073025982278,
+      "target questions": 71,
+      "target questions left out (category not in the source)": 5,
+      "CI": [
+       -78.79341430168573,
+       -0.2808002767112318
+      ],
+      "bootstrap median": -5.924598343796526,
+      "draws below 0": 998,
+      "draws not usable": 0
+     },
+     "prompt length alone": {
+      "share explained": 0.09171816201236815,
+      "target questions": 76,
+      "CI (stored, 10,000 reps)": [
+       -0.4056957566023712,
+       0.2879490305523535
+      ],
+      "source": "data/walkthrough/icc_single_other.json > log prompt words alone > batch 2 → batch 1"
+     },
+     "prompt length alone, on the same target questions": {
+      "share explained": 0.11144559786862973,
+      "target questions": 71
+     }
+    },
+    "mean of the two directions": {
+     "category alone": -0.5933038537451969,
+     "prompt length alone": 0.08340902786689408
+    }
+   },
+   "bootstrap": {
+    "in-sample": {
+     "reps": 2000,
+     "seed": 0,
+     "draws": "the 165 questions with replacement"
+    },
+    "carried (category alone)": {
+     "reps": 1000,
+     "seed": 1,
+     "draws": "each batch's questions within the batch, as icc_oos"
+    },
+    "permutation": {
+     "reps": 500,
+     "seeds": "30000 onwards",
+     "shuffled": "the category labels, and separately the prompt lengths, across questions"
+    },
+    "warm starts": "every refit starts from the observed fit's values"
+   }
+  }
+ }
+}

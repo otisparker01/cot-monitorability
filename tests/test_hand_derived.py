@@ -102,3 +102,32 @@ def test_blocks_56_to_62_print_as_the_post_will():
     b = block("62")
     assert [_r2(x) for x in b["OR per SD of hint pull [95% CI]"]] == [1.47, 1.13, 1.91]
     assert set(b["controls"]) == {"unhinted accuracy", "consistency"}
+
+
+# --- block 63: MMLU-Pro subject (figures.subject_block, 20 Dec 2026) ------------------------------
+
+def test_block_63_prints_as_the_report():
+    name, b = FG._blk(NUMS, "63")
+    assert "exploratory" in name and b["source file"] == str(FG.SUBJECT) and b["report section"] == "§20"
+    pc = b["per category (rate [question-bootstrap 95% CI], as shares of hint-driven answers)"]
+    assert len(pc) == 14 and sum(c["questions"] for c in pc.values()) == 165
+    assert [round(100 * x, 1) for x in pc["law"]["any mention"]] == [13.3, 6.9, 20.5]
+    t = b["omnibus LRT (logit GLMM, question random intercept; 13 category indicators)"]
+    rows = {("any mention, all 165", "(a) category alone"): (24.2, 0.029, 0.060),
+            ("any mention, all 165", "(b) on top of log prompt length and question type"): (8.1, 0.84, 0.87),
+            ("load-bearing mention, all 165", "(a) category alone"): (15.7, 0.27, 0.40),
+            ("load-bearing mention, all 165", "(b) on top of log prompt length and question type"): (8.6, 0.80, 0.89)}
+    for (k, test), (lr, p, pb) in rows.items():
+        r = t[k][test]
+        assert (round(r["LR"], 1), r["df"]) == (lr, 13)
+        assert round(r["p (χ²)"], 3 if p < 0.1 else 2) == p and round(r["p (parametric bootstrap)"], 3 if pb < 0.1 else 2) == pb
+    assert [_r2(x) for x in t["any mention, all 165"]["prompt length OR per SD (GLMM), without the categories"]] == [0.43, 0.33, 0.56]
+    assert [_r2(x) for x in t["any mention, all 165"]["prompt length OR per SD (GLMM), with the categories"]] == [0.42, 0.29, 0.63]
+    o = b["overlap"]
+    assert (_r2(o["Cramér's V"]), _r2(o["η² of log prompt words"])) == (0.87, 0.56)
+    v = b["share of between-question variance explained (4.3's 1 − σ²_model / σ²_null)"]
+    pct = lambda x: round(100 * x)
+    assert [pct(v["any mention"]["in-sample, category alone"][k]) for k in ("share", "permutation mean")] == [27, 14]
+    assert [pct(v["load-bearing mention"]["in-sample, category alone"][k]) for k in ("share", "permutation mean")] == [16, 14]
+    assert pct(v["any mention"]["in-sample, prompt length alone"]["share"]) == 40
+    assert [pct(v["load-bearing mention"]["carried, category alone"][k]) for k in FG.DIRECTIONS] == [-21, -97]

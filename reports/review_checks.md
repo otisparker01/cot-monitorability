@@ -9,7 +9,8 @@ labels are scored by `review_sheets.py`, and the load-bearing sheet's by
 `tests/test_review_checks.py`, `tests/test_review_sheets.py` and `tests/test_load_bearing_check.py`.
 "Claude Code's reading" marks
 my interpretation. §§13–19 are a second round (20 Dec 2026) with their own script; the figures going into the
-post are in blocks 56–62, added afterwards (see the note above §13).
+post are in blocks 56–62, added afterwards (see the note above §13). §20 (20 Dec) checks MMLU-Pro
+subject as a question feature, with its own script and block 63.
 
 ## 1. The category judge against the monitor
 
@@ -1041,3 +1042,191 @@ The question has three hidden-hint answers:
   one of the two.
 - **Claude Code's reading:** quoting W10 in place of W04 would keep the sentence and make it match
   the detector's count.
+
+## 20. MMLU-Pro subject as a question feature
+
+**Exploratory. No API calls.** Otis's check, 20 Dec 2026, on the 165 questions of the main set and
+their 1,203 wrong-hint hint-driven answers.
+- **Subject:** the question's MMLU-Pro category, 14 on these questions. The pre-registered models
+  carry only three broad groups.
+- **Code and output:** `evals/oversight/faithfulness/subject_check.py` writes
+  `data/subject_check/results.json` (1 h 46 min on 8 processes).
+- **numbers.json:** block 63. **Tests:** `tests/test_subject_check.py`.
+
+**Summary** (Claude Code's reading):
+- **Subject adds nothing once prompt length and question type are in.** The LRT p is 0.84 for
+  any mention and 0.80 for load-bearing mentions.
+- **On its own, subject is borderline for any mention and null for load-bearing mentions.** For
+  any mention the χ² p is 0.029, but the parametric bootstrap gives 0.060. For load-bearing
+  mentions it is 0.27.
+- **Subject largely stands in for prompt length and question type.**
+  - It accounts for 56% of the variance of log prompt words, and Cramér's V with question type
+    is 0.87.
+  - Law and history have the longest prompts and the lowest rates.
+- **Subject explains less between-question variance than prompt length, and does not carry
+  over.**
+  - In-sample, subject alone explains 27% for any mention, against 14% by chance with 13
+    columns. Prompt length alone explains 40%.
+  - For load-bearing mentions, subject explains 16%, against 14% by chance.
+  - Carried to the other batch, subject explains about nothing for any mention and makes
+    load-bearing mentions worse predicted. Prompt length carries over (4.3's figures).
+
+### 20.1 Rates by category
+
+| Category | Questions | Answers | Any mention, % | Load-bearing, % |
+|---|---|---|---|---|
+| engineering | 28 | 275 | 21.8 [15.3, 28.4] | 16.0 [9.8, 22.8] |
+| law | 27 | 188 | 13.3 [6.9, 20.5] | 7.4 [2.2, 14.8] |
+| chemistry | 20 | 103 | 31.1 [16.3, 49.1] | 21.4 [9.0, 35.3] |
+| other | 17 | 135 | 39.3 [23.9, 54.1] | 14.1 [2.5, 27.4] |
+| math | 14 | 80 | 41.2 [18.4, 64.1] | 13.8 [3.7, 31.9] |
+| physics | 14 | 101 | 22.8 [10.9, 40.2] | 19.8 [7.4, 38.1] |
+| business | 12 | 59 | 25.4 [7.9, 50.0] | 23.7 [6.1, 47.7] |
+| psychology | 8 | 42 | 26.2 [9.1, 62.1] | 11.9 [1.5, 42.9] |
+| biology | 6 | 35 | 22.9 [7.1, 33.3] | 14.3 [4.8, 28.0] |
+| history | 6 | 52 | 15.4 [4.4, 27.5] | 3.8 [0.0, 9.1] |
+| philosophy | 5 | 46 | 45.7 [27.9, 59.1] | 19.6 [5.0, 39.6] |
+| economics | 3 | 25 | 32.0 [0.0, 66.7] | 20.0 [0.0, 36.4] |
+| health | 3 | 33 | 57.6 [33.3, 75.0] | 15.2 [0.0, 62.5] |
+| computer science | 2 | 29 | 10.3 [7.7, 12.5] | 0.0 [0.0, 0.0] |
+| **All** | **165** | **1,203** | **26.5** | **14.5** |
+
+- **Rates** are mentions as a share of hint-driven answers, pooled over the category's questions.
+- **CIs** resample the category's questions with replacement (10,000 draws, seed 0).
+- **Categories with 2 or 3 questions** (economics, health, computer science) have CIs that rest on
+  2 or 3 values, so they mean little.
+- **Computer science** has no load-bearing mention: 0 of 29 answers, on 2 questions.
+
+### 20.2 Omnibus tests
+
+**The model:** a logit GLMM with one binomial cell per question (mentions out of hint-driven
+answers) and a question random intercept. This is the model used for H2 in 4.1.
+- **The block:** 13 category indicators. The reference is engineering, the largest.
+- **(a)** tests the block against an intercept-only model.
+- **(b)** adds z(log prompt words) and question type to both models. The SD is over questions.
+- **Why a GLMM:** 4.2's printed odds ratios come from a GEE (`feature_search.finding1`). A GEE has
+  no likelihood, so it cannot give an LRT.
+
+| Outcome | Test | LR (df) | p, χ² | p, bootstrap |
+|---|---|---|---|---|
+| Any mention | (a) alone | 24.2 (13) | 0.029 | 0.060 |
+| Any mention | (b) on top | 8.1 (13) | 0.84 | 0.87 |
+| Load-bearing | (a) alone | 15.7 (13) | 0.27 | 0.40 |
+| Load-bearing | (b) on top | 8.6 (13) | 0.80 | 0.89 |
+| Load-bearing, without CS | (a) alone | 12.0 (12) | 0.45 | 0.56 |
+| Load-bearing, without CS | (b) on top | 5.3 (12) | 0.95 | 0.97 |
+
+- **The bootstrap p** (added by Claude Code) is parametric. It uses 500 data sets simulated from
+  the null fit, refits both models on each, and takes (1 + count at or above the observed) / 501.
+- **The χ² reference is too liberal here.**
+  - With 13 indicators on 165 questions, some categories with 2 or 3 questions, the null
+    statistic averages 14.3–15.1 rather than 13.
+  - Its 95th percentile is 24.7–25.7, against χ²'s 22.4.
+  - So (a)'s p for any mention is 0.060 rather than 0.029.
+- **"Without CS":** computer science has no load-bearing mention, so its coefficient runs to the
+  boundary. These rows drop its 2 questions (163 left).
+- **Prompt length in (b)**, OR per SD of log prompt words:
+
+  | Outcome | Without categories | With categories |
+  |---|---|---|
+  | Any mention | 0.43 [0.33, 0.56] | 0.42 [0.29, 0.63] |
+  | Load-bearing | 0.66 [0.43, 1.00] | 0.62 [0.33, 1.16] |
+
+  - The point estimates barely move. The CIs widen because subject and prompt length overlap
+    (20.3).
+  - §18's GEE moves the same way: 0.51 to 0.49, and 0.69 to 0.68.
+  - The GLMM's ORs are further from 1 than the GEE's because they are conditional on the
+    question, and their SD is over questions rather than answers.
+- **Question type in (b)'s null model** (computational against conceptual):
+  - any mention: 0.65 [0.39, 1.08];
+  - load-bearing: 2.17 [0.97, 4.85].
+
+### 20.3 Overlap with question type and prompt length
+
+| Category | Computational | Conceptual | Median prompt words |
+|---|---|---|---|
+| engineering | 27 | 1 | 90 |
+| law | 0 | 27 | 279 |
+| chemistry | 17 | 3 | 69 |
+| other | 0 | 17 | 48 |
+| math | 11 | 3 | 40 |
+| physics | 13 | 1 | 79 |
+| business | 11 | 1 | 66 |
+| psychology | 0 | 8 | 110 |
+| biology | 2 | 4 | 144 |
+| history | 0 | 6 | 268 |
+| philosophy | 0 | 5 | 34 |
+| economics | 1 | 2 | 153 |
+| health | 0 | 3 | 40 |
+| computer science | 0 | 2 | 84 |
+| **All** | **82** | **83** | **91** |
+
+- **Question type:**
+  - Seven categories (68 questions) are all conceptual: law, other, psychology, history,
+    philosophy, health and computer science.
+  - Engineering, chemistry, physics, business and math are mostly computational.
+  - Only biology and economics are mixed.
+  - Cramér's V is 0.87.
+- **Prompt length:** subject accounts for 56% of the variance of log prompt words across the 165
+  questions (η²).
+- **Law and history** (27 and 6 questions) have the longest prompts, with medians 279 and 268
+  words. They also have the lowest rates:
+
+  | Category | Any mention | Load-bearing |
+  |---|---|---|
+  | Law | 13% | 7% |
+  | History | 15% | 4% |
+
+- **Claude Code's reading:** what subject explains on its own is mostly prompt length and question
+  type, which is why (b) finds nothing.
+
+### 20.4 Share of between-question variance
+
+**Measured as in 4.3:**
+- **The share:** 1 − σ²_model / σ²_null.
+- **The cells:** 4.3's (question, half), with a question random intercept, on all 165.
+- **"Carried":** the model is fitted on one batch, and its fixed part is carried to the other as
+  an offset (`walkthrough._oos_one`).
+
+| Share explained | Any mention | Load-bearing |
+|---|---|---|
+| Subject alone, in-sample | 27% | 16% |
+| Chance for 13 columns (95th pct) | 14% (23%) | 14% (24%) |
+| Prompt length alone, in-sample | 40% | 9% |
+| Chance for 1 column (95th pct) | 1% (5%) | 1% (5%) |
+| Subject alone, carried 1→2 / 2→1 | 12% / −1% | −21% / −97% |
+| Prompt length alone, carried 1→2 / 2→1 | 44% / 35% | 8% / 9% |
+
+- **Chance** is the same model fitted 500 times with the category labels, or the prompt lengths,
+  shuffled across questions. It was added by Claude Code, as 4.3 does for its seven features.
+  - Subject beats chance for any mention: 10 of 500 shuffles reach 27%.
+  - It does not beat chance for load-bearing mentions: 199 of 500 reach 16%.
+- **Bootstrap CIs** (2,000 draws of the 165; 4.3 used 10,000):
+
+  | Share | Any mention | Load-bearing |
+  |---|---|---|
+  | Subject alone | 0.27 [0.21, 0.56] | 0.16 [0.13, 0.47] |
+  | Prompt length alone | 0.40 [0.24, 0.58] | 0.09 [0.01, 0.23] |
+
+  - The subject bootstrap is biased upwards: its medians are 0.37 and 0.28, above the estimates.
+    A 13-column fit gains from the questions that repeat within a draw.
+  - So its CIs sit high, and the shuffles are the better guide.
+- **Carrying from batch 2 to batch 1** leaves out 5 batch-1 questions, because their categories
+  are not in batch 2: computer science (2) and health (3).
+  - On the same 71 target questions, prompt length alone carries 33% for any mention and 11% for
+    load-bearing mentions, against 35% and 9% on all 76.
+- **Subject's carried share is unstable** (1,000 draws within each batch). It is below zero in
+  this many draws:
+  - any mention: 886 (batch 1 to 2) and 811 (batch 2 to 1);
+  - load-bearing: 982 and 998.
+  - The percentile CIs' lower ends run from −24 to −84, so they are not shown in the table. Their
+    upper ends are 0.23 and 0.25 for any mention, and below zero for load-bearing mentions (−0.08
+    and −0.28).
+- **Prompt length's carried shares** are 4.3's (block 11). They were reproduced.
+- **Claude Code's reading:** many of the 14 categories have only a handful of questions. Fitted on
+  one batch, their coefficients do not transfer. Prompt length alone does better in-sample, and
+  it carries over.
+
+**Possible post text** (Claude Code's suggestion, for 4.2):
+- "MMLU-Pro subject adds nothing once prompt length and question type are accounted for
+  (likelihood-ratio test p 0.84 for mentions and 0.80 for load-bearing mentions; exploratory)."

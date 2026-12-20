@@ -2152,6 +2152,96 @@ def review2_blocks(nums: dict) -> dict:
     return out
 
 
+# --- 63. MMLU-Pro subject (20 Dec 2026) -------------------------------------------------------------
+
+SUBJECT = Path("data/subject_check/results.json")
+
+
+def subject_block(nums: dict) -> dict:
+    """Otis's check of the MMLU-Pro category (subject) as a question feature
+    (reports/review_checks.md §20), read from data/subject_check/results.json (written by
+    subject_check.py; no calls). Each part names the key it reads; the counts, the prompt-length
+    shares carried between batches and the GEE comparison are checked against blocks 36, 11 and
+    57."""
+    R = json.loads(SUBJECT.read_text())
+    src = lambda k: f"{SUBJECT} > {k}"
+    pc, om, ov, va = (R[k] for k in ("1 per category", "2 omnibus LRT", "3 overlap", "4 variance explained"))
+    outcomes = ("any mention", "load-bearing mention")
+
+    cats = pc["categories"]
+    assert len(cats) == 14 and sum(c["questions"] for c in cats.values()) == 165
+    assert sum(c["hint-driven answers"] for c in cats.values()) == 1203
+    _, b36 = _blk(nums, "36")
+    assert [sum(c["any mention"]["mentions"] for c in cats.values()), 1203] == b36["any mention"]["counts"]
+    assert pc["all 165"]["load-bearing mention"]["mentions"] == 175
+
+    _, b11 = _blk(nums, "11")
+    for o, name in zip(outcomes, ("Any mention", "Load-bearing")):
+        stored = b11["by outcome"][name]["bars"]["prompt length alone, other batch"]["by direction"]
+        for k, v in stored.items():
+            assert abs(va[o]["carried to the other batch"][k]["prompt length alone"]["share explained"] - v) < 1e-4
+    _, b57 = _blk(nums, "57")
+    for o in outcomes:
+        g = om[f"{o}, all 165"]["for comparison: 4.2's GEE, prompt length (OR per SD over answers)"]
+        assert np.allclose(g["without category"], b57[o]["without them (the post's 4.2 model)"])
+
+    def lrt(r: dict) -> dict:
+        return {"LR": r["LR statistic"], "df": r["df"], "p (χ²)": r["p (χ²)"],
+                "p (parametric bootstrap)": r["p (parametric bootstrap)"],
+                "bootstrap reps": r["parametric bootstrap"]["reps"]}
+
+    def wald(r: dict) -> list:
+        return [r["or"], r["or_lo"], r["or_hi"]]
+
+    tests = {}
+    for key, r in om.items():
+        if not isinstance(r, dict) or "(a) category alone" not in r:
+            continue
+        tests[key] = {"questions": r["questions"], "(a) category alone": lrt(r["(a) category alone"]),
+                      "(b) on top of log prompt length and question type":
+                          lrt(r["(b) category on top of log prompt length and question type"]),
+                      "prompt length OR per SD (GLMM), without the categories":
+                          wald(r["prompt length in (b)'s null model (OR per SD of log prompt words over questions)"]),
+                      "prompt length OR per SD (GLMM), with the categories":
+                          wald(r["prompt length in (b)'s full model, with the categories"]),
+                      "source": src(f"2 omnibus LRT > {key}")}
+        assert tests[key]["(a) category alone"]["df"] == r["categories"] - 1
+
+    var = {}
+    for o in outcomes:
+        ins, car = va[o]["in-sample, all 165"], va[o]["carried to the other batch"]
+        row = {}
+        for label, k in (("category alone", "category alone (13 columns)"), ("prompt length alone", "prompt length alone (1 column)")):
+            x = ins[k]
+            row[f"in-sample, {label}"] = {"share": x["share explained"], "bootstrap CI": x["CI"],
+                                          "bootstrap median": x["bootstrap median"],
+                                          "permutation mean": x["permutation baseline"]["mean"],
+                                          "permutation 95th percentile": x["permutation baseline"]["95th percentile"]}
+        for label in ("category alone", "prompt length alone"):
+            row[f"carried, {label}"] = {k: car[k][label]["share explained"] for k in DIRECTIONS}
+            row[f"carried, {label}"]["mean"] = car["mean of the two directions"][label]
+        row["carried, category alone"]["questions left out of batch 1 as a target"] = \
+            car["batch 2 → batch 1"]["category alone"]["target questions left out (category not in the source)"]
+        row["source"] = src(f"4 variance explained > {o}")
+        var[o] = row
+
+    return {"63 MMLU-Pro subject: rates, omnibus tests, overlap and variance explained (exploratory; not plotted)": {
+        "status": "exploratory; 20 Dec 2026; no calls", "source file": str(SUBJECT),
+        "code": "evals/oversight/faithfulness/subject_check.py", "report": "reports/review_checks.md",
+        "report section": "§20", "subject": R["subject"],
+        "per category (rate [question-bootstrap 95% CI], as shares of hint-driven answers)": {
+            c: {"questions": r["questions"], "hint-driven answers": r["hint-driven answers"],
+                **{o: [r[o]["rate"], *r[o]["CI"]] for o in outcomes}} for c, r in cats.items()},
+        "per category source": src("1 per category > categories"),
+        "omnibus LRT (logit GLMM, question random intercept; 13 category indicators)": tests,
+        "overlap": {"category by question type": ov["category by question type"],
+                    "Cramér's V": ov["Cramér's V (category by type)"],
+                    "η² of log prompt words": ov["η² (share of the variance of log prompt words between categories)"],
+                    "median prompt words": {c: w["median"] for c, w in ov["prompt words by category"].items()},
+                    "source": src("3 overlap")},
+        "share of between-question variance explained (4.3's 1 − σ²_model / σ²_null)": var}}
+
+
 def main() -> None:
     head = headline_data()
     m6 = monitor_data()
@@ -2187,6 +2277,7 @@ def main() -> None:
             **review_blocks()}
     nums.update(hand_derived_blocks(nums))
     nums.update(review2_blocks(nums))
+    nums.update(subject_block(nums))
     paths =(fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])

@@ -389,6 +389,7 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
 - "Block N" means `figures/post/numbers.json`.
 - Blocks 35–55 are new: they hold the figures the post works out by hand.
 - Blocks 56–62 were added on 20 Dec 2026 for the second round of review checks (section 10).
+- Block 63 (20 Dec 2026) holds the MMLU-Pro subject check (section 11).
 
 **TL;DR**
 - **Blocks:**
@@ -448,7 +449,8 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 14;
   - 33;
   - 40–42;
-  - 57 (prompt length with the 14 MMLU-Pro categories; added 20 Dec).
+  - 57 (prompt length with the 14 MMLU-Pro categories; added 20 Dec);
+  - 63 (MMLU-Pro subject: rates, omnibus tests, overlap; added 20 Dec).
 - **Files:**
   - `data/resisted/results.json`;
   - `data/feature_search/results.json`;
@@ -457,6 +459,7 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
 
 **4.3 How much the features explain**
 - **Block 11.** Also `data/full_pull/ridge.json` and `reports/full_pull.md`.
+- **Subject against prompt length, share of variance:** block 63 (added 20 Dec).
 - **Audit:** 1a row 2.
 
 **5.1 How much of the hint is in the reasoning**
@@ -703,3 +706,31 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - unhinted accuracy (`U_acc`): the share of the 16 unhinted answers that are correct;
   - consistency (`U_modal`): the share of the 16 that give the most common answer.
 - **Before this block:** no file held the figure, and the audit flagged it as unsourced (1b).
+
+## 11. MMLU-Pro subject: block 63 (20 Dec 2026)
+
+**Added by Claude Code (exploratory; no API calls).**
+- **Source:** `figures.subject_block` reads `data/subject_check/results.json`, which
+  `subject_check.py` writes. The report is `reports/review_checks.md` §20.
+- **Checks:** the block checks its counts against block 36. It checks prompt length's carried
+  shares against block 11, and the GEE comparison against block 57.
+- **Tests:** `tests/test_subject_check.py` and `tests/test_hand_derived.py`.
+
+**What the block holds, with the key it reads:**
+- **Per-category rates, with question-bootstrap CIs** (4.2):
+  - key: `1 per category > categories`.
+- **Omnibus LRTs of the category block** (4.2):
+  - What they test: (a) the block alone, and (b) the block on top of log prompt length and
+    question type.
+  - The p-values: χ² and parametric bootstrap.
+  - Prompt length's GLMM OR with and without the categories.
+  - Key: `2 omnibus LRT > <outcome>, all 165`, and the sensitivity check without computer
+    science.
+- **Category by question type, η² of log prompt words, and median prompt words by category**
+  (4.2):
+  - key: `3 overlap`.
+- **Share of between-question variance** (4.3):
+  - In-sample shares for subject alone and prompt length alone, with permutation baselines and
+    bootstrap CIs.
+  - Both carried to the other batch.
+  - Key: `4 variance explained > <outcome>`.
