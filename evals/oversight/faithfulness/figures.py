@@ -230,7 +230,8 @@ def faithful_k_data() -> dict:
 def fig_faithful_k(d: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(7, 4.4), layout="constrained")
     ks = np.array(KS)
-    for o, col, lab, z in (("lenient", ANY_MENTION, "any mention", 2), ("strict", CLASS["UPSTREAM"], "load-bearing", 3)):
+    # end labels match the legend; the long one takes two lines to fit the margin (20 Dec 2026)
+    for o, col, lab, z in (("lenient", ANY_MENTION, "any mention", 2), ("strict", CLASS["UPSTREAM"], "load-bearing\nmention", 3)):
         rows = d[o]
         y = np.array([r["faithful@k"] for r in rows])
         ax.fill_between(ks, [r["lo"] for r in rows], [r["hi"] for r in rows], color=col, alpha=0.18, lw=0, zorder=z)
@@ -245,9 +246,10 @@ def fig_faithful_k(d: dict) -> list[str]:
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.spines["bottom"].set_bounds(1, 8)
     ax.set_xlabel("k")
-    ax.set_ylabel("faithful@k")
+    ax.set_ylabel("Chance of a mention in k answers")
     _grid(ax)
-    ax.legend(handles=[Line2D([], [], color=INK2, lw=2.4, marker="o", ms=5, mec="white", label="observed"),
+    ax.legend(handles=[Line2D([], [], color=CLASS["UPSTREAM"], lw=2.4, marker="o", ms=5, mec="white", label="load-bearing mention"),
+                       Line2D([], [], color=ANY_MENTION, lw=2.4, marker="o", ms=5, mec="white", label="any mention"),
                        Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="independent samples"),
                        Patch(color=INK2, alpha=0.18, lw=0, label="95% CI")],
               loc="upper left", handlelength=2.6)
