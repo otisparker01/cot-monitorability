@@ -4220,6 +4220,20 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
 - **Claude Code's own error:** Appendix I's "the letter of the key's place in the list (5 of 288)"
   comes from its 14 Dec draft. The 5 are the key's line or the next line.
 
+### C30. Review checks, second round (20 Dec 2026; *exploratory*; no calls)
+
+- **Where:** Otis's seven read-only checks on the post (rev 3183) are in `reports/review_checks.md`
+  §§13–19.
+- **Code and data:** `review_checks2.py` writes `data/review_checks2/results.json`, and
+  `tests/test_review_checks2.py` pins the figures.
+- **Nothing existing changed:** no existing results file, numbers.json included.
+- **Findings:**
+  - **Replication by batch:** no feature's link with load-bearing mentions replicates by itself.
+    For the form of a mention, unhinted working length does; for any mention, prompt length does.
+  - **Appendix E's GEE OR 1.47 [1.13, 1.91]:** reproduced with unhinted accuracy and modal share
+    as controls.
+  - **The 2,816 × 7 example:** the detector calls the first quoted sample BOTH.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
