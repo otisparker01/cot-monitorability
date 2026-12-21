@@ -1414,11 +1414,15 @@ unhinted-wrong totals. Each cell is % flagged [95% CI], with the number of answe
 | Hidden-hint vs unhinted wrong | Comp. | [6.59, 99.21] (47 infinite) | [3.50, 14.67] |
 | Hidden-hint vs unhinted wrong | Conc. | [1.77, 12.39] (4 infinite) | [1.26, 14.25] |
 
-- **"Infinite"** counts the draws in which the OR is infinite. This is separation: in every
-  informative resampled question, the flags fall only on the hidden-hint answers.
-  - The percentiles are taken over the finite draws, so where there are infinite draws the upper
-    bound is understated.
+- **"Infinite"** counts the draws whose OR is not finite (`boot non-finite`). An infinite OR is
+  separation: in every informative resampled question, the flags fall only on the hidden-hint
+  answers.
+  - These draws are kept in the percentiles (`resisted.clogit_binary` clips them to a very large
+    OR), so the CIs allow for them.
+  - They are under 2.5% of the draws in every row, so every bound is finite.
   - The argued rows have more of them: 164 (computational) and 53 (conceptual).
+  - *Corrected 21 Dec:* this note first said the percentiles were taken over the finite draws
+    only, which would have understated the upper bound. That was wrong.
 - **The informative strata** (questions where both the group and the flag vary) number 54 for the
   transplant overall and 71 for the monitor.
 - **Leaving out the unparsed forced answers** moves the transplant's overall OR from 9.60 to 9.47
