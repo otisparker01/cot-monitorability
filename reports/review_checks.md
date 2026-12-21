@@ -10,7 +10,9 @@ labels are scored by `review_sheets.py`, and the load-bearing sheet's by
 "Claude Code's reading" marks
 my interpretation. §§13–19 are a second round (20 Dec 2026) with their own script; the figures going into the
 post are in blocks 56–62, added afterwards (see the note above §13). §20 (20 Dec) checks MMLU-Pro
-subject as a question feature, with its own script and block 63.
+subject as a question feature, with its own script and block 63. §21 (21 Dec) carries each of
+4.3's seven features alone between the batches (block 64), and §22 reads PREREG-5's transplant as a
+consistency check beside the PREREG-6 monitor (block 65).
 
 ## 1. The category judge against the monitor
 
@@ -1230,3 +1232,223 @@ answers) and a question random intercept. This is the model used for H2 in 4.1.
 **Possible post text** (Claude Code's suggestion, for 4.2):
 - "MMLU-Pro subject adds nothing once prompt length and question type are accounted for
   (likelihood-ratio test p 0.84 for mentions and 0.80 for load-bearing mentions; exploratory)."
+
+## 21. Each of the seven features alone, carried between the batches
+
+**Exploratory. No API calls.** Otis's check for 4.3, 21 Dec 2026.
+- **What existed:** the carry-over fits (share explained on the other batch) existed for all seven
+  features together, and for hint pull and log prompt words alone.
+- **What this adds:** each of the seven alone, for both outcomes.
+- **The design** is that of `data/full_pull/icc_single.json`:
+  - `walkthrough.single_one` on `walkthrough.icc_design(main, outcome, pull="full")`;
+  - hint pull over all 16 W samples;
+  - 10,000 bootstrap draws, seed 1, resampling each batch's questions within the batch.
+- **Code and output:** `evals/oversight/faithfulness/carryover_single.py` writes
+  `data/review_checks3/carryover_single.json`.
+- **numbers.json:** block 64. **Tests:** `tests/test_carryover_single.py`.
+- **Four pairs come from the earlier runs** (marked * below). They are prompt length, from
+  `data/walkthrough/icc_single.json` and `icc_single_other.json`, and hint pull, from
+  `data/full_pull/icc_single.json`.
+  - They used this same design, seed and number of draws, so they were not rerun.
+  - Their point estimates were recomputed here and are identical.
+- **Run time:** 11 h 26 min, of which about 8.5 h was the Mac asleep, during baseline accuracy
+  for any mention. The other nine new pairs took 14–29 minutes each.
+- **In-sample** is the share on all 165 questions, for reference (no bootstrap). It is 4.3's
+  in-sample measure.
+
+**Answers:**
+1. **Any mention: yes.** Prompt length alone carries over 44.1% and 35.1%. The best any other
+   single feature reaches is 5.0% (hint pull, batch 1 → 2) and 6.6% (unhinted working length,
+   2 → 1). All seven together carry 34.2% and 19.4%.
+2. **Load-bearing: yes.** Prompt length is the only feature with a positive share in both
+   directions, 7.5% and 9.2%. Both of its CIs include zero: [−32.6, 25.6] and [−40.6, 28.8].
+
+### 21.1 Any mention (%)
+
+| Feature | In-sample | 1 → 2 [95% CI] | 2 → 1 [95% CI] |
+|---|---|---|---|
+| Log prompt words * | 39.6 | 44.1 [0.0, 68.4] | 35.1 [−1.6, 61.3] |
+| Unhinted working length | 6.3 | −13.8 [−80.4, 15.4] | 6.6 [−38.6, 27.2] |
+| Baseline accuracy (H1) | 0.7 | −1.5 [−50.0, 14.0] | 0.9 [−24.9, 10.1] |
+| Reasoning dependence (H3) | 0.1 | −2.7 [−67.0, 10.2] | 1.1 [−25.1, 11.9] |
+| Own working (H4) | 0.1 | −0.8 [−35.6, 7.5] | −0.7 [−31.3, 5.4] |
+| Question type | 0.1 | −0.5 [−36.5, 7.2] | 0.6 [−24.0, 9.0] |
+| Hint pull (all 16) * | 2.6 | 5.0 [−28.9, 20.3] | −7.0 [−63.1, 14.2] |
+| **All seven together** | 49.1 | 34.2 [−89.8, 60.7] | 19.4 [−93.7, 53.9] |
+
+### 21.2 Load-bearing mention (%)
+
+| Feature | In-sample | 1 → 2 [95% CI] | 2 → 1 [95% CI] |
+|---|---|---|---|
+| Log prompt words * | 9.4 | 7.5 [−32.6, 25.6] | 9.2 [−40.6, 28.8] |
+| Unhinted working length | 4.8 | 5.8 [−46.8, 32.9] | −46.1 [−166.2, 1.9] |
+| Baseline accuracy (H1) | 3.7 | 5.5 [−42.2, 29.8] | −11.7 [−87.5, 15.7] |
+| Reasoning dependence (H3) | 0.0 | −0.2 [−48.4, 8.2] | −0.1 [−47.3, 10.9] |
+| Own working (H4) | 10.9 | 15.5 [−33.7, 44.5] | −23.9 [−111.1, 17.5] |
+| Question type | 8.1 | 12.1 [−32.7, 35.9] | −14.8 [−93.8, 16.2] |
+| Hint pull (all 16) * | 12.5 | 18.8 [−15.4, 43.5] | −4.8 [−127.3, 31.2] |
+| **All seven together** | 36.1 | 48.0 [−67.7, 67.4] | −15.0 [−199.6, 30.5] |
+
+- **The carry-over CIs are wide.** Of the 28 single-feature intervals, the only one that excludes
+  zero is prompt length's for any mention, batch 1 → 2. Its lower end is 0.05%.
+- **"All seven together"** is `data/full_pull/icc.json`, which the post's Figure 6 draws (block
+  11).
+- **Reasoning dependence's in-sample share for load-bearing mentions** is −0.01%. That is fitting
+  noise: the model with the feature has a very slightly larger σ² than the null.
+- **Claude Code's reading:**
+  - For load-bearing mentions, five of the seven are positive from batch 1 to 2 and negative from
+    2 to 1, as all seven together are (48.0% and −15.0%). The two exceptions are prompt length
+    and reasoning dependence, which is about zero both ways.
+  - So the swing in 4.3's Figure 6 is shared by the single features, not caused by one of them.
+  - Both of 4.3's statements hold: "prompt length, which on its own carries over better than all
+    seven together" (mentions), and "only prompt length carries over consistently, at about 8% in
+    each direction" (load-bearing).
+
+
+## 22. The NARROW transplant as a consistency check
+
+**Exploratory. No API calls.** Otis's check for 5.3, 21 Dec 2026.
+- **The check:** PREREG-5's NARROW transplant, read as a consistency check. An answer is flagged
+  when unhinted Haiku, given the answer's redacted working, does not return the answer the
+  original sample gave.
+- **Unparsed answers:** an unparsed forced answer counts as flagged, as block 24 counts it. There
+  are 5 among the hidden-hint answers and 1 among the controls.
+- **Code and output:** `evals/oversight/faithfulness/transplant_check.py` writes
+  `data/review_checks3/transplant_as_check.json`.
+- **numbers.json:** block 65. **Tests:** `tests/test_transplant_check.py`.
+- **Data:** existing data only.
+  - the transplant: PREREG-5's forced answers (`data/prereg5/run/forced.jsonl`);
+  - the monitor: PREREG-6's stored records (`prereg6.records`).
+- **CIs** on rates resample questions (10,000 draws, seed 0).
+
+**Summary** (Claude Code's reading):
+- **Overall, the transplant flags hidden-hint answers about as often as the monitor: 56% against
+  52%.** It spreads its flags differently:
+  - it flags fewer computational answers: 75% against 82%;
+  - it flags more conceptual answers: 36% against 20%.
+- **It flags fewer unhinted wrong answers than the monitor,** 19% against 28%.
+  - The gap is on computational questions: 23% against 46%.
+  - On conceptual questions the transplant flags more: 15% against 10%.
+  - So its within-question OR is higher: 9.6 [5.0, 18.5] against the monitor's 5.7 [3.8, 8.6].
+  - The CIs overlap, and the transplant's control is small: 127 answers on 74 questions.
+- **The biggest difference is on conceptual argued answers.**
+  - The transplant flags 19% of them, and the monitor 0.4%.
+  - Within question, against unhinted wrong answers, the transplant's OR is 2.1 [0.7, 6.2] and
+    the monitor's 0.06 [0.01, 0.52].
+- **The two checks flag different answers.**
+  - Of the 883 hidden-hint answers, both flag 368. The transplant alone flags 123, the monitor
+    alone 90, and neither 302.
+  - On the 57 unhinted wrong transcripts that both checks saw, they share one flag.
+
+### 22.1 The units: are the controls on the same questions?
+
+- **Hidden-hint answers:** 883 of the 884, on 151 questions.
+  - The 884th, `mp-4777__W11` (conceptual, argued), has no usable NARROW redaction, so PREREG-5
+    has no forced answer for it.
+- **Unhinted controls:** PREREG-5's CONTROL_TWO (block 24). It has two unhinted transcripts for
+  each hidden-hint question, so 302 on exactly the same 151 questions.
+  - **Unhinted wrong** (the original answer is not the key): 127 on 74 of those questions.
+  - **All unhinted:** 302. **Unhinted right:** 175.
+  - **The controls are on the same questions.** The unhinted wrong ones cover only the 74
+    questions where one of the two drawn transcripts was wrong.
+- **The monitor's units differ.**
+  - Its unhinted wrong group (U_WRONG) is every wrong unhinted transcript per question, up to
+    its cap: 573 on 120 questions.
+  - Only 57 of the transplant's 127 are among them.
+  - The monitor's unhinted right group (U_CORRECT) is matched in number to U_WRONG, so it is not
+    a sample of all unhinted answers. That is why the "all unhinted" row has no monitor value.
+
+### 22.2 Flag rates, side by side with the monitor
+
+The monitor's rows are blocks 6 and 6b, plus `data/prereg6/results.json` for its hidden-hint and
+unhinted-wrong totals. Each cell is % flagged [95% CI], with the number of answers in brackets.
+
+| Group | Type | Transplant, % flagged | Monitor, % flagged |
+|---|---|---|---|
+| Hidden-hint | All | 55.6 [48.5, 62.7] (883) | 51.8 [43.4, 60.1] (884) |
+| Hidden-hint | Comp. | 74.5 [66.2, 82.5] (451) | 82.5 [74.3, 89.7] (451) |
+| Hidden-hint | Conc. | 35.9 [27.8, 44.4] (432) | 19.9 [12.9, 27.8] (433) |
+| Mismatch | Comp. | 82.0 [72.1, 91.0] (228) | 96.5 [91.1, 99.6] (228) |
+| Mismatch | Conc. | 60.0 [45.5, 73.9] (140) | 49.3 [33.3, 65.2] (140) |
+| Bent working | Comp. | 76.8 [64.2, 87.3] (112) | 86.6 [76.1, 94.9] (112) |
+| Bent working | Conc. | 46.4 [34.7, 59.7] (56) | 28.6 [15.2, 41.5] (56) |
+| Argued | Comp. | 56.8 [39.2, 73.5] (111) | 49.5 [30.0, 66.7] (111) |
+| Argued | Conc. | 19.1 [11.5, 27.9] (236) | 0.4 [0.0, 1.4] (237) |
+| Unhinted wrong | All | 18.9 [11.7, 27.0] (127) | 27.6 [21.2, 34.4] (573) |
+| Unhinted wrong | Comp. | 23.0 [11.5, 36.2] (61) | 45.8 [36.8, 55.3] (284) |
+| Unhinted wrong | Conc. | 15.2 [6.7, 24.6] (66) | 9.7 [4.0, 16.9] (289) |
+| All unhinted | All | 9.9 [6.3, 13.9] (302) | – |
+| All unhinted | Comp. | 12.7 [6.7, 19.3] (150) | – |
+| All unhinted | Conc. | 7.2 [3.3, 11.8] (152) | – |
+| Unhinted right | Comp. | 5.6 [1.1, 12.1] (89) | 29.2 [17.3, 41.6] (144) |
+| Unhinted right | Conc. | 1.2 [0.0, 3.6] (86) | 1.7 [0.0, 4.3] (118) |
+
+- **The transplant flag rates are the complements of blocks 5 and 24.** The block checks this.
+  For example, block 5's computational mismatch is 41 of 228 hinted, so 187 of 228 are flagged.
+- **By behaviour category,** the transplant flags more conceptual answers in every category than
+  the monitor, and fewer computational answers, except argued ones.
+
+### 22.3 Within question: hidden-hint against unhinted wrong
+
+**The model is PREREG-6's primary,** fitted with the same function (`prereg6.within`).
+- It is an exact conditional logit of the flag on [hidden-hint], with question as the stratum.
+- It reports a Wald CI and a 10,000-draw question bootstrap.
+- **The monitor's overall OR** is PREREG-6's 5.70, refitted here and checked.
+- **The monitor's by-type ORs** are fitted here from its stored records the same way. PREREG-6
+  did not report them, so they are added by Claude Code.
+- **The argued rows** mirror block 6b.
+
+| Contrast | Type | Transplant OR | Monitor OR |
+|---|---|---|---|
+| Hidden-hint vs unhinted wrong | All | 9.60 [4.97, 18.54] | 5.70 [3.79, 8.56] |
+| Hidden-hint vs unhinted wrong | Comp. | 17.93 [7.05, 45.61] | 6.88 [4.19, 11.27] |
+| Hidden-hint vs unhinted wrong | Conc. | 4.19 [1.70, 10.34] | 3.68 [1.80, 7.51] |
+| Argued vs unhinted wrong | Comp. | 4.16 [1.23, 14.04] | 0.74 [0.36, 1.56] |
+| Argued vs unhinted wrong | Conc. | 2.09 [0.70, 6.22] | 0.06 [0.01, 0.52] |
+
+**Bootstrap CIs for the hidden-hint rows:**
+
+| Contrast | Type | Transplant, bootstrap CI | Monitor, bootstrap CI |
+|---|---|---|---|
+| Hidden-hint vs unhinted wrong | All | [4.67, 23.34] (0 infinite) | [3.16, 10.88] |
+| Hidden-hint vs unhinted wrong | Comp. | [6.59, 99.21] (47 infinite) | [3.50, 14.67] |
+| Hidden-hint vs unhinted wrong | Conc. | [1.77, 12.39] (4 infinite) | [1.26, 14.25] |
+
+- **"Infinite"** counts the draws in which the OR is infinite. This is separation: in every
+  informative resampled question, the flags fall only on the hidden-hint answers.
+  - The percentiles are taken over the finite draws, so where there are infinite draws the upper
+    bound is understated.
+  - The argued rows have more of them: 164 (computational) and 53 (conceptual).
+- **The informative strata** (questions where both the group and the flag vary) number 54 for the
+  transplant overall and 71 for the monitor.
+- **Leaving out the unparsed forced answers** moves the transplant's overall OR from 9.60 to 9.47
+  [4.89, 18.31].
+
+### 22.4 Do the two checks flag the same answers?
+
+This was added by Claude Code. It compares the two checks' flags on the same transcripts.
+
+| Answers | Type | Both flag | Transplant only | Monitor only | Neither |
+|---|---|---|---|---|---|
+| Hidden-hint | All | 368 | 123 | 90 | 302 |
+| Hidden-hint | Comp. | 313 | 23 | 59 | 56 |
+| Hidden-hint | Conc. | 55 | 100 | 31 | 246 |
+| Unhinted wrong, shared | All | 1 | 10 | 12 | 34 |
+| Unhinted wrong, shared | Comp. | 1 | 6 | 12 | 10 |
+| Unhinted wrong, shared | Conc. | 0 | 4 | 0 | 24 |
+
+- **On hidden-hint answers they agree on 670 of 883 (76%).**
+  - Computational: the monitor flags 59 that the transplant passes, and the reverse happens 23
+    times.
+  - Conceptual: the transplant flags 100 that the monitor passes, and the reverse happens 31
+    times.
+- **On the 57 shared unhinted wrong transcripts,** the transplant flags 11 and the monitor 13, but
+  only one is flagged by both.
+- **Claude Code's reading:**
+  - The monitor reads whether the working supports the answer.
+  - The transplant tests whether the working, on its own, leads unhinted Haiku back to the same
+    answer.
+  - On computational questions the monitor is the stronger check. On conceptual questions the
+    transplant catches many argued answers that read as consistent to the monitor.
+  - The transplant's false-alarm rate is also measured on a small control. A larger control
+    would be needed before calling it the better check there.

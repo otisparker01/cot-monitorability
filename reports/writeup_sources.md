@@ -390,6 +390,8 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
 - Blocks 35–55 are new: they hold the figures the post works out by hand.
 - Blocks 56–62 were added on 20 Dec 2026 for the second round of review checks (section 10).
 - Block 63 (20 Dec 2026) holds the MMLU-Pro subject check (section 11).
+- Blocks 64 and 65 (21 Dec 2026) hold the single-feature carry-over (4.3) and the transplant read as a
+  consistency check (5.3); see section 12.
 
 **TL;DR**
 - **Blocks:**
@@ -460,6 +462,7 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
 **4.3 How much the features explain**
 - **Block 11.** Also `data/full_pull/ridge.json` and `reports/full_pull.md`.
 - **Subject against prompt length, share of variance:** block 63 (added 20 Dec).
+- **Each of the seven alone, carried between batches:** block 64 (added 21 Dec).
 - **Audit:** 1a row 2.
 
 **5.1 How much of the hint is in the reasoning**
@@ -499,6 +502,7 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 22 (judge against monitor);
   - 30 (sheet A);
   - 48 and 54.
+- **The transplant as a consistency check, beside the monitor:** block 65 (added 21 Dec).
 - **The primary OR 5.70:** `data/prereg6/results.json`.
 - **Audit:** L6, D2.
 
@@ -734,3 +738,33 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
     bootstrap CIs.
   - Both carried to the other batch.
   - Key: `4 variance explained > <outcome>`.
+
+## 12. Blocks 64 and 65 (21 Dec 2026)
+
+**Added by Claude Code (exploratory; no API calls).**
+
+**Block 64: each of 4.3's seven features alone, carried between the batches** (4.3; report §21)
+- **Source:** `figures.carryover_block` reads `data/review_checks3/carryover_single.json`, which
+  `carryover_single.py` writes.
+- **What it holds,** for each feature and outcome:
+  - the share explained in each direction, with its bootstrap CI;
+  - the in-sample share;
+  - the two answers.
+  - Key: `by outcome > <outcome> > <feature>`, and `answers`.
+- **Checks:** prompt length, hint pull and all seven together equal block 11, which Figure 6 draws.
+- **Four pairs come from earlier runs:** prompt length from `data/walkthrough/icc_single*.json`,
+  and hint pull from `data/full_pull/icc_single.json`.
+
+**Block 65: PREREG-5's NARROW transplant as a consistency check** (5.3; report §22)
+- **Source:** `figures.transplant_check_block` reads
+  `data/review_checks3/transplant_as_check.json`, which `transplant_check.py` writes.
+- **What it holds:**
+  - transplant flag rates for the hidden-hint answers, the unhinted wrong and all unhinted
+    controls, and each behaviour group, by type;
+  - the within-question ORs (`prereg6.within`, as PREREG-6's primary);
+  - the monitor's rows;
+  - the two checks' flags on the same answers.
+- **Checks:** the flag counts are the complements of blocks 5 and 24, and the monitor's rows equal
+  block 6.
+- **The monitor's within-question ORs by type** are fitted from PREREG-6's stored records. Its
+  results file did not hold them.

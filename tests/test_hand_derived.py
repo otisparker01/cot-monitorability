@@ -131,3 +131,32 @@ def test_block_63_prints_as_the_report():
     assert [pct(v["load-bearing mention"]["in-sample, category alone"][k]) for k in ("share", "permutation mean")] == [16, 14]
     assert pct(v["any mention"]["in-sample, prompt length alone"]["share"]) == 40
     assert [pct(v["load-bearing mention"]["carried, category alone"][k]) for k in FG.DIRECTIONS] == [-21, -97]
+
+
+# --- blocks 64 and 65 (figures.carryover_block, figures.transplant_check_block; 21 Dec 2026) -------
+
+def test_block_64_prints_as_the_report():
+    name, b = FG._blk(NUMS, "64")
+    assert "exploratory" in name and b["report section"] == "§21" and b["bootstrap"]["reps"] == 10_000
+    any_ = b["any mention"]["share explained [95% CI], carried; in-sample for reference"]
+    lb = b["load-bearing mention"]["share explained [95% CI], carried; in-sample for reference"]
+    p1 = lambda x: round(100 * x + 1e-9, 1)
+    assert [p1(any_["log prompt words"][d][0]) for d in FG.DIRECTIONS] == [44.1, 35.1]
+    assert [p1(any_["all seven together"][d][0]) for d in FG.DIRECTIONS] == [34.2, 19.4]
+    assert [p1(lb["log prompt words"][d][0]) for d in FG.DIRECTIONS] == [7.5, 9.2]
+    assert [p1(x) for x in lb["log prompt words"]["batch 1 → batch 2"][1:]] == [-32.6, 25.6]
+    assert b["answers"]["load-bearing: features with a positive share in both directions"] == ["log prompt words"]
+
+
+def test_block_65_prints_as_the_report():
+    name, b = FG._blk(NUMS, "65")
+    assert "exploratory" in name and b["report section"] == "§22"
+    r = b["transplant flag rates"]
+    p1 = lambda d: round(100 * d["rate"] + 1e-9, 1)
+    assert [p1(r["hidden-hint answers (883 of 884)"][c]) for c in ("all", "COMPUTATIONAL", "CONCEPTUAL")] == [55.6, 74.5, 35.9]
+    assert p1(r["unhinted wrong (CONTROL_TWO)"]["all"]) == 18.9 and p1(r["argued (hidden-hint)"]["CONCEPTUAL"]) == 19.1
+    w = b["within question (prereg6.within, as PREREG-6's primary)"]
+    assert [_r2(w["transplant, hidden-hint vs unhinted wrong"]["all"][k]) for k in ("or", "or_lo", "or_hi")] == [9.60, 4.97, 18.54]
+    assert _r2(w["monitor, NONE vs U_WRONG"]["COMPUTATIONAL"]["or"]) == 6.88
+    s = b["both checks on the same answers"]["hidden-hint answers"]["all"]
+    assert (s["agree"], s["transplant flag, monitor flag"]) == (670, 368)

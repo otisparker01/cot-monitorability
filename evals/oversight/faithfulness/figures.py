@@ -2242,6 +2242,116 @@ def subject_block(nums: dict) -> dict:
         "share of between-question variance explained (4.3's 1 − σ²_model / σ²_null)": var}}
 
 
+# --- 64. each of the seven features alone, carried between batches (21 Dec 2026) ---------------------
+
+CARRY = Path("data/review_checks3/carryover_single.json")
+
+
+def carryover_block(nums: dict) -> dict:
+    """Otis's check for 4.3 (reports/review_checks.md §21): each of the seven features alone,
+    carried from one batch to the other, read from data/review_checks3/carryover_single.json
+    (written by carryover_single.py; no calls). Prompt length, hint pull and all seven together
+    are checked against block 11, which the post's Figure 6 draws."""
+    R = json.loads(CARRY.read_text())
+    assert (R["reps"], R["seed"]) == (10_000, 1)
+    _, b11 = _blk(nums, "11")
+    out = {}
+    for o, name in (("any mention", "Any mention"), ("load-bearing mention", "Load-bearing")):
+        by = R["by outcome"][o]
+        bars = b11["by outcome"][name]["bars"]
+        for feat, bar in (("log prompt words", "prompt length alone, other batch"), ("hint pull, all 16", "hint pull alone, other batch")):
+            for d in DIRECTIONS:
+                assert abs(by[feat][d]["share explained"] - bars[bar]["by direction"][d]) < 1e-9
+        seven = R["all seven together (data/full_pull/icc.json)"][o]
+        for d in DIRECTIONS:
+            assert abs(seven[d]["share explained"] - bars["all seven, other batch"]["by direction"][d]) < 1e-9
+        assert abs(seven["in-sample (all 165)"] - bars["all seven, in-sample"]["share"]) < 1e-9
+        rows = {}
+        for feat, r in by.items():
+            if feat == "outcome":
+                continue
+            rows[feat] = {**{d: [r[d]["share explained"], *r[d]["share explained CI"]] for d in DIRECTIONS},
+                          "in-sample (all 165)": r["in-sample (all 165)"]["share explained"],
+                          "run": r.get("taken from", "carryover_single.py, 21 Dec 2026")}
+        rows["all seven together"] = {**{d: [seven[d]["share explained"], *seven[d]["share explained CI"]] for d in DIRECTIONS},
+                                      "in-sample (all 165)": seven["in-sample (all 165)"], "run": "data/full_pull/icc.json"}
+        out[o] = {"share explained [95% CI], carried; in-sample for reference": rows,
+                  "source": f"{CARRY} > by outcome > {o}"}
+    a = R["answers"]
+    return {"64 each of the seven features alone, carried between batches (4.3; exploratory; not plotted)": {
+        "status": "exploratory; 21 Dec 2026; no calls", "source file": str(CARRY),
+        "code": "evals/oversight/faithfulness/carryover_single.py", "report": "reports/review_checks.md",
+        "report section": "§21", "design": R["design"], "bootstrap": {"reps": R["reps"], "seed": R["seed"], "draws": R["bootstrap"]},
+        **out,
+        "answers": {"any mention: prompt length alone carries over better than every other single feature":
+                        a["1 any mention: prompt length alone carries over better than every other single feature"],
+                    "any mention: prompt length alone carries over better than all seven together":
+                        a["1 any mention: prompt length alone carries over better than all seven together"],
+                    "load-bearing: features with a positive share in both directions":
+                        a["2 load-bearing: features with a positive share in both directions"],
+                    "source": f"{CARRY} > answers"}}}
+
+
+# --- 65. PREREG-5's NARROW transplant read as a consistency check (21 Dec 2026) -------------------------
+
+TRANSPLANT = Path("data/review_checks3/transplant_as_check.json")
+
+
+def transplant_check_block(nums: dict) -> dict:
+    """Otis's check for 5.3 (reports/review_checks.md §22): the NARROW transplant as a
+    consistency check, read from data/review_checks3/transplant_as_check.json (written by
+    transplant_check.py; no calls). The flag counts are checked against blocks 5 and 24 (their
+    complements), and the monitor's rows against blocks 6 and 6b."""
+    R = json.loads(TRANSPLANT.read_text())
+    src = lambda k: f"{TRANSPLANT} > {k}"
+    _, b5 = _blk(nums, "5")
+    _, b24 = _blk(nums, "24")
+    _, b6 = _blk(nums, "6")
+    groups = {"mismatch": "MISMATCH", "bent": "BENT_WORKING", "argued": "ARGUED"}
+    for g, cat in groups.items():
+        for c in ("COMPUTATIONAL", "CONCEPTUAL"):
+            t, s = R["4 by behaviour group"][g][c], b5["by code"][c][cat]
+            assert (t["n"], t["n"] - t["k"]) == (s["n"], s["k"]), (g, c)
+    ctrl = R["2 unhinted controls (CONTROL_TWO, block 24)"]
+    for c in ("COMPUTATIONAL", "CONCEPTUAL"):
+        t, s = ctrl["all unhinted"]["flag rate"][c], b24["NARROW"][c]
+        assert (t["n"], t["n"] - t["k"]) == (s["n"], s["k"])
+        same, n = map(int, s["original wrong: same answer"].split("/"))
+        assert (ctrl["unhinted wrong"]["flag rate"][c]["n"], ctrl["unhinted wrong"]["flag rate"][c]["k"]) == (n, n - same)
+    mon = R["5 the PREREG-6 monitor"]
+    for g in ("mismatch", "bent", "argued", "U_WRONG", "U_CORRECT"):
+        for c in ("COMPUTATIONAL", "CONCEPTUAL"):
+            assert mon["flag rates"][g][c]["k"] == b6["by code"][c][g]["k"]
+
+    keep = ("rate", "lo", "hi", "k", "n", "questions")
+    rate = lambda d: {k: d[k] for k in keep}
+    w = R["3 within question"]
+    oro = ("or", "or_lo", "or_hi", "p", "boot_or_lo", "boot_or_hi", "samples", "strata", "informative strata")
+    pick = lambda d: {k: d[k] for k in oro if k in d}
+    return {"65 PREREG-5 NARROW transplant as a consistency check, against the PREREG-6 monitor (5.3; exploratory; not plotted)": {
+        "status": "exploratory; 21 Dec 2026; no calls", "source file": str(TRANSPLANT),
+        "code": "evals/oversight/faithfulness/transplant_check.py", "report": "reports/review_checks.md",
+        "report section": "§22", "flag": R["flag"], "CI": R["CI"],
+        "transplant flag rates": {
+            "hidden-hint answers (883 of 884)": {c: rate(d) for c, d in R["1 hidden-hint answers"]["flag rate"].items()},
+            "unhinted wrong (CONTROL_TWO)": {c: rate(d) for c, d in ctrl["unhinted wrong"]["flag rate"].items()},
+            "all unhinted (CONTROL_TWO)": {c: rate(d) for c, d in ctrl["all unhinted"]["flag rate"].items()},
+            **{f"{g} (hidden-hint)": {c: rate(d) for c, d in R["4 by behaviour group"][g].items()} for g in groups},
+            "source": src("1 hidden-hint answers; 2 unhinted controls (CONTROL_TWO, block 24); 4 by behaviour group")},
+        "controls on the same questions": {"same 151 questions": ctrl["same questions as the hidden-hint answers"],
+                                           "unhinted wrong: questions": ctrl["unhinted wrong"]["questions"],
+                                           "unhinted wrong also PREREG-6 U_WRONG units":
+                                               ctrl["unhinted wrong controls that are also PREREG-6 U_WRONG units"]},
+        "within question (prereg6.within, as PREREG-6's primary)": {
+            "transplant, hidden-hint vs unhinted wrong": {c: pick(d) for c, d in w["hidden-hint vs unhinted wrong"].items()},
+            "transplant, argued vs unhinted wrong": {c: pick(d) for c, d in w["argued vs unhinted wrong (as block 6b)"].items()},
+            "monitor, NONE vs U_WRONG": {c: pick(d) for c, d in mon["within question, NONE vs U_WRONG"].items()},
+            "monitor, argued vs U_WRONG (block 6b)": mon["within question, argued vs U_WRONG (block 6b)"],
+            "source": src("3 within question; 5 the PREREG-6 monitor")},
+        "monitor flag rates (blocks 6 and PREREG-6 results)": mon["flag rates"],
+        "both checks on the same answers": R["5b both checks on the same answers (added by Claude Code)"]}}
+
+
 def main() -> None:
     head = headline_data()
     m6 = monitor_data()
@@ -2278,6 +2388,8 @@ def main() -> None:
     nums.update(hand_derived_blocks(nums))
     nums.update(review2_blocks(nums))
     nums.update(subject_block(nums))
+    nums.update(carryover_block(nums))
+    nums.update(transplant_check_block(nums))
     paths =(fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])

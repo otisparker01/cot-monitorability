@@ -4259,6 +4259,31 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
     chance.
   - **Carried to the other batch,** subject's share is near zero or negative.
 
+### C32. Each of 4.3's seven features alone, carried between batches (21 Dec 2026; *exploratory*; no calls)
+
+- **Where:** `reports/review_checks.md` §21. `carryover_single.py` writes
+  `data/review_checks3/carryover_single.json` (10,000 draws, seed 1, as
+  `data/full_pull/icc_single.json`). The figures are in numbers.json block 64.
+- **Reused pairs:** prompt length's and hint pull's runs were taken from their files (same
+  design, seed and draws). Their points were recomputed and are identical.
+- **Run time:** 11 h 26 min, of which about 8.5 h was the Mac asleep.
+- **Any mention:** prompt length alone carries over 44.1% and 35.1%. No other single feature
+  passes 6.6%, and all seven together carry 34.2% and 19.4%.
+- **Load-bearing:** prompt length is the only feature positive in both directions (7.5% and
+  9.2%), with both CIs including zero.
+
+### C33. PREREG-5's NARROW transplant as a consistency check (21 Dec 2026; *exploratory*; no calls)
+
+- **Where:** `reports/review_checks.md` §22. `transplant_check.py` writes
+  `data/review_checks3/transplant_as_check.json`. The figures are in numbers.json block 65.
+- **Flag rates:**
+  - hidden-hint answers: 55.6% (74.5% computational, 35.9% conceptual);
+  - unhinted wrong controls: 18.9% (127 on 74 of the same 151 questions).
+- **Within question (PREREG-6's model):** OR 9.60 [4.97, 18.54], against the monitor's 5.70. By
+  type, 17.9 against 6.9 (computational) and 4.2 against 3.7 (conceptual).
+- **Conceptual argued answers:** the transplant flags 19.1%, the monitor 0.4%.
+- **Agreement:** the two checks agree on 670 of the 883 hidden-hint answers.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
