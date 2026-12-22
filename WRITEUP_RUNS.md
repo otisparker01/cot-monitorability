@@ -4284,6 +4284,22 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
 - **Conceptual argued answers:** the transplant flags 19.1%, the monitor 0.4%.
 - **Agreement:** the two checks agree on 670 of the 883 hidden-hint answers.
 
+### C34. PREREG-8: the transplant as a second consistency check (registered 22 Dec 2026)
+
+- **Plan:** `PREREG-8.md`. Code: `evals/oversight/faithfulness/prereg8.py`. Tests:
+  `tests/test_prereg8.py`. Data: `data/prereg8/`.
+- **Name:** Otis's message called it PREREG-7, which is already the topical-padding run.
+- **Design:** check B (the NARROW transplant, 3 samples, flagged at 2 of 3) against check A (the
+  PREREG-6 monitor) on identical units: 883 hidden-hint answers and PREREG-6's 528 unhinted wrong
+  answers on the same questions.
+  - 471 of the 528 need redacting; 3,293 new forced answers are needed.
+- **Step 0:** PREREG-5's forced answers were drawn at the API default temperature (1.0). No
+  temperature is set anywhere in the request path. Also, 112 of the 733 byte-identical
+  NARROW/STRICT request pairs got different letters.
+- **Registration commit:** (recorded in the next commit).
+- **Cap:** not set. Otis's message gave it as a placeholder, so no paid call is made until Otis
+  gives one.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
