@@ -1,0 +1,35 @@
+{
+ "approvals": [
+  {
+   "at": "2026-12-22T00:34",
+   "cap": 20.0
+  }
+ ],
+ "redaction": {
+  "calls": 472,
+  "input_tokens": 1110788,
+  "output_tokens": 155557,
+  "usd": 3.777146,
+  "status": {
+   "ok": 471
+  },
+  "resent": 1,
+  "failed": [],
+  "finished": "2026-12-22T00:39"
+ },
+ "forced": {
+  "calls": 3293,
+  "requests": 3293,
+  "input_tokens": 3227880,
+  "output_tokens": 15118,
+  "usd": 1.651735,
+  "unparsed or missing": 10,
+  "stop reasons": {
+   "end_turn": 3226,
+   "max_tokens": 67
+  },
+  "finished": "2026-12-22T00:43"
+ },
+ "stops": [],
+ "ended": "done"
+}
