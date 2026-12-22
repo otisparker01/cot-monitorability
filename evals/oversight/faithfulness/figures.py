@@ -1015,7 +1015,8 @@ def monitor_three_data(block6: dict) -> dict:
     recs = UC.records()
     saved = json.loads(UC.RESULTS.read_text())["2 flag rates by kind and type"]
     out = {"exploratory": "10 Dec 2026; reports/ucorrect_behaviour_results.md and reports/argued_uwrong_results.md",
-           "plotted": "Figure 10 (fig6_monitor_flags) since 10 Dec 2026: the hidden-hint (NONE) and unhinted wrong "
+           "plotted": "Figure 10 (fig6_monitor_flags) from 10 to 22 Dec 2026, still drawn; since 22 Dec Figure 10 "
+                      "is fig10_monitor_transplant (block 66). It drew the hidden-hint (NONE) and unhinted wrong "
                       "(U_WRONG) cells. The unhinted right (U_CORRECT) cells are no longer plotted (dropped later on "
                       "10 Dec); their numbers stay here and in block 20",
            "groups plotted": list(PLOT_GROUPS),
@@ -2356,9 +2357,8 @@ def transplant_check_block(nums: dict) -> dict:
 
 PREREG8 = Path("data/prereg8/results.json")
 P8_NAME = ("66 PREREG-8: the transplant (B, 2 of 3 samples) against the PREREG-6 monitor (A) on identical "
-           "units (5.3; pre-registered; draft figure fig10_prereg8_draft, not in the post)")
-P8_ROWS = (("A", "A. Monitor (PREREG-6): flags an answer that does not follow from its working"),
-           ("B", "B. Transplant: flags an answer when 2 of 3 unhinted answers differ"))
+           "units (5.3; pre-registered; Figure 10 since 22 Dec 2026, fig10_monitor_transplant)")
+P8_ROWS = (("A", "A. Monitor"), ("B", "B. Transplant"))     # Otis, 22 Dec: the short titles
 P8_GROUP = {"HH": "NONE", "UW": "U_WRONG"}       # PREREG-8's groups as Figure 10's
 
 
@@ -2399,9 +2399,9 @@ def prereg8_block(nums: dict) -> dict:
             fig["by code"][code][kind] = {c: {P8_GROUP[g]: {**rate(cat["flag rates"][c][code][kind][g]),
                                                              "plotted": cat["flag rates"][c][code][kind][g]["n"] >= MIN_N}
                                               for g in P8.GROUPS} for c, _ in P8_ROWS}
-    fig["exploratory"] = ("B's unhinted wrong bars (the hatched bars in row B), by the adapted category judge's labels: "
-                          "Otis, 22 Dec 2026, marked exploratory and not a registered test. PREREG-8 §6.3 lists the "
-                          "rates as a secondary description, with no test on them")
+    fig["registered"] = ("every bar is a PREREG-8 §6.3 registered descriptive rate (flag rate by category, type and "
+                         "group, for both checks; no test on them). The draft (fig10_prereg8_draft, kept) marked B's "
+                         "unhinted wrong bars exploratory; Otis dropped the mark on 22 Dec 2026")
     fig["note"] = ("both rows on PREREG-8's identical units (883 hidden-hint, the unhinted wrong answers on the same "
                    "questions); row A's unhinted wrong bars therefore differ slightly from Figure 10's, which use all "
                    "573 of PREREG-6's U_WRONG units")
@@ -2432,8 +2432,10 @@ def prereg8_block(nums: dict) -> dict:
 
 
 def fig_prereg8_draft(d: dict) -> list[str]:
-    """A draft in Figure 10's style for PREREG-8 (22 Dec 2026; not in the post): row A the monitor,
-    row B the transplant, each with Figure 10's two panels (computational, conceptual). Colour is the
+    """Figure 10 since 22 Dec 2026 (fig10_monitor_transplant), from the PREREG-8 draft: row A the
+    monitor, row B the transplant, each with the old Figure 10's two panels (computational,
+    conceptual). Otis's final changes: the short row titles, no asterisks and no footnote. The
+    draft's files (fig10_prereg8_draft) are kept as committed; this function no longer draws them. Colour is the
     behaviour category, the fill the group (solid hidden-hint, cross-hatched unhinted wrong), each
     bar with its question-cluster CI, its percentage and its n beneath. Labels that clash shrink
     as in Figure 10."""
@@ -2444,11 +2446,9 @@ def fig_prereg8_draft(d: dict) -> list[str]:
 def _fig_prereg8_draft(d: dict) -> list[str]:
     fig = plt.figure(figsize=(7, 9.0), layout="constrained")
     fig.get_layout_engine().set(hspace=0.06, h_pad=0.04)
-    gs = fig.add_gridspec(4, 2, height_ratios=[0.001, 1, 1, 0.001])
+    gs = fig.add_gridspec(3, 2, height_ratios=[0.001, 1, 1])
     lax = fig.add_subplot(gs[0, :])
     lax.axis("off")
-    fax = fig.add_subplot(gs[3, :])
-    fax.axis("off")
     w, gap, n_y = 0.82, 0.7, -0.025
     axes, items = {}, []
     first = None
@@ -2470,8 +2470,6 @@ def _fig_prereg8_draft(d: dict) -> list[str]:
                     ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
                                 ecolor=INK, elinewidth=1.2, capsize=2.5, zorder=3)
                     lab = f"{r['rate']:.1%}" if 0 < r["rate"] < 0.01 else f"{r['rate']:.0%}"
-                    if check == "B" and g == "U_WRONG":
-                        lab += "*"
                     t = ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=LABEL_PT, color=INK)
                     items.append({"ax": ax, "cluster": (check, code, kind), "t": t, "bar": bar})
             ax.set_xticks([])
@@ -2494,10 +2492,6 @@ def _fig_prereg8_draft(d: dict) -> list[str]:
     ci = _ci_handle()
     _two_row_legend(lax, kinds, groups + [ci], handlelength=2.0, handleheight=1.0, columnspacing=1.0,
                     handler_map={ci: _ci_handler()})
-    fax.text(-0.07, 1.0, "* Exploratory: the transplant's flag rate on unhinted wrong answers by the category judge's "
-             "labels (not a registered test).\nBoth rows on PREREG-8's units: 883 hidden-hint answers and the unhinted "
-             "wrong answers on the same questions.", fontsize=7.5, color=INK2, ha="left", va="top",
-             transform=fax.transAxes)
     fig.canvas.draw()
     rend = fig.canvas.get_renderer()
     smaller, left_off = {}, []
@@ -2520,7 +2514,7 @@ def _fig_prereg8_draft(d: dict) -> list[str]:
         if clash():
             left_off += [" / ".join(key)] * len(_fits(ax, [it["t"] for it in its], [it["bar"] for it in its]))
     d["bar labels"] = {"smaller font (pt)": smaller, "left off": left_off}
-    return _save(fig, "fig10_prereg8_draft")
+    return _save(fig, "fig10_monitor_transplant")
 
 
 def main() -> None:

@@ -14,7 +14,7 @@ subject as a question feature, with its own script and block 63. §21 (21 Dec) c
 4.3's seven features alone between the batches (block 64), and §22 reads PREREG-5's transplant as a
 consistency check beside the PREREG-6 monitor (block 65). §23 (22 Dec) is pre-registered
 (PREREG-8): the transplant, sampled three times, against the monitor on identical units (block 66;
-draft figure fig10_prereg8_draft).
+Figure 10 since 22 Dec, fig10_monitor_transplant).
 
 ## 1. The category judge against the monitor
 
@@ -1470,8 +1470,8 @@ exploratory check. Parts that go beyond the plan are marked.
   - **A:** the monitor's stored verdict.
 - **Code and output:** `evals/oversight/faithfulness/prereg8.py` writes `data/prereg8/results.json`.
 - **numbers.json:** block 66. **Tests:** `tests/test_prereg8.py`.
-- **Draft figure:** `figures/post/fig10_prereg8_draft.png`, in Figure 10's style (§23.8). It is
-  not placed in the post.
+- **Figure 10:** `figures/post/fig10_monitor_transplant.png` (§23.8), final since 22 Dec. The
+  draft, `fig10_prereg8_draft.png`, is kept.
 
 **Summary** (Claude Code's reading):
 - **The primary is supported.** Within question, B flags hidden-hint answers more often than
@@ -1567,9 +1567,10 @@ This is in the tables above, in the Comp. and Conc. rows.
 
 ### 23.4 By behaviour category (secondary 2)
 
-**Flag rate by category** (n in brackets). These are Figure 10's cells, on PREREG-8's units.
+**Flag rate by category** (n in brackets). These are Figure 10's cells (§23.8), on PREREG-8's
+units.
 
-| Type | Category | B: HH | B: UW * | A: HH | A: UW |
+| Type | Category | B: HH | B: UW | A: HH | A: UW |
 |---|---|---|---|---|---|
 | Comp. | Mismatch | 82% (228) | 44% (54) | 96% (228) | 74% (54) |
 | Comp. | Bent working | 76% (112) | 33% (103) | 87% (112) | 60% (103) |
@@ -1578,12 +1579,11 @@ This is in the tables above, in the Comp. and Conc. rows.
 | Conc. | Bent working | 50% (56) | 38% (16) | 29% (56) | 19% (16) |
 | Conc. | Argued | 19% (236) | 7% (210) | 0.4% (236) | 0.5% (210) |
 
-- **\* Exploratory** (Otis, 22 Dec): B's flag rate on unhinted wrong answers by the category
-  judge's labels, as Figure 10 shows A's. It is not a registered test. The plan's §6.3 lists these
-  rates as a secondary description, with no test on them.
-- **The unhinted wrong answers' categories** are the adapted judge's, as in Figure 10.
-- **A's unhinted wrong cells here are on 528 units,** against Figure 10's 573. So they differ
-  slightly from Figure 10.
+- **These are the plan's registered descriptive rates** (§6.3), with no test on them.
+- **The unhinted wrong answers' categories** are the adapted judge's, as in the old Figure 10
+  (`fig6_monitor_flags`).
+- **A's unhinted wrong cells here are on 528 units,** against the old Figure 10's 573. So they
+  differ slightly from it.
 
 **Each hidden-hint category against all unhinted wrong answers of its type, within question:**
 OR [Wald 95% CI]. This is as block 6b did for argued answers, extended to all three categories
@@ -1655,16 +1655,20 @@ This is the ratio OR_B / OR_A. Both are refitted on the same resampled questions
 - **Sensitivity:** leaving out units with an unparsed or missing answer (9 hidden-hint, 3
   unhinted wrong) gives B 6.10 [4.28, 8.69] and A 5.43 [3.60, 8.19].
 
-### 23.8 The draft figure
+### 23.8 The figure (Figure 10)
 
-`figures/post/fig10_prereg8_draft.png` (and `.svg`) is drawn by `figures.fig_prereg8_draft`.
+`figures/post/fig10_monitor_transplant.png` (and `.svg`) is drawn by `figures.fig_prereg8_draft`.
+It became Figure 10 on 22 Dec (Otis).
 - **Layout:**
-  - Row A is the monitor and row B the transplant.
-  - Each row has Figure 10's two panels and its encoding: colour for category; solid for
+  - Row A, "A. Monitor", is the monitor; row B, "B. Transplant", is the transplant.
+  - Each row has the old Figure 10's two panels and its encoding: colour for category; solid for
     hidden-hint, hatched for unhinted wrong; the CI, the percentage and n beneath.
-- **The exploratory bars** (B's unhinted wrong bars) carry an asterisk, explained in a footnote.
+- **Every bar is a registered descriptive rate** (§6.3), so none is marked.
 - **Both rows are on PREREG-8's units.**
-- It is not placed in the post. That is Otis's call.
+- **The draft is kept** (`fig10_prereg8_draft.png` and `.svg`, as committed).
+  - It had longer row titles, an asterisk on B's unhinted wrong bars and a footnote.
+  - The code no longer draws it.
+- **The old Figure 10** (`fig6_monitor_flags`, block 6d) is still drawn.
 
 **Claude Code's reading:**
 - Measured by how well it separates hidden-hint answers from unhinted wrong ones within

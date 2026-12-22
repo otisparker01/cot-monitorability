@@ -182,5 +182,7 @@ def test_block_66_prints_as_the_report():
     a = b["agreement of A and B"]["HH"]["all"]
     assert (a["both flag"], a["B only"], a["A only"], a["neither"], _r2(a["kappa"])) == (371, 121, 87, 304, 0.53)
     assert _r2(b["spend"]["total usd"]) == 5.43
-    cat = b["draft figure data (flag rate by category, type, group and check)"]["by code"]["CONCEPTUAL"]["argued"]
+    fd = b["draft figure data (flag rate by category, type, group and check)"]
+    assert "Figure 10" in name and "exploratory" not in fd and "§6.3" in fd["registered"]   # Otis, 22 Dec
+    cat = fd["by code"]["CONCEPTUAL"]["argued"]
     assert (round(100 * cat["B"]["NONE"]["rate"]), round(100 * cat["B"]["U_WRONG"]["rate"])) == (19, 7)

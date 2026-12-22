@@ -506,7 +506,8 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 48 and 54.
 - **The transplant as a consistency check, beside the monitor:** block 65 (added 21 Dec).
 - **PREREG-8, the transplant (3 samples) against the monitor on identical units:** block 66 (added
-  22 Dec; pre-registered). The draft figure is `figures/post/fig10_prereg8_draft.png`.
+  22 Dec; pre-registered). It is drawn in Figure 10 since 22 Dec:
+  `figures/post/fig10_monitor_transplant.png`, which replaces block 6d's `fig6_monitor_flags`.
 - **The primary OR 5.70:** `data/prereg6/results.json`.
 - **Audit:** L6, D2.
 
@@ -786,12 +787,13 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - ORs by type and by category;
   - agreement, the ratio of B's OR to A's, the descriptive tables and the sensitivity check;
   - the spend;
-  - the draft figure's data.
+  - the figure's data (Figure 10).
 - **Checks:**
   - every flag count is recounted from `prereg8.table()`;
   - B1 on the hidden-hint answers equals block 65's 491;
   - the primary OR is refitted.
-- **The draft figure** `figures/post/fig10_prereg8_draft.png` is drawn by
-  `figures.fig_prereg8_draft`. It is not in the post.
-- **Exploratory bars:** B's unhinted wrong bars by category are exploratory (Otis, 22 Dec). The
-  figure's asterisk and footnote say so.
+- **Figure 10** (since 22 Dec): `figures/post/fig10_monitor_transplant.png`, drawn by
+  `figures.fig_prereg8_draft` from the block's figure data. The draft
+  (`fig10_prereg8_draft.png`) is kept as committed.
+- **Every bar is a registered descriptive rate** (PREREG-8 §6.3). The draft's exploratory mark was
+  dropped (Otis, 22 Dec).

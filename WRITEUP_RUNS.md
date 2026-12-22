@@ -4320,8 +4320,11 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
   - **Argued answers:** B separates them (OR 2.5 computational, 2.1 conceptual); A does not
     (0.74, 0.06).
   - **No drift** between sample 1 (1 Dec) and samples 2–3 (22 Dec).
-- **Draft figure:** `figures/post/fig10_prereg8_draft.png`, in Figure 10's style with A and B
-  side by side. B's unhinted wrong bars by category are exploratory (Otis).
+- **Figure 10** (final, 22 Dec): `figures/post/fig10_monitor_transplant.png`, with A and B side by
+  side and the row titles "A. Monitor" and "B. Transplant".
+  - Every bar is a registered descriptive rate (§6.3). Otis dropped the draft's exploratory mark
+    and footnote.
+  - The draft, `fig10_prereg8_draft.png`, is kept.
 - **Spend:** recorded here only. The Part C spend table below stops at December's first round
   (PREREG-7's $13.05 is in C27).
 

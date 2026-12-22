@@ -1648,7 +1648,7 @@
  },
  "6d PREREG-6 monitor flag rates by behaviour category, three groups (Figure 10; exploratory, paid)": {
   "exploratory": "10 Dec 2026; reports/ucorrect_behaviour_results.md and reports/argued_uwrong_results.md",
-  "plotted": "Figure 10 (fig6_monitor_flags) since 10 Dec 2026: the hidden-hint (NONE) and unhinted wrong (U_WRONG) cells. The unhinted right (U_CORRECT) cells are no longer plotted (dropped later on 10 Dec); their numbers stay here and in block 20",
+  "plotted": "Figure 10 (fig6_monitor_flags) from 10 to 22 Dec 2026, still drawn; since 22 Dec Figure 10 is fig10_monitor_transplant (block 66). It drew the hidden-hint (NONE) and unhinted wrong (U_WRONG) cells. The unhinted right (U_CORRECT) cells are no longer plotted (dropped later on 10 Dec); their numbers stay here and in block 20",
   "groups plotted": [
    "NONE",
    "U_WRONG"
@@ -8732,7 +8732,7 @@
    "monitor unparsed (left out)": 0
   }
  },
- "66 PREREG-8: the transplant (B, 2 of 3 samples) against the PREREG-6 monitor (A) on identical units (5.3; pre-registered; draft figure fig10_prereg8_draft, not in the post)": {
+ "66 PREREG-8: the transplant (B, 2 of 3 samples) against the PREREG-6 monitor (A) on identical units (5.3; pre-registered; Figure 10 since 22 Dec 2026, fig10_monitor_transplant)": {
   "status": "pre-registered (PREREG-8.md, registration b484210); run 22 Dec 2026",
   "source file": "data/prereg8/results.json",
   "code": "evals/oversight/faithfulness/prereg8.py",
@@ -9707,7 +9707,7 @@
      }
     }
    },
-   "exploratory": "B's unhinted wrong bars (the hatched bars in row B), by the adapted category judge's labels: Otis, 22 Dec 2026, marked exploratory and not a registered test. PREREG-8 \u00a76.3 lists the rates as a secondary description, with no test on them",
+   "registered": "every bar is a PREREG-8 \u00a76.3 registered descriptive rate (flag rate by category, type and group, for both checks; no test on them). The draft (fig10_prereg8_draft, kept) marked B's unhinted wrong bars exploratory; Otis dropped the mark on 22 Dec 2026",
    "note": "both rows on PREREG-8's identical units (883 hidden-hint, the unhinted wrong answers on the same questions); row A's unhinted wrong bars therefore differ slightly from Figure 10's, which use all 573 of PREREG-6's U_WRONG units",
    "bar labels": {
     "smaller font (pt)": {},
