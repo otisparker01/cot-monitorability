@@ -4296,9 +4296,19 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
 - **Step 0:** PREREG-5's forced answers were drawn at the API default temperature (1.0). No
   temperature is set anywhere in the request path. Also, 112 of the 733 byte-identical
   NARROW/STRICT request pairs got different letters.
-- **Registration commit:** (recorded in the next commit).
-- **Cap:** not set. Otis's message gave it as a placeholder, so no paid call is made until Otis
-  gives one.
+- **Registration commit:** `b484210` (22 Dec 2026).
+- **Estimate** (count_tokens, free; `data/prereg8/estimate.json`), at batch prices:
+
+  | Item | Calls | Expected | Worst case |
+  |---|---|---|---|
+  | Redaction (Opus 5.5) | 471 | $3.98 | $11.26 |
+  | Forced answers (Haiku 4.5) | 3,293 | $1.86 | $2.21 |
+  | **Total** | | **$5.84** | **$13.47** |
+
+  - The worst case assumes PREREG-5's largest redaction output (1,521 tokens) on every call, plus
+    20%. PREREG-5's mean on unhinted controls was 297.
+- **Cap:** not set. Otis's message gave it as a placeholder, so no paid call has been made. The
+  run needs `--run --cap X` with X at or above $13.47, since the gate is the worst case.
 
 ### Spend in Part C
 

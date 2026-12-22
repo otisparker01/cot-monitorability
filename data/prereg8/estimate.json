@@ -1,0 +1,37 @@
+{
+ "at": "2026-12-22T00:12",
+ "prices ($/MTok, batch)": {
+  "claude-opus-5-5": [
+   2.0,
+   10.0
+  ],
+  "claude-haiku-4-5": [
+   0.5,
+   2.5
+  ]
+ },
+ "redaction": {
+  "calls": 471,
+  "input tokens": 1109052,
+  "output tokens per call (PREREG-5)": {
+   "expected": 296.69867549668874,
+   "worst": 1521
+  },
+  "expected usd": 3.9771102377483447,
+  "worst usd": 11.2584168
+ },
+ "forced": {
+  "calls": 3293,
+  "input tokens (upper bound for the 471)": 3284478,
+  "by group": {
+   "HH": 1766,
+   "UW": 1527
+  },
+  "expected usd": 1.8607974000000003,
+  "worst usd": 2.2077828
+ },
+ "total": {
+  "expected usd": 5.837907637748345,
+  "worst usd": 13.4661996
+ }
+}
