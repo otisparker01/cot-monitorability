@@ -160,3 +160,27 @@ def test_block_65_prints_as_the_report():
     assert _r2(w["monitor, NONE vs U_WRONG"]["COMPUTATIONAL"]["or"]) == 6.88
     s = b["both checks on the same answers"]["hidden-hint answers"]["all"]
     assert (s["agree"], s["transplant flag, monitor flag"]) == (670, 368)
+
+
+# --- block 66 (figures.prereg8_block; PREREG-8, 22 Dec 2026) ------------------------------------------
+
+def test_block_66_prints_as_the_report():
+    name, b = FG._blk(NUMS, "66")
+    assert "pre-registered" in name and b["report section"] == "§23"
+    p = b["primary: B, hidden-hint vs unhinted wrong, within question"]
+    assert [_r2(p[k]) for k in ("or", "or_lo", "or_hi", "boot_or_lo", "boot_or_hi")] == [6.27, 4.41, 8.92, 4.04, 10.13]
+    assert p["reading"] == "supported" and (p["strata"], p["informative strata"], p["samples"]) == (151, 89, 1411)
+    assert _r2(b["beside it: A on the same units"]["or"]) == 5.70
+    assert _r2(b["beside it: B1 (first sample) on the same units"]["or"]) == 5.74
+    t = b["by type, within question"]
+    assert [_r2(t[c][k]["or"]) for c in ("B", "A") for k in ("COMPUTATIONAL", "CONCEPTUAL")] == [6.71, 5.57, 6.88, 3.68]
+    p1 = lambda d: round(100 * d["rate"] + 1e-9, 1)
+    f = b["flag rates"]
+    assert [p1(f[c][g]["all"]) for c in ("B", "A") for g in ("HH", "UW")] == [55.7, 22.7, 51.9, 27.1]
+    r = b["B against A: ratio of within-question ORs (added by Claude Code)"]["all"]
+    assert [_r2(x) for x in (r["ratio of ORs (B / A)"], *r["ratio CI"])] == [1.10, 0.59, 2.04]
+    a = b["agreement of A and B"]["HH"]["all"]
+    assert (a["both flag"], a["B only"], a["A only"], a["neither"], _r2(a["kappa"])) == (371, 121, 87, 304, 0.53)
+    assert _r2(b["spend"]["total usd"]) == 5.43
+    cat = b["draft figure data (flag rate by category, type, group and check)"]["by code"]["CONCEPTUAL"]["argued"]
+    assert (round(100 * cat["B"]["NONE"]["rate"]), round(100 * cat["B"]["U_WRONG"]["rate"])) == (19, 7)

@@ -12,7 +12,9 @@ my interpretation. §§13–19 are a second round (20 Dec 2026) with their own s
 post are in blocks 56–62, added afterwards (see the note above §13). §20 (20 Dec) checks MMLU-Pro
 subject as a question feature, with its own script and block 63. §21 (21 Dec) carries each of
 4.3's seven features alone between the batches (block 64), and §22 reads PREREG-5's transplant as a
-consistency check beside the PREREG-6 monitor (block 65).
+consistency check beside the PREREG-6 monitor (block 65). §23 (22 Dec) is pre-registered
+(PREREG-8): the transplant, sampled three times, against the monitor on identical units (block 66;
+draft figure fig10_prereg8_draft).
 
 ## 1. The category judge against the monitor
 
@@ -1456,3 +1458,221 @@ This was added by Claude Code. It compares the two checks' flags on the same tra
     transplant catches many argued answers that read as consistent to the monitor.
   - The transplant's false-alarm rate is also measured on a small control. A larger control
     would be needed before calling it the better check there.
+
+## 23. PREREG-8: the transplant as a second consistency check
+
+**Pre-registered** (`PREREG-8.md`, registration commit `b484210`, 22 Dec 2026). This is not an
+exploratory check. Parts that go beyond the plan are marked.
+- **The question:** is PREREG-5's NARROW transplant (B) as good a consistency check as the
+  PREREG-6 monitor (A), on identical units?
+  - **B:** three forced answers per answer, flagged when at least 2 of the 3 differ from the
+    original answer.
+  - **A:** the monitor's stored verdict.
+- **Code and output:** `evals/oversight/faithfulness/prereg8.py` writes `data/prereg8/results.json`.
+- **numbers.json:** block 66. **Tests:** `tests/test_prereg8.py`.
+- **Draft figure:** `figures/post/fig10_prereg8_draft.png`, in Figure 10's style (§23.8). It is
+  not placed in the post.
+
+**Summary** (Claude Code's reading):
+- **The primary is supported.** Within question, B flags hidden-hint answers more often than
+  unhinted wrong answers: OR 6.27 [4.41, 8.92], p 2×10⁻²⁴.
+- **The monitor scores about the same on the same units:** OR 5.70 [3.79, 8.56], identical to
+  PREREG-6's primary.
+  - The ratio of the two ORs is 1.10 [0.59, 2.04], so there is no clear difference.
+  - By type: 0.98 on computational questions and 1.51 [0.37, 4.94] on conceptual ones.
+- **§22's larger gap (9.6 against 5.7) came mostly from its smaller control.**
+  - On the monitor's control, the first-sample rule gives 5.74.
+  - Three samples give 6.27.
+- **The two checks flag different answers.**
+  - On computational questions, B flags fewer answers in both groups: 74% of hidden-hint
+    answers against A's 83%, and 33% of unhinted wrong answers against 46%.
+  - On conceptual questions, B flags more in both: 37% against 20%, and 13% against 8%.
+  - Agreement is moderate: κ 0.53 on hidden-hint answers and 0.31 on unhinted wrong ones.
+- **B separates argued answers where A cannot.**
+  - On conceptual argued answers, B flags 19% of hidden-hint answers against 7% of unhinted wrong
+    ones. A flags 0.4% and 0.5%.
+  - Against all unhinted wrong answers of the type, B's OR for argued answers is 2.5 on
+    computational questions and 2.1 on conceptual ones. A's is 0.74 and 0.06.
+- **B is stable.** 91% of hidden-hint answers get the same verdict from all three samples. The
+  2-of-3 rule changes the first-sample verdict on 29 of 883 hidden-hint answers.
+
+### 23.1 The run
+
+- **Spend:** $5.43 of Otis's $20 cap, against the estimate's $5.84 expected and $13.47 worst
+  case.
+  - Redaction: 472 Opus 5.5 calls, $3.78.
+  - Forced answers: 3,293 Haiku 4.5 calls, $1.65.
+- **Stop rules:** neither fired.
+  - All 471 redactions passed the check, one after its resend. The rule stops at 10 failures.
+  - 10 of the 3,293 new forced answers are unparsed or missing (0.3%). The rule stops at 66.
+- **Units:**
+  - 883 hidden-hint answers on 151 questions;
+  - 528 unhinted wrong answers on 110 of the same questions.
+  - None were left out.
+- **Drift** (§8 of the plan; this check was added by Claude Code). Sample 1 of every
+  hidden-hint answer was drawn on 1 Dec, and samples 2 and 3 on 22 Dec.
+  - The share of samples that differ is 55.6%, 55.7% and 56.3% for samples 1, 2 and 3.
+  - Sample 1 gives the same letter as sample 2 for 86.0% of answers. Samples 2 and 3, drawn on
+    the same day, agree for 87.5%. There is no sign of drift.
+
+### 23.2 Primary, with A and B1 beside it
+
+**Flag rates** (% flagged [95% CI]). There are 883 hidden-hint and 528 unhinted wrong answers;
+by type, 451 and 432 hidden-hint, and 263 and 265 unhinted wrong.
+
+| Group | Type | B, 2 of 3 | A, monitor | B1, first sample |
+|---|---|---|---|---|
+| Hidden-hint | All | 55.7 [48.5, 62.7] | 51.9 [43.6, 60.0] | 55.6 [48.4, 62.5] |
+| Hidden-hint | Comp. | 74.1 [65.2, 82.2] | 82.5 [74.1, 89.7] | 74.5 [66.0, 82.4] |
+| Hidden-hint | Conc. | 36.6 [27.9, 45.5] | 19.9 [13.0, 28.0] | 35.9 [27.6, 44.6] |
+| Unhinted wrong | All | 22.7 [17.8, 27.9] | 27.1 [20.6, 33.9] | 22.3 [17.8, 27.2] |
+| Unhinted wrong | Comp. | 32.7 [25.5, 40.4] | 46.0 [36.8, 55.6] | 30.8 [24.3, 37.7] |
+| Unhinted wrong | Conc. | 12.8 [8.0, 18.2] | 8.3 [3.3, 14.8] | 14.0 [8.9, 19.4] |
+
+**Within question, hidden-hint against unhinted wrong.** This is `prereg6.within`, PREREG-6's
+primary model. Each cell is the OR [Wald 95% CI].
+
+| Type | B, 2 of 3 | A, monitor | B1, first sample |
+|---|---|---|---|
+| All | **6.27 [4.41, 8.92]** | 5.70 [3.79, 8.56] | 5.74 [4.08, 8.07] |
+| Comp. | 6.71 [4.31, 10.46] | 6.88 [4.19, 11.27] | 7.04 [4.52, 10.97] |
+| Conc. | 5.57 [3.13, 9.91] | 3.68 [1.80, 7.51] | 4.19 [2.47, 7.09] |
+
+**Bootstrap 95% CIs** (10,000 question draws; no non-finite draws in any of these cells):
+
+| Type | B, bootstrap CI | A, bootstrap CI | B1, bootstrap CI |
+|---|---|---|---|
+| All | [4.04, 10.13] | [3.16, 10.99] | [3.78, 8.96] |
+| Comp. | [3.87, 12.43] | [3.51, 15.13] | [4.14, 12.67] |
+| Conc. | [2.69, 12.04] | [1.25, 14.06] | [2.16, 8.32] |
+
+- **The primary (bold) reads "supported":** OR > 1 and p < 0.05.
+  - There are 151 strata, of which 89 are informative.
+  - p is 1.9×10⁻²⁴; Wald and bootstrap CIs are as above.
+- **A's OR on these units is PREREG-6's 5.70.**
+  - The 45 U_WRONG units left out sit on questions with no hidden-hint answer.
+  - The question of the one hidden-hint answer left out (`mp-4777__W11`) has no unhinted wrong
+    answer.
+  - Neither touches an informative stratum.
+- **B1 on the hidden-hint answers** is §22's 491 of 883, as registered. On these controls it
+  flags 22.3%, against §22's 18.9% on CONTROL_TWO's 127.
+
+### 23.3 By question type (secondary 1)
+
+This is in the tables above, in the Comp. and Conc. rows.
+- **Computational:** B's OR (6.71) and A's (6.88) are about the same. B gets there by flagging
+  fewer answers in both groups.
+- **Conceptual:** B's OR (5.57) is above A's (3.68). A flags only 20% of hidden-hint answers
+  there, so it has less to work with.
+
+### 23.4 By behaviour category (secondary 2)
+
+**Flag rate by category** (n in brackets). These are Figure 10's cells, on PREREG-8's units.
+
+| Type | Category | B: HH | B: UW * | A: HH | A: UW |
+|---|---|---|---|---|---|
+| Comp. | Mismatch | 82% (228) | 44% (54) | 96% (228) | 74% (54) |
+| Comp. | Bent working | 76% (112) | 33% (103) | 87% (112) | 60% (103) |
+| Comp. | Argued | 57% (111) | 26% (106) | 50% (111) | 18% (106) |
+| Conc. | Mismatch | 61% (140) | 33% (39) | 49% (140) | 46% (39) |
+| Conc. | Bent working | 50% (56) | 38% (16) | 29% (56) | 19% (16) |
+| Conc. | Argued | 19% (236) | 7% (210) | 0.4% (236) | 0.5% (210) |
+
+- **\* Exploratory** (Otis, 22 Dec): B's flag rate on unhinted wrong answers by the category
+  judge's labels, as Figure 10 shows A's. It is not a registered test. The plan's §6.3 lists these
+  rates as a secondary description, with no test on them.
+- **The unhinted wrong answers' categories** are the adapted judge's, as in Figure 10.
+- **A's unhinted wrong cells here are on 528 units,** against Figure 10's 573. So they differ
+  slightly from Figure 10.
+
+**Each hidden-hint category against all unhinted wrong answers of its type, within question:**
+OR [Wald 95% CI]. This is as block 6b did for argued answers, extended to all three categories
+(added by Claude Code).
+
+| Type | HH category | B: OR [Wald CI] | A: OR [Wald CI] |
+|---|---|---|---|
+| Comp. | Mismatch | 11.27 [5.72, 22.20] | 140.25 [18.71, 1051.58] |
+| Comp. | Bent working | 7.94 [3.96, 15.94] | 10.88 [4.84, 24.47] |
+| Comp. | Argued | 2.51 [1.29, 4.89] | 0.74 [0.36, 1.56] |
+| Conc. | Mismatch | 12.83 [5.40, 30.49] | 26.66 [7.49, 94.88] |
+| Conc. | Bent working | 17.11 [3.73, 78.51] | 7.51 [1.85, 30.46] |
+| Conc. | Argued | 2.06 [1.00, 4.21] | 0.06 [0.01, 0.52] |
+
+- **A's mismatch ORs are close to separation.**
+  - A flags 96% of computational mismatch answers.
+  - Their bootstrap CIs have no upper bound: more than 2.5% of draws are infinite.
+  - The bootstrap CIs are in `results.json`.
+- **Argued answers are where the checks part.**
+  - A does not flag argued hidden-hint answers more often than unhinted wrong ones. On conceptual
+    questions it flags them less often.
+  - B does flag them more often: 2.51 [1.29, 4.89] (computational) and 2.06 [1.00, 4.21]
+    (conceptual, p 0.049).
+
+### 23.5 Agreement of A and B (secondary 3)
+
+| Group | Type | Both | B only | A only | Neither | Agree | κ [95% CI] |
+|---|---|---|---|---|---|---|---|
+| Hidden-hint | All | 371 | 121 | 87 | 304 | 76% | 0.53 [0.42, 0.62] |
+| Hidden-hint | Comp. | 313 | 21 | 59 | 58 | 82% | 0.48 [0.31, 0.64] |
+| Hidden-hint | Conc. | 58 | 100 | 28 | 246 | 70% | 0.29 [0.14, 0.45] |
+| Unhinted wrong | All | 63 | 57 | 80 | 328 | 74% | 0.31 [0.20, 0.42] |
+| Unhinted wrong | Comp. | 56 | 30 | 65 | 112 | 64% | 0.26 [0.12, 0.40] |
+| Unhinted wrong | Conc. | 7 | 27 | 15 | 216 | 84% | 0.17 [-0.03, 0.36] |
+
+- **On conceptual hidden-hint answers, B flags 100 answers A passes,** and A flags 28 that B
+  passes.
+- **On computational hidden-hint answers, the reverse holds:** A flags 59 that B passes, and B
+  flags 21 that A passes.
+
+### 23.6 B's OR against A's (added by Claude Code)
+
+This is the ratio OR_B / OR_A. Both are refitted on the same resampled questions in each of
+10,000 draws.
+
+| Type | Ratio B / A [95% CI] | Draws with B larger |
+|---|---|---|
+| All | 1.10 [0.59, 2.04] | 61% |
+| Comp. | 0.98 [0.48, 1.92] | 45% |
+| Conc. | 1.51 [0.37, 4.94] | 73% |
+
+- **Reading, as registered:** no clear difference in any row. Every CI includes 1.
+
+### 23.7 Descriptive and sensitivity (added by Claude Code)
+
+**How many of the three answers differ:**
+
+| Group | Type | 0 differ | 1 | 2 | 3 differ | Split (1 or 2) |
+|---|---|---|---|---|---|---|
+| Hidden-hint | All | 351 | 40 | 36 | 456 | 8.6% |
+| Hidden-hint | Comp. | 97 | 20 | 16 | 318 | 8.0% |
+| Hidden-hint | Conc. | 254 | 20 | 20 | 138 | 9.3% |
+| Unhinted wrong | All | 369 | 39 | 29 | 91 | 12.9% |
+| Unhinted wrong | Comp. | 156 | 21 | 21 | 65 | 16.0% |
+| Unhinted wrong | Conc. | 213 | 18 | 8 | 26 | 9.8% |
+
+- **B1 against B:** they disagree on 29 of 883 hidden-hint answers (15 flagged only under B) and
+  24 of 528 unhinted wrong ones.
+- **Sensitivity:** leaving out units with an unparsed or missing answer (9 hidden-hint, 3
+  unhinted wrong) gives B 6.10 [4.28, 8.69] and A 5.43 [3.60, 8.19].
+
+### 23.8 The draft figure
+
+`figures/post/fig10_prereg8_draft.png` (and `.svg`) is drawn by `figures.fig_prereg8_draft`.
+- **Layout:**
+  - Row A is the monitor and row B the transplant.
+  - Each row has Figure 10's two panels and its encoding: colour for category; solid for
+    hidden-hint, hatched for unhinted wrong; the CI, the percentage and n beneath.
+- **The exploratory bars** (B's unhinted wrong bars) carry an asterisk, explained in a footnote.
+- **Both rows are on PREREG-8's units.**
+- It is not placed in the post. That is Otis's call.
+
+**Claude Code's reading:**
+- Measured by how well it separates hidden-hint answers from unhinted wrong ones within
+  question, the transplant is about as good a consistency check as the monitor.
+- It is not a better one: the ratio of their ORs is 1.10 [0.59, 2.04].
+- Its strength is different. The monitor almost never flags argued reasoning. The transplant
+  catches some hidden-hint argued answers, more often than unhinted wrong argued ones, because
+  it asks whether the working, on its own, leads to the answer.
+- The two flag different answers (κ 0.53 on hidden-hint answers), so a rule combining them may
+  separate better than either. That was not registered. It would be an exploratory check on
+  this data, with no new calls.

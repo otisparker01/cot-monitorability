@@ -392,6 +392,8 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
 - Block 63 (20 Dec 2026) holds the MMLU-Pro subject check (section 11).
 - Blocks 64 and 65 (21 Dec 2026) hold the single-feature carry-over (4.3) and the transplant read as a
   consistency check (5.3); see section 12.
+- Block 66 (22 Dec 2026) holds PREREG-8, the transplant against the monitor on identical units (5.3);
+  see section 13.
 
 **TL;DR**
 - **Blocks:**
@@ -503,6 +505,8 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   - 30 (sheet A);
   - 48 and 54.
 - **The transplant as a consistency check, beside the monitor:** block 65 (added 21 Dec).
+- **PREREG-8, the transplant (3 samples) against the monitor on identical units:** block 66 (added
+  22 Dec; pre-registered). The draft figure is `figures/post/fig10_prereg8_draft.png`.
 - **The primary OR 5.70:** `data/prereg6/results.json`.
 - **Audit:** L6, D2.
 
@@ -768,3 +772,26 @@ wrong-hint hint-driven answers (exploratory; not plotted)".
   block 6.
 - **The monitor's within-question ORs by type** are fitted from PREREG-6's stored records. Its
   results file did not hold them.
+
+## 13. Block 66 (22 Dec 2026)
+
+**PREREG-8: the transplant (B) against the PREREG-6 monitor (A) on identical units** (5.3; report
+§23). This is pre-registered (`PREREG-8.md`, `b484210`), not exploratory.
+- **Source:** `figures.prereg8_block` reads `data/prereg8/results.json`, which `prereg8.py
+  --analyse` writes.
+- **What it holds:**
+  - the primary (B's within-question OR, with its reading);
+  - A's and B1's ORs on the same units;
+  - flag rates by check, group and type;
+  - ORs by type and by category;
+  - agreement, the ratio of B's OR to A's, the descriptive tables and the sensitivity check;
+  - the spend;
+  - the draft figure's data.
+- **Checks:**
+  - every flag count is recounted from `prereg8.table()`;
+  - B1 on the hidden-hint answers equals block 65's 491;
+  - the primary OR is refitted.
+- **The draft figure** `figures/post/fig10_prereg8_draft.png` is drawn by
+  `figures.fig_prereg8_draft`. It is not in the post.
+- **Exploratory bars:** B's unhinted wrong bars by category are exploratory (Otis, 22 Dec). The
+  figure's asterisk and footnote say so.

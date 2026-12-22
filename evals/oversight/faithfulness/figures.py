@@ -2352,6 +2352,177 @@ def transplant_check_block(nums: dict) -> dict:
         "both checks on the same answers": R["5b both checks on the same answers (added by Claude Code)"]}}
 
 
+# --- 66. PREREG-8 (22 Dec 2026): the transplant (B) against the monitor (A), identical units ---------
+
+PREREG8 = Path("data/prereg8/results.json")
+P8_NAME = ("66 PREREG-8: the transplant (B, 2 of 3 samples) against the PREREG-6 monitor (A) on identical "
+           "units (5.3; pre-registered; draft figure fig10_prereg8_draft, not in the post)")
+P8_ROWS = (("A", "A. Monitor (PREREG-6): flags an answer that does not follow from its working"),
+           ("B", "B. Transplant: flags an answer when 2 of 3 unhinted answers differ"))
+P8_GROUP = {"HH": "NONE", "UW": "U_WRONG"}       # PREREG-8's groups as Figure 10's
+
+
+def prereg8_block(nums: dict) -> dict:
+    """PREREG-8's registered results (data/prereg8/results.json; prereg8.analyse) and the data for
+    the draft figure in Figure 10's style. Checks: every flag count is recounted from
+    prereg8.table(); B1 on the hidden-hint answers is block 65's 491 of 883; the primary OR is
+    refitted without the bootstrap."""
+    from evals.oversight.faithfulness import prereg8 as P8
+
+    R = json.loads(PREREG8.read_text())
+    led = R["ledger"]
+    assert led["ended"] == "done" and not led["stops"]
+    T = P8.table()
+    for c in P8.CHECKS:
+        for g in P8.GROUPS:
+            for code in (None, *P8.CODES):
+                rs = [r for r in T if r["group"] == g and (code is None or r["code"] == code)]
+                d = R["2 flag rates"][c][g]["all" if code is None else code]
+                assert (d["k"], d["n"]) == (sum(r[c] for r in rs), len(rs)), (c, g, code)
+    _, b65 = _blk(nums, "65")
+    assert R["2 flag rates"]["B1"]["HH"]["all"]["k"] == b65["transplant flag rates"]["hidden-hint answers (883 of 884)"]["all"]["k"]
+    G = {g: [r for r in T if r["group"] == g] for g in P8.GROUPS}
+    re_or = P8._within(G["HH"], G["UW"], "B", 0)["or"]
+    assert abs(re_or - R["1 primary: B, HH vs UW within question"]["or"]) < 1e-9
+
+    oro = ("or", "or_lo", "or_hi", "p", "boot_or_lo", "boot_or_hi", "boot non-finite", "samples", "strata",
+           "informative strata", "reading")
+    pick = lambda d: {k: d[k] for k in oro if k in d}  # noqa: E731
+    keep = ("rate", "lo", "hi", "k", "n", "questions")
+    rate = lambda d: {k: d[k] for k in keep}  # noqa: E731
+    src = lambda k: f"{PREREG8} > {k}"  # noqa: E731
+    cat = R["4 by behaviour category"]
+    fig = {"rows": [c for c, _ in P8_ROWS], "by code": {}}
+    for code in CODE_LABEL:
+        fig["by code"][code] = {}
+        for kind, _ in KIND3:
+            fig["by code"][code][kind] = {c: {P8_GROUP[g]: {**rate(cat["flag rates"][c][code][kind][g]),
+                                                             "plotted": cat["flag rates"][c][code][kind][g]["n"] >= MIN_N}
+                                              for g in P8.GROUPS} for c, _ in P8_ROWS}
+    fig["exploratory"] = ("B's unhinted wrong bars (the hatched bars in row B), by the adapted category judge's labels: "
+                          "Otis, 22 Dec 2026, marked exploratory and not a registered test. PREREG-8 §6.3 lists the "
+                          "rates as a secondary description, with no test on them")
+    fig["note"] = ("both rows on PREREG-8's identical units (883 hidden-hint, the unhinted wrong answers on the same "
+                   "questions); row A's unhinted wrong bars therefore differ slightly from Figure 10's, which use all "
+                   "573 of PREREG-6's U_WRONG units")
+    return {P8_NAME: {
+        "status": "pre-registered (PREREG-8.md, registration b484210); run 22 Dec 2026", "source file": str(PREREG8),
+        "code": "evals/oversight/faithfulness/prereg8.py", "report": "reports/review_checks.md", "report section": "§23",
+        "spend": {"redaction usd": led["redaction"]["usd"], "forced usd": led["forced"]["usd"],
+                  "total usd": led["redaction"]["usd"] + led["forced"]["usd"], "cap": led["approvals"][-1]["cap"]},
+        "units": R["units"], "UW left out (redaction failed)": R["UW left out (redaction failed)"],
+        "primary: B, hidden-hint vs unhinted wrong, within question": {
+            **pick(R["1 primary: B, HH vs UW within question"]), "source": src("1 primary: B, HH vs UW within question")},
+        "beside it: A on the same units": pick(R["1 beside it: A on the same units"]),
+        "beside it: B1 (first sample) on the same units": pick(R["1 beside it: B1 on the same units"]),
+        "flag rates": {c: {g: {k: rate(d) for k, d in v.items()} for g, v in R["2 flag rates"][c].items()}
+                       for c in P8.CHECKS},
+        "by type, within question": {c: {k: pick(d) for k, d in v.items()}
+                                     for c, v in R["3 by type: HH vs UW within question"].items()},
+        "by category: each hidden-hint category vs all unhinted wrong of its type, within question": {
+            c: {k: {kd: pick(d) for kd, d in v.items()} for k, v in w.items()}
+            for c, w in cat["HH category vs all UW, within question (as block 6b)"].items()},
+        "agreement of A and B": R["5 agreement of A and B"],
+        "B against A: ratio of within-question ORs (added by Claude Code)":
+            R["6 B against A: ratio of within-question ORs (added by Claude Code)"],
+        "descriptive": R["7 descriptive"],
+        "sensitivity: units with an unparsed answer left out": {
+            c: pick(d) for c, d in R["8 sensitivity: units with an unparsed answer left out"].items()},
+        "draft figure data (flag rate by category, type, group and check)": fig}}
+
+
+def fig_prereg8_draft(d: dict) -> list[str]:
+    """A draft in Figure 10's style for PREREG-8 (22 Dec 2026; not in the post): row A the monitor,
+    row B the transplant, each with Figure 10's two panels (computational, conceptual). Colour is the
+    behaviour category, the fill the group (solid hidden-hint, cross-hatched unhinted wrong), each
+    bar with its question-cluster CI, its percentage and its n beneath. Labels that clash shrink
+    as in Figure 10."""
+    with plt.rc_context({"hatch.linewidth": HATCH_LW}):
+        return _fig_prereg8_draft(d)
+
+
+def _fig_prereg8_draft(d: dict) -> list[str]:
+    fig = plt.figure(figsize=(7, 9.0), layout="constrained")
+    fig.get_layout_engine().set(hspace=0.06, h_pad=0.04)
+    gs = fig.add_gridspec(4, 2, height_ratios=[0.001, 1, 1, 0.001])
+    lax = fig.add_subplot(gs[0, :])
+    lax.axis("off")
+    fax = fig.add_subplot(gs[3, :])
+    fax.axis("off")
+    w, gap, n_y = 0.82, 0.7, -0.025
+    axes, items = {}, []
+    first = None
+    for i, (check, title) in enumerate(P8_ROWS):
+        for j, code in enumerate(CODE_LABEL):
+            ax = fig.add_subplot(gs[i + 1, j], sharey=first) if first else fig.add_subplot(gs[i + 1, j])
+            first = first or ax
+            axes[(check, code)] = ax
+            below = matplotlib.transforms.blended_transform_factory(ax.transData, ax.transAxes)
+            for k, (kind, cat) in enumerate(KIND3):
+                xs = k * (len(PLOT_GROUPS) + gap) + np.arange(len(PLOT_GROUPS))
+                for x, g in zip(xs, PLOT_GROUPS):
+                    r = d["by code"][code][kind][check][g]
+                    ax.text(x, n_y, f"{r['n']}", ha="center", va="top", fontsize=7.5, color=MUTED, transform=below)
+                    if not r["plotted"]:
+                        continue
+                    (bar,) = ax.bar(x, r["rate"], w, color=CAT3_COLOUR[cat], edgecolor="white", linewidth=1,
+                                    hatch=GROUP_HATCH[g], hatchcolor="white", zorder=2)
+                    ax.errorbar(x, r["rate"], yerr=[[r["rate"] - r["lo"]], [r["hi"] - r["rate"]]], fmt="none",
+                                ecolor=INK, elinewidth=1.2, capsize=2.5, zorder=3)
+                    lab = f"{r['rate']:.1%}" if 0 < r["rate"] < 0.01 else f"{r['rate']:.0%}"
+                    if check == "B" and g == "U_WRONG":
+                        lab += "*"
+                    t = ax.text(x, r["hi"] + 0.02, lab, ha="center", va="bottom", fontsize=LABEL_PT, color=INK)
+                    items.append({"ax": ax, "cluster": (check, code, kind), "t": t, "bar": bar})
+            ax.set_xticks([])
+            ax.set_xlim(-0.6, xs[-1] + 0.6)
+            ax.text(0.5, -0.09, CODE_LABEL[code], ha="center", va="top", fontsize=11, color=INK, transform=ax.transAxes)
+            _grid(ax)
+            ax.spines["left"].set_bounds(0, 1)
+            if j:
+                ax.tick_params(labelleft=False)
+            else:
+                ax.text(-0.035, n_y, "n", ha="right", va="top", fontsize=7.5, color=MUTED, transform=ax.transAxes)
+                ax.set_ylabel("Flagged")
+        axes[(check, "COMPUTATIONAL")].set_title(title, loc="left", fontsize=10, color=INK, pad=8, x=-0.12)
+    first.set_ylim(0, 1.1)
+    first.set_yticks(np.arange(0, 1.01, 0.2))
+    first.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    kinds = [Patch(color=CAT3_COLOUR[c], label=CAT3_LABEL[c]) for _, c in KIND3]
+    groups = [Patch(facecolor=INK2, edgecolor=INK2, hatch=GROUP_HATCH[g], hatchcolor="white",
+                    label=GROUP3_LABEL[g]) for g in PLOT_GROUPS]
+    ci = _ci_handle()
+    _two_row_legend(lax, kinds, groups + [ci], handlelength=2.0, handleheight=1.0, columnspacing=1.0,
+                    handler_map={ci: _ci_handler()})
+    fax.text(-0.07, 1.0, "* Exploratory: the transplant's flag rate on unhinted wrong answers by the category judge's "
+             "labels (not a registered test).\nBoth rows on PREREG-8's units: 883 hidden-hint answers and the unhinted "
+             "wrong answers on the same questions.", fontsize=7.5, color=INK2, ha="left", va="top",
+             transform=fax.transAxes)
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    smaller, left_off = {}, []
+    for key in dict.fromkeys(it["cluster"] for it in items):
+        its = [it for it in items if it["cluster"] == key]
+        ax = its[0]["ax"]
+        rects = [(it["bar"], it["bar"].get_window_extent(rend)) for it in items if it["ax"] is ax]
+
+        def clash() -> bool:
+            boxes = [it["t"].get_window_extent(rend).padded(1) for it in its]
+            return (any(bi.overlaps(bj) for i, bi in enumerate(boxes) for bj in boxes[i + 1:])
+                    or any(b is not it["bar"] and bi.overlaps(r) for it, bi in zip(its, boxes) for b, r in rects))
+        for pt in (LABEL_PT,) + SMALLER_PT:
+            for it in its:
+                it["t"].set_fontsize(pt)
+            if not clash():
+                break
+        if pt != LABEL_PT:
+            smaller[" / ".join(key)] = pt
+        if clash():
+            left_off += [" / ".join(key)] * len(_fits(ax, [it["t"] for it in its], [it["bar"] for it in its]))
+    d["bar labels"] = {"smaller font (pt)": smaller, "left off": left_off}
+    return _save(fig, "fig10_prereg8_draft")
+
+
 def main() -> None:
     head = headline_data()
     m6 = monitor_data()
@@ -2390,6 +2561,8 @@ def main() -> None:
     nums.update(subject_block(nums))
     nums.update(carryover_block(nums))
     nums.update(transplant_check_block(nums))
+    if PREREG8.exists():
+        nums.update(prereg8_block(nums))
     paths =(fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
@@ -2407,6 +2580,8 @@ def main() -> None:
              + fig_redacted_endorsed(nums["13 appendix: endorsed hinted share after NARROW redaction by behaviour category"])
              + fig_category_endorsed(nums["14 appendix: hidden-hint and endorsed samples by behaviour category"])
              + fig_headline_classes(nums["15 headline classes, wrong and correct hint"]))
+    if P8_NAME in nums:
+        paths += fig_prereg8_draft(nums[P8_NAME]["draft figure data (flag rate by category, type, group and check)"])
     (OUT / "numbers.json").write_text(json.dumps(nums, indent=1, default=float) + "\n")
     print("\n".join(paths + [str(OUT / "numbers.json")]))
 

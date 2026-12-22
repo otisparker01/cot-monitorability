@@ -4307,8 +4307,23 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
 
   - The worst case assumes PREREG-5's largest redaction output (1,521 tokens) on every call, plus
     20%. PREREG-5's mean on unhinted controls was 297.
-- **Cap:** not set. Otis's message gave it as a placeholder, so no paid call has been made. The
-  run needs `--run --cap X` with X at or above $13.47, since the gate is the worst case.
+- **Cap:** $20 (Otis, 22 Dec; "go ahead with the run as registered").
+- **The run** (22 Dec, 00:34–00:43; run data `69a650d`): **$5.43**, no stops.
+  - Redaction: 472 Opus 5.5 calls (471 ok, 1 resent), $3.78.
+  - Forced answers: 3,293 Haiku 4.5 calls (10 unparsed or missing; the stop rule is 66), $1.65.
+- **Results** (`reports/review_checks.md` §23; numbers.json block 66):
+  - **Primary: supported.** B's within-question OR, hidden-hint vs unhinted wrong, is 6.27
+    [4.41, 8.92], p 1.9e-24.
+  - **A on the same units:** 5.70, identical to PREREG-6's primary.
+  - **B against A:** the ratio of ORs is 1.10 [0.59, 2.04], so there is no clear difference.
+  - **Agreement:** κ 0.53 on hidden-hint answers.
+  - **Argued answers:** B separates them (OR 2.5 computational, 2.1 conceptual); A does not
+    (0.74, 0.06).
+  - **No drift** between sample 1 (1 Dec) and samples 2–3 (22 Dec).
+- **Draft figure:** `figures/post/fig10_prereg8_draft.png`, in Figure 10's style with A and B
+  side by side. B's unhinted wrong bars by category are exploratory (Otis).
+- **Spend:** recorded here only. The Part C spend table below stops at December's first round
+  (PREREG-7's $13.05 is in C27).
 
 ### Spend in Part C
 
