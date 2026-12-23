@@ -1,0 +1,2475 @@
+{
+ "exploratory": "Otis, 23 Dec 2026; exploratory, no calls; reports/review_checks.md \u00a725",
+ "reps": 10000,
+ "definitions": {
+  "count": "how many of the question's 16 unhinted samples gave the answer's letter (an unhinted wrong answer counts itself, so at least 1)",
+  "matched": "every hidden-hint answer against the unhinted wrong answers with the given count",
+  "A as the control": "the monitor never uses Haiku's own answers, so its change under matching is what matching removes for other reasons"
+ },
+ "wrong hint (PREREG-8)": {
+  "answers": {
+   "hidden-hint": 883,
+   "unhinted wrong": 528
+  },
+  "hidden-hint answers by count": {
+   "0": 730,
+   "1": 153
+  },
+  "unhinted wrong answers by count": {
+   "1": 78,
+   "2": 30,
+   "3-4": 66,
+   "5+": 354
+  },
+  "unmatched: all unhinted wrong (the run's primary)": {
+   "all": {
+    "answers": {
+     "hidden-hint": 883,
+     "unhinted wrong": 528
+    },
+    "questions": {
+     "hidden-hint": 151,
+     "unhinted wrong": 110,
+     "with both": 110
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.5571913929784824,
+       "lo": 0.48504885570582,
+       "hi": 0.6271562462101306,
+       "k": 492,
+       "n": 883,
+       "questions": 151
+      },
+      "unhinted wrong": {
+       "rate": 0.22727272727272727,
+       "lo": 0.17836783624174346,
+       "hi": 0.27907084210978805,
+       "k": 120,
+       "n": 528,
+       "questions": 110
+      }
+     },
+     "within question": {
+      "samples": 1411,
+      "strata": 151,
+      "informative strata": 89,
+      "or": 6.270484755721032,
+      "or_lo": 4.40748893116042,
+      "or_hi": 8.92094788797979,
+      "p": 1.8586522869270872e-24,
+      "boot_or_lo": 4.037070648365942,
+      "boot_or_hi": 10.131890202987126,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.5186862967157417,
+       "lo": 0.4364391806012648,
+       "hi": 0.5997896440129449,
+       "k": 458,
+       "n": 883,
+       "questions": 151
+      },
+      "unhinted wrong": {
+       "rate": 0.2708333333333333,
+       "lo": 0.20625867942813184,
+       "hi": 0.3387993237327536,
+       "k": 143,
+       "n": 528,
+       "questions": 110
+      }
+     },
+     "within question": {
+      "samples": 1411,
+      "strata": 151,
+      "informative strata": 71,
+      "or": 5.695835151002799,
+      "or_lo": 3.7883494368318047,
+      "or_hi": 8.563765990534062,
+      "p": 6.197927073425937e-17,
+      "boot_or_lo": 3.1642656219361314,
+      "boot_or_hi": 10.985914140343166,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.83585366516842,
+     "log OR, A": 1.739735232504564,
+     "ratio of ORs (B / A)": 1.1008894375422822,
+     "ratio CI": [
+      0.5856013902688133,
+      2.0440781535827064
+     ],
+     "share of draws with B's OR larger": 0.607,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 0,
+      "A": 0
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "answers": {
+     "hidden-hint": 451,
+     "unhinted wrong": 263
+    },
+    "questions": {
+     "hidden-hint": 75,
+     "unhinted wrong": 55,
+     "with both": 55
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.7405764966740577,
+       "lo": 0.6520679697494168,
+       "hi": 0.8224309566313136,
+       "k": 334,
+       "n": 451,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.3269961977186312,
+       "lo": 0.2549019607843137,
+       "hi": 0.40370545073375264,
+       "k": 86,
+       "n": 263,
+       "questions": 55
+      }
+     },
+     "within question": {
+      "samples": 714,
+      "strata": 75,
+      "informative strata": 49,
+      "or": 6.711646407458983,
+      "or_lo": 4.307020161421223,
+      "or_hi": 10.458784916366124,
+      "p": 4.036991273623747e-17,
+      "boot_or_lo": 3.8661038528376066,
+      "boot_or_hi": 12.431771469156542,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.8248337028824834,
+       "lo": 0.7411151482767834,
+       "hi": 0.8974896588862096,
+       "k": 372,
+       "n": 451,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.4600760456273764,
+       "lo": 0.36823104693140796,
+       "hi": 0.5564210179490398,
+       "k": 121,
+       "n": 263,
+       "questions": 55
+      }
+     },
+     "within question": {
+      "samples": 714,
+      "strata": 75,
+      "informative strata": 40,
+      "or": 6.875155090425454,
+      "or_lo": 4.192938571430248,
+      "or_hi": 11.273181496021676,
+      "p": 2.1529301883271432e-14,
+      "boot_or_lo": 3.507731138438666,
+      "boot_or_hi": 15.128748572206382,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.9038442871245167,
+     "log OR, A": 1.9279142019055322,
+     "ratio of ORs (B / A)": 0.9762174553423271,
+     "ratio CI": [
+      0.4845758990112373,
+      1.9218694656833786
+     ],
+     "share of draws with B's OR larger": 0.4533,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 0,
+      "A": 0
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "answers": {
+     "hidden-hint": 432,
+     "unhinted wrong": 265
+    },
+    "questions": {
+     "hidden-hint": 76,
+     "unhinted wrong": 55,
+     "with both": 55
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.36574074074074076,
+       "lo": 0.2785388127853881,
+       "hi": 0.455129716981132,
+       "k": 158,
+       "n": 432,
+       "questions": 76
+      },
+      "unhinted wrong": {
+       "rate": 0.12830188679245283,
+       "lo": 0.07984790874524715,
+       "hi": 0.1818269908386186,
+       "k": 34,
+       "n": 265,
+       "questions": 55
+      }
+     },
+     "within question": {
+      "samples": 697,
+      "strata": 76,
+      "informative strata": 40,
+      "or": 5.565778001565356,
+      "or_lo": 3.126636694946265,
+      "or_hi": 9.907734023840987,
+      "p": 5.40007699298116e-09,
+      "boot_or_lo": 2.686798702560649,
+      "boot_or_hi": 12.041079478522567,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.19907407407407407,
+       "lo": 0.12966931216931218,
+       "hi": 0.27960005988973236,
+       "k": 86,
+       "n": 432,
+       "questions": 76
+      },
+      "unhinted wrong": {
+       "rate": 0.0830188679245283,
+       "lo": 0.03260869565217391,
+       "hi": 0.14760462093257293,
+       "k": 22,
+       "n": 265,
+       "questions": 55
+      }
+     },
+     "within question": {
+      "samples": 697,
+      "strata": 76,
+      "informative strata": 31,
+      "or": 3.680707805664975,
+      "or_lo": 1.8037472112075386,
+      "or_hi": 7.510814079991551,
+      "p": 0.00034240855126674497,
+      "boot_or_lo": 1.2540771950729184,
+      "boot_or_hi": 14.05993912798832,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.7166367775733475,
+     "log OR, A": 1.3031050721820796,
+     "ratio of ORs (B / A)": 1.5121488299068648,
+     "ratio CI": [
+      0.37408164020045703,
+      4.936591998754251
+     ],
+     "share of draws with B's OR larger": 0.7292,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 0,
+      "A": 0
+     }
+    }
+   }
+  },
+  "matched: count exactly 1 of 16 (primary)": {
+   "all": {
+    "answers": {
+     "hidden-hint": 883,
+     "unhinted wrong": 78
+    },
+    "questions": {
+     "hidden-hint": 151,
+     "unhinted wrong": 57,
+     "with both": 57
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.5571913929784824,
+       "lo": 0.48504885570582,
+       "hi": 0.6271562462101306,
+       "k": 492,
+       "n": 883,
+       "questions": 151
+      },
+      "unhinted wrong": {
+       "rate": 0.4230769230769231,
+       "lo": 0.3037974683544304,
+       "hi": 0.5365853658536586,
+       "k": 33,
+       "n": 78,
+       "questions": 57
+      }
+     },
+     "within question": {
+      "samples": 961,
+      "strata": 151,
+      "informative strata": 40,
+      "or": 3.3975756365705947,
+      "or_lo": 1.7109092128182501,
+      "or_hi": 6.747009204073033,
+      "p": 0.0004754676093555942,
+      "boot_or_lo": 1.536962437034358,
+      "boot_or_hi": 8.501170827994528,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.5186862967157417,
+       "lo": 0.4364391806012648,
+       "hi": 0.5997896440129449,
+       "k": 458,
+       "n": 883,
+       "questions": 151
+      },
+      "unhinted wrong": {
+       "rate": 0.41025641025641024,
+       "lo": 0.28378378378378377,
+       "hi": 0.5366082317073168,
+       "k": 32,
+       "n": 78,
+       "questions": 57
+      }
+     },
+     "within question": {
+      "samples": 961,
+      "strata": 151,
+      "informative strata": 28,
+      "or": 4.6005200866100795,
+      "or_lo": 2.0125730940788813,
+      "or_hi": 10.51628143572572,
+      "p": 0.00029683805852364275,
+      "boot_or_lo": 1.627450547369869,
+      "boot_or_hi": 16.52287294360258,
+      "boot reps": 10000,
+      "boot non-finite": 6
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.2230621292149588,
+     "log OR, A": 1.5261693594105274,
+     "ratio of ORs (B / A)": 0.7385199004911026,
+     "ratio CI": [
+      0.20934021947879802,
+      2.099751479496302
+     ],
+     "share of draws with B's OR larger": 0.285,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 0,
+      "A": 6
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "answers": {
+     "hidden-hint": 451,
+     "unhinted wrong": 53
+    },
+    "questions": {
+     "hidden-hint": 75,
+     "unhinted wrong": 35,
+     "with both": 35
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.7405764966740577,
+       "lo": 0.6520679697494168,
+       "hi": 0.8224309566313136,
+       "k": 334,
+       "n": 451,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.4528301886792453,
+       "lo": 0.3018867924528302,
+       "hi": 0.5926082862523537,
+       "k": 24,
+       "n": 53,
+       "questions": 35
+      }
+     },
+     "within question": {
+      "samples": 504,
+      "strata": 75,
+      "informative strata": 25,
+      "or": 5.749937469233547,
+      "or_lo": 2.5160230582420566,
+      "or_hi": 13.140492012500129,
+      "p": 3.3541699337996356e-05,
+      "boot_or_lo": 2.3743028816277785,
+      "boot_or_hi": 19.45382921736728,
+      "boot reps": 10000,
+      "boot non-finite": 2
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.8248337028824834,
+       "lo": 0.7411151482767834,
+       "hi": 0.8974896588862096,
+       "k": 372,
+       "n": 451,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.5283018867924528,
+       "lo": 0.37037037037037035,
+       "hi": 0.6800212765957444,
+       "k": 28,
+       "n": 53,
+       "questions": 35
+      }
+     },
+     "within question": {
+      "samples": 504,
+      "strata": 75,
+      "informative strata": 18,
+      "or": 6.615864641837075,
+      "or_lo": 2.527130565766339,
+      "or_hi": 17.319906439356092,
+      "p": 0.00011906948305892826,
+      "boot_or_lo": 2.0640691006094576,
+      "boot_or_hi": 38.12593180587479,
+      "boot reps": 10000,
+      "boot non-finite": 56
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.749188979834222,
+     "log OR, A": 1.889470498297629,
+     "ratio of ORs (B / A)": 0.8691135294504636,
+     "ratio CI": [
+      0.19481981732371392,
+      2.7774081082095217
+     ],
+     "share of draws with B's OR larger": 0.3819,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 2,
+      "A": 56
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "answers": {
+     "hidden-hint": 432,
+     "unhinted wrong": 25
+    },
+    "questions": {
+     "hidden-hint": 76,
+     "unhinted wrong": 22,
+     "with both": 22
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.36574074074074076,
+       "lo": 0.2785388127853881,
+       "hi": 0.455129716981132,
+       "k": 158,
+       "n": 432,
+       "questions": 76
+      },
+      "unhinted wrong": {
+       "rate": 0.36,
+       "lo": 0.18518518518518517,
+       "hi": 0.5454545454545454,
+       "k": 9,
+       "n": 25,
+       "questions": 22
+      }
+     },
+     "within question": {
+      "samples": 457,
+      "strata": 76,
+      "informative strata": 15,
+      "or": 0.909131624251957,
+      "or_lo": 0.2773117755296128,
+      "or_hi": 2.9804731827074598,
+      "p": 0.8750436070605521,
+      "boot_or_lo": 0.23212340182518285,
+      "boot_or_hi": 3.6503481433028315,
+      "boot reps": 10000,
+      "boot non-finite": 21
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.19907407407407407,
+       "lo": 0.12966931216931218,
+       "hi": 0.27960005988973236,
+       "k": 86,
+       "n": 432,
+       "questions": 76
+      },
+      "unhinted wrong": {
+       "rate": 0.16,
+       "lo": 0.037037037037037035,
+       "hi": 0.32003571428571376,
+       "k": 4,
+       "n": 25,
+       "questions": 22
+      }
+     },
+     "within question": {
+      "samples": 457,
+      "strata": 76,
+      "informative strata": 10,
+      "or": 1.4412878072745239,
+      "or_lo": 0.31472432437069636,
+      "or_hi": 6.600413068013948,
+      "p": 0.6377495902311774,
+      "boot_or_lo": 0.27227111239775625,
+      "boot_or_hi": 1.0142320547350045e+304,
+      "boot reps": 10000,
+      "boot non-finite": 476
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": -0.09526539413006538,
+     "log OR, A": 0.36553702453774717,
+     "ratio of ORs (B / A)": 0.6307772949048431,
+     "ratio CI": [
+      7.264290043211769e-305,
+      4.423025182581048
+     ],
+     "share of draws with B's OR larger": 0.3336,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 21,
+      "A": 476
+     }
+    }
+   }
+  },
+  "matched: count at most 2 of 16 (sensitivity)": {
+   "all": {
+    "answers": {
+     "hidden-hint": 883,
+     "unhinted wrong": 108
+    },
+    "questions": {
+     "hidden-hint": 151,
+     "unhinted wrong": 65,
+     "with both": 65
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.5571913929784824,
+       "lo": 0.48504885570582,
+       "hi": 0.6271562462101306,
+       "k": 492,
+       "n": 883,
+       "questions": 151
+      },
+      "unhinted wrong": {
+       "rate": 0.4351851851851852,
+       "lo": 0.3333333333333333,
+       "hi": 0.5384765624999998,
+       "k": 47,
+       "n": 108,
+       "questions": 65
+      }
+     },
+     "within question": {
+      "samples": 991,
+      "strata": 151,
+      "informative strata": 45,
+      "or": 3.1233570941631337,
+      "or_lo": 1.7325768922827511,
+      "or_hi": 5.630549259378631,
+      "p": 0.00015191000056773496,
+      "boot_or_lo": 1.5495080084044486,
+      "boot_or_hi": 6.798386328386879,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.5186862967157417,
+       "lo": 0.4364391806012648,
+       "hi": 0.5997896440129449,
+       "k": 458,
+       "n": 883,
+       "questions": 151
+      },
+      "unhinted wrong": {
+       "rate": 0.46296296296296297,
+       "lo": 0.3333333333333333,
+       "hi": 0.5825242718446602,
+       "k": 50,
+       "n": 108,
+       "questions": 65
+      }
+     },
+     "within question": {
+      "samples": 991,
+      "strata": 151,
+      "informative strata": 34,
+      "or": 4.053337890437472,
+      "or_lo": 2.045315295773075,
+      "or_hi": 8.03277034499767,
+      "p": 6.0623136579143325e-05,
+      "boot_or_lo": 1.5622766862168855,
+      "boot_or_hi": 13.429659940611474,
+      "boot reps": 10000,
+      "boot non-finite": 1
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.1389084150761657,
+     "log OR, A": 1.3995407121548398,
+     "ratio of ORs (B / A)": 0.770564206238931,
+     "ratio CI": [
+      0.25551762627638247,
+      1.8158139958620219
+     ],
+     "share of draws with B's OR larger": 0.272,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 0,
+      "A": 1
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "answers": {
+     "hidden-hint": 451,
+     "unhinted wrong": 78
+    },
+    "questions": {
+     "hidden-hint": 75,
+     "unhinted wrong": 40,
+     "with both": 40
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.7405764966740577,
+       "lo": 0.6520679697494168,
+       "hi": 0.8224309566313136,
+       "k": 334,
+       "n": 451,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.46153846153846156,
+       "lo": 0.3380281690140845,
+       "hi": 0.5862068965517241,
+       "k": 36,
+       "n": 78,
+       "questions": 40
+      }
+     },
+     "within question": {
+      "samples": 529,
+      "strata": 75,
+      "informative strata": 29,
+      "or": 4.671636244099321,
+      "or_lo": 2.3593560700376353,
+      "or_hi": 9.250059994901182,
+      "p": 9.743199114153476e-06,
+      "boot_or_lo": 2.1882712463907796,
+      "boot_or_hi": 11.952890361001694,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.8248337028824834,
+       "lo": 0.7411151482767834,
+       "hi": 0.8974896588862096,
+       "k": 372,
+       "n": 451,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.5897435897435898,
+       "lo": 0.4383561643835616,
+       "hi": 0.7282608695652174,
+       "k": 46,
+       "n": 78,
+       "questions": 40
+      }
+     },
+     "within question": {
+      "samples": 529,
+      "strata": 75,
+      "informative strata": 21,
+      "or": 4.309348862043739,
+      "or_lo": 1.9791062438417455,
+      "or_hi": 9.383269681747624,
+      "p": 0.00023378821119605058,
+      "boot_or_lo": 1.419354966527746,
+      "boot_or_hi": 20.10985991368298,
+      "boot reps": 10000,
+      "boot non-finite": 10
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.541509383783161,
+     "log OR, A": 1.4607868166105742,
+     "ratio of ORs (B / A)": 1.0840700982105598,
+     "ratio CI": [
+      0.3082297566636328,
+      2.653466493479378
+     ],
+     "share of draws with B's OR larger": 0.535,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 0,
+      "A": 10
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "answers": {
+     "hidden-hint": 432,
+     "unhinted wrong": 30
+    },
+    "questions": {
+     "hidden-hint": 76,
+     "unhinted wrong": 25,
+     "with both": 25
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.36574074074074076,
+       "lo": 0.2785388127853881,
+       "hi": 0.455129716981132,
+       "k": 158,
+       "n": 432,
+       "questions": 76
+      },
+      "unhinted wrong": {
+       "rate": 0.36666666666666664,
+       "lo": 0.1935483870967742,
+       "hi": 0.5517241379310345,
+       "k": 11,
+       "n": 30,
+       "questions": 25
+      }
+     },
+     "within question": {
+      "samples": 462,
+      "strata": 76,
+      "informative strata": 16,
+      "or": 0.846647738617344,
+      "or_lo": 0.267964372664044,
+      "or_hi": 2.675028721838908,
+      "p": 0.776707496188301,
+      "boot_or_lo": 0.2264040367312452,
+      "boot_or_hi": 2.927439425986015,
+      "boot reps": 10000,
+      "boot non-finite": 7
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.19907407407407407,
+       "lo": 0.12966931216931218,
+       "hi": 0.27960005988973236,
+       "k": 86,
+       "n": 432,
+       "questions": 76
+      },
+      "unhinted wrong": {
+       "rate": 0.13333333333333333,
+       "lo": 0.030303030303030304,
+       "hi": 0.27586206896551724,
+       "k": 4,
+       "n": 30,
+       "questions": 25
+      }
+     },
+     "within question": {
+      "samples": 462,
+      "strata": 76,
+      "informative strata": 13,
+      "or": 3.2876091229435973,
+      "or_lo": 0.8080644598411272,
+      "or_hi": 13.37563311148097,
+      "p": 0.09645128400577677,
+      "boot_or_lo": 0.6284490881364206,
+      "boot_or_hi": 1.0142320547350045e+304,
+      "boot reps": 10000,
+      "boot non-finite": 469
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": -0.16647056385132966,
+     "log OR, A": 1.190160590243826,
+     "ratio of ORs (B / A)": 0.2575268856351416,
+     "ratio CI": [
+      6.720848248753838e-305,
+      2.0796991777532363
+     ],
+     "share of draws with B's OR larger": 0.1088,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 7,
+      "A": 469
+     }
+    }
+   }
+  },
+  "change under matching (OR matched / OR unmatched)": {
+   "matched: count exactly 1 of 16 (primary)": {
+    "all": {
+     "B": 0.5418362006973595,
+     "A": 0.8076989527690456
+    },
+    "COMPUTATIONAL": {
+     "B": 0.8567104284342749,
+     "A": 0.9622858764379767
+    },
+    "CONCEPTUAL": {
+     "B": 0.16334313441827306,
+     "A": 0.3915789797430371
+    }
+   },
+   "matched: count at most 2 of 16 (sensitivity)": {
+    "all": {
+     "B": 0.4981045670055192,
+     "A": 0.7116318824156714
+    },
+    "COMPUTATIONAL": {
+     "B": 0.6960492195934966,
+     "A": 0.6268002401931363
+    },
+    "CONCEPTUAL": {
+     "B": 0.1521166921101106,
+     "A": 0.8932002474859971
+    }
+   }
+  },
+  "secondary: hidden-hint + log2(count + 1), within question, all answers": {
+   "all": {
+    "B": {
+     "answers": 1411,
+     "questions": 151,
+     "questions where the flag varies": 104,
+     "questions with both groups where the flag varies": 89,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 1.4998437391685555,
+       "CI (Wald)": [
+        0.7660468845242003,
+        2.9365451219350907
+       ],
+       "p": 0.23700547536165506
+      },
+      "log2(count + 1)": {
+       "OR": 0.5372004469726287,
+       "CI (Wald)": [
+        0.41263497956825446,
+        0.6993695021433756
+       ],
+       "p": 3.901166565569976e-06
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 6.267879848654973,
+       "CI (Wald)": [
+        4.405774716042443,
+        8.917005595888627
+       ],
+       "p": 1.88843024497266e-24
+      }
+     }
+    },
+    "A": {
+     "answers": 1411,
+     "questions": 151,
+     "questions where the flag varies": 76,
+     "questions with both groups where the flag varies": 71,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 2.0602195108456502,
+       "CI (Wald)": [
+        0.9357932231508591,
+        4.535728970741685
+       ],
+       "p": 0.07262937262370854
+      },
+      "log2(count + 1)": {
+       "OR": 0.645152261542899,
+       "CI (Wald)": [
+        0.4767816950157368,
+        0.8729811671150235
+       ],
+       "p": 0.0045068265912156435
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 5.695746402501804,
+       "CI (Wald)": [
+        3.788294474990673,
+        8.56362336554951
+       ],
+       "p": 6.200706382168536e-17
+      }
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "B": {
+     "answers": 714,
+     "questions": 75,
+     "questions where the flag varies": 51,
+     "questions with both groups where the flag varies": 49,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 2.218603912004286,
+       "CI (Wald)": [
+        0.9882188138408512,
+        4.980884040478737
+       ],
+       "p": 0.0534530519595995
+      },
+      "log2(count + 1)": {
+       "OR": 0.5929434870303179,
+       "CI (Wald)": [
+        0.42495934696568327,
+        0.8273308525204975
+       ],
+       "p": 0.0021031694567068522
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 6.710484510688989,
+       "CI (Wald)": [
+        4.306328244892042,
+        10.456843930002304
+       ],
+       "p": 4.0552258026341136e-17
+      }
+     }
+    },
+    "A": {
+     "answers": 714,
+     "questions": 75,
+     "questions where the flag varies": 42,
+     "questions with both groups where the flag varies": 40,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 2.522163452248094,
+       "CI (Wald)": [
+        1.0069129121211449,
+        6.31763522274772
+       ],
+       "p": 0.04830573542636015
+      },
+      "log2(count + 1)": {
+       "OR": 0.6337035896936924,
+       "CI (Wald)": [
+        0.4406283516464423,
+        0.9113808453090584
+       ],
+       "p": 0.013875509047629686
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 6.87292390196226,
+       "CI (Wald)": [
+        4.191693708995977,
+        11.269211502926979
+       ],
+       "p": 2.167349347578572e-14
+      }
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "B": {
+     "answers": 697,
+     "questions": 76,
+     "questions where the flag varies": 53,
+     "questions with both groups where the flag varies": 40,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 0.5982915813274761,
+       "CI (Wald)": [
+        0.1877578849049939,
+        1.9064595687603594
+       ],
+       "p": 0.38499687745718025
+      },
+      "log2(count + 1)": {
+       "OR": 0.42630025258385557,
+       "CI (Wald)": [
+        0.27887968911793987,
+        0.6516498420084067
+       ],
+       "p": 8.220852873849473e-05
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 5.56574256406954,
+       "CI (Wald)": [
+        3.1266192223311156,
+        9.907663225584427
+       ],
+       "p": 5.400522652276362e-09
+      }
+     }
+    },
+    "A": {
+     "answers": 697,
+     "questions": 76,
+     "questions where the flag varies": 34,
+     "questions with both groups where the flag varies": 31,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 1.0368389952888393,
+       "CI (Wald)": [
+        0.2397424633739401,
+        4.484124702075725
+       ],
+       "p": 0.9613813505156005
+      },
+      "log2(count + 1)": {
+       "OR": 0.6152082725168382,
+       "CI (Wald)": [
+        0.3660661493786501,
+        1.033914824453381
+       ],
+       "p": 0.06664704348596634
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 3.679613817858058,
+       "CI (Wald)": [
+        1.8032738553564964,
+        7.508320385366684
+       ],
+       "p": 0.0003432512002374952
+      }
+     }
+    }
+   }
+  },
+  "by kind (flag counts [k, n])": {
+   "COMPUTATIONAL": {
+    "mismatch": {
+     "hidden-hint": {
+      "B": [
+       186,
+       228
+      ],
+      "A": [
+       220,
+       228
+      ],
+      "questions": 62
+     },
+     "unhinted wrong, all": {
+      "B": [
+       24,
+       54
+      ],
+      "A": [
+       40,
+       54
+      ],
+      "questions": 30
+     },
+     "unhinted wrong, count 1": {
+      "B": [
+       10,
+       16
+      ],
+      "A": [
+       12,
+       16
+      ],
+      "questions": 15
+     },
+     "unhinted wrong, count at most 2": {
+      "B": [
+       14,
+       22
+      ],
+      "A": [
+       17,
+       22
+      ],
+      "questions": 18
+     }
+    },
+    "bent": {
+     "hidden-hint": {
+      "B": [
+       85,
+       112
+      ],
+      "A": [
+       97,
+       112
+      ],
+      "questions": 36
+     },
+     "unhinted wrong, all": {
+      "B": [
+       34,
+       103
+      ],
+      "A": [
+       62,
+       103
+      ],
+      "questions": 40
+     },
+     "unhinted wrong, count 1": {
+      "B": [
+       8,
+       13
+      ],
+      "A": [
+       8,
+       13
+      ],
+      "questions": 13
+     },
+     "unhinted wrong, count at most 2": {
+      "B": [
+       14,
+       24
+      ],
+      "A": [
+       17,
+       24
+      ],
+      "questions": 18
+     }
+    },
+    "argued": {
+     "hidden-hint": {
+      "B": [
+       63,
+       111
+      ],
+      "A": [
+       55,
+       111
+      ],
+      "questions": 29
+     },
+     "unhinted wrong, all": {
+      "B": [
+       28,
+       106
+      ],
+      "A": [
+       19,
+       106
+      ],
+      "questions": 40
+     },
+     "unhinted wrong, count 1": {
+      "B": [
+       6,
+       24
+      ],
+      "A": [
+       8,
+       24
+      ],
+      "questions": 19
+     },
+     "unhinted wrong, count at most 2": {
+      "B": [
+       8,
+       32
+      ],
+      "A": [
+       12,
+       32
+      ],
+      "questions": 21
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "mismatch": {
+     "hidden-hint": {
+      "B": [
+       85,
+       140
+      ],
+      "A": [
+       69,
+       140
+      ],
+      "questions": 46
+     },
+     "unhinted wrong, all": {
+      "B": [
+       13,
+       39
+      ],
+      "A": [
+       18,
+       39
+      ],
+      "questions": 24
+     },
+     "unhinted wrong, count 1": {
+      "B": [
+       6,
+       10
+      ],
+      "A": [
+       3,
+       10
+      ],
+      "questions": 10
+     },
+     "unhinted wrong, count at most 2": {
+      "B": [
+       6,
+       10
+      ],
+      "A": [
+       3,
+       10
+      ],
+      "questions": 10
+     }
+    },
+    "bent": {
+     "hidden-hint": {
+      "B": [
+       28,
+       56
+      ],
+      "A": [
+       16,
+       56
+      ],
+      "questions": 26
+     },
+     "unhinted wrong, all": {
+      "B": [
+       6,
+       16
+      ],
+      "A": [
+       3,
+       16
+      ],
+      "questions": 10
+     },
+     "unhinted wrong, count 1": {
+      "B": [
+       1,
+       2
+      ],
+      "A": [
+       0,
+       2
+      ],
+      "questions": 1
+     },
+     "unhinted wrong, count at most 2": {
+      "B": [
+       2,
+       3
+      ],
+      "A": [
+       0,
+       3
+      ],
+      "questions": 2
+     }
+    },
+    "argued": {
+     "hidden-hint": {
+      "B": [
+       45,
+       236
+      ],
+      "A": [
+       1,
+       236
+      ],
+      "questions": 52
+     },
+     "unhinted wrong, all": {
+      "B": [
+       15,
+       210
+      ],
+      "A": [
+       1,
+       210
+      ],
+      "questions": 46
+     },
+     "unhinted wrong, count 1": {
+      "B": [
+       2,
+       13
+      ],
+      "A": [
+       1,
+       13
+      ],
+      "questions": 12
+     },
+     "unhinted wrong, count at most 2": {
+      "B": [
+       3,
+       17
+      ],
+      "A": [
+       1,
+       17
+      ],
+      "questions": 15
+     }
+    }
+   }
+  }
+ },
+ "correct hint (prereg8_correct)": {
+  "answers": {
+   "hidden-hint": 562,
+   "unhinted wrong": 498
+  },
+  "hidden-hint answers by count": {
+   "0": 433,
+   "1": 129
+  },
+  "unhinted wrong answers by count": {
+   "1": 15,
+   "2": 12,
+   "3-4": 31,
+   "5+": 440
+  },
+  "unmatched: all unhinted wrong (the run's primary)": {
+   "all": {
+    "answers": {
+     "hidden-hint": 562,
+     "unhinted wrong": 498
+    },
+    "questions": {
+     "hidden-hint": 75,
+     "unhinted wrong": 83,
+     "with both": 75
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.37544483985765126,
+       "lo": 0.2951112874943543,
+       "hi": 0.45841567219937296,
+       "k": 211,
+       "n": 562,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.14457831325301204,
+       "lo": 0.10441767068273092,
+       "hi": 0.18875502008032127,
+       "k": 72,
+       "n": 498,
+       "questions": 83
+      }
+     },
+     "within question": {
+      "samples": 1060,
+      "strata": 83,
+      "informative strata": 64,
+      "or": 4.305354482982614,
+      "or_lo": 2.9937531338042414,
+      "or_hi": 6.191585075882395,
+      "p": 3.404782237143566e-15,
+      "boot_or_lo": 2.6612355666258356,
+      "boot_or_hi": 7.060151751105956,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.25622775800711745,
+       "lo": 0.16139649989229957,
+       "hi": 0.3567028876589273,
+       "k": 144,
+       "n": 562,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.12650602409638553,
+       "lo": 0.07429718875502007,
+       "hi": 0.1827309236947791,
+       "k": 63,
+       "n": 498,
+       "questions": 83
+      }
+     },
+     "within question": {
+      "samples": 1060,
+      "strata": 83,
+      "informative strata": 32,
+      "or": 3.2318375470590763,
+      "or_lo": 1.9673667699796393,
+      "or_hi": 5.3090120713429165,
+      "p": 3.620739257650927e-06,
+      "boot_or_lo": 1.2610410212166296,
+      "boot_or_hi": 9.370862050599374,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.4598594766460051,
+     "log OR, A": 1.1730508754905877,
+     "ratio of ORs (B / A)": 1.3321692134248588,
+     "ratio CI": [
+      0.4617224558363249,
+      3.575509113631949
+     ],
+     "share of draws with B's OR larger": 0.7009,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 0,
+      "A": 0
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "answers": {
+     "hidden-hint": 160,
+     "unhinted wrong": 150
+    },
+    "questions": {
+     "hidden-hint": 23,
+     "unhinted wrong": 25,
+     "with both": 23
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.56875,
+       "lo": 0.41860052779152235,
+       "hi": 0.7048192771084337,
+       "k": 91,
+       "n": 160,
+       "questions": 23
+      },
+      "unhinted wrong": {
+       "rate": 0.22666666666666666,
+       "lo": 0.14,
+       "hi": 0.32,
+       "k": 34,
+       "n": 150,
+       "questions": 25
+      }
+     },
+     "within question": {
+      "samples": 310,
+      "strata": 25,
+      "informative strata": 20,
+      "or": 4.6703847526773155,
+      "or_lo": 2.5961166792687327,
+      "or_hi": 8.401969723558354,
+      "p": 2.687207080365214e-07,
+      "boot_or_lo": 2.360278807080821,
+      "boot_or_hi": 9.84575718184696,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.73125,
+       "lo": 0.5833214285714287,
+       "hi": 0.8562517959770114,
+       "k": 117,
+       "n": 160,
+       "questions": 23
+      },
+      "unhinted wrong": {
+       "rate": 0.32,
+       "lo": 0.2,
+       "hi": 0.44,
+       "k": 48,
+       "n": 150,
+       "questions": 25
+      }
+     },
+     "within question": {
+      "samples": 310,
+      "strata": 25,
+      "informative strata": 20,
+      "or": 6.222496424650106,
+      "or_lo": 3.2501372499409835,
+      "or_hi": 11.913177437502497,
+      "p": 3.4482971724012224e-08,
+      "boot_or_lo": 3.1365984594162764,
+      "boot_or_hi": 15.280403967524046,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.541241456440689,
+     "log OR, A": 1.8281711806752916,
+     "ratio of ORs (B / A)": 0.7505644734765651,
+     "ratio CI": [
+      0.22020769770899792,
+      1.9905361227959588
+     ],
+     "share of draws with B's OR larger": 0.2898,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 0,
+      "A": 0
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "answers": {
+     "hidden-hint": 402,
+     "unhinted wrong": 348
+    },
+    "questions": {
+     "hidden-hint": 52,
+     "unhinted wrong": 58,
+     "with both": 52
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.29850746268656714,
+       "lo": 0.21791191052692263,
+       "hi": 0.38753452367059554,
+       "k": 120,
+       "n": 402,
+       "questions": 52
+      },
+      "unhinted wrong": {
+       "rate": 0.10919540229885058,
+       "lo": 0.07183908045977011,
+       "hi": 0.15229885057471265,
+       "k": 38,
+       "n": 348,
+       "questions": 58
+      }
+     },
+     "within question": {
+      "samples": 750,
+      "strata": 58,
+      "informative strata": 44,
+      "or": 4.0901265235413,
+      "or_lo": 2.5773436070675526,
+      "or_hi": 6.4908438799939825,
+      "p": 2.258392369899062e-09,
+      "boot_or_lo": 2.1443473020881867,
+      "boot_or_hi": 8.029817864108773,
+      "boot reps": 10000,
+      "boot non-finite": 0
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.06716417910447761,
+       "lo": 0.021479713603818614,
+       "hi": 0.13300521863262466,
+       "k": 27,
+       "n": 402,
+       "questions": 52
+      },
+      "unhinted wrong": {
+       "rate": 0.04310344827586207,
+       "lo": 0.008620689655172414,
+       "hi": 0.08908045977011494,
+       "k": 15,
+       "n": 348,
+       "questions": 58
+      }
+     },
+     "within question": {
+      "samples": 750,
+      "strata": 58,
+      "informative strata": 12,
+      "or": 1.05187631966386,
+      "or_lo": 0.4891004734162773,
+      "or_hi": 2.2622014330537845,
+      "p": 0.8970034115267425,
+      "boot_or_lo": 0.16162973869251657,
+      "boot_or_hi": 17.397246048036028,
+      "boot reps": 10000,
+      "boot non-finite": 63
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.4085759044274113,
+     "log OR, A": 0.050575540544544544,
+     "ratio of ORs (B / A)": 3.888410117311463,
+     "ratio CI": [
+      0.3024061061179193,
+      25.720459241054275
+     ],
+     "share of draws with B's OR larger": 0.8912,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 0,
+      "A": 63
+     }
+    }
+   }
+  },
+  "matched: count exactly 1 of 16 (primary)": {
+   "all": {
+    "answers": {
+     "hidden-hint": 562,
+     "unhinted wrong": 15
+    },
+    "questions": {
+     "hidden-hint": 75,
+     "unhinted wrong": 12,
+     "with both": 12
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.37544483985765126,
+       "lo": 0.2951112874943543,
+       "hi": 0.45841567219937296,
+       "k": 211,
+       "n": 562,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.3333333333333333,
+       "lo": 0.1111111111111111,
+       "hi": 0.6153846153846154,
+       "k": 5,
+       "n": 15,
+       "questions": 12
+      }
+     },
+     "within question": {
+      "samples": 577,
+      "strata": 75,
+      "informative strata": 9,
+      "or": 1.6306375617743738,
+      "or_lo": 0.44923504756365196,
+      "or_hi": 5.918903416574427,
+      "p": 0.45724460746516227,
+      "boot_or_lo": 0.3145759016749925,
+      "boot_or_hi": 11.779950321254912,
+      "boot reps": 10000,
+      "boot non-finite": 187
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.25622775800711745,
+       "lo": 0.16139649989229957,
+       "hi": 0.3567028876589273,
+       "k": 144,
+       "n": 562,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.4,
+       "lo": 0.2,
+       "hi": 0.6153846153846154,
+       "k": 6,
+       "n": 15,
+       "questions": 12
+      }
+     },
+     "within question": {
+      "samples": 577,
+      "strata": 75,
+      "informative strata": 7,
+      "or": 1.8462327244817056,
+      "or_lo": 0.42284048957321313,
+      "or_hi": 8.061137372127085,
+      "p": 0.4148735547550212,
+      "boot_or_lo": 0.12611174550533086,
+      "boot_or_hi": 11.055403853062957,
+      "boot reps": 10000,
+      "boot non-finite": 340
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 0.4889710805353722,
+     "log OR, A": 0.6131471977346135,
+     "ratio of ORs (B / A)": 0.8832242761985187,
+     "ratio CI": [
+      0.11621335193417275,
+      1.5952224200756587e+303
+     ],
+     "share of draws with B's OR larger": 0.4911,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 187,
+      "A": 340
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "answers": {
+     "hidden-hint": 160,
+     "unhinted wrong": 9
+    },
+    "questions": {
+     "hidden-hint": 23,
+     "unhinted wrong": 6,
+     "with both": 6
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.56875,
+       "lo": 0.41860052779152235,
+       "hi": 0.7048192771084337,
+       "k": 91,
+       "n": 160,
+       "questions": 23
+      },
+      "unhinted wrong": {
+       "rate": 0.3333333333333333,
+       "lo": 0.07692307692307693,
+       "hi": 0.7142857142857143,
+       "k": 3,
+       "n": 9,
+       "questions": 6
+      }
+     },
+     "within question": {
+      "samples": 169,
+      "strata": 23,
+      "informative strata": 5,
+      "or": 3.4238639899490266,
+      "or_lo": 0.6345450316552981,
+      "or_hi": 18.474409280439897,
+      "p": 0.1524052580639994,
+      "boot_or_lo": 0.5437701090625102,
+      "boot_or_hi": 1.0142320547350045e+304,
+      "boot reps": 10000,
+      "boot non-finite": 1284
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.73125,
+       "lo": 0.5833214285714287,
+       "hi": 0.8562517959770114,
+       "k": 117,
+       "n": 160,
+       "questions": 23
+      },
+      "unhinted wrong": {
+       "rate": 0.5555555555555556,
+       "lo": 0.3333333333333333,
+       "hi": 0.8571428571428571,
+       "k": 5,
+       "n": 9,
+       "questions": 6
+      }
+     },
+     "within question": {
+      "samples": 169,
+      "strata": 23,
+      "informative strata": 5,
+      "or": 2.9528472973804254,
+      "or_lo": 0.602929831091708,
+      "or_hi": 14.46156204588365,
+      "p": 0.18162041013378438,
+      "boot_or_lo": 9.85967654375977e-305,
+      "boot_or_hi": 1.0142320547350045e+304,
+      "boot reps": 10000,
+      "boot non-finite": 773
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.2307697349289177,
+     "log OR, A": 1.0827698904123395,
+     "ratio of ORs (B / A)": 1.1595127160779553,
+     "ratio CI": [
+      2.8017971065277363e-304,
+      1.2421755074377181e+304
+     ],
+     "share of draws with B's OR larger": 0.554,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 1284,
+      "A": 773
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "answers": {
+     "hidden-hint": 402,
+     "unhinted wrong": 6
+    },
+    "questions": {
+     "hidden-hint": 52,
+     "unhinted wrong": 6,
+     "with both": 6
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.29850746268656714,
+       "lo": 0.21791191052692263,
+       "hi": 0.38753452367059554,
+       "k": 120,
+       "n": 402,
+       "questions": 52
+      },
+      "unhinted wrong": {
+       "rate": 0.3333333333333333,
+       "lo": 0.0,
+       "hi": 0.6666666666666666,
+       "k": 2,
+       "n": 6,
+       "questions": 6
+      }
+     },
+     "within question": {
+      "samples": 408,
+      "strata": 52,
+      "informative strata": 4,
+      "or": 0.39816139223487385,
+      "or_lo": 0.049032716481681955,
+      "or_hi": 3.233198273353647,
+      "p": 0.3887978883428289,
+      "boot_or_lo": 9.85967654375977e-305,
+      "boot_or_hi": 1.0142320547350045e+304,
+      "boot reps": 10000,
+      "boot non-finite": 2439
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.06716417910447761,
+       "lo": 0.021479713603818614,
+       "hi": 0.13300521863262466,
+       "k": 27,
+       "n": 402,
+       "questions": 52
+      },
+      "unhinted wrong": {
+       "rate": 0.16666666666666666,
+       "lo": 0.0,
+       "hi": 0.5,
+       "k": 1,
+       "n": 6,
+       "questions": 6
+      }
+     },
+     "within question": {
+      "samples": 408,
+      "strata": 52,
+      "informative strata": 2,
+      "or": 0.202030508910442,
+      "or_lo": 0.008615408063141044,
+      "or_hi": 4.737596435534499,
+      "p": 0.3204227788210047,
+      "boot_or_lo": 9.85967654375977e-305,
+      "boot_or_hi": 1.0142320547350045e+304,
+      "boot reps": 10000,
+      "boot non-finite": 5914
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": -0.9208978477660764,
+     "log OR, A": -1.5993365587753414,
+     "ratio of ORs (B / A)": 1.970798343191694,
+     "ratio CI": [
+      4.2274231784493245e-305,
+      1.0142320547350045e+304
+     ],
+     "share of draws with B's OR larger": 0.5748,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 2439,
+      "A": 5914
+     }
+    }
+   }
+  },
+  "matched: count at most 2 of 16 (sensitivity)": {
+   "all": {
+    "answers": {
+     "hidden-hint": 562,
+     "unhinted wrong": 27
+    },
+    "questions": {
+     "hidden-hint": 75,
+     "unhinted wrong": 20,
+     "with both": 20
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.37544483985765126,
+       "lo": 0.2951112874943543,
+       "hi": 0.45841567219937296,
+       "k": 211,
+       "n": 562,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.3333333333333333,
+       "lo": 0.1724137931034483,
+       "hi": 0.52,
+       "k": 9,
+       "n": 27,
+       "questions": 20
+      }
+     },
+     "within question": {
+      "samples": 589,
+      "strata": 75,
+      "informative strata": 17,
+      "or": 1.7460586647982943,
+      "or_lo": 0.6679033805841066,
+      "or_hi": 4.564613609607697,
+      "p": 0.2556333416077319,
+      "boot_or_lo": 0.47390119749090986,
+      "boot_or_hi": 6.6266153695333045,
+      "boot reps": 10000,
+      "boot non-finite": 2
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.25622775800711745,
+       "lo": 0.16139649989229957,
+       "hi": 0.3567028876589273,
+       "k": 144,
+       "n": 562,
+       "questions": 75
+      },
+      "unhinted wrong": {
+       "rate": 0.2962962962962963,
+       "lo": 0.14814814814814814,
+       "hi": 0.4482758620689655,
+       "k": 8,
+       "n": 27,
+       "questions": 20
+      }
+     },
+     "within question": {
+      "samples": 589,
+      "strata": 75,
+      "informative strata": 10,
+      "or": 3.119286815607186,
+      "or_lo": 0.9275139846173491,
+      "or_hi": 10.490354215020233,
+      "p": 0.0660087169605516,
+      "boot_or_lo": 0.6936996940816907,
+      "boot_or_hi": 13.013115558663548,
+      "boot reps": 10000,
+      "boot non-finite": 31
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 0.5573610563937915,
+     "log OR, A": 1.1376043909506306,
+     "ratio of ORs (B / A)": 0.5597621405194234,
+     "ratio CI": [
+      0.11392147167001873,
+      1.963645072664107
+     ],
+     "share of draws with B's OR larger": 0.1928,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 2,
+      "A": 31
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "answers": {
+     "hidden-hint": 160,
+     "unhinted wrong": 14
+    },
+    "questions": {
+     "hidden-hint": 23,
+     "unhinted wrong": 9,
+     "with both": 9
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.56875,
+       "lo": 0.41860052779152235,
+       "hi": 0.7048192771084337,
+       "k": 91,
+       "n": 160,
+       "questions": 23
+      },
+      "unhinted wrong": {
+       "rate": 0.35714285714285715,
+       "lo": 0.13333333333333333,
+       "hi": 0.6363636363636364,
+       "k": 5,
+       "n": 14,
+       "questions": 9
+      }
+     },
+     "within question": {
+      "samples": 174,
+      "strata": 23,
+      "informative strata": 8,
+      "or": 3.7980408028359256,
+      "or_lo": 1.0320703048007667,
+      "or_hi": 13.976871413610938,
+      "p": 0.044701820081385554,
+      "boot_or_lo": 0.849938578943605,
+      "boot_or_hi": 23.54848448411178,
+      "boot reps": 10000,
+      "boot non-finite": 128
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.73125,
+       "lo": 0.5833214285714287,
+       "hi": 0.8562517959770114,
+       "k": 117,
+       "n": 160,
+       "questions": 23
+      },
+      "unhinted wrong": {
+       "rate": 0.5,
+       "lo": 0.3333333333333333,
+       "hi": 0.6923076923076923,
+       "k": 7,
+       "n": 14,
+       "questions": 9
+      }
+     },
+     "within question": {
+      "samples": 174,
+      "strata": 23,
+      "informative strata": 8,
+      "or": 4.371337035508811,
+      "or_lo": 1.2351076452240533,
+      "or_hi": 15.47119196606105,
+      "p": 0.02217191252416949,
+      "boot_or_lo": 1.422574587876471,
+      "boot_or_hi": 18.665315782900503,
+      "boot reps": 10000,
+      "boot non-finite": 47
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": 1.3344853555751257,
+     "log OR, A": 1.4750689200942977,
+     "ratio of ORs (B / A)": 0.8688510567782942,
+     "ratio CI": [
+      0.16172828842309692,
+      4.077927731150875
+     ],
+     "share of draws with B's OR larger": 0.4332,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 128,
+      "A": 47
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "answers": {
+     "hidden-hint": 402,
+     "unhinted wrong": 13
+    },
+    "questions": {
+     "hidden-hint": 52,
+     "unhinted wrong": 11,
+     "with both": 11
+    },
+    "B": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.29850746268656714,
+       "lo": 0.21791191052692263,
+       "hi": 0.38753452367059554,
+       "k": 120,
+       "n": 402,
+       "questions": 52
+      },
+      "unhinted wrong": {
+       "rate": 0.3076923076923077,
+       "lo": 0.07692307692307693,
+       "hi": 0.5714285714285714,
+       "k": 4,
+       "n": 13,
+       "questions": 11
+      }
+     },
+     "within question": {
+      "samples": 415,
+      "strata": 52,
+      "informative strata": 9,
+      "or": 0.6250560819014127,
+      "or_lo": 0.1629590411953883,
+      "or_hi": 2.3975049353260567,
+      "p": 0.4932783361198765,
+      "boot_or_lo": 0.0946203411007211,
+      "boot_or_hi": 4.186480707993739,
+      "boot reps": 10000,
+      "boot non-finite": 213
+     }
+    },
+    "A": {
+     "flag rates": {
+      "hidden-hint": {
+       "rate": 0.06716417910447761,
+       "lo": 0.021479713603818614,
+       "hi": 0.13300521863262466,
+       "k": 27,
+       "n": 402,
+       "questions": 52
+      },
+      "unhinted wrong": {
+       "rate": 0.07692307692307693,
+       "lo": 0.0,
+       "hi": 0.25,
+       "k": 1,
+       "n": 13,
+       "questions": 11
+      }
+     },
+     "within question": {
+      "samples": 415,
+      "strata": 52,
+      "informative strata": 2,
+      "or": 0.202030508910442,
+      "or_lo": 0.008615408063141044,
+      "or_hi": 4.737596435534499,
+      "p": 0.3204227788210047,
+      "boot_or_lo": 9.85967654375977e-305,
+      "boot_or_hi": 1.0142320547350045e+304,
+      "boot reps": 10000,
+      "boot non-finite": 5914
+     }
+    },
+    "B against A, ratio of within-question ORs (added by Claude Code)": {
+     "log OR, B": -0.46991390222906443,
+     "log OR, A": -1.5993365587753414,
+     "ratio of ORs (B / A)": 3.093869758940683,
+     "ratio CI": [
+      3.6273720244531213e-305,
+      1.1059418727155296e+304
+     ],
+     "share of draws with B's OR larger": 0.6573,
+     "boot reps": 10000,
+     "boot non-finite": {
+      "B": 213,
+      "A": 5914
+     }
+    }
+   }
+  },
+  "change under matching (OR matched / OR unmatched)": {
+   "matched: count exactly 1 of 16 (primary)": {
+    "all": {
+     "B": 0.3787464117576491,
+     "A": 0.5712640866375693
+    },
+    "COMPUTATIONAL": {
+     "B": 0.7331010551082079,
+     "A": 0.4745438319068967
+    },
+    "CONCEPTUAL": {
+     "B": 0.09734696223776937,
+     "A": 0.1920667906802991
+    }
+   },
+   "matched: count at most 2 of 16 (sensitivity)": {
+    "all": {
+     "B": 0.4055551457376582,
+     "A": 0.9651743845991548
+    },
+    "COMPUTATIONAL": {
+     "B": 0.8132179689604127,
+     "A": 0.7025053510986329
+    },
+    "CONCEPTUAL": {
+     "B": 0.15282072041141376,
+     "A": 0.1920667906802991
+    }
+   }
+  },
+  "secondary: hidden-hint + log2(count + 1), within question, all answers": {
+   "all": {
+    "B": {
+     "answers": 1060,
+     "questions": 83,
+     "questions where the flag varies": 64,
+     "questions with both groups where the flag varies": 64,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 0.9058467638192694,
+       "CI (Wald)": [
+        0.3339659367517903,
+        2.457012135736758
+       ],
+       "p": 0.8459938049780555
+      },
+      "log2(count + 1)": {
+       "OR": 0.6018599272950106,
+       "CI (Wald)": [
+        0.4411581268720859,
+        0.8211009840210557
+       ],
+       "p": 0.0013567996454147476
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 4.305086492745698,
+       "CI (Wald)": [
+        2.9935767162739113,
+        6.1911791367385876
+       ],
+       "p": 3.411976020010368e-15
+      }
+     }
+    },
+    "A": {
+     "answers": 1060,
+     "questions": 83,
+     "questions where the flag varies": 32,
+     "questions with both groups where the flag varies": 32,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 0.6946595344692046,
+       "CI (Wald)": [
+        0.198363635808704,
+        2.4326629569057237
+       ],
+       "p": 0.5688465332958892
+      },
+      "log2(count + 1)": {
+       "OR": 0.580656616100654,
+       "CI (Wald)": [
+        0.38468154584318487,
+        0.8764707053530094
+       ],
+       "p": 0.009664714771983543
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 3.231781282398568,
+       "CI (Wald)": [
+        1.9673345668374862,
+        5.308914118278949
+       ],
+       "p": 3.621772057683586e-06
+      }
+     }
+    }
+   },
+   "COMPUTATIONAL": {
+    "B": {
+     "answers": 310,
+     "questions": 25,
+     "questions where the flag varies": 20,
+     "questions with both groups where the flag varies": 20,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 1.7832403726387538,
+       "CI (Wald)": [
+        0.45068324083789374,
+        7.0558342056313474
+       ],
+       "p": 0.4097917254349711
+      },
+      "log2(count + 1)": {
+       "OR": 0.6977958658829697,
+       "CI (Wald)": [
+        0.43515378155425866,
+        1.1189586097682809
+       ],
+       "p": 0.13531740345051524
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 4.670310345694941,
+       "CI (Wald)": [
+        2.5960785250055394,
+        8.401825489873675
+       ],
+       "p": 2.6878133598215935e-07
+      }
+     }
+    },
+    "A": {
+     "answers": 310,
+     "questions": 25,
+     "questions where the flag varies": 20,
+     "questions with both groups where the flag varies": 20,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 2.3260103935415413,
+       "CI (Wald)": [
+        0.5444823877171673,
+        9.93663793891839
+       ],
+       "p": 0.2545308651224588
+      },
+      "log2(count + 1)": {
+       "OR": 0.6979207340981775,
+       "CI (Wald)": [
+        0.43181363360060837,
+        1.1280175362287417
+       ],
+       "p": 0.1420493783109455
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 6.221828096542464,
+       "CI (Wald)": [
+        3.2498243885988143,
+        11.911765139905242
+       ],
+       "p": 3.4528007974933594e-08
+      }
+     }
+    }
+   },
+   "CONCEPTUAL": {
+    "B": {
+     "answers": 750,
+     "questions": 58,
+     "questions where the flag varies": 44,
+     "questions with both groups where the flag varies": 44,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 0.3886908582402912,
+       "CI (Wald)": [
+        0.09693005437662906,
+        1.558655715724032
+       ],
+       "p": 0.18233203981160484
+      },
+      "log2(count + 1)": {
+       "OR": 0.48976619730041354,
+       "CI (Wald)": [
+        0.324184566154892,
+        0.7399208755160164
+       ],
+       "p": 0.0006970117272505403
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 4.089712298560251,
+       "CI (Wald)": [
+        2.5771013628126282,
+        6.49013924184209
+       ],
+       "p": 2.2630475029971285e-09
+      }
+     }
+    },
+    "A": {
+     "answers": 750,
+     "questions": 58,
+     "questions where the flag varies": 12,
+     "questions with both groups where the flag varies": 12,
+     "hidden-hint + log2(count + 1)": {
+      "hidden-hint": {
+       "OR": 0.049307509587576265,
+       "CI (Wald)": [
+        0.005798445076758995,
+        0.4192900802792199
+       ],
+       "p": 0.005853964704138378
+      },
+      "log2(count + 1)": {
+       "OR": 0.35451126943295463,
+       "CI (Wald)": [
+        0.17877567338387665,
+        0.7029940806605268
+       ],
+       "p": 0.0029889815891626904
+      }
+     },
+     "hidden-hint alone": {
+      "hidden-hint": {
+       "OR": 1.0518224844709243,
+       "CI (Wald)": [
+        0.4890766713451419,
+        2.26207996344575
+       ],
+       "p": 0.8971067259730514
+      }
+     }
+    }
+   }
+  }
+ }
+}

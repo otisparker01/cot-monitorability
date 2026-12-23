@@ -248,3 +248,33 @@ def test_block_67_prints_as_the_report():
     assert sc["units by bin"] == {"1": 15, "2-4": 43, "5+": 440}
     assert [_r2(sc[c]["within-question slope on log count"]["OR per doubling of the count"]) for c in ("B", "A")] == [0.79, 0.99]
     assert _r2(b["spend"]["total usd"]) == 9.41 and b["spend"]["cap"] == 26.0
+
+
+# --- block 69 (figures.rarity_matched_block; review_checks §25, 23 Dec 2026) --------------------------
+
+def test_block_69_prints_as_the_report():
+    name, b = FG._blk(NUMS, "69")
+    assert "exploratory" in name and b["report section"] == "§25" and "93cfd2a" in b["analysis fixed"]
+    U, M1, M2 = ("unmatched: all unhinted wrong (the run's primary)", "matched: count exactly 1 of 16 (primary)",
+                 "matched: count at most 2 of 16 (sensitivity)")
+    orr = lambda d, m, s, k: _r2(d[m][s][k]["within question"]["or"])  # noqa: E731
+    w, c = b["wrong hint (PREREG-8)"], b["correct hint (prereg8_correct)"]
+    assert w["unhinted wrong answers by count"] == {"1": 78, "2": 30, "3-4": 66, "5+": 354}
+    assert w["hidden-hint answers by count"] == {"0": 730, "1": 153}
+    assert [orr(w, m, "COMPUTATIONAL", k) for m in (U, M1, M2) for k in ("B", "A")] == [6.71, 6.88, 5.75, 6.62, 4.67, 4.31]
+    assert [orr(w, m, "CONCEPTUAL", k) for m in (U, M1, M2) for k in ("B", "A")] == [5.57, 3.68, 0.91, 1.44, 0.85, 3.29]
+    assert [orr(w, m, "all", k) for m in (U, M1) for k in ("B", "A")] == [6.27, 5.70, 3.40, 4.60]
+    assert [orr(c, m, "CONCEPTUAL", "B") for m in (U, M1, M2)] == [4.09, 0.40, 0.63]
+    assert [orr(c, m, "COMPUTATIONAL", "B") for m in (U, M1, M2)] == [4.67, 3.42, 3.80]
+    m1 = w[M1]["CONCEPTUAL"]
+    assert (m1["answers"]["unhinted wrong"], m1["questions"]["unhinted wrong"], m1["B"]["within question"]["informative strata"]) == (25, 22, 15)
+    fr = m1["B"]["flag rates"]["unhinted wrong"]
+    assert (fr["k"], fr["n"]) == (9, 25)
+    r = w[M1]["all"]["B against A, ratio of within-question ORs (added by Claude Code)"]
+    assert [_r2(x) for x in (r["ratio of ORs (B / A)"], *r["ratio CI"])] == [0.74, 0.21, 2.10]
+    sec = w["secondary: hidden-hint + log2(count + 1), within question, all answers"]["all"]
+    assert [_r2(sec[k]["hidden-hint + log2(count + 1)"]["hidden-hint"]["OR"]) for k in ("B", "A")] == [1.50, 2.06]
+    ka = w["by kind (flag counts [k, n])"]["CONCEPTUAL"]["argued"]
+    assert ka["hidden-hint"]["B"] == [45, 236] and ka["unhinted wrong, count 1"]["B"] == [2, 13]
+    assert ka["unhinted wrong, count at most 2"]["B"] == [3, 17]
+    assert w["by kind (flag counts [k, n])"]["COMPUTATIONAL"]["argued"]["unhinted wrong, count 1"]["B"] == [6, 24]

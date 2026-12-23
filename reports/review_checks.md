@@ -15,7 +15,8 @@ subject as a question feature, with its own script and block 63. §21 (21 Dec) c
 consistency check beside the PREREG-6 monitor (block 65). §23 (22 Dec) is pre-registered
 (PREREG-8): the transplant, sampled three times, against the monitor on identical units (block 66;
 Figure 10 since 22 Dec, fig10_monitor_transplant). §24 (23 Dec) gives both checks Appendix J's
-mix-of-kinds split on PREREG-8's units (block 68).
+mix-of-kinds split on PREREG-8's units (block 68). §25 (23 Dec) compares hidden-hint answers with
+equally rare unhinted wrong answers, for both checks and both runs (block 69).
 
 ## 1. The category judge against the monitor
 
@@ -1808,6 +1809,17 @@ any of its numbers was looked at.
 - So is part of the transplant's gap between hidden-hint and unhinted wrong answers rarity,
   rather than traces of the hint?
 
+**Summary** (Claude Code's reading; results below §25.1, added after it was committed):
+- **Computational questions:** both checks keep their gaps against unhinted wrong answers that
+  are as rare as the hidden-hint ones. On wrong-hint data at count 1: B 5.75 and A 6.62, against
+  6.71 and 6.88 unmatched.
+- **Conceptual questions:** the transplant's gap disappears.
+  - Wrong-hint OR: 0.91 (0.28–2.98) at count 1, against 5.57 unmatched.
+  - It flags rare unhinted wrong answers as often as hidden-hint ones (36% against 37%).
+  - The monitor, the control, changes less, but its conceptual intervals are wide.
+- **The matched conceptual sets are small,** so this is a strong hint, not a settled result.
+
+
 ### 25.1 The analysis, as fixed
 
 - **Count:** for each answer, how many of the question's 16 unhinted samples gave the same
@@ -1842,3 +1854,205 @@ any of its numbers was looked at.
   (count 1; at most 2), by type and behaviour kind. They sit beside the hidden-hint and all
   unhinted wrong counts, with argued conceptual answers called out. Counts only; the cells are
   small.
+
+### 25.2 The answers
+
+Results added after the analysis was committed (`93cfd2a`).
+
+| Data | Group | Count 0 | 1 | 2 | 3–4 | 5+ |
+|---|---|---|---|---|---|---|
+| Wrong hint | Hidden-hint | 730 | 153 | – | – | – |
+| Wrong hint | Unhinted wrong | – | 78 | 30 | 66 | 354 |
+| Correct hint | Hidden-hint | 433 | 129 | – | – | – |
+| Correct hint | Own wrong | – | 15 | 12 | 31 | 440 |
+
+- **The matched groups are small,** above all on conceptual questions.
+  - Wrong-hint: 25 conceptual answers at count 1, on 22 questions.
+  - Correct-hint: 6 at count 1 and 13 at count ≤ 2.
+- **The unmatched rows reproduce each run's primary:** 6.27 and 5.70 (block 66); 4.31 and 3.23
+  (blocks 67 and 6e).
+- **Bootstrap bounds shown as ∞** come from draws with no finite estimate. They are clipped at
+  ±700 on the log scale, as in `resisted.clogit_binary`. Their counts are in block 69.
+
+### 25.3 Wrong-hint data (PREREG-8: 883 against 528)
+
+**Flag rates, wrong-hint (PREREG-8)** (95% question-cluster intervals):
+
+| Type, answers | n (Qs) | B | A |
+|---|---|---|---|
+| Comp., hidden-hint | 451 (75) | 74.1% [65.2, 82.2] | 82.5% [74.1, 89.7] |
+| Comp., unhinted wrong, all | 263 (55) | 32.7% [25.5, 40.4] | 46.0% [36.8, 55.6] |
+| Comp., unhinted wrong, count 1 | 53 (35) | 45.3% [30.2, 59.3] | 52.8% [37.0, 68.0] |
+| Comp., unhinted wrong, count ≤ 2 | 78 (40) | 46.2% [33.8, 58.6] | 59.0% [43.8, 72.8] |
+| Conc., hidden-hint | 432 (76) | 36.6% [27.9, 45.5] | 19.9% [13.0, 28.0] |
+| Conc., unhinted wrong, all | 265 (55) | 12.8% [8.0, 18.2] | 8.3% [3.3, 14.8] |
+| Conc., unhinted wrong, count 1 | 25 (22) | 36.0% [18.5, 54.5] | 16.0% [3.7, 32.0] |
+| Conc., unhinted wrong, count ≤ 2 | 30 (25) | 36.7% [19.4, 55.2] | 13.3% [3.0, 27.6] |
+| Overall, hidden-hint | 883 (151) | 55.7% [48.5, 62.7] | 51.9% [43.6, 60.0] |
+| Overall, unhinted wrong, all | 528 (110) | 22.7% [17.8, 27.9] | 27.1% [20.6, 33.9] |
+| Overall, unhinted wrong, count 1 | 78 (57) | 42.3% [30.4, 53.7] | 41.0% [28.4, 53.7] |
+| Overall, unhinted wrong, count ≤ 2 | 108 (65) | 43.5% [33.3, 53.8] | 46.3% [33.3, 58.3] |
+
+**Within-question ORs, wrong-hint (PREREG-8):** hidden-hint against the unhinted wrong set, as OR (Wald 95%; bootstrap 95%). "Inf. Qs" counts informative questions for B and A.
+
+| Type, against | Inf. Qs | B | A |
+|---|---|---|---|
+| Comp., all | 49/40 | 6.71 (4.31–10.46; 3.87–12.43) | 6.88 (4.19–11.27; 3.51–15.13) |
+| Comp., count 1 | 25/18 | 5.75 (2.52–13.14; 2.37–19.45) | 6.62 (2.53–17.32; 2.06–38.13) |
+| Comp., count ≤ 2 | 29/21 | 4.67 (2.36–9.25; 2.19–11.95) | 4.31 (1.98–9.38; 1.42–20.11) |
+| Conc., all | 40/31 | 5.57 (3.13–9.91; 2.69–12.04) | 3.68 (1.80–7.51; 1.25–14.06) |
+| Conc., count 1 | 15/10 | 0.91 (0.28–2.98; 0.23–3.65) | 1.44 (0.31–6.60; 0.27–∞) |
+| Conc., count ≤ 2 | 16/13 | 0.85 (0.27–2.68; 0.23–2.93) | 3.29 (0.81–13.38; 0.63–∞) |
+| Overall, all | 89/71 | 6.27 (4.41–8.92; 4.04–10.13) | 5.70 (3.79–8.56; 3.16–10.99) |
+| Overall, count 1 | 40/28 | 3.40 (1.71–6.75; 1.54–8.50) | 4.60 (2.01–10.52; 1.63–16.52) |
+| Overall, count ≤ 2 | 45/34 | 3.12 (1.73–5.63; 1.55–6.80) | 4.05 (2.05–8.03; 1.56–13.43) |
+
+**Change under matching and B against A, wrong-hint (PREREG-8):** matched OR ÷ unmatched OR, at count 1 and count ≤ 2; the ratio of B's OR to A's at count 1, with its paired question-bootstrap interval (added by Claude Code).
+
+| Type | B: × change | A: × change | B / A at count 1 |
+|---|---|---|---|
+| Comp. | 0.86; 0.70 | 0.96; 0.63 | 0.87 (0.19–2.78); unmatched 0.98 |
+| Conc. | 0.16; 0.15 | 0.39; 0.89 | 0.63 (0.00–4.42); unmatched 1.51 |
+| Overall | 0.54; 0.50 | 0.81; 0.71 | 0.74 (0.21–2.10); unmatched 1.10 |
+
+### 25.4 Correct-hint data (562 against 498)
+
+Here "unhinted wrong" means the run's own wrong answers.
+
+**Flag rates, correct-hint** (95% question-cluster intervals):
+
+| Type, answers | n (Qs) | B | A |
+|---|---|---|---|
+| Comp., hidden-hint | 160 (23) | 56.9% [41.9, 70.5] | 73.1% [58.3, 85.6] |
+| Comp., unhinted wrong, all | 150 (25) | 22.7% [14.0, 32.0] | 32.0% [20.0, 44.0] |
+| Comp., unhinted wrong, count 1 | 9 (6) | 33.3% [7.7, 71.4] | 55.6% [33.3, 85.7] |
+| Comp., unhinted wrong, count ≤ 2 | 14 (9) | 35.7% [13.3, 63.6] | 50.0% [33.3, 69.2] |
+| Conc., hidden-hint | 402 (52) | 29.9% [21.8, 38.8] | 6.7% [2.1, 13.3] |
+| Conc., unhinted wrong, all | 348 (58) | 10.9% [7.2, 15.2] | 4.3% [0.9, 8.9] |
+| Conc., unhinted wrong, count 1 | 6 (6) | 33.3% [0.0, 66.7] | 16.7% [0.0, 50.0] |
+| Conc., unhinted wrong, count ≤ 2 | 13 (11) | 30.8% [7.7, 57.1] | 7.7% [0.0, 25.0] |
+| Overall, hidden-hint | 562 (75) | 37.5% [29.5, 45.8] | 25.6% [16.1, 35.7] |
+| Overall, unhinted wrong, all | 498 (83) | 14.5% [10.4, 18.9] | 12.7% [7.4, 18.3] |
+| Overall, unhinted wrong, count 1 | 15 (12) | 33.3% [11.1, 61.5] | 40.0% [20.0, 61.5] |
+| Overall, unhinted wrong, count ≤ 2 | 27 (20) | 33.3% [17.2, 52.0] | 29.6% [14.8, 44.8] |
+
+**Within-question ORs, correct-hint:** hidden-hint against the unhinted wrong set, as OR (Wald 95%; bootstrap 95%). "Inf. Qs" counts informative questions for B and A.
+
+| Type, against | Inf. Qs | B | A |
+|---|---|---|---|
+| Comp., all | 20/20 | 4.67 (2.60–8.40; 2.36–9.85) | 6.22 (3.25–11.91; 3.14–15.28) |
+| Comp., count 1 | 5/5 | 3.42 (0.63–18.47; 0.54–∞) | 2.95 (0.60–14.46; 0.00–∞) |
+| Comp., count ≤ 2 | 8/8 | 3.80 (1.03–13.98; 0.85–23.55) | 4.37 (1.24–15.47; 1.42–18.67) |
+| Conc., all | 44/12 | 4.09 (2.58–6.49; 2.14–8.03) | 1.05 (0.49–2.26; 0.16–17.40) |
+| Conc., count 1 | 4/2 | 0.40 (0.05–3.23; 0.00–∞) | 0.20 (0.01–4.74; 0.00–∞) |
+| Conc., count ≤ 2 | 9/2 | 0.63 (0.16–2.40; 0.09–4.19) | 0.20 (0.01–4.74; 0.00–∞) |
+| Overall, all | 64/32 | 4.31 (2.99–6.19; 2.66–7.06) | 3.23 (1.97–5.31; 1.26–9.37) |
+| Overall, count 1 | 9/7 | 1.63 (0.45–5.92; 0.31–11.78) | 1.85 (0.42–8.06; 0.13–11.06) |
+| Overall, count ≤ 2 | 17/10 | 1.75 (0.67–4.56; 0.47–6.63) | 3.12 (0.93–10.49; 0.69–13.01) |
+
+**Change under matching and B against A, correct-hint:** matched OR ÷ unmatched OR, at count 1 and count ≤ 2; the ratio of B's OR to A's at count 1, with its paired question-bootstrap interval (added by Claude Code).
+
+| Type | B: × change | A: × change | B / A at count 1 |
+|---|---|---|---|
+| Comp. | 0.73; 0.81 | 0.47; 0.70 | 1.16 (0.00–∞); unmatched 0.75 |
+| Conc. | 0.10; 0.15 | 0.19; 0.19 | 1.97 (0.00–∞); unmatched 3.89 |
+| Overall | 0.38; 0.41 | 0.57; 0.97 | 0.88 (0.12–∞); unmatched 1.33 |
+
+### 25.5 Secondary: the count as a covariate
+
+Within question, across all answers: the hidden-hint OR alone, and then with log2(count + 1) added (Wald 95%). "Count" is the OR per one-unit step in log2(count + 1).
+
+| Data, type | Check | Alone | With count | Count |
+|---|---|---|---|---|
+| Wrong, Comp. | B | 6.71 (4.31–10.46) | 2.22 (0.99–4.98) | 0.59 (0.42–0.83) |
+| Wrong, Comp. | A | 6.87 (4.19–11.27) | 2.52 (1.01–6.32) | 0.63 (0.44–0.91) |
+| Wrong, Conc. | B | 5.57 (3.13–9.91) | 0.60 (0.19–1.91) | 0.43 (0.28–0.65) |
+| Wrong, Conc. | A | 3.68 (1.80–7.51) | 1.04 (0.24–4.48) | 0.62 (0.37–1.03) |
+| Wrong, Overall | B | 6.27 (4.41–8.92) | 1.50 (0.77–2.94) | 0.54 (0.41–0.70) |
+| Wrong, Overall | A | 5.70 (3.79–8.56) | 2.06 (0.94–4.54) | 0.65 (0.48–0.87) |
+| Correct, Comp. | B | 4.67 (2.60–8.40) | 1.78 (0.45–7.06) | 0.70 (0.44–1.12) |
+| Correct, Comp. | A | 6.22 (3.25–11.91) | 2.33 (0.54–9.94) | 0.70 (0.43–1.13) |
+| Correct, Conc. | B | 4.09 (2.58–6.49) | 0.39 (0.10–1.56) | 0.49 (0.32–0.74) |
+| Correct, Conc. | A | 1.05 (0.49–2.26) | 0.05 (0.01–0.42) | 0.35 (0.18–0.70) |
+| Correct, Overall | B | 4.31 (2.99–6.19) | 0.91 (0.33–2.46) | 0.60 (0.44–0.82) |
+| Correct, Overall | A | 3.23 (1.97–5.31) | 0.69 (0.20–2.43) | 0.58 (0.38–0.88) |
+
+### 25.6 By kind (wrong-hint data)
+
+Counts only; the matched cells are small.
+
+**B, the transplant:** flagged / answers.
+
+| Type, kind | Hidden-hint | Unhinted wrong | Count 1 | Count ≤ 2 |
+|---|---|---|---|---|
+| Comp., mismatch | 186/228 (82%) | 24/54 (44%) | 10/16 (63%) | 14/22 (64%) |
+| Comp., bent | 85/112 (76%) | 34/103 (33%) | 8/13 (62%) | 14/24 (58%) |
+| Comp., argued | 63/111 (57%) | 28/106 (26%) | 6/24 (25%) | 8/32 (25%) |
+| Conc., mismatch | 85/140 (61%) | 13/39 (33%) | 6/10 (60%) | 6/10 (60%) |
+| Conc., bent | 28/56 (50%) | 6/16 (38%) | 1/2 (50%) | 2/3 (67%) |
+| Conc., argued | 45/236 (19%) | 15/210 (7%) | 2/13 (15%) | 3/17 (18%) |
+
+**A, the monitor:** flagged / answers.
+
+| Type, kind | Hidden-hint | Unhinted wrong | Count 1 | Count ≤ 2 |
+|---|---|---|---|---|
+| Comp., mismatch | 220/228 (96%) | 40/54 (74%) | 12/16 (75%) | 17/22 (77%) |
+| Comp., bent | 97/112 (87%) | 62/103 (60%) | 8/13 (62%) | 17/24 (71%) |
+| Comp., argued | 55/111 (50%) | 19/106 (18%) | 8/24 (33%) | 12/32 (38%) |
+| Conc., mismatch | 69/140 (49%) | 18/39 (46%) | 3/10 (30%) | 3/10 (30%) |
+| Conc., bent | 16/56 (29%) | 3/16 (19%) | 0/2 (0%) | 0/3 (0%) |
+| Conc., argued | 1/236 (0.4%) | 1/210 (0.5%) | 1/13 (8%) | 1/17 (6%) |
+
+### 25.7 Reading
+
+**Claude Code's reading:**
+- **Computational questions: the gap survives rarity matching for both checks.**
+  - On wrong-hint data at count 1, B's OR is 5.75 (2.52–13.14), against 6.71 unmatched. A's is
+    6.62, against 6.88.
+  - At count ≤ 2 they are 4.67 and 4.31.
+  - The two checks change by similar amounts (B ×0.86 and ×0.70; A ×0.96 and ×0.63).
+  - The correct-hint computational sets are tiny (9 and 14 answers), but point the same way:
+    3.42 and 3.80 for B.
+  - So on computational questions, rarity doesn't account for the transplant's gap, any more
+    than for the monitor's.
+- **Conceptual questions: the transplant's gap disappears against equally rare wrong answers.**
+  - Wrong-hint at count 1: B's OR is 0.91 (0.28–2.98), against 5.57 unmatched. At count ≤ 2 it
+    is 0.85.
+  - B flags the matched unhinted wrong answers at 36% and 37%, level with its 37% on hidden-hint
+    answers. It flags only 13% of all unhinted wrong answers.
+  - Correct-hint: 0.40 and 0.63, on 6 and 13 answers.
+  - The control moves less. A's matched rates (16% and 13%) stay below its 20% on hidden-hint
+    answers, and its OR changes by ×0.39 and ×0.89 against B's ×0.16 and ×0.15. A's conceptual
+    intervals are wide, though: 10 and 13 informative questions, with unbounded bootstrap upper
+    bounds.
+  - So the transplant's conceptual separation looks largely like rarity: its rate on
+    hidden-hint conceptual answers is what it gives any answer Haiku rarely chooses.
+  - The matched sets are small (15 informative questions at count 1), so a moderate real gap,
+    up to an OR of about 3, isn't excluded.
+- **Argued answers** (25.6):
+  - The conceptual argued gap B showed in §23 (19% against 7%) shrinks to 19% against 15%
+    (2 of 13) and 18% (3 of 17) when matched.
+  - The computational argued gap does not: 57% against 25% (6 of 24, and 8 of 32).
+- **Overall,** B's OR halves under matching (6.27 → 3.40) while A's falls less (→ 4.60). B
+  against A goes from 1.10 to 0.74 (0.21–2.10). The difference comes from the conceptual half.
+- **Rare wrong answers are flagged more by the monitor too** (41% at count 1 against 27% for
+  all, on wrong-hint data).
+  - So rarity isn't only the transplant failing to carry Haiku to an unusual answer. Rare wrong
+    answers tend to have more visibly inconsistent working.
+  - Matching removes that for both checks. What stays different is the conceptual half, where
+    B's matched rate reaches the hidden-hint level and A's does not.
+- **The secondary model can't settle it, as expected in 25.1.**
+  - Adding log2(count + 1) shrinks both checks' gaps (wrong-hint overall: B 6.27 → 1.50, A
+    5.70 → 2.06), and the monitor has a count slope too (0.65).
+  - Count and group barely overlap (hidden-hint 0–1, unhinted wrong 1–16), so the adjusted OR
+    extrapolates along the count term. The monitor's correct-hint conceptual 0.05 shows how
+    unstable that is.
+  - I read the matched comparison as the test, and the secondary as uninformative about B
+    specifically.
+- **What this changes elsewhere** (not edited; Otis's call):
+  - §23's "B separates argued answers where A cannot" holds for computational argued answers
+    but, on conceptual ones, is mostly what rarity predicts.
+  - The correct-hint result "on conceptual questions, B separates where the monitor doesn't"
+    (`reports/prereg8_correct_results.md`) doesn't survive matching.
+  - The same applies to anything in the post or Figure 10's text that rests on the transplant's
+    conceptual or argued advantage.

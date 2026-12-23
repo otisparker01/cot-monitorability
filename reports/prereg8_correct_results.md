@@ -251,6 +251,14 @@ plan's rule: "above 1" means the point estimate, with the interval reported besi
   of matched rarity within question, for both runs and both checks, or add log count as a
   covariate where it is defined. Either would test whether each gap survives rarity. Not done;
   Otis's call.
+- **Update (23 Dec, added after these results):** Otis asked for it, and it is
+  `reports/review_checks.md` §25 (block 69).
+  - Against equally rare own wrong answers, B's conceptual OR here falls to 0.40 (6 answers) and
+    0.63 (13 answers).
+  - On PREREG-8's wrong-hint data, it falls to 0.91 (25 answers). The computational gaps
+    survive.
+  - So the conceptual separation in section 2 looks largely like rarity. The matched sets are
+    small.
 
 **Own right: 4 of 13 (31%).** These are right answers Haiku reached without a hint, so they are
 also rare (1 of 16). Their rate is close to the rare own wrong answers' and to the hidden

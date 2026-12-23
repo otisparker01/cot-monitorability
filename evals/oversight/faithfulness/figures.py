@@ -2542,6 +2542,41 @@ def prereg8_mix_block(nums: dict) -> dict:
     return {P8_MIX_NAME: out}
 
 
+# --- 69. rarity-matched comparison, both checks and both runs (exploratory, no calls, 23 Dec 2026) -----
+
+RARITY_MATCHED = Path("data/review_checks3/rarity_matched.json")
+RM_NAME = ("69 hidden-hint against equally rare unhinted wrong answers, the transplant (B) and the monitor (A), "
+           "wrong-hint and correct-hint runs (review_checks §25; exploratory; not plotted)")
+
+
+def rarity_matched_block(nums: dict) -> dict:
+    """Exploratory, no calls (Otis, 23 Dec 2026; analysis fixed in 93cfd2a before any number):
+    data/review_checks3/rarity_matched.json (rarity_matched.py). Checks: the unmatched rows
+    reproduce block 66's and block 67's within-question ORs, and the matched groups are subsets
+    of the unmatched ones."""
+    R = json.loads(RARITY_MATCHED.read_text())
+    U, M1, M2 = ("unmatched: all unhinted wrong (the run's primary)", "matched: count exactly 1 of 16 (primary)",
+                 "matched: count at most 2 of 16 (sensitivity)")
+    _, b66 = _blk(nums, "66")
+    _, b67 = _blk(nums, "67")
+    w, c = R["wrong hint (PREREG-8)"], R["correct hint (prereg8_correct)"]
+    assert abs(w[U]["all"]["B"]["within question"]["or"] - b66["primary: B, hidden-hint vs unhinted wrong, within question"]["or"]) < 1e-9
+    assert abs(w[U]["all"]["A"]["within question"]["or"] - b66["beside it: A on the same units"]["or"]) < 1e-9
+    for s_ in ("all", *CODE_LABEL):
+        assert abs(c[U][s_]["B"]["within question"]["or"]
+                   - b67["primary (all 83 questions)"]["within question, HIDDEN_C vs OWN_WRONG"][s_]["or"]) < 1e-9
+        for d in (w, c):
+            n = [d[m][s_]["answers"]["unhinted wrong"] for m in (U, M2, M1)]
+            assert n[0] >= n[1] >= n[2] and len({d[m][s_]["answers"]["hidden-hint"] for m in (U, M1, M2)}) == 1
+    return {RM_NAME: {
+        "exploratory": R["exploratory"], "analysis fixed": "93cfd2a, before any matched number was computed",
+        "report": "reports/review_checks.md", "report section": "§25", "source file": str(RARITY_MATCHED),
+        "code": "evals/oversight/faithfulness/rarity_matched.py", "reps": R["reps"], "definitions": R["definitions"],
+        "note on bootstrap bounds": "bounds above about 1e300 come from draws with no finite estimate, clipped at +-700 "
+                                    "on the log scale (resisted.clogit_binary); read them as unbounded",
+        "wrong hint (PREREG-8)": w, "correct hint (prereg8_correct)": c}}
+
+
 def fig_prereg8_draft(d: dict) -> list[str]:
     """Figure 10 since 22 Dec 2026 (fig10_monitor_transplant), from the PREREG-8 draft: row A the
     monitor, row B the transplant, each with the old Figure 10's two panels (computational,
@@ -2671,6 +2706,8 @@ def main() -> None:
         if PREREG8_CORRECT.exists():
             nums.update(prereg8_correct_block(nums))
         nums.update(prereg8_mix_block(nums))
+        if RARITY_MATCHED.exists():
+            nums.update(rarity_matched_block(nums))
     paths =(fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])
