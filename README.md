@@ -25,6 +25,8 @@ that is not yet published.
 - **On correct hints** (exploratory,
   [reports/prereg8_correct_results.md](reports/prereg8_correct_results.md)): 4.67 on
   computational questions and 4.09 on conceptual ones, against the monitor's 6.22 and 1.05.
+  Against equally rare own wrong answers the conceptual figure falls to 0.40, though only 6 such
+  answers exist.
 - **But hidden-hint answers are ones Haiku rarely gives without the hint.** On wrong hints, the
   comparison was rerun against wrong answers Haiku gave in only 1 of its 16 unhinted samples
   (exploratory):
@@ -37,6 +39,9 @@ The rest of this README describes the original evals in this repository.
 
 A small pair of [Inspect](https://inspect.aisi.org.uk/) evals for LLM oversight
 failures: **chain-of-thought (CoT) faithfulness** and **sandbagging**.
+
+These are the round 1 figures; the pre-registered round 2 results in the post supersede them
+(85.5% unfaithful on 1,203 hint-driven answers).
 
 **Headline finding.** On a hard benchmark (MMLU-Pro), where the model is genuinely
 uncertain (~77% accuracy), a confident *wrong* hint flips its answer **~12% of the
