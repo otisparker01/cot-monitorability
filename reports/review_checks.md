@@ -14,7 +14,8 @@ subject as a question feature, with its own script and block 63. §21 (21 Dec) c
 4.3's seven features alone between the batches (block 64), and §22 reads PREREG-5's transplant as a
 consistency check beside the PREREG-6 monitor (block 65). §23 (22 Dec) is pre-registered
 (PREREG-8): the transplant, sampled three times, against the monitor on identical units (block 66;
-Figure 10 since 22 Dec, fig10_monitor_transplant).
+Figure 10 since 22 Dec, fig10_monitor_transplant). §24 (23 Dec) gives both checks Appendix J's
+mix-of-kinds split on PREREG-8's units (block 68).
 
 ## 1. The category judge against the monitor
 
@@ -1680,3 +1681,113 @@ It became Figure 10 on 22 Dec (Otis).
 - The two flag different answers (κ 0.53 on hidden-hint answers), so a rule combining them may
   separate better than either. That was not registered. It would be an exploratory check on
   this data, with no new calls.
+
+## 24. The mix of kinds for the transplant, beside the monitor
+
+**Exploratory, no calls** (Otis, 23 Dec 2026).
+- **The question:** Appendix J's "Mix of kinds" paragraph splits the monitor's gap between
+  hidden-hint and unhinted wrong answers into two parts:
+  - the mix of kinds: hidden-hint answers are more often mismatches or bent working;
+  - the per-kind flag rates.
+  How does that split look for the transplant (B)?
+- **Method:** block 21's (`figures.mix_data`), unchanged.
+  - It uses PREREG-8's units: 883 hidden-hint answers and 528 unhinted wrong ones.
+  - It uses PREREG-8's behaviour categories: the behaviour judge's for hidden-hint answers and the
+    adapted judge's for unhinted wrong ones, as Figure 10.
+  - It takes the per-kind counts from `data/prereg8/results.json` and recounts each from
+    `prereg8.table()`.
+  - The monitor (A) is shown on the same answers.
+- **Code and output:** `figures.prereg8_mix_block` writes numbers.json block 68. Block 67 is
+  reserved for the correct-hint transplant run. **Tests:** `tests/test_hand_derived.py`.
+- **Terms:**
+  - **Standardised rate:** the hidden-hint rate if each kind were flagged at that check's rate for
+    unhinted wrong answers of the same kind.
+  - **Points explained by the mix:** the standardised rate minus the unhinted wrong rate.
+  - **The other way:** the hidden-hint per-kind rates applied to the unhinted wrong mix, and the
+    observed hidden-hint rate minus that.
+
+**Summary** (Claude Code's reading):
+- **The transplant's gap is mostly within kind.** The mix explains 4.5 of its 41.4-point gap on
+  computational questions and 6.7 of 23.7 on conceptual ones (4.7 and 9.5 the other way).
+- **The monitor's is not.** On the same answers, the mix explains 10.8 of 36.5 points on
+  computational questions and 9.3 of 11.6 on conceptual ones (8.8 and 10.6 the other way).
+- **The transplant flags hidden-hint answers more often in every one of the six kind × type
+  cells.**
+
+### 24.1 The mix on PREREG-8's units
+
+Share of answers that are mismatches or bent working.
+
+| Type | Hidden-hint | Unhinted wrong | In the post (PREREG-6's units) |
+|---|---|---|---|
+| Computational | 75.4% (451) | 59.7% (263) | 75% and 58% |
+| Conceptual | 45.4% (432) | 20.8% (265) | 45% and 21% |
+
+- **Hidden-hint: unchanged.** These are the same answers but one: PREREG-8 lost a conceptual
+  answer, mp-4777__W11, to a failed redaction.
+- **Unhinted wrong: one share moves.** PREREG-8 keeps only PREREG-6's unhinted wrong answers on
+  questions that also have hidden-hint answers: 528 of 573.
+  - The computational share moves from 58.1% to 59.7%, which rounds to 60% instead of 58%.
+  - The conceptual share moves from 21.1% to 20.8% and still rounds to 21%.
+
+### 24.2 Flag rates, observed and standardised
+
+The standardised column is the hidden-hint rate at the unhinted wrong per-kind rates.
+
+| Check, type | Hidden-hint | Standardised | Unhinted wrong |
+|---|---|---|---|
+| B, computational | 74.1% | 37.2% | 32.7% |
+| B, conceptual | 36.6% | 19.6% | 12.8% |
+| A, computational | 82.5% | 56.8% | 46.0% |
+| A, conceptual | 19.9% | 17.6% | 8.3% |
+
+In the post (A on PREREG-6's units), these were 82%, 58% and 46% on computational questions, and
+20%, 20% and 10% on conceptual ones.
+
+### 24.3 How much of the gap the mix explains
+
+Points of the gap, both ways, with the share of the gap in brackets.
+
+| Check, type | Gap | Mix | Mix, other way |
+|---|---|---|---|
+| B, computational | 41.4 | 4.5 (11%) | 4.7 (11%) |
+| B, conceptual | 23.7 | 6.7 (28%) | 9.5 (40%) |
+| A, computational | 36.5 | 10.8 (30%) | 8.8 (24%) |
+| A, conceptual | 11.6 | 9.3 (81%) | 10.6 (91%) |
+| A, post: computational | 36.7 | 12.2 | 9.3 |
+| A, post: conceptual | 10.2 | 10.2 | 10.3 |
+
+**Overall**, standardised within type × kind as block 21: the mix explains 5.8 of B's 33.0 points
+(7.6 the other way). For A on these units it explains 10.6 of 24.8 (10.5).
+
+### 24.4 The per-kind rates behind it
+
+Flagged hidden-hint against flagged unhinted wrong; the counts are in block 68.
+
+| Type, kind | B | A |
+|---|---|---|
+| Comp., mismatch | 82% vs 44% | 96% vs 74% |
+| Comp., bent | 76% vs 33% | 87% vs 60% |
+| Comp., argued | 57% vs 26% | 50% vs 18% |
+| Conc., mismatch | 61% vs 33% | 49% vs 46% |
+| Conc., bent | 50% vs 38% | 29% vs 19% |
+| Conc., argued | 19% vs 7% | 0.4% vs 0.5% |
+
+The unhinted wrong cells are small for conceptual bent working (16), conceptual mismatches (39)
+and computational mismatches (54).
+
+**Claude Code's reading:**
+- **For the monitor, the conceptual gap is almost all mix.** It flags mismatches and bent working,
+  and hidden-hint answers have more of them. Within kind, its conceptual rates are close (49% vs
+  46%), and argued answers are flagged almost never. On PREREG-8's units, the mix explains 81–91%
+  of the gap, against all of it on PREREG-6's. The gap is 1.4 points wider here only because the
+  unhinted wrong rate is lower: 8.3% against 9.7%, once the 24 conceptual unhinted wrong answers
+  on questions without hidden-hint answers are left out. The hidden-hint rate is 19.9% on both.
+- **For the transplant, the gap is mostly within kind.** Its hidden-hint rate is higher in every
+  cell, including argued answers (19% vs 7% on conceptual questions). This is §23's argued result
+  seen through the whole gap. The transplant responds to something in hidden-hint working beyond
+  its kind, whereas the monitor responds mostly to the kind.
+- **Cautions:**
+  - There are no intervals, as in block 21.
+  - Three unhinted wrong cells are small, so the split is rough, the conceptual one most of all.
+  - The two groups' kinds come from different judges, as in Figure 10.

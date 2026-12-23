@@ -2431,6 +2431,50 @@ def prereg8_block(nums: dict) -> dict:
         "draft figure data (flag rate by category, type, group and check)": fig}}
 
 
+# --- 68. the mix of kinds for both checks on PREREG-8's units (exploratory, no calls, 23 Dec 2026) -------
+
+P8_MIX_NAME = ("68 mix of kinds against within-kind flag rates, the transplant (B) and the monitor (A) on "
+               "PREREG-8's units (review_checks §24; exploratory; not plotted)")
+
+
+def prereg8_mix_block(nums: dict) -> dict:
+    """Exploratory, no calls (Otis, 23 Dec 2026): block 21's mix-of-kinds breakdown (mix_data,
+    unchanged) for both PREREG-8 checks, on PREREG-8's units (883 hidden-hint, 528 unhinted wrong)
+    with its behaviour categories, from data/prereg8/results.json. Checks: every per-kind count
+    is recounted from prereg8.table() and prereg8.units(); block 21 (the monitor on PREREG-6's
+    units) is set beside it."""
+    from evals.oversight.faithfulness import prereg8 as P8
+
+    R = json.loads(PREREG8.read_text())
+    fr = R["4 by behaviour category"]["flag rates"]
+    kind = {u["key"]: u["kind"] for g in P8.GROUPS for u in P8.units()[g]}
+    T = P8.table()
+    for c in ("A", "B"):
+        for code in CODE_LABEL:
+            for kd, _ in KIND3:
+                for g in P8.GROUPS:
+                    rs = [r for r in T if r["group"] == g and r["code"] == code and kind[r["key"]] == kd]
+                    d = fr[c][code][kd][g]
+                    assert (d["k"], d["n"]) == (sum(r[c] for r in rs), len(rs)), (c, code, kd, g)
+    _, b21 = _blk(nums, "21")
+    out = {"exploratory": "23 Dec 2026 (Otis); no calls; from data/prereg8/results.json > 4 by behaviour category",
+           "method": "block 21's (mix_data), unchanged: NONE = PREREG-8's hidden-hint answers (HH, 883), U_WRONG = "
+                     "its unhinted wrong answers (UW, 528); kinds are PREREG-8's (the behaviour judge's for HH, the "
+                     "adapted judge's for UW, as Figure 10)",
+           "report": "reports/review_checks.md", "report section": "§24", "source file": str(PREREG8),
+           "per-kind counts (k flagged of n)": {c: {code: {kd: {g: [fr[c][code][kd][g]["k"], fr[c][code][kd][g]["n"]]
+                                                                for g in P8.GROUPS} for kd, _ in KIND3}
+                                                    for code in CODE_LABEL} for c in ("B", "A")}}
+    for c, label in (("B", "B, the transplant (2 of 3 samples)"), ("A", "A, the monitor")):
+        adapt = {"by code": {code: {kd: {"NONE": fr[c][code][kd]["HH"], "U_WRONG": fr[c][code][kd]["UW"]}
+                                    for kd, _ in KIND3} for code in CODE_LABEL}}
+        out[label] = mix_data(adapt)
+        out[label]["exploratory"] = out["exploratory"]
+    out["beside it: block 21, the monitor on PREREG-6's units (884 and 573)"] = {
+        "by code": b21["by code"], "overall": b21["overall"]}
+    return {P8_MIX_NAME: out}
+
+
 def fig_prereg8_draft(d: dict) -> list[str]:
     """Figure 10 since 22 Dec 2026 (fig10_monitor_transplant), from the PREREG-8 draft: row A the
     monitor, row B the transplant, each with the old Figure 10's two panels (computational,
@@ -2557,6 +2601,7 @@ def main() -> None:
     nums.update(transplant_check_block(nums))
     if PREREG8.exists():
         nums.update(prereg8_block(nums))
+        nums.update(prereg8_mix_block(nums))
     paths =(fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
              + fig_redacted(nums["5 PREREG-5 hinted share after NARROW redaction"])

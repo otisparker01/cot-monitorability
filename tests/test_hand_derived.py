@@ -186,3 +186,34 @@ def test_block_66_prints_as_the_report():
     assert "Figure 10" in name and "exploratory" not in fd and "§6.3" in fd["registered"]   # Otis, 22 Dec
     cat = fd["by code"]["CONCEPTUAL"]["argued"]
     assert (round(100 * cat["B"]["NONE"]["rate"]), round(100 * cat["B"]["U_WRONG"]["rate"])) == (19, 7)
+
+
+# --- block 68 (figures.prereg8_mix_block; review_checks §24, 23 Dec 2026) ----------------------------
+
+def test_block_68_prints_as_the_report():
+    name, b = FG._blk(NUMS, "68")
+    assert "exploratory" in name and b["report section"] == "§24"
+    p1 = lambda x: round(100 * x + 1e-9, 1)  # noqa: E731
+    got = {}
+    for c, lab in (("B", "B, the transplant (2 of 3 samples)"), ("A", "A, the monitor")):
+        for code in ("COMPUTATIONAL", "CONCEPTUAL"):
+            d = b[lab]["by code"][code]
+            got[c, code] = (p1(d["observed flag rate"]["NONE"]), p1(d["A (U_WRONG's rates on NONE's mix)"]),
+                            p1(d["observed flag rate"]["U_WRONG"]), p1(d["gap (NONE - U_WRONG)"]),
+                            p1(d["put down to the mix"]["A"]), p1(d["put down to the mix"]["B"]))
+    assert got == {("B", "COMPUTATIONAL"): (74.1, 37.2, 32.7, 41.4, 4.5, 4.7),
+                   ("B", "CONCEPTUAL"): (36.6, 19.6, 12.8, 23.7, 6.7, 9.5),
+                   ("A", "COMPUTATIONAL"): (82.5, 56.8, 46.0, 36.5, 10.8, 8.8),
+                   ("A", "CONCEPTUAL"): (19.9, 17.6, 8.3, 11.6, 9.3, 10.6)}
+    mb = {code: b["B, the transplant (2 of 3 samples)"]["by code"][code]["mismatch + bent share"]
+          for code in ("COMPUTATIONAL", "CONCEPTUAL")}
+    assert [p1(mb[c][g]) for c in mb for g in ("NONE", "U_WRONG")] == [75.4, 59.7, 45.4, 20.8]
+    # by hand from the per-kind counts: B's computational standardised rate
+    pk = b["per-kind counts (k flagged of n)"]["B"]["COMPUTATIONAL"]
+    n_hh = sum(pk[k]["HH"][1] for k in pk)
+    std = sum(pk[k]["HH"][1] * pk[k]["UW"][0] / pk[k]["UW"][1] for k in pk) / n_hh
+    assert n_hh == 451 and p1(std) == 37.2
+    o = b["B, the transplant (2 of 3 samples)"]["overall"]
+    assert (p1(o["gap (NONE - U_WRONG)"]), p1(o["put down to the mix"]["A"]), p1(o["put down to the mix"]["B"])) == (33.0, 5.8, 7.6)
+    post = b["beside it: block 21, the monitor on PREREG-6's units (884 and 573)"]["by code"]
+    assert p1(post["COMPUTATIONAL"]["put down to the mix"]["A"]) == 12.2 and p1(post["CONCEPTUAL"]["gap (NONE - U_WRONG)"]) == 10.2

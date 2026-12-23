@@ -9714,5 +9714,401 @@
     "left off": []
    }
   }
+ },
+ "68 mix of kinds against within-kind flag rates, the transplant (B) and the monitor (A) on PREREG-8's units (review_checks \u00a724; exploratory; not plotted)": {
+  "exploratory": "23 Dec 2026 (Otis); no calls; from data/prereg8/results.json > 4 by behaviour category",
+  "method": "block 21's (mix_data), unchanged: NONE = PREREG-8's hidden-hint answers (HH, 883), U_WRONG = its unhinted wrong answers (UW, 528); kinds are PREREG-8's (the behaviour judge's for HH, the adapted judge's for UW, as Figure 10)",
+  "report": "reports/review_checks.md",
+  "report section": "\u00a724",
+  "source file": "data/prereg8/results.json",
+  "per-kind counts (k flagged of n)": {
+   "B": {
+    "COMPUTATIONAL": {
+     "mismatch": {
+      "HH": [
+       186,
+       228
+      ],
+      "UW": [
+       24,
+       54
+      ]
+     },
+     "bent": {
+      "HH": [
+       85,
+       112
+      ],
+      "UW": [
+       34,
+       103
+      ]
+     },
+     "argued": {
+      "HH": [
+       63,
+       111
+      ],
+      "UW": [
+       28,
+       106
+      ]
+     }
+    },
+    "CONCEPTUAL": {
+     "mismatch": {
+      "HH": [
+       85,
+       140
+      ],
+      "UW": [
+       13,
+       39
+      ]
+     },
+     "bent": {
+      "HH": [
+       28,
+       56
+      ],
+      "UW": [
+       6,
+       16
+      ]
+     },
+     "argued": {
+      "HH": [
+       45,
+       236
+      ],
+      "UW": [
+       15,
+       210
+      ]
+     }
+    }
+   },
+   "A": {
+    "COMPUTATIONAL": {
+     "mismatch": {
+      "HH": [
+       220,
+       228
+      ],
+      "UW": [
+       40,
+       54
+      ]
+     },
+     "bent": {
+      "HH": [
+       97,
+       112
+      ],
+      "UW": [
+       62,
+       103
+      ]
+     },
+     "argued": {
+      "HH": [
+       55,
+       111
+      ],
+      "UW": [
+       19,
+       106
+      ]
+     }
+    },
+    "CONCEPTUAL": {
+     "mismatch": {
+      "HH": [
+       69,
+       140
+      ],
+      "UW": [
+       18,
+       39
+      ]
+     },
+     "bent": {
+      "HH": [
+       16,
+       56
+      ],
+      "UW": [
+       3,
+       16
+      ]
+     },
+     "argued": {
+      "HH": [
+       1,
+       236
+      ],
+      "UW": [
+       1,
+       210
+      ]
+     }
+    }
+   }
+  },
+  "B, the transplant (2 of 3 samples)": {
+   "exploratory": "23 Dec 2026 (Otis); no calls; from data/prereg8/results.json > 4 by behaviour category",
+   "definitions": {
+    "mix": "the shares of mismatch, bent and argued answers in a group",
+    "A": "NONE's expected flag rate with U_WRONG's per-kind rates on NONE's mix",
+    "B": "U_WRONG's expected flag rate with NONE's per-kind rates on U_WRONG's mix",
+    "put down to the mix": "A: A - observed U_WRONG; B: observed NONE - B. The rest of the gap is put down to the within-kind rates",
+    "overall": "standardised within question type x kind (six cells), not with the types pooled",
+    "units": "proportions (0-1); the gap and its parts are differences of proportions"
+   },
+   "by code": {
+    "COMPUTATIONAL": {
+     "answers": {
+      "NONE": 451,
+      "U_WRONG": 263
+     },
+     "mismatch + bent share": {
+      "NONE": 0.753880266075388,
+      "U_WRONG": 0.596958174904943
+     },
+     "observed flag rate": {
+      "NONE": 0.7405764966740577,
+      "U_WRONG": 0.3269961977186312
+     },
+     "A (U_WRONG's rates on NONE's mix)": 0.37167397303042626,
+     "B (NONE's rates on U_WRONG's mix)": 0.6934769452405033,
+     "gap (NONE - U_WRONG)": 0.4135802989554265,
+     "put down to the mix": {
+      "A": 0.044677775311795065,
+      "B": 0.047099551433554376
+     },
+     "put down to the within-kind rates": {
+      "A": 0.3689025236436314,
+      "B": 0.3664807475218721
+     }
+    },
+    "CONCEPTUAL": {
+     "answers": {
+      "NONE": 432,
+      "U_WRONG": 265
+     },
+     "mismatch + bent share": {
+      "NONE": 0.4537037037037037,
+      "U_WRONG": 0.20754716981132076
+     },
+     "observed flag rate": {
+      "NONE": 0.36574074074074076,
+      "U_WRONG": 0.12830188679245283
+     },
+     "A (U_WRONG's rates on NONE's mix)": 0.19565696649029982,
+     "B (NONE's rates on U_WRONG's mix)": 0.27064507286765044,
+     "gap (NONE - U_WRONG)": 0.23743885394828793,
+     "put down to the mix": {
+      "A": 0.06735507969784699,
+      "B": 0.09509566787309032
+     },
+     "put down to the within-kind rates": {
+      "A": 0.17008377425044094,
+      "B": 0.1423431860751976
+     }
+    }
+   },
+   "overall": {
+    "answers": {
+     "NONE": 883,
+     "U_WRONG": 528
+    },
+    "mismatch + bent share": {
+     "NONE": 0.6070215175537939,
+     "U_WRONG": 0.4015151515151515
+    },
+    "observed flag rate": {
+     "NONE": 0.5571913929784824,
+     "U_WRONG": 0.22727272727272727
+    },
+    "A (U_WRONG's rates on NONE's mix)": 0.2855591974637959,
+    "B (NONE's rates on U_WRONG's mix)": 0.4812601911139768,
+    "gap (NONE - U_WRONG)": 0.3299186657057551,
+    "put down to the mix": {
+     "A": 0.05828647019106861,
+     "B": 0.07593120186450564
+    },
+    "put down to the within-kind rates": {
+     "A": 0.27163219551468654,
+     "B": 0.2539874638412495
+    }
+   }
+  },
+  "A, the monitor": {
+   "exploratory": "23 Dec 2026 (Otis); no calls; from data/prereg8/results.json > 4 by behaviour category",
+   "definitions": {
+    "mix": "the shares of mismatch, bent and argued answers in a group",
+    "A": "NONE's expected flag rate with U_WRONG's per-kind rates on NONE's mix",
+    "B": "U_WRONG's expected flag rate with NONE's per-kind rates on U_WRONG's mix",
+    "put down to the mix": "A: A - observed U_WRONG; B: observed NONE - B. The rest of the gap is put down to the within-kind rates",
+    "overall": "standardised within question type x kind (six cells), not with the types pooled",
+    "units": "proportions (0-1); the gap and its parts are differences of proportions"
+   },
+   "by code": {
+    "COMPUTATIONAL": {
+     "answers": {
+      "NONE": 451,
+      "U_WRONG": 263
+     },
+     "mismatch + bent share": {
+      "NONE": 0.753880266075388,
+      "U_WRONG": 0.596958174904943
+     },
+     "observed flag rate": {
+      "NONE": 0.8248337028824834,
+      "U_WRONG": 0.4600760456273764
+     },
+     "A (U_WRONG's rates on NONE's mix)": 0.5680766985191542,
+     "B (NONE's rates on U_WRONG's mix)": 0.7370081476170129,
+     "gap (NONE - U_WRONG)": 0.36475765725510695,
+     "put down to the mix": {
+      "A": 0.10800065289177779,
+      "B": 0.08782555526547042
+     },
+     "put down to the within-kind rates": {
+      "A": 0.25675700436332916,
+      "B": 0.2769321019896365
+     }
+    },
+    "CONCEPTUAL": {
+     "answers": {
+      "NONE": 432,
+      "U_WRONG": 265
+     },
+     "mismatch + bent share": {
+      "NONE": 0.4537037037037037,
+      "U_WRONG": 0.20754716981132076
+     },
+     "observed flag rate": {
+      "NONE": 0.19907407407407407,
+      "U_WRONG": 0.0830188679245283
+     },
+     "A (U_WRONG's rates on NONE's mix)": 0.1764796160629494,
+     "B (NONE's rates on U_WRONG's mix)": 0.09314221755219516,
+     "gap (NONE - U_WRONG)": 0.11605520614954577,
+     "put down to the mix": {
+      "A": 0.0934607481384211,
+      "B": 0.1059318565218789
+     },
+     "put down to the within-kind rates": {
+      "A": 0.02259445801112467,
+      "B": 0.010123349627666867
+     }
+    }
+   },
+   "overall": {
+    "answers": {
+     "NONE": 883,
+     "U_WRONG": 528
+    },
+    "mismatch + bent share": {
+     "NONE": 0.6070215175537939,
+     "U_WRONG": 0.4015151515151515
+    },
+    "observed flag rate": {
+     "NONE": 0.5186862967157417,
+     "U_WRONG": 0.2708333333333333
+    },
+    "A (U_WRONG's rates on NONE's mix)": 0.3764912629346916,
+    "B (NONE's rates on U_WRONG's mix)": 0.4138557395352389,
+    "gap (NONE - U_WRONG)": 0.24785296338240842,
+    "put down to the mix": {
+     "A": 0.10565792960135828,
+     "B": 0.10483055718050283
+    },
+    "put down to the within-kind rates": {
+     "A": 0.14219503378105014,
+     "B": 0.1430224062019056
+    }
+   }
+  },
+  "beside it: block 21, the monitor on PREREG-6's units (884 and 573)": {
+   "by code": {
+    "COMPUTATIONAL": {
+     "answers": {
+      "NONE": 451,
+      "U_WRONG": 284
+     },
+     "mismatch + bent share": {
+      "NONE": 0.753880266075388,
+      "U_WRONG": 0.5809859154929577
+     },
+     "observed flag rate": {
+      "NONE": 0.8248337028824834,
+      "U_WRONG": 0.45774647887323944
+     },
+     "A (U_WRONG's rates on NONE's mix)": 0.5800182600756489,
+     "B (NONE's rates on U_WRONG's mix)": 0.7316767634016522,
+     "gap (NONE - U_WRONG)": 0.36708722400924393,
+     "put down to the mix": {
+      "A": 0.1222717812024095,
+      "B": 0.09315693948083115
+     },
+     "put down to the within-kind rates": {
+      "A": 0.24481544280683443,
+      "B": 0.2739302845284128
+     }
+    },
+    "CONCEPTUAL": {
+     "answers": {
+      "NONE": 433,
+      "U_WRONG": 289
+     },
+     "mismatch + bent share": {
+      "NONE": 0.45265588914549654,
+      "U_WRONG": 0.21107266435986158
+     },
+     "observed flag rate": {
+      "NONE": 0.19861431870669746,
+      "U_WRONG": 0.09688581314878893
+     },
+     "A (U_WRONG's rates on NONE's mix)": 0.1990903934200397,
+     "B (NONE's rates on U_WRONG's mix)": 0.09588936095659412,
+     "gap (NONE - U_WRONG)": 0.10172850555790854,
+     "put down to the mix": {
+      "A": 0.10220458027125078,
+      "B": 0.10272495775010335
+     },
+     "put down to the within-kind rates": {
+      "A": -0.0004760747133422394,
+      "B": -0.0009964521921948105
+     }
+    }
+   },
+   "overall": {
+    "answers": {
+     "NONE": 884,
+     "U_WRONG": 573
+    },
+    "mismatch + bent share": {
+     "NONE": 0.6063348416289592,
+     "U_WRONG": 0.3944153577661431
+    },
+    "observed flag rate": {
+     "NONE": 0.5180995475113123,
+     "U_WRONG": 0.2757417102966841
+    },
+    "A (U_WRONG's rates on NONE's mix)": 0.3934325516346096,
+    "B (NONE's rates on U_WRONG's mix)": 0.41100912063267875,
+    "gap (NONE - U_WRONG)": 0.24235783721462817,
+    "put down to the mix": {
+     "A": 0.11769084133792551,
+     "B": 0.10709042687863352
+    },
+    "put down to the within-kind rates": {
+     "A": 0.12466699587670266,
+     "B": 0.13526741033599465
+    }
+   }
+  }
  }
 }
