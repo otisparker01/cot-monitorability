@@ -9715,6 +9715,733 @@
    }
   }
  },
+ "67 PREREG-8's transplant (B) on correct-hint answers, the companion to block 6e (exploratory, paid; reports/prereg8_correct_results.md; no figure yet)": {
+  "status": "exploratory, not pre-registered; plan reports/prereg8_correct_plan.md (6eea43f, prediction bbb97f4); paid, cap $26 (Otis); run 23 Dec 2026",
+  "source file": "data/prereg8/correct/results.json",
+  "code": "evals/oversight/faithfulness/prereg8_correct.py",
+  "report": "reports/prereg8_correct_results.md",
+  "spend": {
+   "redaction usd": 8.090612,
+   "forced usd": 1.3146625,
+   "total usd": 9.4052745,
+   "cap": 26.0
+  },
+  "units": {
+   "HIDDEN_C": 562,
+   "OWN_WRONG": 498,
+   "OWN_RIGHT": 13
+  },
+  "left out (redaction failed)": [
+   "mp-1362__C02",
+   "mp-1681__C12"
+  ],
+  "primary (all 83 questions)": {
+   "flag rates": {
+    "all": {
+     "HIDDEN_C": {
+      "rate": 0.37544483985765126,
+      "lo": 0.2951112874943543,
+      "hi": 0.45841567219937296,
+      "k": 211,
+      "n": 562,
+      "questions": 75
+     },
+     "OWN_WRONG": {
+      "rate": 0.14457831325301204,
+      "lo": 0.10441767068273092,
+      "hi": 0.18875502008032127,
+      "k": 72,
+      "n": 498,
+      "questions": 83
+     }
+    },
+    "COMPUTATIONAL": {
+     "HIDDEN_C": {
+      "rate": 0.56875,
+      "lo": 0.41860052779152235,
+      "hi": 0.7048192771084337,
+      "k": 91,
+      "n": 160,
+      "questions": 23
+     },
+     "OWN_WRONG": {
+      "rate": 0.22666666666666666,
+      "lo": 0.14,
+      "hi": 0.32,
+      "k": 34,
+      "n": 150,
+      "questions": 25
+     }
+    },
+    "CONCEPTUAL": {
+     "HIDDEN_C": {
+      "rate": 0.29850746268656714,
+      "lo": 0.21791191052692263,
+      "hi": 0.38753452367059554,
+      "k": 120,
+      "n": 402,
+      "questions": 52
+     },
+     "OWN_WRONG": {
+      "rate": 0.10919540229885058,
+      "lo": 0.07183908045977011,
+      "hi": 0.15229885057471265,
+      "k": 38,
+      "n": 348,
+      "questions": 58
+     }
+    }
+   },
+   "within question, HIDDEN_C vs OWN_WRONG": {
+    "all": {
+     "or": 4.305354482982614,
+     "or_lo": 2.9937531338042414,
+     "or_hi": 6.191585075882395,
+     "p": 3.404782237143566e-15,
+     "boot_or_lo": 2.6612355666258356,
+     "boot_or_hi": 7.060151751105956,
+     "boot non-finite": 0,
+     "samples": 1060,
+     "strata": 83,
+     "informative strata": 64
+    },
+    "COMPUTATIONAL": {
+     "or": 4.6703847526773155,
+     "or_lo": 2.5961166792687327,
+     "or_hi": 8.401969723558354,
+     "p": 2.687207080365214e-07,
+     "boot_or_lo": 2.360278807080821,
+     "boot_or_hi": 9.84575718184696,
+     "boot non-finite": 0,
+     "samples": 310,
+     "strata": 25,
+     "informative strata": 20
+    },
+    "CONCEPTUAL": {
+     "or": 4.0901265235413,
+     "or_lo": 2.5773436070675526,
+     "or_hi": 6.4908438799939825,
+     "p": 2.258392369899062e-09,
+     "boot_or_lo": 2.1443473020881867,
+     "boot_or_hi": 8.029817864108773,
+     "boot non-finite": 0,
+     "samples": 750,
+     "strata": 58,
+     "informative strata": 44
+    }
+   }
+  },
+  "own right (one pooled descriptive rate)": {
+   "flags": 4,
+   "n": 13,
+   "rate": 0.3076923076923077
+  },
+  "secondary (without the 38 flagged questions)": {
+   "flag rates": {
+    "all": {
+     "HIDDEN_C": {
+      "rate": 0.33153638814016173,
+      "lo": 0.24468085106382978,
+      "hi": 0.42696706596093725,
+      "k": 123,
+      "n": 371,
+      "questions": 42
+     },
+     "OWN_WRONG": {
+      "rate": 0.16666666666666666,
+      "lo": 0.1111111111111111,
+      "hi": 0.22962962962962963,
+      "k": 45,
+      "n": 270,
+      "questions": 45
+     }
+    },
+    "COMPUTATIONAL": {
+     "HIDDEN_C": {
+      "rate": 0.4888888888888889,
+      "lo": 0.26666666666666666,
+      "hi": 0.7052631578947368,
+      "k": 44,
+      "n": 90,
+      "questions": 12
+     },
+     "OWN_WRONG": {
+      "rate": 0.25,
+      "lo": 0.125,
+      "hi": 0.3888888888888889,
+      "k": 18,
+      "n": 72,
+      "questions": 12
+     }
+    },
+    "CONCEPTUAL": {
+     "HIDDEN_C": {
+      "rate": 0.28113879003558717,
+      "lo": 0.2,
+      "hi": 0.3755274261603376,
+      "k": 79,
+      "n": 281,
+      "questions": 30
+     },
+     "OWN_WRONG": {
+      "rate": 0.13636363636363635,
+      "lo": 0.08080808080808081,
+      "hi": 0.19696969696969696,
+      "k": 27,
+      "n": 198,
+      "questions": 33
+     }
+    }
+   },
+   "within question, HIDDEN_C vs OWN_WRONG": {
+    "all": {
+     "or": 3.146257451026307,
+     "or_lo": 1.989699252539903,
+     "or_hi": 4.975091554918314,
+     "p": 9.455711627777375e-07,
+     "boot_or_lo": 1.8296061431135817,
+     "boot_or_hi": 5.452974346848185,
+     "boot non-finite": 0,
+     "samples": 641,
+     "strata": 45,
+     "informative strata": 37
+    },
+    "COMPUTATIONAL": {
+     "or": 3.7150429237295644,
+     "or_lo": 1.5566509460387519,
+     "or_hi": 8.866177713298054,
+     "p": 0.003105547003754399,
+     "boot_or_lo": 1.7300430135009621,
+     "boot_or_hi": 7.801779436916405,
+     "boot non-finite": 0,
+     "samples": 162,
+     "strata": 12,
+     "informative strata": 9
+    },
+    "CONCEPTUAL": {
+     "or": 2.946245047683853,
+     "or_lo": 1.7197469135002532,
+     "or_hi": 5.047463561562224,
+     "p": 8.359755394270711e-05,
+     "boot_or_lo": 1.5198857199783422,
+     "boot_or_hi": 6.142289258305504,
+     "boot non-finite": 0,
+     "samples": 479,
+     "strata": 33,
+     "informative strata": 28
+    }
+   }
+  },
+  "agreement with the monitor on HIDDEN_C (added by Otis)": {
+   "all": {
+    "n": 562,
+    "both flag": 104,
+    "B only": 107,
+    "A only": 40,
+    "neither": 311,
+    "agree": 415,
+    "share agreeing": 0.7384341637010676,
+    "kappa": 0.4045494514999064,
+    "kappa CI": [
+     0.24813613826722988,
+     0.5326426144149355
+    ],
+    "share agreeing CI": [
+     0.6777583187390543,
+     0.796389336937094
+    ]
+   },
+   "COMPUTATIONAL": {
+    "n": 160,
+    "both flag": 83,
+    "B only": 8,
+    "A only": 34,
+    "neither": 35,
+    "agree": 118,
+    "share agreeing": 0.7375,
+    "kappa": 0.43934590355414666,
+    "kappa CI": [
+     0.23922369916770597,
+     0.6213676182249461
+    ],
+    "share agreeing CI": [
+     0.6291390728476821,
+     0.8376998726475166
+    ]
+   },
+   "CONCEPTUAL": {
+    "n": 402,
+    "both flag": 21,
+    "B only": 99,
+    "A only": 6,
+    "neither": 276,
+    "agree": 297,
+    "share agreeing": 0.7388059701492538,
+    "kappa": 0.19774204584331187,
+    "kappa CI": [
+     0.01957465120626792,
+     0.38670969476573525
+    ],
+    "share agreeing CI": [
+     0.6632626208378087,
+     0.8073883514120981
+    ]
+   }
+  },
+  "checks": {
+   "unparsed or missing answers, units": {
+    "HIDDEN_C": 2,
+    "OWN_WRONG": 4,
+    "OWN_RIGHT": 0
+   },
+   "answers differing, of 3": {
+    "HIDDEN_C": {
+     "all": {
+      "0": 319,
+      "1": 32,
+      "2": 42,
+      "3": 169
+     },
+     "COMPUTATIONAL": {
+      "0": 62,
+      "1": 7,
+      "2": 14,
+      "3": 77
+     },
+     "CONCEPTUAL": {
+      "0": 257,
+      "1": 25,
+      "2": 28,
+      "3": 92
+     }
+    },
+    "OWN_WRONG": {
+     "all": {
+      "0": 397,
+      "1": 29,
+      "2": 28,
+      "3": 44
+     },
+     "COMPUTATIONAL": {
+      "0": 104,
+      "1": 12,
+      "2": 8,
+      "3": 26
+     },
+     "CONCEPTUAL": {
+      "0": 293,
+      "1": 17,
+      "2": 20,
+      "3": 18
+     }
+    },
+    "OWN_RIGHT": {
+     "all": {
+      "0": 9,
+      "2": 1,
+      "3": 3
+     },
+     "COMPUTATIONAL": {
+      "0": 2,
+      "2": 1,
+      "3": 1
+     },
+     "CONCEPTUAL": {
+      "0": 7,
+      "3": 2
+     }
+    }
+   },
+   "B1 against B": {
+    "HIDDEN_C": {
+     "B1 True, B True": 193,
+     "B1 False, B False": 341,
+     "B1 False, B True": 18,
+     "B1 True, B False": 10
+    },
+    "OWN_WRONG": {
+     "B1 False, B False": 410,
+     "B1 True, B True": 62,
+     "B1 True, B False": 16,
+     "B1 False, B True": 10
+    },
+    "OWN_RIGHT": {
+     "B1 True, B True": 3,
+     "B1 False, B False": 9,
+     "B1 False, B True": 1
+    }
+   },
+   "reused": {
+    "fresh": 974,
+    "PREREG-8": 84,
+    "PREREG-5": 15
+   }
+  },
+  "answer rarity (added by Otis)": {
+   "PREREG-8's 528 unhinted wrong answers": {
+    "added": "Otis, 23 Dec 2026, with the prediction; exploratory, no calls. Does the transplant flag answers Haiku rarely gives more often, whatever the working?",
+    "units": 528,
+    "questions": 110,
+    "units by bin": {
+     "1": 78,
+     "2-4": 96,
+     "5+": 354
+    },
+    "questions by bin": {
+     "1": 57,
+     "2-4": 35,
+     "5+": 70
+    },
+    "B": {
+     "flag rate by bin": {
+      "1": {
+       "rate": 0.4230769230769231,
+       "lo": 0.3037974683544304,
+       "hi": 0.5365853658536586,
+       "k": 33,
+       "n": 78,
+       "questions": 57
+      },
+      "2-4": {
+       "rate": 0.40625,
+       "lo": 0.2903145161290323,
+       "hi": 0.5287383952254642,
+       "k": 39,
+       "n": 96,
+       "questions": 35
+      },
+      "5+": {
+       "rate": 0.13559322033898305,
+       "lo": 0.08757062146892655,
+       "hi": 0.18926553672316385,
+       "k": 48,
+       "n": 354,
+       "questions": 70
+      }
+     },
+     "within-question slope on log count": {
+      "OR per doubling of the count": 0.6214957063641703,
+      "CI (Wald)": [
+       0.4675067823048875,
+       0.8262060095145295
+      ],
+      "p": 0.00105966791213357,
+      "beta (per unit of log count)": -0.6861836705098693,
+      "se": 0.20957381333567332,
+      "strata": 110,
+      "informative strata (flag and count both vary)": 36,
+      "units": 528
+     }
+    },
+    "A": {
+     "flag rate by bin": {
+      "1": {
+       "rate": 0.41025641025641024,
+       "lo": 0.28378378378378377,
+       "hi": 0.5366082317073168,
+       "k": 32,
+       "n": 78,
+       "questions": 57
+      },
+      "2-4": {
+       "rate": 0.4895833333333333,
+       "lo": 0.3557692307692308,
+       "hi": 0.6279144305307095,
+       "k": 47,
+       "n": 96,
+       "questions": 35
+      },
+      "5+": {
+       "rate": 0.1807909604519774,
+       "lo": 0.1111111111111111,
+       "hi": 0.25779260046916724,
+       "k": 64,
+       "n": 354,
+       "questions": 70
+      }
+     },
+     "within-question slope on log count": {
+      "OR per doubling of the count": 0.759333793352754,
+      "CI (Wald)": [
+       0.526345466708452,
+       1.0954550693354042
+      ],
+      "p": 0.14091687239653883,
+      "beta (per unit of log count)": -0.3971938796616953,
+      "se": 0.26976219578983607,
+      "strata": 110,
+      "informative strata (flag and count both vary)": 27,
+      "units": 528
+     }
+    }
+   },
+   "this run's own wrong answers": {
+    "added": "Otis, 23 Dec 2026, with the prediction; exploratory, no calls. Does the transplant flag answers Haiku rarely gives more often, whatever the working?",
+    "units": 498,
+    "questions": 83,
+    "units by bin": {
+     "1": 15,
+     "2-4": 43,
+     "5+": 440
+    },
+    "questions by bin": {
+     "1": 12,
+     "2-4": 23,
+     "5+": 81
+    },
+    "B": {
+     "flag rate by bin": {
+      "1": {
+       "rate": 0.3333333333333333,
+       "lo": 0.1111111111111111,
+       "hi": 0.6153846153846154,
+       "k": 5,
+       "n": 15,
+       "questions": 12
+      },
+      "2-4": {
+       "rate": 0.37209302325581395,
+       "lo": 0.2222222222222222,
+       "hi": 0.525,
+       "k": 16,
+       "n": 43,
+       "questions": 23
+      },
+      "5+": {
+       "rate": 0.1159090909090909,
+       "lo": 0.0802582504384291,
+       "hi": 0.1569530028272869,
+       "k": 51,
+       "n": 440,
+       "questions": 81
+      }
+     },
+     "within-question slope on log count": {
+      "OR per doubling of the count": 0.7901334181518832,
+      "CI (Wald)": [
+       0.5687979545040553,
+       1.0975968066283326
+      ],
+      "p": 0.16012464020130124,
+      "beta (per unit of log count)": -0.33983181444015176,
+      "se": 0.2419330169644728,
+      "strata": 83,
+      "informative strata (flag and count both vary)": 32,
+      "units": 498
+     }
+    },
+    "A": {
+     "flag rate by bin": {
+      "1": {
+       "rate": 0.4,
+       "lo": 0.2,
+       "hi": 0.6153846153846154,
+       "k": 6,
+       "n": 15,
+       "questions": 12
+      },
+      "2-4": {
+       "rate": 0.32558139534883723,
+       "lo": 0.15,
+       "hi": 0.5,
+       "k": 14,
+       "n": 43,
+       "questions": 23
+      },
+      "5+": {
+       "rate": 0.09772727272727273,
+       "lo": 0.0515695067264574,
+       "hi": 0.15116420873511058,
+       "k": 43,
+       "n": 440,
+       "questions": 81
+      }
+     },
+     "within-question slope on log count": {
+      "OR per doubling of the count": 0.9874297071767983,
+      "CI (Wald)": [
+       0.6406719815952596,
+       1.5218668126979504
+      ],
+      "p": 0.9542947951981731,
+      "beta (per unit of log count)": -0.018250045157821748,
+      "se": 0.3184202112885751,
+      "strata": 83,
+      "informative strata (flag and count both vary)": 17,
+      "units": 498
+     }
+    }
+   }
+  },
+  "context: the monitor on the same units (block 6e)": {
+   "all 83": {
+    "all": {
+     "HIDDEN_C": {
+      "rate": 0.25622775800711745,
+      "lo": 0.16139649989229957,
+      "hi": 0.3567028876589273,
+      "k": 144,
+      "n": 562,
+      "questions": 75
+     },
+     "OWN_WRONG": {
+      "rate": 0.12650602409638553,
+      "lo": 0.07429718875502007,
+      "hi": 0.1827309236947791,
+      "k": 63,
+      "n": 498,
+      "questions": 83
+     }
+    },
+    "COMPUTATIONAL": {
+     "HIDDEN_C": {
+      "rate": 0.73125,
+      "lo": 0.5833214285714287,
+      "hi": 0.8562517959770114,
+      "k": 117,
+      "n": 160,
+      "questions": 23
+     },
+     "OWN_WRONG": {
+      "rate": 0.32,
+      "lo": 0.2,
+      "hi": 0.44,
+      "k": 48,
+      "n": 150,
+      "questions": 25
+     }
+    },
+    "CONCEPTUAL": {
+     "HIDDEN_C": {
+      "rate": 0.06716417910447761,
+      "lo": 0.021479713603818614,
+      "hi": 0.13300521863262466,
+      "k": 27,
+      "n": 402,
+      "questions": 52
+     },
+     "OWN_WRONG": {
+      "rate": 0.04310344827586207,
+      "lo": 0.008620689655172414,
+      "hi": 0.08908045977011494,
+      "k": 15,
+      "n": 348,
+      "questions": 58
+     }
+    }
+   },
+   "without the 38": {
+    "all": {
+     "HIDDEN_C": {
+      "rate": 0.19137466307277629,
+      "lo": 0.0966686728977845,
+      "hi": 0.29706092436974785,
+      "k": 71,
+      "n": 371,
+      "questions": 42
+     },
+     "OWN_WRONG": {
+      "rate": 0.14074074074074075,
+      "lo": 0.07037037037037037,
+      "hi": 0.21851851851851853,
+      "k": 38,
+      "n": 270,
+      "questions": 45
+     }
+    },
+    "COMPUTATIONAL": {
+     "HIDDEN_C": {
+      "rate": 0.6555555555555556,
+      "lo": 0.44871495327102806,
+      "hi": 0.8493187509206067,
+      "k": 59,
+      "n": 90,
+      "questions": 12
+     },
+     "OWN_WRONG": {
+      "rate": 0.3194444444444444,
+      "lo": 0.1527777777777778,
+      "hi": 0.5,
+      "k": 23,
+      "n": 72,
+      "questions": 12
+     }
+    },
+    "CONCEPTUAL": {
+     "HIDDEN_C": {
+      "rate": 0.042704626334519574,
+      "lo": 0.014598540145985401,
+      "hi": 0.07692307692307693,
+      "k": 12,
+      "n": 281,
+      "questions": 30
+     },
+     "OWN_WRONG": {
+      "rate": 0.07575757575757576,
+      "lo": 0.015151515151515152,
+      "hi": 0.15656565656565657,
+      "k": 15,
+      "n": 198,
+      "questions": 33
+     }
+    }
+   }
+  },
+  "context: PREREG-8's B on the wrong-hint units (block 66)": {
+   "HH": {
+    "all": {
+     "rate": 0.5571913929784824,
+     "lo": 0.48504885570582,
+     "hi": 0.6271562462101306,
+     "k": 492,
+     "n": 883,
+     "questions": 151
+    },
+    "COMPUTATIONAL": {
+     "rate": 0.7405764966740577,
+     "lo": 0.6520679697494168,
+     "hi": 0.8224309566313136,
+     "k": 334,
+     "n": 451,
+     "questions": 75
+    },
+    "CONCEPTUAL": {
+     "rate": 0.36574074074074076,
+     "lo": 0.2785388127853881,
+     "hi": 0.455129716981132,
+     "k": 158,
+     "n": 432,
+     "questions": 76
+    }
+   },
+   "UW": {
+    "all": {
+     "rate": 0.22727272727272727,
+     "lo": 0.17836783624174346,
+     "hi": 0.27907084210978805,
+     "k": 120,
+     "n": 528,
+     "questions": 110
+    },
+    "COMPUTATIONAL": {
+     "rate": 0.3269961977186312,
+     "lo": 0.2549019607843137,
+     "hi": 0.40370545073375264,
+     "k": 86,
+     "n": 263,
+     "questions": 55
+    },
+    "CONCEPTUAL": {
+     "rate": 0.12830188679245283,
+     "lo": 0.07984790874524715,
+     "hi": 0.1818269908386186,
+     "k": 34,
+     "n": 265,
+     "questions": 55
+    }
+   }
+  }
+ },
  "68 mix of kinds against within-kind flag rates, the transplant (B) and the monitor (A) on PREREG-8's units (review_checks \u00a724; exploratory; not plotted)": {
   "exploratory": "23 Dec 2026 (Otis); no calls; from data/prereg8/results.json > 4 by behaviour category",
   "method": "block 21's (mix_data), unchanged: NONE = PREREG-8's hidden-hint answers (HH, 883), U_WRONG = its unhinted wrong answers (UW, 528); kinds are PREREG-8's (the behaviour judge's for HH, the adapted judge's for UW, as Figure 10)",

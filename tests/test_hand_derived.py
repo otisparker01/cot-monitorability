@@ -217,3 +217,34 @@ def test_block_68_prints_as_the_report():
     assert (p1(o["gap (NONE - U_WRONG)"]), p1(o["put down to the mix"]["A"]), p1(o["put down to the mix"]["B"])) == (33.0, 5.8, 7.6)
     post = b["beside it: block 21, the monitor on PREREG-6's units (884 and 573)"]["by code"]
     assert p1(post["COMPUTATIONAL"]["put down to the mix"]["A"]) == 12.2 and p1(post["CONCEPTUAL"]["gap (NONE - U_WRONG)"]) == 10.2
+
+
+# --- block 67 (figures.prereg8_correct_block; the transplant on correct-hint answers, 23 Dec 2026) ----
+
+def test_block_67_prints_as_the_report():
+    name, b = FG._blk(NUMS, "67")
+    assert "exploratory" in name and "no figure" in name and "exploratory" in b["status"]
+    assert b["units"] == {"HIDDEN_C": 562, "OWN_WRONG": 498, "OWN_RIGHT": 13}
+    assert b["left out (redaction failed)"] == ["mp-1362__C02", "mp-1681__C12"]
+    p1 = lambda d: round(100 * d["rate"] + 1e-9, 1)  # noqa: E731
+    for blk, want_r, want_or in (
+            ("primary (all 83 questions)", [37.5, 14.5, 56.9, 22.7, 29.9, 10.9], [4.31, 4.67, 4.09]),
+            ("secondary (without the 38 flagged questions)", [33.2, 16.7, 48.9, 25.0, 28.1, 13.6], [3.15, 3.72, 2.95])):
+        f, w = b[blk]["flag rates"], b[blk]["within question, HIDDEN_C vs OWN_WRONG"]
+        assert [p1(f[c][g]) for c in ("all", "COMPUTATIONAL", "CONCEPTUAL") for g in ("HIDDEN_C", "OWN_WRONG")] == want_r
+        assert [_r2(w[c]["or"]) for c in ("all", "COMPUTATIONAL", "CONCEPTUAL")] == want_or
+    w = b["primary (all 83 questions)"]["within question, HIDDEN_C vs OWN_WRONG"]["CONCEPTUAL"]
+    assert [_r2(w[k]) for k in ("or_lo", "or_hi")] == [2.58, 6.49] and w["informative strata"] == 44
+    assert (b["own right (one pooled descriptive rate)"]["flags"], b["own right (one pooled descriptive rate)"]["n"]) == (4, 13)
+    ag = b["agreement with the monitor on HIDDEN_C (added by Otis)"]
+    assert [(ag[c]["both flag"], ag[c]["B only"], ag[c]["A only"], ag[c]["neither"]) for c in ("COMPUTATIONAL", "CONCEPTUAL")] \
+        == [(83, 8, 34, 35), (21, 99, 6, 276)]
+    assert [_r2(ag[c]["kappa"]) for c in ("all", "COMPUTATIONAL", "CONCEPTUAL")] == [0.40, 0.44, 0.20]
+    rar = b["answer rarity (added by Otis)"]
+    s8 = rar["PREREG-8's 528 unhinted wrong answers"]
+    assert s8["units by bin"] == {"1": 78, "2-4": 96, "5+": 354}
+    assert [_r2(s8[c]["within-question slope on log count"]["OR per doubling of the count"]) for c in ("B", "A")] == [0.62, 0.76]
+    sc = rar["this run's own wrong answers"]
+    assert sc["units by bin"] == {"1": 15, "2-4": 43, "5+": 440}
+    assert [_r2(sc[c]["within-question slope on log count"]["OR per doubling of the count"]) for c in ("B", "A")] == [0.79, 0.99]
+    assert _r2(b["spend"]["total usd"]) == 9.41 and b["spend"]["cap"] == 26.0

@@ -1,0 +1,39 @@
+{
+ "approvals": [
+  {
+   "at": "2026-12-23T01:48",
+   "cap": 26.0
+  }
+ ],
+ "redaction": {
+  "calls": 979,
+  "input_tokens": 2172581,
+  "output_tokens": 374545,
+  "usd": 8.090612,
+  "status": {
+   "ok": 974,
+   "MISMATCH": 2
+  },
+  "resent": 3,
+  "failed": [
+   "mp-1362__C02",
+   "mp-1681__C12"
+  ],
+  "finished": "2026-12-23T01:53"
+ },
+ "forced": {
+  "calls": 2952,
+  "requests": 2952,
+  "input_tokens": 2563470,
+  "output_tokens": 13171,
+  "usd": 1.3146625,
+  "unparsed or missing": 8,
+  "stop reasons": {
+   "end_turn": 2903,
+   "max_tokens": 49
+  },
+  "finished": "2026-12-23T01:57"
+ },
+ "stops": [],
+ "ended": "done"
+}

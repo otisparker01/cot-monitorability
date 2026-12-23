@@ -4347,8 +4347,19 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
   after the reuse change (`data/prereg8/correct/estimate.json`): $9.78 expected, $24.83 worst case.
   - Redaction: 976 calls, $8.26 / $23.01. Forced answers: 2,958 calls, $1.52 / $1.82.
   - The gate is the worst case, as in PREREG-8.
-- **Prediction and cap:** Otis's prediction is committed into the plan before the first call. The
-  cap is $26.
+- **Prediction and cap:** Otis's prediction is committed into the plan before the first call
+  (`bbb97f4`). The cap is $26.
+- **Run (23 Dec):** $9.41 of $26 (redaction $8.09 for 979 calls; forced answers $1.31 for 2,952
+  calls), with no stops.
+  - 2 hidden correct-hint redactions still failed after the resend and are left out.
+  - 8 forced answers were unparsed.
+- **Results:** `reports/prereg8_correct_results.md` and numbers.json block 67; no figure yet.
+  - Computational: B 56.9% vs 22.7%, OR 4.67 [2.60, 8.40]. The monitor's is 6.22.
+  - Conceptual: 29.9% vs 10.9%, OR 4.09 [2.58, 6.49]. The monitor's is 1.05.
+  - Otis's prediction holds in each part.
+  - Rarity check: B flags rare own answers more, within question (OR 0.62 per doubling on
+    PREREG-8's 528).
+- **Spend** is recorded here only; the Part C table stops at December's first round.
 - **Results** will go in `reports/prereg8_correct_results.md` and numbers.json block 67.
 
 ### Spend in Part C

@@ -2431,6 +2431,73 @@ def prereg8_block(nums: dict) -> dict:
         "draft figure data (flag rate by category, type, group and check)": fig}}
 
 
+# --- 67. PREREG-8's transplant on correct-hint answers (exploratory, paid, 23 Dec 2026) -------------
+
+PREREG8_CORRECT = Path("data/prereg8/correct/results.json")
+P8C_NAME = ("67 PREREG-8's transplant (B) on correct-hint answers, the companion to block 6e "
+            "(exploratory, paid; reports/prereg8_correct_results.md; no figure yet)")
+
+
+def prereg8_correct_block(nums: dict) -> dict:
+    """Exploratory, paid (23 Dec 2026; plan reports/prereg8_correct_plan.md): PREREG-8's check B on
+    the monitor's 1,075 correct-hint units (prereg8_correct.analyse). Checks: every B flag count is
+    recounted from prereg8_correct.table(); the monitor's rates beside it equal block 6e's; the 84
+    units reused from PREREG-8 keep PREREG-8's B."""
+    from evals.oversight.faithfulness import prereg8 as P8
+    from evals.oversight.faithfulness import prereg8_correct as PC8
+
+    R = json.loads(PREREG8_CORRECT.read_text())
+    led = R["ledger"]
+    assert led["ended"] == "done" and not led["stops"]
+    T = PC8.table()
+    P, S = "1-2 primary (all 83 questions): B", "4 secondary (without the 38 flagged questions): B"
+    for name, rows in ((P, T), (S, [r for r in T if not r["defect"]])):
+        for code in ("all", *CODE_LABEL):
+            for g in ("HIDDEN_C", "OWN_WRONG"):
+                rs = [r for r in rows if r["group"] == g and (code == "all" or r["code"] == code)]
+                d = R[name]["flag rates"][code][g]
+                assert (d["k"], d["n"]) == (sum(r["B"] for r in rs), len(rs)), (name, code, g)
+    b6e = nums["6e PREREG-6 monitor on correct-hint answers (exploratory, paid; fig_monitor_correct)"]["results"]
+    ctx = R["8 context, no new calls"]["the monitor on the same units (block 6e)"]["all 83"]
+    for code in ("all", *CODE_LABEL):
+        for g in ("HIDDEN_C", "OWN_WRONG"):
+            e = b6e["primary (all 83 questions)"]["flag rates"][code][g]
+            if g == "OWN_WRONG":     # the same units (the two failed redactions are hidden correct-hint answers)
+                assert (ctx[code][g]["k"], ctx[code][g]["n"]) == (e["k"], e["n"]), (code, g)
+    p8 = {r["key"]: r["B"] for r in P8.table()}
+    assert all(r["B"] == p8[r["key"]] for r in T if r["source"] == "PREREG-8")
+
+    keep = ("rate", "lo", "hi", "k", "n", "questions")
+    rate = lambda d: {k: d[k] for k in keep}  # noqa: E731
+    oro = ("or", "or_lo", "or_hi", "p", "boot_or_lo", "boot_or_hi", "boot non-finite", "samples", "strata",
+           "informative strata")
+    pick = lambda d: {k: d[k] for k in oro if k in d}  # noqa: E731
+    W = "HIDDEN_C vs OWN_WRONG, within question (conditional logit)"
+    blk = lambda name: {  # noqa: E731
+        "flag rates": {c: {g: rate(d) for g, d in v.items()} for c, v in R[name]["flag rates"].items()},
+        "within question, HIDDEN_C vs OWN_WRONG": {c: pick(d) for c, d in R[name][W].items()}}
+    rar = R["7 added check: answer rarity (Otis)"]
+    return {P8C_NAME: {
+        "status": EXPLORATORY_P8C, "source file": str(PREREG8_CORRECT),
+        "code": "evals/oversight/faithfulness/prereg8_correct.py", "report": "reports/prereg8_correct_results.md",
+        "spend": {"redaction usd": led["redaction"]["usd"], "forced usd": led["forced"]["usd"],
+                  "total usd": led["redaction"]["usd"] + led["forced"]["usd"], "cap": led["approvals"][-1]["cap"]},
+        "units": R["counts"], "left out (redaction failed)": R["left out (redaction failed)"],
+        "primary (all 83 questions)": blk(P),
+        "own right (one pooled descriptive rate)": R["3 OWN_RIGHT, one pooled descriptive rate (no interval, no split, no odds ratio)"],
+        "secondary (without the 38 flagged questions)": blk(S),
+        "agreement with the monitor on HIDDEN_C (added by Otis)": R["5 agreement with the monitor on HIDDEN_C (added)"],
+        "checks": R["6 checks"],
+        "answer rarity (added by Otis)": rar,
+        "context: the monitor on the same units (block 6e)": R["8 context, no new calls"]["the monitor on the same units (block 6e)"],
+        "context: PREREG-8's B on the wrong-hint units (block 66)":
+            R["8 context, no new calls"]["PREREG-8's B on the wrong-hint units (block 66)"]}}
+
+
+EXPLORATORY_P8C = ("exploratory, not pre-registered; plan reports/prereg8_correct_plan.md (6eea43f, prediction "
+                   "bbb97f4); paid, cap $26 (Otis); run 23 Dec 2026")
+
+
 # --- 68. the mix of kinds for both checks on PREREG-8's units (exploratory, no calls, 23 Dec 2026) -------
 
 P8_MIX_NAME = ("68 mix of kinds against within-kind flag rates, the transplant (B) and the monitor (A) on "
@@ -2601,6 +2668,8 @@ def main() -> None:
     nums.update(transplant_check_block(nums))
     if PREREG8.exists():
         nums.update(prereg8_block(nums))
+        if PREREG8_CORRECT.exists():
+            nums.update(prereg8_correct_block(nums))
         nums.update(prereg8_mix_block(nums))
     paths =(fig_faithful_k(nums["1 faithful@k"]) + fig_tertiles(nums["2 classes by working length"])
              + fig_carried(nums["3 carried at 80% by behaviour"]) + fig_swap(nums["4 letter swap"])
