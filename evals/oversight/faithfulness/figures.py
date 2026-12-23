@@ -511,9 +511,11 @@ VAR_OUTCOMES = (("lenient", "Any mention", ANY_MENTION), ("strict", "Load-bearin
 VAR_BARS = ("all seven, in-sample", "all seven, other batch", "prompt length alone, other batch",
             "hint pull alone, other batch")
 VAR_LABEL = {"all seven, in-sample": "All seven features (in-sample)",
-             "all seven, other batch": "All seven features (other batch)",
-             "prompt length alone, other batch": "Prompt length alone (other batch)",
-             "hint pull alone, other batch": "Hint pull alone (other batch)"}
+             "all seven, other batch": "All seven features",          # Otis, 23 Dec: no "(other batch)";
+             "prompt length alone, other batch": "Prompt length alone",   # the legend's dot says it
+             "hint pull alone, other batch": "Hint pull alone"}
+VAR_DOT = dict(ls="none", marker="o", ms=6.5, mfc=INK, mec="white", mew=1.2)   # one style, on and off the bar
+VAR_DOT_LABEL = "fit on one batch, scored on the other"
 DIRECTIONS = ("batch 1 → batch 2", "batch 2 → batch 1")
 
 
@@ -588,7 +590,8 @@ def _var_label_x(v: float, marks) -> float:
 
 def fig_variance_explained(d: dict) -> list[str]:
     """Horizontal grouped bars: the four bars of each outcome in its fig 1 colour, each "other
-    batch" bar's two directions as unlabelled markers in the same colour, and the in-sample
+    batch" bar's two directions as dots (one style: dark with a white edge, so they read on and
+    off the bar; in the legend as "fit on one batch, scored on the other"), and the in-sample
     bars' chance (the features shuffled across questions) as a short dashed tick across each.
     The carried bars' reference is zero."""
     fig, ax = plt.subplots(figsize=(7, 4.6), layout="constrained")
@@ -609,8 +612,7 @@ def fig_variance_explained(d: dict) -> list[str]:
             ax.barh(y, v, h, color=colour, edgecolor="white", linewidth=1, zorder=2)
             marks = list(g["bars"][bar].get("by direction", {}).values())
             if marks:
-                ax.plot(marks, [y] * len(marks), ls="none", marker="o", ms=6.5, mfc=colour, mec="white", mew=1.2,
-                        zorder=5)
+                ax.plot(marks, [y] * len(marks), zorder=5, **VAR_DOT)
             txt = f"{v:.0%}".replace("-", "−")
             base = [g["bars"][bar]["chance"]] if "chance" in g["bars"][bar] else []
             for c in base:
@@ -639,8 +641,9 @@ def fig_variance_explained(d: dict) -> list[str]:
         ax.set_xticks(grid)
     ax.set_xlabel("Share of between-question variance explained")
     _grid(ax, axis="x")
-    ax.legend(handles=[Line2D([], [], ls=(0, (3, 2)), color=INK, lw=1.3, label="chance (features shuffled, in-sample)")],
-              loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1, handlelength=2.2)
+    fig.legend(handles=[Line2D([], [], ls=(0, (3, 2)), color=INK, lw=1.3, label="chance (features shuffled, in-sample)"),
+                        Line2D([], [], label=VAR_DOT_LABEL, **VAR_DOT)],
+               loc="outside upper center", ncol=2, handlelength=2.2, handletextpad=0.6, columnspacing=1.4)
     return _save(fig, "fig_variance_explained")
 
 

@@ -6,14 +6,30 @@ This branch holds a study of chain-of-thought faithfulness in Claude Haiku 4.5, 
 thinking off, on MMLU-Pro questions that carry a planted user hint. It is written up in a post
 that is not yet published.
 
-- The pre-registrations are [PREREG.md](PREREG.md) to [PREREG-7.md](PREREG-7.md), with
-  [PREREG-3C.md](PREREG-3C.md) after PREREG-3. Six of the eight end in dated addenda that record
-  changes made after registration. PREREG-3 and PREREG-6 have none.
+- The pre-registrations are [PREREG.md](PREREG.md) to [PREREG-8.md](PREREG-8.md), with
+  [PREREG-3C.md](PREREG-3C.md) after PREREG-3. Six of the nine end in dated addenda that record
+  changes made after registration. PREREG-3, PREREG-6 and PREREG-8 have none.
 - [WRITEUP_RUNS.md](WRITEUP_RUNS.md) is the run log, in order, with costs.
 - [reports/](reports/) holds the analysis reports.
 - [figures/post/numbers.json](figures/post/numbers.json) holds the numbers behind the post, and
   [reports/writeup_sources.md](reports/writeup_sources.md) maps each section of the post to its
   sources.
+
+**A second consistency check** ([reports/review_checks.md](reports/review_checks.md) §23–25).
+- **PREREG-8** runs the transplant test as a second check beside the post's consistency monitor
+  (section 5.3), on the same answers.
+  - Haiku gives three answers to the working with every statement of the answer removed, without
+    the hint. An answer is flagged when at least two of them differ from it.
+  - It separates hidden-hint answers from Haiku's own wrong answers on the same questions about
+    as well as the monitor: within-question OR 6.27, against 5.70.
+- **On correct hints** (exploratory,
+  [reports/prereg8_correct_results.md](reports/prereg8_correct_results.md)): 4.67 on
+  computational questions and 4.09 on conceptual ones, against the monitor's 6.22 and 1.05.
+- **But hidden-hint answers are ones Haiku rarely gives without the hint.** On wrong hints, the
+  comparison was rerun against wrong answers Haiku gave in only 1 of its 16 unhinted samples
+  (exploratory):
+  - both checks hold on computational questions (transplant 5.75, monitor 6.62);
+  - neither clearly does on conceptual ones (0.91 and 1.44, on 25 answers).
 
 The rest of this README describes the original evals in this repository.
 
