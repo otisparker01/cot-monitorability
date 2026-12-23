@@ -79,9 +79,10 @@ def test_units_as_planned():
     c = PC8.counts()
     assert [c[g]["units"] for g in PC8.GROUPS] == [564, 498, 13]
     assert [c[g]["questions"] for g in PC8.GROUPS] == [75, 83, 13]
+    assert c["REUSE_PREREG5"] is True
     assert c["OWN_WRONG"]["reused from PREREG-8 (redaction and 3 answers)"] == 84
-    assert c["OWN_WRONG"]["PREREG-5 redaction only (redacted fresh)"] + c["OWN_RIGHT"]["PREREG-5 redaction only (redacted fresh)"] == 15
-    assert (c["to redact"], c["new forced answers"]) == (991, 2973)
+    assert [c[g]["reused from PREREG-5 (redaction and sample 1)"] for g in PC8.GROUPS] == [0, 14, 1]
+    assert (c["to redact"], c["new forced answers"]) == (976, 976 * 3 + 15 * 2)
     assert [c[g]["units"] - c[g]["on the 38 flagged questions"] for g in PC8.GROUPS] == [372, 270, 10]   # the monitor's
     assert c["questions with HIDDEN_C and OWN_WRONG"] == 75
 
@@ -91,16 +92,25 @@ def test_units_are_the_monitors_and_reuse_prereg8():
     mine = {g: [u["key"] for u in PC8.units()[g]] for g in PC8.GROUPS}
     assert mine == {g: [u["key"] for u in PC.units()[g]] for g in PC8.GROUPS}
     T8 = {r["key"]: r for r in P8.table()}
+    p5 = {r["key"]: r for r in P5._jl(P5.DIR / "run" / "forced.jsonl") if r["variant"] == "NARROW"}
+    p5red = {r["key"]: r["NARROW"] for r in P5.redaction_rows() if r["status"] == "ok"}
     for u in PC8.all_units():
-        if u["reused"]:
+        if u["source"] == "PREREG-8":
             assert u["answers"] == T8[u["key"]]["answers"] and u["redaction"] is not None
+        elif u["source"] == "PREREG-5":
+            assert u["first"] == p5[u["key"]]["answer"] and u["redaction"] == p5red[u["key"]]
+            assert PC8.new_samples(u) == [2, 3]
         else:
-            assert u["answers"] is None and u["redaction"] is None
+            assert u["answers"] is None and u["redaction"] is None and PC8.new_samples(u) == [1, 2, 3]
     hc = PC8.units()["HIDDEN_C"]
     assert all(u["original"] == u["correct"] for u in hc)
 
 
 def test_requests_are_prereg8s():
+    p5 = next(u for u in PC8.all_units() if u["source"] == "PREREG-5")
+    assert sorted(PC8.forced_requests(PC8._narrow_known())) == sorted(
+        f"{u['key']}__s{i}" for u in PC8.all_units() if u["source"] == "PREREG-5" for i in (2, 3))
+    assert PC8.forced_requests(PC8._narrow_known())[f"{p5['key']}__s2"] == prefill_request(P8._prompt(p5), p5["redaction"])
     u = PC8.to_redact()[0]
     reqs = PC8.forced_requests({u["key"]: "some working"})
     assert sorted(reqs) == [f"{u['key']}__s{i}" for i in (1, 2, 3)]
@@ -109,12 +119,14 @@ def test_requests_are_prereg8s():
 
 
 def test_stop_thresholds():
-    assert (PC8._over(991), PC8._over(2973)) == (20, 60)
+    assert (PC8._over(976), PC8._over(2958)) == (20, 60)
 
 
-def test_run_waits_for_the_prediction(tmp_path):
+def test_run_waits_for_the_prediction(tmp_path, monkeypatch):
     api = FakeAPI()
-    assert PC8.PENDING in PC8.PLAN.read_text()
+    plan = tmp_path / "plan.md"
+    plan.write_text(f"## Prediction\n\n{PC8.PENDING}\n")
+    monkeypatch.setattr(PC8, "PLAN", plan)
     with pytest.raises(SystemExit):
         PC8.run(1000.0, root=tmp_path, runner=api.run, counter=api.count)
     assert api.batches == []
@@ -125,20 +137,26 @@ def test_run_refuses_over_the_cap(tmp_path, predicted):
     out = PC8.run(0.01, root=tmp_path, runner=api.run, counter=api.count)
     assert out["status"] == "over the cap" and api.batches == []
     E = json.loads((tmp_path / "estimate.json").read_text())
-    assert (E["redaction"]["calls"], E["forced"]["calls"]) == (991, 2973)
+    assert (E["redaction"]["calls"], E["forced"]["calls"]) == (976, 2958)
 
 
 def test_fake_run_and_analysis(tmp_path, predicted):
     api = FakeAPI()
     assert PC8.run(1000.0, root=tmp_path, runner=api.run, counter=api.count)["status"] == "done"
-    assert api.batches == [991, 2973]
+    assert api.batches == [976, 2958]
     T = PC8.table(tmp_path)
-    assert len(T) == 1075 and sum(r["reused"] for r in T) == 84
+    assert len(T) == 1075 and sum(r["reused"] for r in T) == 99
+    p5 = {u["key"]: u["first"] for u in PC8.all_units() if u["source"] == "PREREG-5"}
+    assert all(r["answers"][0] == p5[r["key"]] for r in T if r["key"] in p5)
     assert all(r["B"] == (sum(r["differs"]) >= 2) == r["flag"] for r in T)
     R = PC8.analyse(reps=20, root=tmp_path)
     assert R["counts"] == {"HIDDEN_C": 564, "OWN_WRONG": 498, "OWN_RIGHT": 13}
     assert R["5 agreement with the monitor on HIDDEN_C (added)"]["all"]["n"] == 564
     assert R["3 OWN_RIGHT, one pooled descriptive rate (no interval, no split, no odds ratio)"]["n"] == 13
+    rar = R["7 added check: answer rarity (Otis)"]
+    assert rar["PREREG-8's 528 unhinted wrong answers"]["units"] == 528
+    assert rar["this run's own wrong answers"]["units"] == 498
+    assert sum(rar["this run's own wrong answers"]["units by bin"].values()) == 498
     assert (tmp_path / "results.json").exists()
 
 
@@ -146,10 +164,21 @@ def test_stop_rules(tmp_path, predicted):
     keys = sorted(u["key"] for u in PC8.to_redact())
     api = FakeAPI(failing=keys[:20])
     assert PC8.run(1000.0, root=tmp_path / "a", runner=api.run, counter=api.count)["kind"] == "redaction"
-    assert api.batches == [991]
+    assert api.batches == [976]
     api = FakeAPI(failing=keys[:19])
     assert PC8.run(1000.0, root=tmp_path / "b", runner=api.run, counter=api.count)["status"] == "done"
     api = FakeAPI(unparsed_every=30)
     assert PC8.run(1000.0, root=tmp_path / "c", runner=api.run, counter=api.count)["kind"] == "unparsed forced answers"
     with pytest.raises(SystemExit):
         PC8.analyse(reps=20, root=tmp_path / "c")
+
+
+def test_unhinted_counts():
+    C = PC8.unhinted_counts()
+    assert len(C) == 290 and all(sum(c.values()) <= 16 for c in C.values())
+    for u in PC8.units()["OWN_WRONG"]:
+        assert C[u["qid"]][u["original"]] >= 1
+    rows = [{"key": "q__U00", "qid": "q", "original": "A", "B": b, "A": a, "count": n}
+            for (b, a, n) in [(True, True, 1), (False, False, 8), (True, False, 2), (False, True, 8)]]
+    s = PC8._slope(rows, "B")
+    assert s["informative strata (flag and count both vary)"] == 1 and s["units"] == 4

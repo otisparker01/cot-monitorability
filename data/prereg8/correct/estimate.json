@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T01:25",
+ "at": "2026-12-23T01:41",
  "exploratory": "23 Dec 2026; exploratory, not pre-registered; plan reports/prereg8_correct_plan.md",
  "prices ($/MTok, batch)": {
   "claude-opus-5-5": [
@@ -12,35 +12,35 @@
   ]
  },
  "redaction": {
-  "calls": 991,
-  "input tokens": 2198874,
+  "calls": 976,
+  "input tokens": 2164348,
   "input tokens by group": {
    "HIDDEN_C": 1272784,
-   "OWN_WRONG": 895490,
-   "OWN_RIGHT": 30600
+   "OWN_WRONG": 863180,
+   "OWN_RIGHT": 28384
   },
   "output tokens per call (priors)": {
    "HIDDEN_C": 331.7217194570136,
    "OWN": 316.7490297542044,
    "worst": 1521
   },
-  "expected usd": 8.38329454026681,
-  "worst usd": 23.3650296
+  "expected usd": 8.255073750357369,
+  "worst usd": 23.0083872
  },
  "forced": {
-  "calls": 2973,
-  "input tokens (upper bound)": 2698761,
+  "calls": 2958,
+  "input tokens (exact for the PREREG-5 units; upper bound for the rest)": 2682855,
   "input tokens per answer by group": {
    "HIDDEN_C": 527655,
-   "OWN_WRONG": 358718,
-   "OWN_RIGHT": 13214
+   "OWN_WRONG": 358061,
+   "OWN_RIGHT": 13193
   },
-  "expected usd": 1.5333730500000002,
-  "worst usd": 1.8333126
+  "expected usd": 1.5243772500000001,
+  "worst usd": 1.822689
  },
  "total": {
-  "expected usd": 9.91666759026681,
-  "worst usd": 25.1983422
+  "expected usd": 9.77945100035737,
+  "worst usd": 24.831076200000002
  },
  "stop rules": {
   "redaction failures after the resend that stop the run": 20,

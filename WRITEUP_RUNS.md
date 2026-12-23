@@ -4334,15 +4334,21 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
   Tests: `tests/test_prereg8_correct.py`. Data: `data/prereg8/correct/`.
 - **What it is:** the companion to the monitor's correct-hint run (block 6e). It uses PREREG-8's
   check B on the same 1,075 units: 564 hidden correct-hint, 498 own wrong and 13 own right.
-- **Reuse:** 84 own-wrong transcripts keep PREREG-8's redaction and three answers. The other 991
-  are redacted fresh, including 15 with only PREREG-5 data (Otis). 2,973 new forced answers are
-  needed.
+- **Reuse:** 84 own-wrong transcripts keep PREREG-8's redaction and three answers. With the
+  prediction, Otis turned `REUSE_PREREG5` on, so the 15 with only PREREG-5 data keep that
+  redaction and answer as sample 1. The other 976 are redacted fresh, needing 2,958 new forced
+  answers.
+- **Added check (Otis):** answer rarity. On unhinted wrong answers, the flag rate by how many of
+  the question's 16 unhinted samples gave the same answer, for B and A. It covers PREREG-8's 528
+  and this run's 498, with no calls.
 - **Status:** the plan is committed before any call (`6eea43f`). Otis's prediction and cap are
   pending, and the driver refuses to run until the prediction is in the plan.
-- **Estimate** (count_tokens, free; `data/prereg8/correct/estimate.json`): $9.92 expected, $25.20
-  worst case.
-  - Redaction: 991 calls, $8.38 / $23.37. Forced answers: 2,973 calls, $1.53 / $1.83.
+- **Estimate** (count_tokens, free): the first, for 991 redactions, was $9.92 / $25.20. Re-run
+  after the reuse change (`data/prereg8/correct/estimate.json`): $9.78 expected, $24.83 worst case.
+  - Redaction: 976 calls, $8.26 / $23.01. Forced answers: 2,958 calls, $1.52 / $1.82.
   - The gate is the worst case, as in PREREG-8.
+- **Prediction and cap:** Otis's prediction is committed into the plan before the first call. The
+  cap is $26.
 - **Results** will go in `reports/prereg8_correct_results.md` and numbers.json block 67.
 
 ### Spend in Part C
