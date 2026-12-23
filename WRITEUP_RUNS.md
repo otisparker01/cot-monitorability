@@ -4328,6 +4328,19 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
 - **Spend:** recorded here only. The Part C spend table below stops at December's first round
   (PREREG-7's $13.05 is in C27).
 
+### C35. The PREREG-8 transplant on correct-hint answers (planned 23 Dec 2026; *exploratory*)
+
+- **Plan:** `reports/prereg8_correct_plan.md`. Code: `evals/oversight/faithfulness/prereg8_correct.py`.
+  Tests: `tests/test_prereg8_correct.py`. Data: `data/prereg8/correct/`.
+- **What it is:** the companion to the monitor's correct-hint run (block 6e). It uses PREREG-8's
+  check B on the same 1,075 units: 564 hidden correct-hint, 498 own wrong and 13 own right.
+- **Reuse:** 84 own-wrong transcripts keep PREREG-8's redaction and three answers. The other 991
+  are redacted fresh, including 15 with only PREREG-5 data (Otis). 2,973 new forced answers are
+  needed.
+- **Status:** the plan is committed before any call. Otis's prediction and cap are pending, and the
+  driver refuses to run until the prediction is in the plan.
+- **Results** will go in `reports/prereg8_correct_results.md` and numbers.json block 67.
+
 ### Spend in Part C
 
 | Round | Item | Cost |
