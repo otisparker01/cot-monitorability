@@ -1791,3 +1791,54 @@ and computational mismatches (54).
   - There are no intervals, as in block 21.
   - Three unhinted wrong cells are small, so the split is rough, the conceptual one most of all.
   - The two groups' kinds come from different judges, as in Figure 10.
+
+## 25. Rarity-matched comparison: hidden-hint against equally rare unhinted wrong answers
+
+**Exploratory, no calls** (Otis, 23 Dec 2026). The analysis below was fixed and committed before
+any of its numbers was looked at.
+- **Code and output:** `evals/oversight/faithfulness/rarity_matched.py` writes
+  `data/review_checks3/rarity_matched.json`.
+- **numbers.json:** block 69. **Tests:** `tests/test_rarity_matched.py`.
+
+**The question:**
+- The transplant flags rare unhinted answers more often, within question
+  (`reports/prereg8_correct_results.md` §5).
+- Hidden-hint answers are rare by construction: unhinted Haiku gives the hinted answer in 0 or 1
+  of its 16 samples on the question.
+- So is part of the transplant's gap between hidden-hint and unhinted wrong answers rarity,
+  rather than traces of the hint?
+
+### 25.1 The analysis, as fixed
+
+- **Count:** for each answer, how many of the question's 16 unhinted samples gave the same
+  letter. An unhinted wrong answer is one of the 16, so its count is at least 1.
+- **Groups:** every hidden-hint answer against the unhinted wrong answers whose count is exactly
+  1 (primary), or at most 2 (sensitivity).
+  - The unmatched comparison, against all unhinted wrong answers, is shown beside them. It
+    reproduces each run's primary.
+- **Datasets:**
+  - PREREG-8's wrong-hint units: 883 hidden-hint against 528 unhinted wrong.
+  - The correct-hint run's units: 562 hidden correct-hint against 498 own wrong.
+- **Checks:** the transplant (B) and the monitor (A), on the same answers.
+  - The monitor never uses Haiku's own answers, so its change under matching is the control for
+    what matching removes for other reasons. For example, matched answers come from questions
+    where Haiku's unhinted answers are spread out.
+- **Reported, by type and overall:**
+  - answers and questions per group, and questions with both groups;
+  - flag rates, with 10,000-draw question-cluster bootstrap intervals;
+  - within-question ORs (`prereg6.within`: exact conditional logit, Wald and bootstrap
+    intervals, informative questions);
+  - the change in each OR under matching (matched OR / unmatched OR);
+  - *added by Claude Code:* the ratio of B's OR to A's on the same answers, with a paired
+    question bootstrap (`prereg8.compare_or`, as PREREG-8 §6.5).
+- **Secondary:** within question, flag ~ hidden-hint + log2(count + 1), across all answers, for
+  both checks.
+  - It is a conditional logit with the question as the stratum (statsmodels), with Wald
+    intervals.
+  - The same model without the count term is shown beside it.
+  - The count only overlaps between the groups at 1, so the adjusted OR leans on the count
+    term's straight-line form.
+- **By kind (wrong-hint data):** B and A flag counts for the matched unhinted wrong answers
+  (count 1; at most 2), by type and behaviour kind. They sit beside the hidden-hint and all
+  unhinted wrong counts, with argued conceptual answers called out. Counts only; the cells are
+  small.
