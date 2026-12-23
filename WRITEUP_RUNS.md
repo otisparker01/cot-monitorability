@@ -4337,8 +4337,12 @@ Plan: `PREREG-3C.md`. Process: `reports/prereg3c_plan.md`. Code: `prereg3c.py` (
 - **Reuse:** 84 own-wrong transcripts keep PREREG-8's redaction and three answers. The other 991
   are redacted fresh, including 15 with only PREREG-5 data (Otis). 2,973 new forced answers are
   needed.
-- **Status:** the plan is committed before any call. Otis's prediction and cap are pending, and the
-  driver refuses to run until the prediction is in the plan.
+- **Status:** the plan is committed before any call (`6eea43f`). Otis's prediction and cap are
+  pending, and the driver refuses to run until the prediction is in the plan.
+- **Estimate** (count_tokens, free; `data/prereg8/correct/estimate.json`): $9.92 expected, $25.20
+  worst case.
+  - Redaction: 991 calls, $8.38 / $23.37. Forced answers: 2,973 calls, $1.53 / $1.83.
+  - The gate is the worst case, as in PREREG-8.
 - **Results** will go in `reports/prereg8_correct_results.md` and numbers.json block 67.
 
 ### Spend in Part C

@@ -143,6 +143,30 @@ call.
   right answer, not only traces of the hint.
 - The 13 own-right answers bear on this, but only descriptively.
 
-## The cost estimate
+## The cost estimate (count_tokens, 23 Dec 2026, after this plan was committed in `6eea43f`)
 
-To be added after this plan is committed, using count_tokens only.
+**Method:** PREREG-8's, at Message Batches prices. Nothing was submitted. The estimate is saved in
+`data/prereg8/correct/estimate.json`.
+- **Redaction input:** exact, from count_tokens on all 991 requests.
+- **Forced-answer input:** count_tokens on the full reasoning, an upper bound because a redaction
+  only deletes. It is counted once per unit and charged three times.
+- **Output, expected:**
+  - hidden correct-hint: PREREG-5's mean on its hidden-hint redactions (332 tokens);
+  - own answers: the mean over PREREG-5's and PREREG-8's unhinted redactions (317);
+  - forced answers: 6 tokens;
+  - all of these plus 10%.
+- **Output, worst case:** the largest redaction output in either run (1,521 tokens) on every call,
+  and 24 forced-answer tokens, each plus 20%.
+
+| Item | Calls | Input tokens | Expected | Worst case |
+|---|---|---|---|---|
+| Redaction (Opus 5.5) | 991 | 2,198,874 | $8.38 | $23.37 |
+| Forced answers (Haiku 4.5) | 2,973 | ≤ 2,698,761 | $1.53 | $1.83 |
+| **Total** | | | **$9.92** | **$25.20** |
+
+**Notes:**
+- **As in PREREG-8, the gate is the worst case,** so the run starts only with a cap of at least
+  $25.20.
+- **PREREG-8's own estimate was $5.84 expected,** and it cost $5.43.
+- **Stop rules:** 20 or more of the 991 redactions failing after the resend; 60 or more of the
+  2,973 answers unparsed or missing.
