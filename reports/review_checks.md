@@ -1475,6 +1475,19 @@ exploratory check. Parts that go beyond the plan are marked.
 - **Figure 10:** `figures/post/fig10_monitor_transplant.png` (§23.8), final since 22 Dec. The
   draft, `fig10_prereg8_draft.png`, is kept.
 
+**Note (23 Dec 2026, added after §25):** see §25 (block 69), the rarity-matched comparison.
+- **Against equally rare unhinted wrong answers,** the transplant's conceptual and
+  argued-conceptual advantages mostly disappear.
+  - Its conceptual OR falls from 5.57 to 0.91 (0.28–2.98; 25 matched answers on 22 questions)
+    against answers given in 1 of 16 unhinted samples, and to 0.85 at 2 or fewer.
+  - On conceptual argued answers it flags 19% of hidden-hint answers, against 15% (2 of 13) and
+    18% (3 of 17) of the matched ones, not 7%.
+- **The computational results stand for both checks.** At count 1, B is 5.75 and A 6.62,
+  against 6.71 and 6.88 unmatched. The computational argued gap survives (57% against 25%).
+- **The matched conceptual sets are small.**
+- **The registered results below are unchanged.** The note qualifies the readings that credit
+  the transplant with a conceptual or argued advantage, including the summary and §23.8.
+
 **Summary** (Claude Code's reading):
 - **The primary is supported.** Within question, B flags hidden-hint answers more often than
   unhinted wrong answers: OR 6.27 [4.41, 8.92], p 2×10⁻²⁴.

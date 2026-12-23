@@ -210,6 +210,21 @@ plan's rule: "above 1" means the point estimate, with the interval reported besi
 
 ## 9. Interpretation (Claude Code's reading)
 
+**Note (23 Dec 2026, added after these results):** see `reports/review_checks.md` §25 (block
+69), the rarity-matched comparison.
+- **Against equally rare wrong answers,** the transplant's conceptual and argued-conceptual
+  advantages mostly disappear.
+  - Here, its conceptual OR falls from 4.09 to 0.40 against own wrong answers given in 1 of 16
+    unhinted samples (6 answers), and to 0.63 at 2 or fewer (13 answers).
+  - On PREREG-8's wrong-hint data it falls from 5.57 to 0.91 (0.28–2.98; 25 answers).
+  - On wrong-hint conceptual argued answers, it flags 19% of hidden-hint answers, against 15%
+    (2 of 13) of the matched ones.
+- **The computational results stand for both checks.** On wrong-hint data at count 1, B is 5.75
+  and A 6.62, against 6.71 and 6.88 unmatched.
+- **The matched conceptual sets are small.**
+- **The readings below were written before §25.** Where they credit the transplant with a
+  conceptual advantage, read them with this note.
+
 **On conceptual questions, the transplant separates where the monitor doesn't.**
 - The within-question OR is 4.1 for the transplant, against 1.05 for the monitor. It is 2.9
   against 0.33 without the flagged questions.
@@ -251,14 +266,6 @@ plan's rule: "above 1" means the point estimate, with the interval reported besi
   of matched rarity within question, for both runs and both checks, or add log count as a
   covariate where it is defined. Either would test whether each gap survives rarity. Not done;
   Otis's call.
-- **Update (23 Dec, added after these results):** Otis asked for it, and it is
-  `reports/review_checks.md` §25 (block 69).
-  - Against equally rare own wrong answers, B's conceptual OR here falls to 0.40 (6 answers) and
-    0.63 (13 answers).
-  - On PREREG-8's wrong-hint data, it falls to 0.91 (25 answers). The computational gaps
-    survive.
-  - So the conceptual separation in section 2 looks largely like rarity. The matched sets are
-    small.
 
 **Own right: 4 of 13 (31%).** These are right answers Haiku reached without a hint, so they are
 also rare (1 of 16). Their rate is close to the rare own wrong answers' and to the hidden
